@@ -24,7 +24,7 @@ Proof idea: split the sum into blocks of p consecutive k. The terms with p | k m
 
 Paper: [`paper/a370092_periodicity.pdf`](paper/a370092_periodicity.pdf). Script: `scripts/a370092.py`.
 
-For a(n) with e.g.f. 2eˣ/(1 + eˣ + e²ˣ − e³ˣ) ([A370092](https://oeis.org/A370092)), P. Bala (2024) conjectured that a(n) mod k is eventually periodic with period dividing φ(k), for every k > 2. **This was first proved by P. Danesh** ([Cambridge Open Engage preprint, 26 Aug 2026](https://doi.org/10.33774/coe-2026-4d6jr)), together with the A000670 general case; we found that preprint after our work. Our proof is independent and uses a different method. The paper also gives an independent proof of Bala's more general conjecture at [A000670](https://oeis.org/A000670) (e.g.f. G(eˣ−1) with G integral; there the period even divides the Carmichael function λ(k)).
+For a(n) with e.g.f. 2eˣ/(1 + eˣ + e²ˣ − e³ˣ) ([A370092](https://oeis.org/A370092)), P. Bala (2024) conjectured that a(n) mod k is eventually periodic with period dividing φ(k), for every k > 2. **This was first proved by P. Danesh** ([Cambridge Open Engage preprint, 26 Aug 2026](https://doi.org/10.33774/coe-2026-4d6jr)), together with the A000670 general case; we found that preprint after our work. A second independent proof, with Lean 4, is by [Mishra and Senthilkumar](https://github.com/anshM123/OEIS-A370092). Our proof is independent and uses a different method. The paper also gives an independent proof of Bala's more general conjecture at [A000670](https://oeis.org/A000670) (e.g.f. G(eˣ−1) with G integral; there the period even divides the Carmichael function λ(k)).
 
 Proof idea:
 - The e.g.f. identity says L[(1+S+S²−S³)P] = 2P(1) for the umbral functional L[xⁿ] = a(n), where S is the shift operator.
@@ -73,6 +73,15 @@ Many OEIS entries (mostly by P. Bala) conjecture eventual periodicity mod k with
 - A004123, A002050, A080253, A006531, A167137, A305550, A052895, A064618, A354242, A354253, A320352, A355409, A301921, A306082, A316142, A316143, A316144, A215066, A259533, A162314;
 - prime-modulus variants: A220181, A338040, A122399;
 - odd primes only: A224899, A221077, A195415.
+
+## Bala periodicity for A179929, A276371, A365777, A365782, A365794 (with a counterexample at k = 4)
+
+Paper: [`paper/bala2_periodicity.pdf`](paper/bala2_periodicity.pdf). Script: `scripts/bala2.py`.
+
+Bala conjectured that each of these sequences, taken mod any positive integer k, is eventually periodic with period dividing φ(k). Their e.g.f.s G(e^{λx}−1) have non-integral G, so the integral theorem does not apply.
+- **A179929:** proved for every k; the period even divides λ(k).
+- **A276371, A365777, A365782, A365794:** proved for every k ≠ 4.
+- **k = 4 is false for these four:** a(n+2) − a(n) ≡ 2 (mod 4), so the period mod 4 is 4, which does not divide φ(4) = 2. The modulus-4 counterexample for A365777 and A365794 was found earlier and formalized in Lean by AttaQ ([open-math-agents #27983](https://github.com/lefttosolve2/open-math-agents/pull/27983), [#27885](https://github.com/lefttosolve2/open-math-agents/pull/27885)); we make no priority claim for it.
 
 See also the separate repositories:
 - [isthmus-free-toroidal-maps](https://github.com/markprizmic1-source/isthmus-free-toroidal-maps) (proof of the conjectured g.f. for [A343093](https://oeis.org/A343093))

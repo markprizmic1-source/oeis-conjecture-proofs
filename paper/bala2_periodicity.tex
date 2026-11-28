@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\Zp}{\mathbb{Z}_{(p)}}
+\newcommand{\st}[2]{S(#1,#2)}
+
+\title{Periodicity modulo $k$ of five sequences of Bala,\\ and a counterexample at $k=4$}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+P.~Bala conjectured that each of the sequences A179929, A276371, A365777, A365782 and A365794, taken modulo any positive integer $k$, is eventually periodic with period dividing $\varphi(k)$. Their exponential generating functions have the form $G(e^{\lambda x}-1)$ with non-integral $G$, so the general theorem for integral $G$ (Danesh \cite{danesh}; see also \cite{prizmic}) does not apply.
+\begin{itemize}
+\item We prove the conjecture for A179929 for every $k$.
+\item For the other four sequences we prove it for every $k\ne4$.
+\item We show that it is false for $k=4$: modulo $4$ each of these four sequences is purely periodic with exact period $4$, and $4\nmid\varphi(4)=2$.
+\end{itemize}
+\end{abstract}
+
+\paragraph{Prior and parallel work.} After this work was done we found that AI-agent projects on GitHub are settling Bala's periodicity conjectures in parallel. In particular, the modulus-$4$ counterexample for A365777 and A365794 has been formalized in Lean by the contributor AttaQ in the \texttt{lefttosolve2/open-math-agents} repository (pull requests \#27983 and \#27885), citing a paper by S.~Lamb that we have not been able to locate. We make no priority claim for these two counterexamples. We know of no prior proof of the positive statements, but cannot rule one out in these fast-moving repositories.
+
+
+\section{The sequences}
+Write $S(n,k)$ for the Stirling numbers of the second kind, and for $c\in\{1,3\}$ put $P^{(c)}_k=\prod_{j=0}^{k-1}(4j+c)$. Let $\sigma\in\{1,-1\}$ and
+\begin{equation}\label{def}
+a_{c,\sigma}(n)=\sum_{k=0}^n(2\sigma)^{n-k}P^{(c)}_k\,S(n,k).
+\end{equation}
+Since $P^{(c)}_k=4^k(c/4)_k$ and $\sum_n S(n,k)x^n/n!=(e^x-1)^k/k!$, the e.g.f.\ of \eqref{def} is $\sum_k\frac{(c/4)_k}{k!}\bigl(2\sigma(e^{2\sigma x}-1)\bigr)^k=\bigl(1-2\sigma(e^{2\sigma x}-1)\bigr)^{-c/4}$. This gives:
+\begin{itemize}
+\item $a_{1,1}$ is A365782, with e.g.f.\ $(3-2e^{2x})^{-1/4}$;
+\item $a_{3,1}$ is A365794, with e.g.f.\ $(3-2e^{2x})^{-3/4}$;
+\item $a_{1,-1}$ is A276371, with e.g.f.\ $(2e^{-2x}-1)^{-1/4}=e^{x/2}(2-e^{2x})^{-1/4}$;
+\item $a_{3,-1}$ is A365777, with e.g.f.\ $(2e^{-2x}-1)^{-3/4}=(e^{2x}/(2-e^{2x}))^{3/4}$.
+\end{itemize}
+These are the formulas recorded by S.~Manyama in the OEIS. The sequence A179929 has e.g.f.\ $3/(1+2e^{-3x})$. Putting $y=-3x$, we have $3/(1+2e^y)=\sum_k(-\frac23)^k(e^y-1)^k$, so
+\begin{equation}\label{def2}
+b(n):=\text{A179929}(n)=(-3)^n\sum_{k=0}^n\Bigl(-\frac23\Bigr)^kk!\,S(n,k)=\sum_{k=0}^n(-1)^{n+k}3^{n-k}2^kk!\,S(n,k).
+\end{equation}
+
+\begin{theorem}\label{main}
+\begin{enumerate}
+\item[(a)] For every $k\ge1$, $b(n)\bmod k$ is eventually periodic with period dividing the Carmichael function $\lambda(k)$, and hence $\varphi(k)$.
+\item[(b)] Let $a=a_{c,\sigma}$ be any of A276371, A365777, A365782, A365794. For every $k\ge1$ with $k\ne4$, $a(n)\bmod k$ is eventually periodic with period dividing $\varphi(k)$.
+\item[(c)] For $k=4$ and the same four sequences, $a(n+2)\not\equiv a(n)\pmod4$ for every $n\ge0$. So the eventual period modulo $4$ is exactly $4$, which does not divide $\varphi(4)=2$. Bala's conjecture is false for $k=4$.
+\end{enumerate}
+\end{theorem}
+
+\section{Primes at which $G$ is integral}
+\begin{lemma}[cf.\ \cite{danesh,prizmic}]\label{gen}
+Let $q=p^e$ be a prime power, let $g_j\in\Zp$, and put $u(n)=\sum_jg_j\,j!\,S(n,j)$. Then $u(n+\lambda(q))\equiv u(n)\pmod q$ for all $n\ge e$.
+\end{lemma}
+\begin{proof}
+We have $j!\,S(n,j)=\sum_{i\le j}(-1)^{j-i}\binom ji i^n$, which is divisible by $j!$, hence by $q$ once $j\ge pe$. So $u(n)\equiv\sum_{i<pe}d_i\,i^n\pmod q$ with $d_i\in\Zp$ independent of $n$. If $p\mid i$ then $i^n\equiv0$ for $n\ge e$; otherwise $i^{n+\lambda(q)}\equiv i^n$.
+\end{proof}
+
+\begin{proposition}\label{odd}
+\begin{enumerate}
+\item[(i)] For every prime power $q=p^e$ with $p\ne3$, $b(n+\lambda(q))\equiv b(n)\pmod q$ for $n\ge e$.
+\item[(ii)] For every odd prime power $q=p^e$ and every $a=a_{c,\sigma}$, $a(n+\lambda(q))\equiv a(n)\pmod q$ for $n\ge e$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By \eqref{def2}, $b(n)=(-3)^nu(n)$ with $g_j=(-2/3)^j\in\Zp$. Apply Lemma~\ref{gen}, and note $(-3)^{\lambda(q)}\equiv1\pmod q$.
+
+(ii) By \eqref{def}, $a(n)=(2\sigma)^nu(n)$ with $g_j=(2\sigma)^j(c/4)_j/j!=(-2\sigma)^j\binom{-c/4}{j}$. These lie in $\Zp$ because binomial coefficients of the $p$-adic integer $-c/4$ are $p$-adic integers. Then argue as in (i).
+\end{proof}
+
+\section{The prime 3 for A179929}
+\begin{lemma}\label{three}
+For every $e$ there is $n_0$ with $b(n)\equiv0\pmod{3^e}$ for all $n\ge n_0$.
+\end{lemma}
+\begin{proof}
+By \eqref{def2} each term has $3$-adic valuation at least $n-k+v_3(k!)$, where $v_3(k!)=(k-s_3(k))/2\ge k/2-\log_3(k)-1$. This is at least $n/2-\log_3n-1$ for $0\le k\le n$, which tends to infinity.
+\end{proof}
+
+\section{Powers of two for $a_{c,\sigma}$}
+Let $e\ge3$ and $L=2^{e-1}$.
+
+\begin{lemma}\label{P}
+$P^{(c)}_{m+L}\equiv P^{(c)}_m\pmod{2^e}$ for all $m\ge0$.
+\end{lemma}
+\begin{proof}
+As $j$ runs over $L$ consecutive integers, $4j+c$ runs twice through the coset $C=c+4\mathbb{Z}$ of $(\mathbb{Z}/2^e)^\times$. So the quotient is $(\prod_{x\in C}x)^2$. The product over the cyclic group $1+4\mathbb{Z}$ is its unique element of order $2$, namely $1+2^{e-1}$. So $\prod_{x\in C}x=c^{2^{e-2}}(1+2^{e-1})$, and its square is $c^{2^{e-1}}(1+2^{e-1})^2\equiv1\pmod{2^e}$.
+\end{proof}
+
+\begin{lemma}\label{S}
+For $i\ge3$ and all $n\ge i$: $2^i\bigl(S(n+L,n+L-i)-S(n,n-i)\bigr)\equiv0\pmod{2^e}$.
+\end{lemma}
+\begin{proof}
+By \cite[(6.43)]{gkp}, $S(x,x-i)=\sum_{j<i}\langle\!\langle {i\atop j}\rangle\!\rangle\binom{x+i-1-j}{2i}$ with integer second-order Eulerian numbers. By Vandermonde, $\binom{N+L}{2i}-\binom N{2i}=\sum_{t=1}^{2i}\binom Lt\binom N{2i-t}$. For $t\le L$, $v_2\binom Lt=e-1-v_2(t)\ge e-2-\lfloor\log_2i\rfloor$, and $\binom Lt=0$ for $t>L$. Hence the left side has valuation at least $i+e-2-\lfloor\log_2i\rfloor\ge e$, since $i-\lfloor\log_2i\rfloor\ge2$ for $i\ge3$.
+\end{proof}
+
+\begin{proposition}\label{two}
+For $e\ge3$ and $n\ge e$, $a(n+2^{e-1})\equiv a(n)\pmod{2^e}$. Also, $a(n)$ is odd for every $n$.
+\end{proposition}
+\begin{proof}
+Terms of \eqref{def} with $n-k=i\ge e$ vanish modulo $2^e$. So for $n\ge e$,
+\[
+a(n)\equiv\sum_{i=0}^{e-1}(2\sigma)^iP_{n-i}\,S(n,n-i)\pmod{2^e},
+\]
+and similarly at $n+L$. For $3\le i\le e-1$, the $i$-th terms at $n$ and at $n+L$ agree modulo $2^e$ by Lemmas~\ref{P} and~\ref{S}. The terms $i=0,1,2$ add up to $P_{n-2}V(n)$, where
+\[
+V(n)=(4n-8+c)(4n-4+c)+\sigma(4n-8+c)\,n(n-1)+\tfrac16n(n-1)(n-2)(3n-5),
+\]
+because $S(n,n-1)=\binom n2$ and $4S(n,n-2)=\frac16n(n-1)(n-2)(3n-5)$. A direct expansion gives $6\bigl(V(n+L)-V(n)\bigr)=L\cdot Q(n,L)$ with
+\[
+Q(n,0)=2\bigl(6cn\sigma-3c\sigma+24c+6n^3+36n^2\sigma-21n^2-72n\sigma+117n+24\sigma-149\bigr),
+\]
+and $Q(n,L)-Q(n,0)\in L\,\mathbb{Z}[n]$. For odd $c,\sigma$ the bracket is $\equiv n(n+1)\equiv0\pmod2$, so $Q(n,L)\equiv0\pmod4$ when $4\mid L$. Hence $v_2(V(n+L)-V(n))\ge(e-1)+2-1=e$. Lemma~\ref{P} gives $P_{n+L-2}\equiv P_{n-2}$, and the claim follows. Finally, $a(n)\equiv P_n\equiv1\pmod2$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+(a) Write $k=3^fq$ with $3\nmid q$. By Proposition~\ref{odd}(i) and the Chinese remainder theorem, $b\bmod q$ is eventually periodic with period dividing $\lambda(q)$. By Lemma~\ref{three}, $b\bmod3^f$ is eventually $0$. So the period of $b\bmod k$ divides $\lambda(k)$.
+
+(b) Write $k=2^eq$ with $q$ odd. By Proposition~\ref{odd}(ii) and the Chinese remainder theorem, $a\bmod q$ has eventual period dividing $\lambda(q)\mid\varphi(q)$. If $e=0$ we are done. If $e=1$, $a\bmod2$ is constant, so the period divides $\varphi(q)=\varphi(k)$. If $e\ge3$, Proposition~\ref{two} gives period dividing $\operatorname{lcm}(2^{e-1},\lambda(q))\mid2^{e-1}\varphi(q)=\varphi(k)$. If $e=2$ and $q>1$, part (c) shows the period modulo $4$ divides $4$. Since $\varphi(q)$ is even, both $4$ and $\lambda(q)$ divide $2\varphi(q)=\varphi(k)$.
+
+(c) Modulo $4$, only $i=0,1$ survive: $a(n)\equiv P_n+2\sigma P_{n-1}\binom n2\equiv c^n+2\binom n2\pmod4$, because $P_n\equiv c^n\pmod4$ and $P_{n-1}$ is odd. Hence $a(n+2)-a(n)\equiv2\bigl(\binom{n+2}2-\binom n2\bigr)=2(2n+1)\equiv2\pmod4$. \qed
+
+\begin{remark}
+Numerically, the exact period modulo $2^e$ is $2^{e-1}$ or $2^{e-2}$, depending on the sequence and $e$, for $3\le e\le7$. Bala's own examples (moduli $7$ and $21$) are consistent with Theorem~\ref{main}. The failure at $k=4$ does not seem to have been noticed: modulo $4$ the sequences are $1,1,3,3,\dots$ (for $c=1$) or $1,3,3,1,\dots$ (for $c=3$).
+\end{remark}
+
+\section*{Verification}
+The script \texttt{bala2\_verify.py} checks the following:
+\begin{itemize}
+\item the formulas against the OEIS data and the e.g.f.s;
+\item the counterexample modulo $4$ for $n<640$;
+\item Lemma~\ref{P}, the identity of \cite{gkp} used in Lemma~\ref{S}, and the congruence for $V$;
+\item Proposition~\ref{two} for $3\le e\le8$;
+\item the $3$-adic growth for A179929;
+\item the full statements for all moduli $k\le200$, using $640$ terms.
+\end{itemize}
+
+\section*{Acknowledgements}
+The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{danesh} P.~Danesh, Eventual periodicity of weighted Stirling transforms and two conjectures of Bala, Cambridge Open Engage preprint, 26 August 2026, \url{https://doi.org/10.33774/coe-2026-4d6jr}.
+\bibitem{gkp} R.~L.~Graham, D.~E.~Knuth and O.~Patashnik, \emph{Concrete Mathematics}, 2nd ed., Addison-Wesley, 1994.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A179929, A276371, A365777, A365782, A365794, \url{https://oeis.org}.
+\bibitem{prizmic} M.~V.~Prizmic, Periodicity modulo $k$ of the sequence OEIS A370092: an independent proof, \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}, 2026.
+\end{thebibliography}
+\end{document}
