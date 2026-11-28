@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,longtable}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Bala's periodicity conjectures for twenty-three OEIS sequences\\ with e.g.f.\ of the form $G(e^x-1)$}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+P.~Bala and others have recorded, in many OEIS entries, the conjecture that reducing the sequence modulo any positive integer $k$ gives an eventually periodic sequence whose period divides $\varphi(k)$. A variant, for prime moduli $p$, asks for a purely periodic sequence (from $n=1$) with period $p-1$. We observe that twenty-three of these sequences have exponential generating function $G(e^x-1)$ with $G\in\mathbb{Z}[[w]]$, and three more have $G\in\mathbb{Z}[\frac12][[w]]$. For these the conjectures follow from a short general theorem. The period divides the Carmichael function $\lambda(k)$, and the preperiod is at most the largest exponent in the prime factorization of $k$. The general theorem is not new. It was first proved by P.~Danesh in an August 2026 preprint \cite{engage}, and an independent proof appears in the last section of our note on A370092 \cite{prizmic}. The contribution here is to check, entry by entry, that these OEIS conjectures fall under it.
+\end{abstract}
+
+\section{The general theorem}
+\begin{theorem}\label{gen}
+Let $k\ge1$ and let $G(w)=\sum_j g_jw^j$ be a power series whose coefficients have denominators prime to $k$. Let $b(n)=n![x^n]G(e^x-1)$, and let $e_{\max}$ be the largest exponent in the prime factorization of $k$. Then $b(n+\lambda(k))\equiv b(n)\pmod k$ for all $n\ge e_{\max}$.
+\end{theorem}
+\begin{proof}
+We have $b(n)=\sum_jg_j\,j!\,S(n,j)$, where $j!\,S(n,j)=\sum_{i=0}^j(-1)^{j-i}\binom ji i^n$. Choose $J$ with $k\mid J!$. For $j\ge J$, the term $g_j\,j!\,S(n,j)$ is $\equiv0\pmod k$ in $\mathbb{Z}_{(k)}$. Hence $b(n)\equiv\sum_{i<J}d_i\,i^n\pmod k$ with constants $d_i\in\mathbb{Z}_{(k)}$. For a prime power $q^e\,\|\,k$: if $q\mid i$ then $i^n\equiv0\pmod{q^e}$ for $n\ge e$; otherwise $i^{n+\lambda(k)}\equiv i^n\pmod{q^e}$, because $\lambda(q^e)\mid\lambda(k)$.
+\end{proof}
+\begin{corollary}\label{cor}
+If $G\in\mathbb{Z}[[w]]$, then for every $k\ge1$ the sequence $b(n)\bmod k$ is periodic from $n=e_{\max}$ on, with period dividing $\lambda(k)$, hence dividing $\varphi(k)$. For a prime $k=p$ it is purely periodic from $n=1$, with period dividing $p-1$. The same holds for all $k$ coprime to $m$ if $G\in\mathbb{Z}[\frac1m][[w]]$.
+\end{corollary}
+
+\section{The sequences}
+Write $u=e^x=1+w$. In each case the e.g.f.\ is taken from the OEIS entry, and the form of $G$ shows at once that $G\in\mathbb{Z}[[w]]$. Here $C(w)$ is the Catalan generating function and $P(w)$ is the partition generating function.
+
+\begin{longtable}{lll}
+A-number & e.g.f. & $G(w)$ \\ \hline
+A004123 & $1/(3-2e^x)$ & $1/(1-2w)$\\
+A002050 & $(e^{2x}-e^x)/(2-e^x)$ & $w(1+w)/(1-w)$\\
+A080253 & $e^x/(2-e^{2x})$ & $(1+w)/(1-2w-w^2)$\\
+A006531 & $C(1-e^{-x})$ & $C\bigl(w/(1+w)\bigr)$\\
+A167137 & $P(e^x-1)$ & $P(w)$\\
+A305550 & $\prod_{k\ge1}(1+(e^x-1)^k)$ & $\prod_k(1+w^k)$\\
+A052895 & $\frac{1-\sqrt{5-4e^x}}{2(e^x-1)}$ & $C(w)$\\
+A064618 & ${}_2F_0(1,1;;e^x-1)$ & $\sum_j j!\,w^j$\\
+A354242 & $(5-4e^x)^{-1/2}$ & $\sum_j\binom{2j}j w^j$\\
+A354253 & $(9-8e^x)^{-1/2}$ & $\sum_j\binom{2j}j 2^jw^j$\\
+A320352 & $(e^x-1)/(e^x-e^{2x}+1)$ & $w/(1-w-w^2)$\\
+A355409 & $1/(1+e^{2x}-e^{3x})$ & $1/(1-w-2w^2-w^3)$\\
+A301921 & $1/(1-(e^x-1)/(1-(e^x-1)^2/\cdots))$ & continued fraction in $w$\\
+A306082 & $\prod_k(1-(e^x-1)^{k^2})^{-1}$ & $\prod_k(1-w^{k^2})^{-1}$\\
+A316142 & $\prod_k(1+(e^x-1)^k)^2$ & $\prod_k(1+w^k)^2$\\
+A316143 & $\prod_k(1-(e^x-1)^k)^{-2}$ & $\prod_k(1-w^k)^{-2}$\\
+A316144 & $\prod_k\bigl(\frac{1+(e^x-1)^k}{1-(e^x-1)^k}\bigr)^2$ & same in $w$\\
+A215066 & $\sum_n\prod_{k=1}^n(e^{(2k-1)x}-1)$ & $\sum_n\prod_{k=1}^n((1+w)^{2k-1}-1)$\\
+A259533 & $e^{3x}/(2-e^x)$ & $(1+w)^3/(1-w)$\\
+A162314 & $e^{2x}/(2-e^{2x})$ & $(1+w)^2/(1-2w-w^2)$\\
+A220181 & $\sum_n(1-e^{-nx})^n$ & $\sum_n(1-(1+w)^{-n})^n$\\
+A338040 & $\sum_j4^j(e^{jx}-1)^j$ & $\sum_j4^j((1+w)^j-1)^j$\\
+A122399 & $\sum_n(e^{nx}-1)^n$ & $\sum_n((1+w)^n-1)^n$\\ \hline
+A224899 & $\sum_n\sinh(nx)^n$ & $\sum_n2^{-n}\bigl((1+w)^n-(1+w)^{-n}\bigr)^n$\\
+A221077 & $\sum_n\tanh(nx)^n$ & $\sum_n\bigl(\frac{(1+w)^{2n}-1}{(1+w)^{2n}+1}\bigr)^n$\\
+A195415 & $\sum_{n\ge1}\tanh(nx)^n=\sum a(n)4^{n-1}x^n/n!$ & as A221077\\
+\end{longtable}
+
+In the infinite sums and products, the $n$-th term is divisible by $w^n$ (or by $w^{n^2}$, $w^k$), so $G$ is a well-defined formal power series. Its coefficients are integers because every factor $(1+w)^{\pm m}$, and every denominator with constant term $\pm1$, has integer coefficients. For A224899 and A221077 the only denominators are powers of $2$, coming from $2^{-n}$ and from $1/((1+w)^{2n}+1)$, whose constant term is $2$.
+
+\begin{corollary}
+The following conjectures, as stated in the OEIS, hold.
+\begin{itemize}
+\item For the first twenty-three sequences in the table: Bala's conjecture that $a(n)\bmod k$ is eventually periodic with period dividing $\varphi(k)$, for every $k\ge1$.
+\item For A220181, A338040 and A122399: the conjecture that $a(n)\bmod p$ is purely periodic for $n\ge1$, in the sense that the period divides $p-1$.
+\item For A224899, A221077 and A195415: the same purely-periodic statement for every odd prime $p$.
+\end{itemize}
+For A195415 note that $a(n)=\text{A221077}(n)/4^{\,n-1}$ for $n\ge1$, and both $\text{A221077}(n)$ and $4^{1-n}$ are purely periodic modulo $p$ from $n=1$ with period dividing $p-1$.
+\end{corollary}
+
+\paragraph{What is not covered.}
+The case $p=2$ of A224899, A221077 and A195415 is not covered here, nor are the following sequences with $2$- or $3$-adic denominators in $G$:
+\begin{itemize}
+\item A179929, with e.g.f.\ $3/(1+2e^{-3x})$, has denominators $3^j$. We obtain its conjecture only for $k$ prime to $3$.
+\item A276371, A365777, A365782 and A365794, with e.g.f.s involving $(2-e^{2x})^{\pm1/4}$ or $(3-2e^{2x})^{-1/4},(\cdot)^{-3/4}$, have denominators that are powers of $2$. We obtain their conjectures only for odd $k$.
+\end{itemize}
+The method of our A370092 note, a finite-difference expansion together with a $p$-adic Mahler-coefficient estimate, should extend to these. Their coefficients, however, have $2$-adic valuations about $-0.7j$, which is too close to the generic estimate for a quick proof.
+
+\section*{Verification}
+The script \texttt{bala\_egf\_verify.py} (standard library only) does the following for each of the 25 e.g.f.s:
+\begin{itemize}
+\item builds $G$ exactly to $70$ terms and checks its integrality (or that only the stated denominators occur);
+\item recomputes the OEIS data;
+\item checks $a(n+\lambda(k))\equiv a(n)\pmod k$ for all $k<40$ (with $k$ odd where $G$ has $2$-adic denominators), from $n=e_{\max}$ on;
+\item checks A195415 against its data and modulo small odd primes.
+\end{itemize}
+
+\section*{Acknowledgements}
+The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
+\begin{thebibliography}{9}
+\bibitem{engage} P.~Danesh, Eventual periodicity of weighted Stirling transforms and two conjectures of Bala, Cambridge Open Engage preprint, 26 August 2026, \url{https://doi.org/10.33774/coe-2026-4d6jr}.
+\bibitem{prizmic} M.~V.~Prizmic, Periodicity modulo $k$ of the sequence OEIS A370092, \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}, 2026.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}.
+\end{thebibliography}
+\end{document}

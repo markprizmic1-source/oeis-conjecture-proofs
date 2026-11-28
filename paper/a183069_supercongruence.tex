@@ -8,8 +8,9 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
+\newcommand{\Zp}{\mathbb{Z}_p}
 
-\title{The first case of Bala's supercongruence for OEIS A183069}
+\title{The cases $k=1$ and $k=2$ of Bala's supercongruence for OEIS A183069}
 \author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
 \date{November 2026}
 
@@ -17,94 +18,192 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)=\sum_{k=0}^n\frac{n-k}{n}\binom{n+k-1}{k}^2$ (OEIS A183069). P.~Bala conjectured in 2023 that $a(np^k)\equiv a(np^{k-1})\pmod{p^{3k}}$ for all primes $p\ge5$ and all $n,k\ge1$. Equivalent conjectures are recorded at A003162 and A003161. We prove the case $k=1$, namely $a(np)\equiv a(n)\pmod{p^3}$ for all $n\ge1$ and all primes $p\ge5$, together with the corresponding $k=1$ cases at A003162 and A003161. The general case remains open. We describe numerically the finer cancellation pattern that a proof for $k\ge2$ would have to explain.
+Let $a(n)=\sum_{k=0}^n\frac{n-k}{n}\binom{n+k-1}{k}^2$ (OEIS A183069). P.~Bala conjectured in 2023 that $a(np^k)\equiv a(np^{k-1})\pmod{p^{3k}}$ for all primes $p\ge5$ and all $n,k\ge1$. Equivalent conjectures are recorded at A003162 and A003161. We prove the cases $k=1$ and $k=2$: for all $n\ge1$ and all primes $p\ge5$,
+\[
+a(np)\equiv a(n)\pmod{p^3},\qquad a(np^2)\equiv a(np)\pmod{p^6}.
+\]
+The case $k=2$ is the first one in which the terms of the sum do not match termwise. The extra cancellation comes from two sources: the oddness of $\log(-\Gamma_p(1+x))$, and an explicit evaluation of harmonic-type sums over blocks of length $p^2$. The cases $k\ge3$ remain open.
 \end{abstract}
 
 \section{Setup}
-A183069 is defined by the logarithmic generating function $\sum_{n\ge1,k\ge0}\mathrm{Cat}(n,k)^2x^{n+k}/n=\sum_{N\ge1}a(N)x^N/N$, where $\mathrm{Cat}(n,k)=\frac{n}{n+k}\binom{n+2k-1}{k}$. Collecting the terms with $n+k=N$ gives
+A183069 is defined by the logarithmic generating function $\sum_{n\ge1,k\ge0}\mathrm{Cat}(n,k)^2x^{n+k}/n=\sum_{N\ge1}a(N)x^N/N$, where $\mathrm{Cat}(n,k)=\frac{n}{n+k}\binom{n+2k-1}{k}$. Collecting the terms with $n+k=N$ gives $a(N)=\sum_{k=0}^{N}t(N,k)$, where
 \[
-a(N)=\sum_{k=0}^{N}t(N,k),\qquad t(N,k)=\frac{N-k}{N}\binom{N+k-1}{k}^2 .
+t(N,k)=\frac{N-k}{N}\binom{N+k-1}{k}^2
+=\frac{N(N-k)}{k^2}\binom{N+k-1}{k-1}^2
+=\frac{N(N-k)}{(N+k)^2}\binom{N+k}{k}^2 .
 \]
-Since $\frac{N-k}{N}\binom{N+k-1}{k}=\binom{N+k-1}k-\binom{N+k-1}{k-1}$ is a ballot number, every $t(N,k)$ is an integer. We use two further forms of $t$:
-\begin{equation}\label{forms}
-t(N,k)=\frac{N(N-k)}{k^2}\binom{N+k-1}{k-1}^2\quad(k\ge1),\qquad
-t(N,k)=\frac{N(N-k)}{(N+k)^2}\binom{N+k}{k}^2 .
-\end{equation}
+The first form is valid for all $k$, the second for $k\ge1$; the third follows from $\binom{N+k-1}k=\frac N{N+k}\binom{N+k}k$. Since $\frac{N-k}{N}\binom{N+k-1}{k}=\binom{N+k-1}k-\binom{N+k-1}{k-1}$, every $t(N,k)$ is an integer, and $t(N,N)=0$. Throughout, $p\ge5$ is prime, $v=v_p$, and $S_e=\sum_{x=1}^{p-1}x^{-e}$.
 
 \begin{theorem}\label{main}
-For every prime $p\ge5$ and every integer $n\ge1$, $a(np)\equiv a(n)\pmod{p^3}$.
+For every prime $p\ge5$ and every integer $n\ge1$:
+\begin{itemize}
+\item[(A)] $a(np)\equiv a(n)\pmod{p^3}$;
+\item[(B)] $a(np^2)\equiv a(np)\pmod{p^6}$.
+\end{itemize}
 \end{theorem}
 
-Split $a(np)=\sum_{p\nmid k}t(np,k)+\sum_{j=0}^{n}t(np,pj)$.
+\paragraph{Classical facts used.}
+\begin{itemize}
+\item[(F1)] For $p\ge5$: $S_1\equiv0\pmod{p^2}$, and $S_2\equiv S_3\equiv0\pmod p$; moreover $S_4\equiv0\pmod p$ if $p\ge7$.
+\item[(F2)] Substituting $x\mapsto p-x$ gives the exact identities $2S_1=-\sum_{e\ge1}p^eS_{e+1}$ and $0=\sum_{e\ge1}(e+1)p^eS_{e+2}$. In particular $S_3\equiv-\tfrac32pS_4\pmod{p^2}$.
+\item[(F3)] Jacobsthal's congruence \cite{granville}: $\binom{pa}{pb}\big/\binom ab\equiv1\pmod{p^{3+v(ab(a-b))}}$.
+\end{itemize}
 
-\section{The terms with $p\nmid k$}
+\paragraph{Scaling.} By the third form of $t$, $t(pN,pK)=t(N,K)\,\rho(N,K)^2$, where $\rho(N,K)=\binom{p(N+K)}{pK}\big/\binom{N+K}{K}$. By (F3), $\rho(N,K)\equiv1\pmod{p^{3+v(K(N+K)N)}}$.
+
+\section{A lemma on the $p$-adic Gamma function}
+Let $\Gamma_p$ be Morita's $p$-adic Gamma function, and put $g(t)=\log\bigl(-\Gamma_p(1+pt)\bigr)$ for $t\in\Zp$. This is well defined, because $-\Gamma_p(1+pt)\equiv-\Gamma_p(1)=1\pmod p$.
+
+\begin{lemma}\label{gamma}
+Let $p\ge5$.
+\begin{itemize}
+\item[(i)] For integers $a\ge b\ge0$: $\binom{pa}{pb}\big/\binom ab=\exp\bigl(g(a)-g(b)-g(a-b)\bigr)$.
+\item[(ii)] $g(t)=\sum_{j\ge1}c_jt^j$ is a power series converging on $\Zp$, with $c_j\to0$, $c_j=0$ for even $j$, and $c_j\in p^3\Zp$ for odd $j\ge3$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) We have $\Gamma_p(1+pn)=(-1)^{pn+1}\prod_{i\le pn,\,p\nmid i}i=(-1)^{pn+1}(pn)!/(p^nn!)$. Hence $(pn)!/(p^nn!)=(-1)^n\bigl(-\Gamma_p(1+pn)\bigr)$. Taking the ratio for $a$, $b$ and $a-b$, the signs cancel.
+
+(ii) For an integer $a\ge0$, put $w=-(p-1)!\equiv1\pmod p$. Grouping the factors in blocks of $p-1$ gives
+\[
+-\Gamma_p(1+pa)=(-1)^{a}\prod_{t<a}\prod_{y=1}^{p-1}(tp+y)=\prod_{t<a}w\prod_{y=1}^{p-1}\Bigl(1+\frac{tp}y\Bigr).
+\]
+Taking logarithms,
+\[
+g(a)=a\log w+\sum_{e\ge1}\frac{(-1)^{e+1}p^e}{e}S_e\,F_e(a),\qquad F_e(a)=\sum_{t<a}t^e=\frac1{e+1}\sum_{i=0}^{e}\binom{e+1}{i}B_ia^{e+1-i},
+\]
+with $B_1=-\tfrac12$. The terms satisfy $v\ge e-v(e)-v(e+1)-1\to\infty$ uniformly. So the double series can be rearranged into $\sum_jc_ja^j$, where
+\[
+c_j=[j=1]\log w+\sum_{e\ge\max(1,j-1)}\frac{(-1)^{e+1}p^eS_e}{e(e+1)}\binom{e+1}{j}B_{e+1-j}.
+\]
+This power series converges on $\Zp$ and agrees with the continuous function $g$ on $\mathbb Z_{\ge0}$, hence on $\Zp$.
+
+\emph{Oddness.} For $x\in p\Zp$ we have $\Gamma_p(1+x)=-\Gamma_p(x)$ and $\Gamma_p(x)\Gamma_p(1-x)=(-1)^{p}=-1$. Hence $\Gamma_p(1+x)\Gamma_p(1-x)=1$, that is, $g(t)+g(-t)=0$. A power series converging on $\Zp$ and vanishing identically has all coefficients zero (Strassmann), so $c_j=0$ for even $j$.
+
+\emph{Valuations.} Let $j\ge3$ be odd. By von Staudt--Clausen, $v(B_i)\ge-1$, with equality only when $i\ge2$ is even and $(p-1)\mid i$. Also $v(S_e)\ge1$ when $(p-1)\nmid e$. We bound each term:
+\begin{itemize}
+\item $e=j-1$ (factor $B_0=1$): if $e=2$, then $v\ge2+v(S_2)\ge3$. If $e=4$, then $v\ge4-v(20)\ge3$. If $e\ge6$, then $v\ge e-v(e(e+1))\ge5$.
+\item $e=j$ (factor $B_1=-\tfrac12$): $v\ge j-v(j)\ge3$.
+\item $e\ge j+1$ with $B_{e+1-j}$ a $p$-unit or zero: $v\ge e-v(e(e+1))\ge3$.
+\item $e\ge j+1$ with $v(B_{e+1-j})=-1$: this forces $e+1-j\ge p-1\ge4$, so $e\ge6$ and $v\ge e-1-v(e(e+1))\ge4$.
+\end{itemize}
+Hence $c_j\in p^3\Zp$.
+\end{proof}
+
+\section{The terms with $p\nmid k$ at level one}
 \begin{lemma}\label{nonmult}
-Let $N=np$ and $0\le j\le n-1$. Then $\sum_{x=1}^{p-1}t(N,pj+x)\equiv0\pmod{p^3}$. In particular $\sum_{p\nmid k}t(N,k)\equiv0\pmod{p^3}$.
+Let $N=Mp$ with $M\ge1$, and $0\le j\le M-1$. Then $\sum_{x=1}^{p-1}t(N,pj+x)\equiv0\pmod{p^3}$.
 \end{lemma}
 \begin{proof}
-Let $k=pj+x$ with $1\le x\le p-1$, and put $M=n+j$. Then
+Let $k=pj+x$. Then $\binom{N+k-1}{k-1}=B\prod_{i=1}^{x-1}\bigl(1+\frac{N}{pj+i}\bigr)$, where $B=\binom{p(M+j)}{pM}\in\mathbb Z$, and the product is $\equiv1+NH_{x-1}\pmod{p^2}$. By the second form of $t$,
 \[
-\binom{N+k-1}{k-1}=\binom{pM+x-1}{pj+x-1}=\binom{pM}{pn}\prod_{i=1}^{x-1}\frac{1+pM/i}{1+pj/i}.
+t(N,k)=\Bigl(\frac{N^2}{k^2}-\frac Nk\Bigr)\binom{N+k-1}{k-1}^2\equiv\frac{N^2B^2}{x^2}-NB^2\Bigl(\frac1x-\frac{pj}{x^2}+\frac{2NH_{x-1}}{x}\Bigr)\pmod{p^3}.
 \]
-Since $i<p$, the product is $\equiv1+pnH_{x-1}\pmod{p^2}$, where $H_m=\sum_{i\le m}1/i$. Write $B=\binom{pM}{pn}\in\mathbb Z$. By \eqref{forms},
-\[
-t(N,k)=\Bigl(\frac{N^2}{k^2}-\frac Nk\Bigr)\binom{N+k-1}{k-1}^2 .
-\]
-For the first part we need the cofactor only modulo $p$: $N^2/k^2\cdot\binom{N+k-1}{k-1}^2\equiv n^2p^2B^2/x^2\pmod{p^3}$. For the second part we need it modulo $p^2$:
-\[
-\frac1k\binom{N+k-1}{k-1}^2\equiv B^2\Bigl(\frac1x-\frac{pj}{x^2}+\frac{2pnH_{x-1}}{x}\Bigr)\pmod{p^2}.
-\]
-Summing over $x=1,\dots,p-1$ and using the classical facts
-\[
-\sum_{x=1}^{p-1}\frac1x\equiv0\pmod{p^2},\qquad\sum_{x=1}^{p-1}\frac1{x^2}\equiv0\pmod p,\qquad\sum_{x=1}^{p-1}\frac{H_{x-1}}x=\frac{H_{p-1}^2-\sum_x x^{-2}}2\equiv0\pmod p,
-\]
-valid for $p\ge5$, gives the claim. The blocks $j=0,\dots,n-1$ cover every $k\le N$ with $p\nmid k$.
+Summing over $x$ and using (F1) together with $\sum_xH_{x-1}/x=\frac12(S_1^2-S_2)\equiv0\pmod p$ gives the claim.
 \end{proof}
 
-\section{The terms with $p\mid k$}
-\begin{lemma}\label{mult}
-For $0\le j\le n$, $t(np,pj)\equiv t(n,j)\pmod{p^3}$.
-\end{lemma}
-\begin{proof}
-For $j=0$ both sides equal $1$. Otherwise, by the second form in \eqref{forms},
-\[
-t(np,pj)=\frac{n(n-j)}{(n+j)^2}\binom{p(n+j)}{pj}^2=t(n,j)\,\rho^2,\qquad \rho=\binom{p(n+j)}{pj}\Big/\binom{n+j}{j}.
-\]
-By Jacobsthal's congruence \cite{granville}, $\rho\equiv1\pmod{p^3}$ for $p\ge5$. Since $t(n,j)\in\mathbb Z$, the claim follows.
+\begin{proof}[Proof of Theorem~\ref{main}(A)]
+We split $a(np)=\sum_{p\nmid k}t(np,k)+\sum_{K=0}^{n}t(n,K)\rho(n,K)^2$. The first sum vanishes modulo $p^3$ by Lemma~\ref{nonmult}. In the second, $\rho\equiv1\pmod{p^3}$ and $t(n,K)\in\mathbb Z$, so it is $\equiv a(n)\pmod{p^3}$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{main}]
-Combine Lemmas~\ref{nonmult} and~\ref{mult}.
-\end{proof}
+\section{Proof of Theorem~\ref{main}(B)}
+Let $N_1=np$ and $N_2=np^2$. Applying the scaling relation twice gives the exact decomposition
+\[
+a(N_2)-a(N_1)=\underbrace{\sum_{p\nmid k\le N_2}t(N_2,k)}_{\mathrm{(I)}}
++\underbrace{\sum_{p\nmid u\le N_1}t(N_1,u)\bigl(\rho(N_1,u)^2-1\bigr)}_{\mathrm{(II)}}
++\underbrace{\sum_{K=0}^{n}t(N_1,pK)\bigl(\rho(N_1,pK)^2-1\bigr)}_{\mathrm{(III)}} .
+\]
+We show that each part is $\equiv0\pmod{p^6}$.
+
+\paragraph{(III).} Here $v(pK\cdot(N_1+pK)\cdot N_1)\ge3$, so $\rho(N_1,pK)\equiv1\pmod{p^6}$ by (F3). Since $t(N_1,pK)\in\mathbb Z$, each term is $\equiv0\pmod{p^6}$.
+
+\paragraph{(II).} Write $u=jp+x$ with $1\le x\le p-1$. As in the proof of Lemma~\ref{nonmult}, $\binom{N_1+u-1}{u-1}\equiv\binom{p(n+j)}{pn}\equiv\binom{n+j}{n}=:\beta_j\pmod p$. Since $v(N_1)\ge1$, we get $t(N_1,u)\equiv-N_1\beta_j^2/x\pmod{p^2}$. By (F3), $\rho(N_1,u)^2-1=p^4\Delta(u)$ with $\Delta(u)\in\Zp$. Hence
+\[
+\mathrm{(II)}\equiv-N_1p^4\sum_j\beta_j^2\sum_{x=1}^{p-1}\frac{\Delta(jp+x)}{x}\pmod{p^6},
+\]
+and it suffices to show that $\sum_x\Delta(jp+x)/x\equiv0\pmod p$.
+
+By Lemma~\ref{gamma}, $\log\rho(N_1,u)=g(N_1+u)-g(u)-g(N_1)=\sum_{j'\ odd\ge3}c_{j'}\bigl((N_1+u)^{j'}-u^{j'}-N_1^{j'}\bigr)$. The linear term cancels. Since $(N_1+u)^{j'}-u^{j'}-N_1^{j'}\equiv j'N_1u^{j'-1}\pmod{N_1^2}$ and $c_{j'}N_1^2\in p^5\Zp$, we get
+\[
+\log\rho(N_1,u)\equiv N_1\,h(u)\,p^3\pmod{p^5},\qquad h(u)=\sum_{j'\ odd\ge3}\frac{j'c_{j'}}{p^3}\,u^{j'-1}.
+\]
+Here $h$ is an even power series with coefficients in $\Zp$ tending to $0$. Since $\rho^2-1=2\log\rho+O(p^8)$, we get $\Delta(u)\equiv2(N_1/p)\,h(u)\pmod p$. Moreover $h(jp+x)\equiv h(x)\pmod p$, so
+\[
+\sum_x\frac{\Delta(jp+x)}x\equiv\frac{2N_1}{p}\sum_{i\ge1}h_i\sum_{x=1}^{p-1}x^{2i-1}\equiv0\pmod p,
+\]
+because $(p-1)\nmid(2i-1)$.
+
+\paragraph{(I).} It suffices to treat one block: fix $0\le j<n$, put $u_0=p^2j$ and $N=N_2$, and consider $k=u_0+z$ with $1\le z<p^2$ and $p\nmid z$. Write $\binom{N+k-1}{k-1}=B\,Q(z)$ with $B=\binom{p^2(n+j)}{p^2n}\in\mathbb Z$ and $Q(z)=\prod_{i=1}^{z-1}(1+\frac N{u_0+i})$. By the second form of $t$, $t(N,k)=-NB^2F(z)$ with $F(z)=\frac{u_0+z-N}{(u_0+z)^2}Q(z)^2$. Since $v(N)\ge2$, we must show $\sum_{p\nmid z}F(z)\equiv0\pmod{p^4}$.
+
+Write $z=py+x_0$ with $0\le y\le p-1$ and $1\le x_0\le p-1$. In $Q(z)$:
+\begin{itemize}
+\item the factors with $i=pi'$, $1\le i'\le y$, are $1+\frac{pn}{pj+i'}$; their product $M(y)$ satisfies $M(y)\equiv1+pnH_y\pmod{p^2}$, so $M(y)^2\equiv1+2pnH_y\pmod{p^2}$;
+\item the factors with $p\nmid i$ multiply to $1+N\,S(z)\pmod{p^4}$, where $S(z)=\sum_{i<z,\,p\nmid i}\frac1{u_0+i}$.
+\end{itemize}
+Since $u_0,N\in p^2\Zp$ and $z$ is a unit,
+\[
+F(z)\equiv M(y)^2\Bigl[\frac1z+\frac{2NS(z)}{z}-\frac{u_0+N}{z^2}\Bigr]\pmod{p^4}.
+\]
+We now sum over $x_0$ for fixed $y$.
+\begin{itemize}
+\item \emph{First term.} $T_1(y):=\sum_{x_0}\frac1{py+x_0}=\sum_{e\ge0}(-py)^eS_{e+1}$. By (F2),
+\[
+T_1(y)\equiv-pS_2\bigl(y+\tfrac12\bigr)+p^3S_4\bigl(\tfrac14-\tfrac32y^2-y^3\bigr)\pmod{p^4}.
+\]
+\item \emph{Second term.} Since $\sum_{t<y}T_1(t)\in p^2\Zp$, we have $S(py+x_0)\equiv\sum_{x<x_0}\frac1{py+x}\pmod{p^2}$. Hence
+\[
+\sum_{x_0}\frac{S(py+x_0)}{py+x_0}\equiv\frac{S_1^2-S_2}2-py\,(S_1S_2-S_3)\equiv-\frac{S_2}2\pmod{p^2}.
+\]
+\item \emph{Third term.} $\sum_{x_0}(py+x_0)^{-2}\equiv S_2\pmod{p^2}$.
+\end{itemize}
+Therefore
+\[
+\sum_{p\nmid z}F(z)\equiv-S_2\Bigl[p\sum_{y}M(y)^2\bigl(y+\tfrac12\bigr)+(2N+u_0)\sum_yM(y)^2\Bigr]+p^3S_4\sum_yM(y)^2\bigl(\tfrac14-\tfrac32y^2-y^3\bigr)\pmod{p^4}.
+\]
+We check that each piece vanishes modulo $p^4$.
+\begin{itemize}
+\item \emph{Last term.} $M\equiv1\pmod p$, and $\sum_{y<p}(\frac14-\frac32y^2-y^3)\equiv0\pmod p$, because $\sum y^2$ and $\sum y^3$ vanish modulo $p$ for $p\ge5$. (For $p\ge7$ this term vanishes anyway, since $S_4\equiv0$.)
+\item \emph{Middle term.} $2N+u_0\in p^2\Zp$, $S_2\in p\Zp$, and $\sum_yM(y)^2\equiv p\equiv0\pmod p$.
+\item \emph{First term.} We need $\sum_yM(y)^2(y+\frac12)\equiv0\pmod{p^2}$. Modulo $p^2$ this equals $\sum_{y<p}(y+\frac12)+2pn\sum_yH_y(y+\frac12)$. The first sum is $p^2/2$. For the second,
+\[
+\sum_{y<p}H_y=pS_1-(p-1)\equiv1,\qquad \sum_{y<p}yH_y=\sum_{i=1}^{p-1}\frac1i\Bigl(\binom p2-\binom i2\Bigr)\equiv-\frac{(p-1)(p-2)}4\equiv-\frac12\pmod p,
+\]
+so $\sum_yH_y(y+\frac12)\equiv-\frac12+\frac12=0\pmod p$.
+\end{itemize}
+This proves (I), and hence Theorem~\ref{main}(B). \qed
+
+\begin{remark}
+The argument does not need $p\nmid n$, because only lower bounds for valuations are used.
+\end{remark}
 
 \section{Consequences for A003162 and A003161}
-Let $S_3(m)=\sum_{k\le m/2}\bigl(\binom mk-\binom m{k-1}\bigr)^3$. Then A003161$(m)=S_3(m)$ and A003162$(m)=S_3(m)/\binom m{\lfloor m/2\rfloor}$. The OEIS records the identity $S_3(2n-1)=\binom{2n-1}{n}a(n)$. We have checked it for $n<60$ but do not re-prove it here; see A183069 and A003162. Assuming it, Bala's sequences $b(n)$ at A003162 and A003161 are $a(n)$ and $\binom{2n-1}n a(n)$.
+Let $S_3(m)=\sum_{k\le m/2}\bigl(\binom mk-\binom m{k-1}\bigr)^3$. Then A003161$(m)=S_3(m)$ and A003162$(m)=S_3(m)/\binom m{\lfloor m/2\rfloor}$. The OEIS records the identity $S_3(2n-1)=\binom{2n-1}{n}a(n)$. We have checked it for $n<40$ but do not prove it here.
 
 \begin{corollary}
-Assume the identity above. For primes $p\ge5$ and $n\ge1$, the sequences $b(n)=$ A003162$(2n-1)$ and $b(n)=$ A003161$(2n-1)$ both satisfy $b(np)\equiv b(n)\pmod{p^3}$.
+Assume this identity. For primes $p\ge5$, $n\ge1$ and $k\in\{1,2\}$, Bala's sequences $b(n)=$ A003162$(2n-1)$ and $b(n)=$ A003161$(2n-1)$ satisfy $b(np^k)\equiv b(np^{k-1})\pmod{p^{3k}}$.
 \end{corollary}
 \begin{proof}
-The first is Theorem~\ref{main}. For the second, $\binom{2np-1}{np}=\frac12\binom{2np}{np}\equiv\frac12\binom{2n}n=\binom{2n-1}n\pmod{p^3}$ by Jacobsthal's congruence. A product of two pairs of integers that are congruent modulo $p^3$ is congruent modulo $p^3$.
+The first sequence is $a(n)$ itself. For the second, $b(n)=\binom{2n-1}na(n)$. By (F3), $\binom{2np^k-1}{np^k}=\frac12\binom{2np^k}{np^k}\equiv\frac12\binom{2np^{k-1}}{np^{k-1}}\pmod{p^{3+3v(np^{k-1})}}$, and $3+3v(np^{k-1})\ge3k$. A product of two pairs of $p$-integers that are congruent modulo $p^{3k}$ is congruent modulo $p^{3k}$.
 \end{proof}
 
 \section{What remains}
-Bala's conjecture for $k\ge2$ asks for $a(np^r)\equiv a(np^{r-1})\pmod{p^{3r}}$. Termwise, Lemma~\ref{mult} only gives $p^{2r+1}$. The proof of Lemma~\ref{nonmult} extends formally, but its error terms then involve sums whose vanishing we have not proved. Numerically (for $p=5,7$, $r=2,3$ and small $n$), the following finer statements hold. Grouping the $k$ by $v_p(k)=s$:
+For $k\ge3$, the same decomposition reduces the conjecture to two families of statements, with $N_r=np^r$:
 \begin{itemize}
-\item $\sum_{v_p(k)=0}t(np^r,k)\equiv0$;
-\item for $1\le s<r$, $\sum_{v_p(k)=s}t(np^r,k)\equiv\sum_{v_p(k)=s-1}t(np^{r-1},k)$;
-\item for $s=r$, the terms satisfy $t(np^r,p^rj)\equiv t(np^{r-1},p^{r-1}j)$ termwise (by Jacobsthal).
+\item[(a)] $\sum_{p\nmid k}t(N_r,k)\equiv0\pmod{p^{3r}}$, which holds numerically even block by block over blocks of length $p^r$;
+\item[(b)] $\sum_{p\nmid u}t(N_r,u)\,u^{2i}\equiv0\pmod{p^{2r}}$ for $i\ge1$.
 \end{itemize}
-All of these hold modulo $p^{3r}$, and together they imply the conjecture. The non-multiple sum even vanishes block by block over blocks of length $p^r$. A proof of the first two statements, perhaps by the block-induction technique of Alinquant and Osburn \cite{ao}, would settle the conjecture.
+Statement (b) is what the oddness of $g$ in Lemma~\ref{gamma} leads to. For $r=1$ it is immediate, and this is what part (II) above uses. For $r=2$, pairing $x$ with $p^2-x$ inside each block works numerically, but this pairing fails for $r\ge3$, although (b) itself still holds numerically. Statement (a) for $r=3$ would need one more level of the block computation in Section~4.
 
 \section*{Verification}
-The script \texttt{a183069\_verify.py} checks the following:
+The script \texttt{a183069\_verify.py} (standard library only) runs 949 checks, all passing. It checks:
 \begin{itemize}
-\item the data and the forms \eqref{forms};
-\item the integrality of $t(N,k)$;
-\item the harmonic facts and Jacobsthal's congruence in the ranges used;
-\item Lemmas~\ref{nonmult} and~\ref{mult} and Theorem~\ref{main} for $p\le31$ and small $n$;
-\item the identity $S_3(2n-1)=\binom{2n-1}na(n)$ for $n<60$;
-\item the full conjecture for several cases with $k=2,3$.
+\item the data and the three forms of $t$;
+\item Theorem~\ref{main}(A) for $p\le13$, and (B) for $p\le13$ with small $n$;
+\item Lemma~\ref{gamma}(ii) numerically: $v(c_j)\ge3$ for odd $j<16$, and vanishing of the even $c_j$ to the precision of the truncation, for $p=5,7,11$;
+\item the vanishing of $\sum_x\Delta(jp+x)/x$ modulo $p$;
+\item the exact decomposition into (I), (II), (III), and each part modulo $p^6$;
+\item the block formula in the proof of (I), together with the auxiliary harmonic congruences;
+\item the identity $S_3(2n-1)=\binom{2n-1}na(n)$ for $n<40$.
 \end{itemize}
 
 \section*{Acknowledgements}
@@ -113,6 +212,7 @@ The proof, the computer checks and a first draft of this note were produced with
 \begin{thebibliography}{9}
 \bibitem{ao} B.~Alinquant and R.~Osburn, On sporadic sequences, arXiv:2312.07134.
 \bibitem{granville} A.~Granville, Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers, \emph{CMS Conf. Proc.} \textbf{20} (1997), 253--275.
+\bibitem{robert} A.~M.~Robert, \emph{A Course in $p$-adic Analysis}, GTM 198, Springer, 2000 (Ch.~7, the $p$-adic Gamma function).
 \bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A183069, A003161, A003162, \url{https://oeis.org}.
 \end{thebibliography}
 \end{document}

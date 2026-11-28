@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The numerators of the Hankel transform of $1/(pn+1)$}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+OEIS A122251 lists the numerators of the Hankel transform of $1/(3n+1)$. Its comments conjecture that, for every prime $p$, the numerators of the Hankel transform of $1/(pn+1)$ are $(p^2)^{\sum_{k=1}^n\sum_{j=0}^n\lfloor k/p^j\rfloor}$. In particular A122251$(n)=9^{\text{A122250}(n)}$. We prove this. The Hankel matrix is a Cauchy matrix, and a short counting argument shows that every prime other than $p$ cancels completely.
+\end{abstract}
+
+\section{Statement}
+For an integer $p\ge2$ and $n\ge0$, let
+\[
+h_p(n)=\det_{0\le i,j\le n}\Bigl(\frac{1}{p(i+j)+1}\Bigr)
+\]
+be the Hankel transform of $1/(pk+1)$, and write $h_p(n)$ in lowest terms.
+\begin{theorem}\label{main}
+Let $p$ be a prime. The numerator of $h_p(n)$ is $(p^2)^{E_p(n)}$, where $E_p(n)=\sum_{k=1}^n\sum_{j=0}^n\lfloor k/p^j\rfloor$.
+\end{theorem}
+
+\section{Proof}
+Put $N=n+1$. The matrix $\bigl(1/(x_i+y_j)\bigr)$ with $x_i=pi+1$ and $y_j=pj$ is a Cauchy matrix. Cauchy's determinant formula gives
+\[
+h_p(n)=\frac{\prod_{i<j}(x_j-x_i)(y_j-y_i)}{\prod_{i,j}(x_i+y_j)}=\frac{p^{N(N-1)}\prod_{k=0}^{N-1}k!^2}{D_N},\qquad D_N=\prod_{0\le i,j<N}\bigl(p(i+j)+1\bigr).
+\]
+Every factor of $D_N$ is $\equiv1\pmod p$, so the power of $p$ in the numerator survives reduction:
+\[
+v_p(\text{numerator})=N(N-1)+2\sum_{k<N}v_p(k!).
+\]
+Since $\sum_{j\ge0}\lfloor k/p^j\rfloor=k+v_p(k!)$, this equals $2E_p(n)$. It remains to show that no prime $q\ne p$ divides the reduced numerator, that is,
+\begin{equation}\label{goal}
+v_q(D_N)\ \ge\ 2\sum_{k<N}v_q(k!)\qquad\text{for every prime } q\ne p .
+\end{equation}
+Fix $q\ne p$ and $e\ge1$, and put $Q=q^e$. Choose $c$ with $pc\equiv-1\pmod Q$. Then $Q\mid p(i+j)+1$ if and only if $i+j\equiv c\pmod Q$. By Legendre's formula, $v_q(D_N)=\sum_{e\ge1}L_e$ and $2\sum_{k<N}v_q(k!)=\sum_{e\ge1}R_e$, where
+\[
+L_e=\#\{(i,j)\in[0,N)^2:\ i+j\equiv c \!\!\pmod Q\},\qquad R_e=2\sum_{k=0}^{N-1}\Bigl\lfloor\frac kQ\Bigr\rfloor .
+\]
+Write $N=aQ+b$ with $0\le b<Q$. For each fixed $i$, the residue class of $j$ meets $[0,N)$ at least $a$ times, so $L_e\ge Na=a^2Q+ab$. On the other hand, $R_e=2\bigl(Q\binom a2+ab\bigr)=Qa^2-Qa+2ab$. Hence $L_e-R_e\ge a(Q-b)\ge0$ for every $e$, which proves \eqref{goal} and the theorem. \qed
+
+For composite $p$ the same argument shows that the reduced numerator is $p^{N(N-1)}$ times the part of $\prod_{k<N}k!^2$ supported on the primes dividing $p$.
+
+\section*{Verification}
+The script \texttt{a122251\_verify.py} checks the following:
+\begin{itemize}
+\item the data of A122251;
+\item the Cauchy formula and the conjectured numerator for $p\in\{2,3,5,7,11\}$ and $N\le12$;
+\item the inequality $L_e\ge R_e$ for many moduli $Q$, all residues $c$ and all $N<80$.
+\end{itemize}
+\section*{Acknowledgements}
+The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A122251 and A122250, \url{https://oeis.org}.
+\end{thebibliography}
+\end{document}

@@ -20,11 +20,11 @@ For a(n) = Σ_k (n+k)!/((n−2k)! k!³) ([A208425](https://oeis.org/A208425)), Z
 
 Proof idea: split the sum into blocks of p consecutive k. The terms with p | k match a(n) by Jacobsthal's congruence. Modulo p³, each normalized block sum is a quadratic G₀Y + KY² in the single quantity Y = p(n − 2k/p). G₀ ≡ 0 by the Sun–Tauraso congruence for Σ C(2k,k)/k, and K ≡ 0 follows from the n = 1 case.
 
-## Periodicity of A370092 modulo k (proof of Bala's conjecture)
+## Periodicity of A370092 modulo k (independent proof of Bala's conjecture)
 
 Paper: [`paper/a370092_periodicity.pdf`](paper/a370092_periodicity.pdf). Script: `scripts/a370092.py`.
 
-For a(n) with e.g.f. 2eˣ/(1 + eˣ + e²ˣ − e³ˣ) ([A370092](https://oeis.org/A370092)), P. Bala (2024) conjectured that a(n) mod k is eventually periodic with period dividing φ(k), for every k > 2. We prove it. The paper also proves Bala's more general conjecture at [A000670](https://oeis.org/A000670) (e.g.f. G(eˣ−1) with G integral; there the period even divides the Carmichael function λ(k)).
+For a(n) with e.g.f. 2eˣ/(1 + eˣ + e²ˣ − e³ˣ) ([A370092](https://oeis.org/A370092)), P. Bala (2024) conjectured that a(n) mod k is eventually periodic with period dividing φ(k), for every k > 2. **This was first proved by P. Danesh** ([Cambridge Open Engage preprint, 26 Aug 2026](https://doi.org/10.33774/coe-2026-4d6jr)), together with the A000670 general case; we found that preprint after our work. Our proof is independent and uses a different method. The paper also gives an independent proof of Bala's more general conjecture at [A000670](https://oeis.org/A000670) (e.g.f. G(eˣ−1) with G integral; there the period even divides the Carmichael function λ(k)).
 
 Proof idea:
 - The e.g.f. identity says L[(1+S+S²−S³)P] = 2P(1) for the umbral functional L[xⁿ] = a(n), where S is the shift operator.
@@ -47,15 +47,32 @@ Let A_n be the matrix with entries 1/C(i+j−2), where C(k) is the k-th Catalan 
 - This gives a(n+1)/a(n) = 4 C(2n−1)² (4n−1)(2n−1)²(2n−3) / (3(n+1)).
 - Kummer's carry theorem shows this ratio is a positive integer.
 
-## A183069 / A003162 / A003161: the k = 1 case of Bala's supercongruence (partial result)
+## A183069 / A003162 / A003161: the cases k = 1 and k = 2 of Bala's supercongruence (partial result)
 
 Paper: [`paper/a183069_supercongruence.pdf`](paper/a183069_supercongruence.pdf). Script: `scripts/a183069.py`.
 
-For a(n) = Σ_k ((n−k)/n)·C(n+k−1,k)² ([A183069](https://oeis.org/A183069)), P. Bala conjectured that a(np^k) ≡ a(np^{k−1}) (mod p^{3k}) for p ≥ 5. The same conjecture is recorded at [A003162](https://oeis.org/A003162) and [A003161](https://oeis.org/A003161). We prove the case k = 1, a(np) ≡ a(n) (mod p³), for all n:
+For a(n) = Σ_k ((n−k)/n)·C(n+k−1,k)² ([A183069](https://oeis.org/A183069)), P. Bala conjectured that a(np^k) ≡ a(np^{k−1}) (mod p^{3k}) for p ≥ 5. The same conjecture is recorded at [A003162](https://oeis.org/A003162) and [A003161](https://oeis.org/A003161). We prove the cases k = 1 and k = 2: a(np) ≡ a(n) (mod p³) and a(np²) ≡ a(np) (mod p⁶), for all n.
+
+For k = 1:
 - The terms with p ∤ k cancel in blocks, using only classical harmonic-sum congruences.
 - The terms with p | k match termwise by Jacobsthal's congruence.
 
-The general case k ≥ 2 remains open. The paper records the finer cancellation pattern, checked numerically, that a full proof would have to explain.
+For k = 2, the difference splits exactly into three parts that each vanish mod p⁶. One part needs a new lemma: the odd Taylor coefficients of log(−Γ_p(1+pt)) from t³ on are divisible by p³. The general case k ≥ 3 remains open. The paper records the finer cancellation pattern, checked numerically, that a full proof would have to explain.
+
+## A122251 / A122250: numerators of the Hankel transform of 1/(pn+1)
+
+Paper: [`paper/a122251_hankel.pdf`](paper/a122251_hankel.pdf). Script: `scripts/a122251.py`.
+
+The comments at [A122251](https://oeis.org/A122251) conjecture that for every prime p the numerators of the Hankel transform of 1/(pn+1) are (p²)^{Σ_{k≤n} Σ_j ⌊k/pʲ⌋}. We prove this. The Hankel matrix is a Cauchy matrix, and a counting argument shows that every prime other than p cancels.
+
+## Bala-type periodicity conjectures for e.g.f.s G(eˣ−1): 26 OEIS entries
+
+Paper: [`paper/bala_egf_periodicity.pdf`](paper/bala_egf_periodicity.pdf). Script: `scripts/bala_egf.py`.
+
+Many OEIS entries (mostly by P. Bala) conjecture eventual periodicity mod k with period dividing φ(k). We check entry by entry that 26 of them have e.g.f. G(eˣ−1) with G integral (or with only powers of 2 in the denominators), so they follow from the general theorem, first proved by P. Danesh (2026):
+- A004123, A002050, A080253, A006531, A167137, A305550, A052895, A064618, A354242, A354253, A320352, A355409, A301921, A306082, A316142, A316143, A316144, A215066, A259533, A162314;
+- prime-modulus variants: A220181, A338040, A122399;
+- odd primes only: A224899, A221077, A195415.
 
 See also the separate repositories:
 - [isthmus-free-toroidal-maps](https://github.com/markprizmic1-source/isthmus-free-toroidal-maps) (proof of the conjectured g.f. for [A343093](https://oeis.org/A343093))

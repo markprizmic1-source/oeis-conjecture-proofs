@@ -9,7 +9,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 
-\title{Periodicity modulo $k$ of the sequence OEIS A370092}
+\title{Periodicity modulo $k$ of the sequence OEIS A370092:\\ an independent proof}
 \author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
 \date{November 2026}
 
@@ -17,7 +17,7 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)$ be the sequence with exponential generating function $2e^x/(1+e^x+e^{2x}-e^{3x})$ (OEIS A370092). P.~Bala conjectured in 2024 that for every integer $k>2$ the sequence $a(n)\bmod k$ is eventually periodic, with period dividing $\varphi(k)$. We prove this, and we also record a short proof of Bala's more general conjecture at A000670. For odd prime powers the statement is elementary. The difficulty is the prime $2$: the poles of the generating function, as a function of $u=e^x$, are $2$-adically close to $u=1$. We handle it with an explicit finite-difference expansion and a sharp $2$-adic estimate. One finite range of the estimate ($k\le 15$) is checked by computer.
+Let $a(n)$ be the sequence with exponential generating function $2e^x/(1+e^x+e^{2x}-e^{3x})$ (OEIS A370092). P.~Bala conjectured in 2024 that for every integer $k>2$ the sequence $a(n)\bmod k$ is eventually periodic, with period dividing $\varphi(k)$. This conjecture, and Bala's more general conjecture at A000670, were first proved by P.~Danesh in an August 2026 preprint \cite{danesh}, by a different method (Kwong's fixed-column period bounds). We give an independent proof, found without knowledge of that preprint. For odd prime powers the statement is elementary. The difficulty is the prime $2$: the poles of the generating function, as a function of $u=e^x$, are $2$-adically close to $u=1$. We handle it with an explicit finite-difference expansion and a sharp $2$-adic estimate. One finite range of the estimate ($k\le 15$) is checked by computer.
 \end{abstract}
 
 \section{Statement}
@@ -140,6 +140,7 @@ The script \texttt{scripts/a370092.py} at \url{https://github.com/markprizmic1-s
 The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
 
 \begin{thebibliography}{9}
+\bibitem{danesh} P.~Danesh, Eventual periodicity of weighted Stirling transforms and two conjectures of Bala, Cambridge Open Engage preprint, 26 August 2026, \url{https://doi.org/10.33774/coe-2026-4d6jr}.
 \bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A370092 and A000670, \url{https://oeis.org}.
 \end{thebibliography}
 \end{document}
