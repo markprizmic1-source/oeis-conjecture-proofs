@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\qp}[2]{(#1;#2)}
+
+\title{Proofs of conjectured generating functions\\ for five OEIS sequences}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove conjectured generating functions recorded in the OEIS for the sequences A048285 (Dyck paths with nondecreasing peaks), A225114 (skew partitions without empty rows or columns), A167638 (a class of restricted Dyck paths), A237757 (partitions whose number of parts is twice the least part), and A118301/A118302 (partitions into distinct parts, split by the parity of the largest part). Each proof is short. It combines an elementary decomposition with a classical result, namely Bousquet-M\'elou--Viennot's continued fraction for parallelogram polyominoes and Fine's refinement of Euler's partition theorem.
+\end{abstract}
+
+Throughout, $\qp{a}{q}_n=\prod_{k=0}^{n-1}(1-aq^k)$. All identities are between formal power series. Each was also checked by computer against the OEIS data (at least 25 terms, together with brute-force enumeration for the first three).
+
+\section{A048285: Dyck paths with nondecreasing peaks}
+\begin{theorem}[conjectured by P.~Bala, 2017]
+The number $a(n)$ of Dyck paths of semilength $n$ whose peak heights are weakly increasing from left to right satisfies
+\[
+\sum_{n\ge0}a(n)x^n=\sum_{n\ge0}\frac{(x(1-x))^n}{\prod_{i=2}^{n+1}(1-2x+x^i)}.
+\]
+\end{theorem}
+\begin{proof}
+Write a nonempty Dyck path as $U^{a_1}D^{b_1}U^{a_2}D^{b_2}\cdots U^{a_k}D^{b_k}$ with all $a_j,b_j\ge1$. Its peaks are at heights $h_j=\sum_{i\le j}a_i-\sum_{i<j}b_i$, so the peaks are nondecreasing if and only if $a_{j+1}\ge b_j$ for all $j$. Weight a path by $x^{\text{semilength}}=x^{\sum a_j}$.
+
+For $h\ge1$, let $\varphi_h$ be the generating function of the ways to finish a path from a peak at height $h$. The next step is either the final descent $D^h$, with weight $1$, or a descent $D^b$ with $1\le b\le h$ followed by an ascent $U^{b+d}$ with $d\ge0$ to a new peak at height $h+d$. So
+\[
+\varphi_h=1+s_h\Psi_h,\qquad s_h=x+x^2+\dots+x^h,\qquad \Psi_h=\sum_{d\ge0}x^d\varphi_{h+d}.
+\]
+Since $\Psi_h=\varphi_h+x\Psi_{h+1}$, this gives $\Psi_h=(1+x\Psi_{h+1})/(1-s_h)$. Iterating, which converges $x$-adically, gives
+\[
+\Psi_1=\sum_{n\ge0}x^n\prod_{m=1}^{n+1}\frac1{1-s_m}.
+\]
+The full generating function is $1+\sum_{a\ge1}x^a\varphi_a=1+x\Psi_1=\sum_{n\ge0}x^n\prod_{m=1}^{n}(1-s_m)^{-1}$. Finally, $1-2x+x^i=(1-x)(1-s_{i-1})$, so
+\[
+\frac{(x(1-x))^n}{\prod_{i=2}^{n+1}(1-2x+x^i)}=\frac{x^n}{\prod_{m=1}^{n}(1-s_m)}. \qedhere
+\]
+\end{proof}
+
+\section{A225114: skew partitions without empty rows or columns}
+\begin{theorem}[conjectured by M.~Kurkov, 2024]
+The number $a(n)$ of skew partitions of $n$ whose diagrams have no empty rows and no empty columns satisfies
+\[
+\sum_{n\ge0}a(n)x^n=\cfrac{1}{2-\cfrac{1}{1-\cfrac{x}{1-\cfrac{x}{1-\cfrac{x^2}{1-\cfrac{x^2}{1-\cfrac{x^3}{1-\cdots}}}}}}}.
+\]
+\end{theorem}
+\begin{proof}
+Let $S(x)=1/(1-c_1/(1-c_2/(1-\cdots)))$ denote the inner Stieltjes continued fraction, with partial numerators $c_1,c_2,c_3,\ldots=x,x,x^2,x^2,x^3,x^3,\ldots$. By the classical odd contraction of S-fractions \cite{wall},
+\[
+S=1+\cfrac{c_1}{1-(c_1+c_2)-\cfrac{c_2c_3}{1-(c_3+c_4)-\cfrac{c_4c_5}{1-\cdots}}}
+=1+\cfrac{x}{1-2x-\cfrac{x^3}{1-2x^2-\cfrac{x^5}{1-2x^3-\cdots}}}.
+\]
+By Bousquet-M\'elou and Viennot \cite[Cor.~4.6]{bmv} (with $x=y=1$; see also \cite{flajolet,kimstanton}), the last fraction is $1+P(x)$, where $P(x)$ is the area generating function of parallelogram polyominoes, also called connected skew Ferrers diagrams (OEIS A006958).
+
+Now take a skew diagram $\lambda/\mu$ with no empty rows or columns. Its edge-connected components are connected skew diagrams, that is, parallelogram polyominoes. Because there are no empty rows or columns, consecutive components (ordered from north-east to south-west) occupy disjoint, consecutive sets of rows and of columns and touch only at a corner. Conversely, every finite sequence of parallelogram polyominoes, placed in this way, gives exactly one such skew diagram. Hence the generating function is $1/(1-P(x))=1/(2-S(x))$.
+\end{proof}
+
+\section{A167638: an exponential form}
+The OEIS records the algebraic generating function
+\[
+A(x)=\frac{1+2x-x^3-\sqrt{1-4x^2-2x^3+x^6}}{2x(1+x)}
+\]
+for Dyck paths of semilength $n$ with no ascents or descents of length one and no peaks at even level.
+\begin{theorem}[conjectured by P.~Bala, 2024]
+$A(x)=1+x^3\exp\Bigl(\sum_{n\ge1}g(n,x)\frac{x^{2n}}{n}\Bigr)$, where $g(n,x)=\sum_{k=0}^n\binom nk^2(1+x)^k$.
+\end{theorem}
+\begin{proof}
+Let $\Delta=(1-(1+y)w)^2-4yw^2$. It is classical that $\sum_{n\ge0}\bigl(\sum_k\binom nk^2y^k\bigr)w^n=\Delta^{-1/2}$. Differentiating shows that
+\[
+\frac{d}{dw}\log\frac{2}{1-(1+y)w+\sqrt\Delta}=\frac{\Delta^{-1/2}-1}{w},
+\]
+and both sides vanish at $w=0$. Hence $\exp\bigl(\sum_{n\ge1}(\sum_k\binom nk^2y^k)w^n/n\bigr)=2/(1-(1+y)w+\sqrt\Delta)$.
+
+Take $y=1+x$ and $w=x^2$. Then $u:=1-(1+y)w=1-2x^2-x^3$ and $\Delta=1-4x^2-2x^3+x^6=:S^2$. Since $u^2-S^2=4x^4(1+x)$, we get
+\[
+1+\frac{2x^3}{u+S}=1+\frac{x^3(u-S)}{2x^4(1+x)}=\frac{1+2x-x^3-S}{2x(1+x)}=A(x). \qedhere
+\]
+\end{proof}
+
+\section{A237757: twice the least part equals the number of parts}
+\begin{theorem}[conjectured by P.~Bala, 2021]
+$\displaystyle\sum_{n\ge1}a(n)q^n=\sum_{m\ge1}\frac{q^{2m^2}}{\qp{q}{q}_{2m-1}}$. With $m=n+1$, this is Bala's form $\sum_{n\ge0}q^{2(n+1)^2}/\qp{q}{q}_{2n+1}$.
+\end{theorem}
+\begin{proof}
+Fix the least part $m$, so there are exactly $2m$ parts. Partitions into exactly $2m$ parts, each at least $m$, have generating function $q^{2m\cdot m}/\qp{q}{q}_{2m}$: subtract $m-1$ from every part and use partitions into exactly $2m$ positive parts. Removing those with all parts at least $m+1$ leaves $q^{2m^2}(1-q^{2m})/\qp{q}{q}_{2m}=q^{2m^2}/\qp{q}{q}_{2m-1}$.
+\end{proof}
+
+\section{A118301 and A118302: parity of the largest distinct part}
+\begin{theorem}[conjectured by P.~Bala, 2021]
+Let $t_n=1/\qp{x}{x^2}_n$. Then
+\[
+\sum_{n\ge1}A118301(n)x^n=\lim_{N\to\infty}\sum_{n=0}^{2N+1}(-1)^{n+1}t_n,\qquad
+\sum_{n\ge1}A118302(n)x^n=\lim_{N\to\infty}\sum_{n=1}^{2N}(-1)^{n}t_n.
+\]
+\end{theorem}
+\begin{proof}
+Since $t_n-t_{n-1}=x^{2n-1}t_n$, pairing consecutive terms shows that the two limits equal
+\[
+\sum_{j\ge0}\frac{x^{4j+1}}{\qp{x}{x^2}_{2j+1}}\quad\text{and}\quad\sum_{j\ge0}\frac{x^{4j+3}}{\qp{x}{x^2}_{2j+2}}.
+\]
+These count partitions into odd parts whose largest part is $\equiv1$, respectively $\equiv3\pmod 4$. Fine's refinement of Euler's theorem \cite{fine,cgjl} says that partitions of $n$ into distinct parts with largest part $k$ are equinumerous with partitions $\mu$ of $n$ into odd parts with $(\mu_1-1)/2+\ell(\mu)=k$. For such $\mu$ we have $n\equiv\ell(\mu)\pmod 2$, so $k-n\equiv(\mu_1-1)/2\pmod 2$. Hence the largest distinct part $k$ has the same parity as $n$ exactly when $\mu_1\equiv1\pmod4$, and the opposite parity exactly when $\mu_1\equiv3\pmod4$.
+\end{proof}
+
+\section*{Acknowledgements}
+The proofs, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content. Verification scripts are available at \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}.
+
+\begin{thebibliography}{9}
+\bibitem{bmv} M.~Bousquet-M\'elou and X.~G. Viennot, Empilements de segments et $q$-\'enum\'eration de polyominos convexes dirig\'es, \emph{J. Combin. Theory Ser. A} \textbf{60} (1992), 196--224.
+\bibitem{cgjl} W.~Y.~C. Chen, H.~Y. Gao, K.~Q. Ji and M.~Y.~X. Li, A unification of two refinements of Euler's partition theorem, arXiv:0812.2826.
+\bibitem{fine} N.~J. Fine, \emph{Basic Hypergeometric Series and Applications}, Math. Surveys Monogr. 27, AMS, 1988, pp.~46--47.
+\bibitem{flajolet} P.~Flajolet, P\'olya festoons, INRIA Research Report 1507, 1991.
+\bibitem{kimstanton} J.~S. Kim and D.~Stanton, Three families of $q$-Lommel polynomials, arXiv:2105.10096.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}.
+\bibitem{wall} H.~S. Wall, \emph{Analytic Theory of Continued Fractions}, Van Nostrand, 1948.
+\end{thebibliography}
+\end{document}
