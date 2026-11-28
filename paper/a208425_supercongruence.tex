@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\Zp}{\mathbb{Z}_{(p)}}
+
+\title{A supercongruence for the lattice-path numbers of OEIS A208425}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a(n)=\sum_{k}\frac{(n+k)!}{(n-2k)!\,k!^3}$, the number of lattice paths from $(0,0,0)$ to $(n,n,n)$ with steps $(1,1,0)$, $(1,0,1)$, $(0,1,1)$, $(1,1,1)$ (OEIS A208425). Z.-W.~Sun conjectured in 2016 that $(a(pn)-a(n))/(pn)^3$ is a $p$-adic integer for every prime $p>3$ and every $n\ge1$. We prove $a(pn)\equiv a(n)\pmod{p^3}$ for all $n\ge1$ and all primes $p>3$. This settles Sun's conjecture whenever $p\nmid n$. Along the way we give a short proof of the case $n=1$, $a(p)\equiv1\pmod{p^3}$, using a Lucas-sequence identity. The case $p\mid n$, which needs the stronger modulus $p^{3+3v_p(n)}$, remains open.
+\end{abstract}
+
+\section{Statement}
+Put $T(n,k)=\dfrac{(n+k)!}{(n-2k)!\,k!^3}=\binom{n+k}{2k}\binom{2k}{k}\binom{n-k}{k}$ for $0\le 2k\le n$, and $T(n,k)=0$ otherwise, so that $a(n)=\sum_k T(n,k)$. Throughout, $p>3$ is prime and $\Zp$ denotes the rationals with denominator prime to $p$.
+
+\begin{theorem}\label{main}
+For every prime $p>3$ and every integer $n\ge1$, $a(pn)\equiv a(n)\pmod{p^3}$. In particular $(a(pn)-a(n))/(pn)^3\in\Zp$ whenever $p\nmid n$.
+\end{theorem}
+
+The proof splits $a(pn)$ into blocks of $p$ consecutive indices, $k=pj+r$ with $0\le r\le p-1$:
+\[
+a(pn)=\sum_{j}T(pn,pj)+\sum_j\sum_{r=1}^{p-1}T(pn,pj+r).
+\]
+Lemma~\ref{jac} shows that the first sum is $\equiv a(n)$, and Lemma~\ref{block} shows that each inner block sum is $\equiv0\pmod{p^3}$.
+
+\section{The terms with $p\mid k$}
+\begin{lemma}\label{jac}
+$T(pn,pj)\equiv T(n,j)\pmod{p^3}$.
+\end{lemma}
+\begin{proof}
+By the Jacobsthal--Ljunggren congruence, $\binom{pa}{pb}\equiv\binom ab\pmod{p^3}$ for $p\ge5$ (see \cite{granville}). Apply it to each of the three binomial coefficients in $T(pn,pj)=\binom{pn+pj}{2pj}\binom{2pj}{pj}\binom{pn-pj}{pj}$.
+\end{proof}
+
+\section{The case $n=1$}
+\begin{lemma}\label{np}
+$a(p)\equiv1\pmod{p^3}$.
+\end{lemma}
+This is the case $n=1$ of Sun's conjecture. Sun states in the OEIS entry \cite{sun} that he has proved it; we give a short self-contained proof.
+\begin{proof}
+Let $m=(p-1)/2$. For $1\le r\le m$ we have $T(p,r)=\binom{p+r}{2r}\binom{2r}{r}\binom{p-r}{r}$. Pairing the factors $p\pm i$,
+\[
+\binom{p+r}{2r}=\frac{p\,(p+r)\prod_{i=1}^{r-1}(p^2-i^2)}{(2r)!}\equiv\frac{p\,(p+r)(-1)^{r-1}(r-1)!^2}{(2r)!}=\frac{(-1)^{r-1}p\,(1+p/r)}{r\binom{2r}{r}}\pmod{p^3},
+\]
+where $\binom{2r}{r}$ is a $p$-adic unit because $2r<p$. Hence
+\[
+a(p)-1=\sum_{r=1}^{m}T(p,r)\equiv p\sum_{r=1}^{m}(-1)^{r-1}\binom{p-r}{r}\Bigl(\frac1r+\frac p{r^2}\Bigr)\pmod{p^3}.
+\]
+Next, $\frac1r+\frac p{r^2}=\frac{1}{r-p}-\frac{p^2}{r^2(r-p)}$, and the last term lies in $p^2\Zp$. So it suffices to show that $\sum_{r=1}^m(-1)^{r}\binom{p-r}{r}\frac1{p-r}=0$.
+
+This follows from the Lucas-sequence identity $\sum_{0\le r\le N/2}\frac{N}{N-r}\binom{N-r}{r}x^r=\alpha^N+\beta^N$, where $\alpha+\beta=1$ and $\alpha\beta=-x$. Take $x=-1$. Then $\alpha,\beta=e^{\pm i\pi/3}$ and $\alpha^p+\beta^p=2\cos(p\pi/3)=1$, because $p\equiv\pm1\pmod 6$. The term $r=0$ equals $1$, so $\sum_{r=1}^{m}(-1)^r\frac{p}{p-r}\binom{p-r}{r}=0$.
+\end{proof}
+
+\section{Block sums}
+\begin{lemma}\label{block}
+For all integers $n\ge1$ and $j\ge0$, $\displaystyle\sum_{r=1}^{p-1}T(pn,pj+r)\equiv0\pmod{p^3}$.
+\end{lemma}
+\begin{proof}
+If $T(pn,pj)=0$, then every term vanishes. Otherwise put $X=p(n+j)$, $Y=p(n-2j)$ and $Z=pj$. Note that $X=Y+3Z$, and that $X,Y,Z\in p\mathbb{Z}$. From $T(N,k)/T(N,k-1)=(N+k)(N-2k+2)(N-2k+1)/k^3$ we get
+\[
+\sum_{r=1}^{p-1}T(pn,pj+r)=T(pn,pj)\,\rho,\qquad \rho=\sum_{r=1}^{p-1}\prod_{i=1}^{r}f_i,\qquad f_i=\frac{(X+i)(Y-2i+2)(Y-2i+1)}{(Z+i)^3}.
+\]
+This holds even when some later terms vanish, because the corresponding factor $Y-2i+2$ or $Y-2i+1$ is then $0$. Since $T(pn,pj)\in\mathbb{Z}$, it suffices to show $\rho\equiv0\pmod{p^3}$.
+
+Regard $\rho$ as a function of independent variables $X,Y,Z$. Since $(Z+i)^{-3}=i^{-3}(1+Z/i)^{-3}$ with $1\le i\le p-1$, $\rho$ is a power series in $X,Y,Z$ with coefficients in $\Zp$, convergent on $(p\mathbb{Z}_p)^3$. The factor $f_1=(X+1)Y(Y-1)/(Z+1)^3$ shows that $\rho=Y\,G$, where
+\[
+G=\frac{(X+1)(Y-1)}{(Z+1)^3}\sum_{r=1}^{p-1}\prod_{i=2}^r f_i
+\]
+again has coefficients in $\Zp$. Evaluated at $X,Y,Z\in p\mathbb{Z}_p$, every monomial of degree at least $2$ in $G$ lies in $p^2\mathbb{Z}_p$, so $G\equiv G_0+\alpha X+\beta Y+\gamma Z\pmod{p^2}$, where $G_0,\alpha,\beta,\gamma\in\Zp$ depend only on $p$.
+
+The variables $X$ and $Z$ occur in $G$ only through the factors $u_i=(X+i)(Z+i)^{-3}$, $1\le i\le p-1$, and $u_i=i^{-2}\bigl(1+(X-3Z)/i\bigr)+(\text{terms of degree}\ge2)$. So $\partial u_i/\partial Z=-3\,\partial u_i/\partial X$ at the origin for every $i$, and by the chain rule $\gamma=-3\alpha$, and the linear part is $\alpha(X-3Z)+\beta Y=(\alpha+\beta)Y$. Writing $K=\alpha+\beta$, we obtain
+\begin{equation}\label{rho}
+\rho\equiv G_0\,Y+K\,Y^2\pmod{p^3}\qquad\text{for all }X,Y,Z\in p\mathbb{Z}_p\text{ with }X=Y+3Z.
+\end{equation}
+
+\emph{The constant $G_0$.} At the origin, $f_i=i(2i-2)(2i-1)/i^3$ for $i\ge2$, and $\prod_{i=2}^r f_i=\binom{2r}{r}/(2r)$. Hence $G_0=-\frac12\sum_{r=1}^{p-1}\binom{2r}{r}/r$. By a theorem of Sun and Tauraso \cite{st} this sum is $\equiv\frac89p^2B_{p-3}\pmod{p^3}$; in particular it is $\equiv 0\pmod{p^2}$. So $G_0Y\equiv0\pmod{p^3}$.
+
+\emph{The constant $K$.} Apply \eqref{rho} with $n=1$ and $j=0$, so that $Y=p$. Then $\rho=\sum_{r=1}^{p-1}T(p,r)=a(p)-1$, which is $\equiv0\pmod{p^3}$ by Lemma~\ref{np}. Hence $Kp^2\equiv0\pmod{p^3}$, that is, $K\equiv0\pmod p$.
+
+Therefore $\rho\equiv0\pmod{p^3}$ for every $n$ and $j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Combine the block decomposition with Lemmas~\ref{jac} and~\ref{block}.
+\end{proof}
+
+\begin{remark}
+The argument shows more: for fixed $p$, the normalized block sums $\rho$ are, modulo $p^3$, a single quadratic function of $Y=p(n-2j)$ alone. Both of its coefficients vanish, for two different reasons, namely the Sun--Tauraso congruence and the Lucas identity at $n=1$. When $p\mid n$, Sun's conjecture requires $a(pn)\equiv a(n)\pmod{p^{3+3v_p(n)}}$. The block decomposition alone cannot give this, because the individual blocks are only $\equiv0\pmod{p^3}$ in general, and the gain must come from cancellation between blocks. That case remains open.
+\end{remark}
+
+\section*{Verification}
+A script that checks every lemma numerically (for $p\le43$ for Lemma~\ref{np} and the ingredients of its proof, and for $p\le19$ and many $n,j$ for Lemmas~\ref{jac} and~\ref{block} and Theorem~\ref{main}) is available at \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}.
+
+\section*{Acknowledgements}
+The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{granville} A.~Granville, Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers, \emph{CMS Conf. Proc.} \textbf{20} (1997), 253--275.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A208425, \url{https://oeis.org/A208425}.
+\bibitem{st} Z.-W.~Sun and R.~Tauraso, New congruences for central binomial coefficients, \emph{Adv. in Appl. Math.} \textbf{45} (2010), 125--148.
+\bibitem{sun} Z.-W.~Sun, Comment on OEIS A208425, Nov.~12, 2016.
+\end{thebibliography}
+\end{document}
