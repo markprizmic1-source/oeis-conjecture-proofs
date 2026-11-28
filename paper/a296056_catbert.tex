@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{The inverse ``Catbert'' determinants are integers}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A_n$ be the $n\times n$ matrix with entries $1/C_{i+j-2}$, where $C_k$ is the $k$-th Catalan number. T.~Richardson conjectured in 2017 that $a(n)=\det(A_n^{-1})$ is always an integer (OEIS A296056). We prove this. We evaluate $\det A_n$ in closed form as a Hankel determinant of beta-type moments, and then show that the ratio $a(n+1)/a(n)$ is an integer by a carry count with Kummer's theorem.
+\end{abstract}
+
+\section{Result}
+\begin{theorem}\label{main}
+For $n\ge2$,
+\[
+\frac{a(n+1)}{a(n)}=R(n):=\frac{4\,C_{2n-1}^2\,(4n-1)(2n-1)^2(2n-3)}{3(n+1)},
+\]
+and $R(n)$ is a positive integer. Since $a(1)=1$ and $a(2)=-2$, every $a(n)$ is an integer, and $a(n)=-2\prod_{m=2}^{n-1}R(m)$ for $n\ge2$.
+\end{theorem}
+
+\section{The determinant}
+Write $(x)_k=x(x+1)\cdots(x+k-1)$. Since $C_k=\binom{2k}k/(k+1)$, Legendre's duplication formula gives
+\[
+\frac1{C_k}=\frac{(2)_k}{(1/2)_k}\,4^{-k}.
+\]
+The entry $(i,j)$ of $A_n$ (indices from $0$) is $c_{i+j}4^{-(i+j)}$ with $c_k=(2)_k/(1/2)_k$. Hence $\det A_n=4^{-n(n-1)}H_n(2,\tfrac12)$, where
+\[
+H_n(\alpha,\beta)=\det_{0\le i,j\le n-1}\Bigl(\frac{(\alpha)_{i+j}}{(\beta)_{i+j}}\Bigr).
+\]
+
+\begin{lemma}\label{hankel}
+As an identity of rational functions in $\alpha,\beta$,
+\[
+H_n(\alpha,\beta)=\prod_{i=0}^{n-1}\frac{i!\,(\alpha)_i\,(\beta-\alpha)_i}{(\beta+i-1)_i\,(\beta)_{2i}} .
+\]
+\end{lemma}
+\begin{proof}
+For $\alpha>0$ and $\beta-\alpha>0$, $(\alpha)_k/(\beta)_k$ is the $k$-th moment of the beta probability measure $\mu$ with density proportional to $x^{\alpha-1}(1-x)^{\beta-\alpha-1}$ on $[0,1]$. A Hankel determinant of moments equals $\prod_{i<n}\|q_i\|^2_\mu$, where $q_i$ are the monic orthogonal polynomials. Substituting $x=(1+y)/2$ turns $\mu$ into a multiple of the Jacobi weight $(1-y)^{a}(1+y)^{b}$ with $a=\beta-\alpha-1$ and $b=\alpha-1$, and $q_i(x)=2^{-i}\widehat P_i(y)$, where $\widehat P_i$ is the monic Jacobi polynomial. Inserting the classical norm $h_i$ and leading coefficient $k_i$ of $P^{(a,b)}_i$ (DLMF Table 18.3.1) gives
+\[
+\|q_i\|^2_\mu=4^{-i}\,\frac{2^{1-\beta}\,h_i}{k_i^2\,\mathrm B(\alpha,\beta-\alpha)},
+\]
+and a routine simplification of Gamma functions turns this into the $i$-th factor above. We checked this step by computer algebra.
+
+Both sides of the lemma are rational functions of $(\alpha,\beta)$ that agree on an open set, so they agree identically.
+\end{proof}
+
+With $\alpha=2$, $\beta=\tfrac12$ (so $\beta-\alpha=-\tfrac32$), no factor in Lemma~\ref{hankel} vanishes, so $A_n$ is invertible. We get
+\[
+\frac{a(n+1)}{a(n)}=\frac{\det A_n}{\det A_{n+1}}=4^{2n}\,\frac{(n-\frac12)_n\,(\frac12)_{2n}}{n!\,(2)_n\,(-\frac32)_n}.
+\]
+Writing the Pochhammer symbols with double factorials and simplifying gives, for $n\ge2$,
+\[
+\frac{a(n+1)}{a(n)}=\frac{(4n)!\,(4n-2)!\,(n-1)!\,(n-2)!}{12\,n!\,(n+1)!\,(2n)!\,(2n-1)!\,(2n-2)!\,(2n-4)!}=R(n).
+\]
+For the last equality we used $\binom{4n}{2n}=\frac{4n-1}{n}\binom{4n-2}{2n-1}$ and $\binom{4n-2}{2n-1}=2n\,C_{2n-1}$.
+
+\section{Integrality of $R(n)$}
+We use Kummer's theorem: $v_p\binom{2m}{m}$ equals the number of carries when $m$ is added to itself in base $p$.
+
+Let $n\ge2$. The only factors in the denominator of $R(n)$ are $3$ and $n+1$.
+
+\emph{The prime 2.} We have $v_2\binom{2m}m=s_2(m)$, the binary digit sum, so $v_2(C_{2n-1})=s_2(2n-1)-v_2(2n)=s_2(n-1)-v_2(n)=s_2(n)-1$. Hence $v_2(R(n))=2+2(s_2(n)-1)-v_2(n+1)=2s_2(n)-v_2(n+1)\ge s_2(n)\ge1$. The middle inequality holds because $n$ ends in $v_2(n+1)$ binary ones.
+
+\emph{An odd prime $p$ with $p^e\,\|\,n+1$, $e\ge1$.} Then $v_p(2n)=0$, and $2n-1\equiv-3\pmod{p^e}$. So the lowest $e$ base-$p$ digits of $2n-1$ are $p-3$, followed by $e-1$ digits equal to $p-1$.
+\begin{itemize}
+\item If $p\ge7$, doubling $2n-1$ carries at each of these $e$ positions. So $v_p(C_{2n-1})\ge e$, and $v_p(R(n))\ge 2e-e>0$.
+\item If $p=5$, there are at least $e-1$ carries. Moreover $4n-1=4(n+1)-5$ and $2n-3=2(n+1)-5$ are both divisible by $5$. So $v_5(R(n))\ge2(e-1)+2-e\ge0$.
+\item If $p=3$, there are at least $e-1$ carries, and $3\mid 2n-1=2(n+1)-3$. So $v_3(R(n))\ge2(e-1)+2-e-1\ge0$.
+\end{itemize}
+
+\emph{The prime 3 when $3\nmid n+1$.} If $n\equiv0\pmod 3$ then $3\mid 2n-3$, and if $n\equiv1\pmod3$ then $3\mid4n-1$. In both cases $v_3(R(n))\ge0$.
+
+Hence $R(n)\in\mathbb{Z}_{>0}$, which proves Theorem~\ref{main}. \qed
+
+\section*{Verification}
+The script \texttt{scripts/a296056.py} at \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs} checks the following:
+\begin{itemize}
+\item the data $1,-2,-1400,\dots$;
+\item the ratio formula for $n\le15$;
+\item Lemma~\ref{hankel} for several parameter pairs, and the Jacobi-norm identity symbolically;
+\item the closed form and integrality of $R(n)$ for $n<3000$.
+\end{itemize}
+It also confirms numerically that $A_n^{-1}$ has integer entries for $n\le8$; we do not prove that stronger statement here.
+
+\section*{Acknowledgements}
+The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \S18.3, \url{https://dlmf.nist.gov/18.3}.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A296056, \url{https://oeis.org/A296056}.
+\end{thebibliography}
+\end{document}

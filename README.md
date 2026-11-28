@@ -38,6 +38,15 @@ Paper: [`paper/a277060_short_proof.pdf`](paper/a277060_short_proof.pdf). Script:
 
 P. Bala's congruences a(p−1) ≡ 1 (mod p⁴) and a(p²−1) ≡ 1 (mod p⁵) for [A277060](https://oeis.org/A277060) were **first proved by A. R. Epstein (2026)**, linked from the OEIS entry. Here we give an independent short proof. It uses a product formula for the summands, splits the sum by residue classes mod p, and needs only the classical facts Σ k⁻ʲ ≡ 0 (mod p).
 
+## A296056: the inverse "Catbert" determinants are integers (proof of T. Richardson's conjecture)
+
+Paper: [`paper/a296056_catbert.pdf`](paper/a296056_catbert.pdf). Script: `scripts/a296056.py` (needs sympy).
+
+Let A_n be the matrix with entries 1/C(i+j−2), where C(k) is the k-th Catalan number. T. Richardson (2017) conjectured that det(A_n⁻¹) is always an integer ([A296056](https://oeis.org/A296056)). We prove it:
+- Since 1/C(k) = (2)_k / ((1/2)_k 4ᵏ), det A_n is a Hankel determinant of beta-type moments, which can be evaluated through the norms of the Jacobi polynomials.
+- This gives a(n+1)/a(n) = 4 C(2n−1)² (4n−1)(2n−1)²(2n−3) / (3(n+1)).
+- Kummer's carry theorem shows this ratio is a positive integer.
+
 See also the separate repositories:
 - [isthmus-free-toroidal-maps](https://github.com/markprizmic1-source/isthmus-free-toroidal-maps) (proof of the conjectured g.f. for [A343093](https://oeis.org/A343093))
 - [cyclic-latin-transversals](https://github.com/markprizmic1-source/cyclic-latin-transversals) (new terms of [A006717](https://oeis.org/A006717)/[A003111](https://oeis.org/A003111))
