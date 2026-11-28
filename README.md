@@ -16,7 +16,7 @@ Paper: [`paper/five_oeis_conjectures.pdf`](paper/five_oeis_conjectures.pdf)
 
 Paper: [`paper/a208425_supercongruence.pdf`](paper/a208425_supercongruence.pdf). Script: `scripts/a208425.py`.
 
-For a(n) = Σ_k (n+k)!/((n−2k)! k!³) ([A208425](https://oeis.org/A208425)), Z.-W. Sun (2016) conjectured that (a(pn) − a(n))/(pn)³ is a p-adic integer for every prime p > 3. We prove a(pn) ≡ a(n) (mod p³) for all n. This settles the conjecture when p ∤ n, and gives a short proof of the case n = 1 via a Lucas-sequence identity. The case p | n (modulus p^{3+3v_p(n)}) is still open.
+For a(n) = Σ_k (n+k)!/((n−2k)! k!³) ([A208425](https://oeis.org/A208425)), Z.-W. Sun (2016) conjectured that (a(pn) − a(n))/(pn)³ is a p-adic integer for every prime p > 3. We prove a(pn) ≡ a(n) (mod p³) for all n. This settles the conjecture when p ∤ n, and gives a short proof of the case n = 1 via a Lucas-sequence identity. The case p | n (modulus p^{3+3v_p(n)}) is still open. The paper states a stronger blockwise conjecture that would imply it (verified numerically to level s = 3, with the exponent sharp), and explains why the Beukers–Vlasenko and Alinquant–Osburn methods don't apply directly.
 
 Proof idea: split the sum into blocks of p consecutive k. The terms with p | k match a(n) by Jacobsthal's congruence. Modulo p³, each normalized block sum is a quadratic G₀Y + KY² in the single quantity Y = p(n − 2k/p). G₀ ≡ 0 by the Sun–Tauraso congruence for Σ C(2k,k)/k, and K ≡ 0 follows from the n = 1 case.
 

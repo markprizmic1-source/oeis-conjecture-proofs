@@ -54,4 +54,17 @@ for p in PRIMES[:6]:
         if n % p:
             check(vp(Fr(a(p * n) - a(n), (p * n) ** 3), p) >= 0, f"Sun's conjecture p={p} n={n}")
 
+# Conjecture (blockwise, case p | n): (B_s - B_{s-1})/T(n,j) in p^{3s} Z_(p); exponent sharp.
+def B(s, p, n, j):
+    return sum(T(p**s * n, p**s * j + t) for t in range(p**s))
+for p, s, nmax in [(5, 2, 15), (7, 2, 21), (5, 3, 8), (7, 3, 5)]:
+    vals = [vp(Fr(B(s, p, n, j) - B(s - 1, p, n, j), T(n, j)), p)
+            for n in range(1, nmax) for j in range(n // 2 + 1)]
+    check(min(vals) == 3 * s, f"blockwise conjecture p={p} s={s} (min {min(vals)})")
+# telescoping certificate and constant-term representation
+for N in range(1, 30):
+    for k in range(N // 2 + 1):
+        check(T(N, k) * ((N+k+1)*(N-2*k)*(N-2*k-1) - k**3) == (k+1)**3 * T(N, k+1) - k**3 * T(N, k), "telescoping")
+    check(a(N) == sum(comb(N, k) * comb(k, N - k) * comb(2*N - k, N) for k in range(N + 1)), "CT representation")
+
 print("all checks passed" if ok else "SOME CHECKS FAILED")
