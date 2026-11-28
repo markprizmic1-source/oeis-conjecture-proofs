@@ -67,4 +67,33 @@ for N in range(1, 30):
         check(T(N, k) * ((N+k+1)*(N-2*k)*(N-2*k-1) - k**3) == (k+1)**3 * T(N, k+1) - k**3 * T(N, k), "telescoping")
     check(a(N) == sum(comb(N, k) * comb(k, N - k) * comb(2*N - k, N) for k in range(N + 1)), "CT representation")
 
+
+
+# Pan--Sun representation and the full conjecture (credited to Pan--Sun, arXiv:2012.05121)
+from math import comb as _c
+from fractions import Fraction as _Fr
+import sympy as _sp
+_x=_sp.symbols('x')
+for n in range(0,25):
+    lhs=sum(_c(n,k)**3*_x**k for k in range(n+1))
+    rhs=sum(_c(n,k)*_c(n-k,k)*_c(n+k,k)*_x**k*(1+_x)**(n-2*k) for k in range(n//2+1))
+    check(_sp.expand(lhs-rhs)==0, f"MacMahon n={n}")
+# a(n) = sum C(n,k)^3 (-w)^(2k-n): verify exactly in Z[w] with w^2=-1-w
+def _mul(u,v): return (u[0]*v[0]-u[1]*v[1], u[0]*v[1]+u[1]*v[0]-u[1]*v[1])  # (a+bw)(c+dw), w^2=-1-w
+def _pw(u,e):
+    r=(1,0)
+    for _ in range(e): r=_mul(r,u)
+    return r
+mw=(0,-1); mw_inv=_pw(mw,5)  # (-w)^6=1
+for n in range(0,60):
+    tot=(0,0)
+    for k in range(n+1):
+        e=(2*k-n)%6; t=_pw(mw,e); cc=_c(n,k)**3
+        tot=(tot[0]+cc*t[0],tot[1]+cc*t[1])
+    check(tot==(a(n),0), f"cube identity n={n}")
+# full Sun conjecture including p | n
+for p in [5,7,11]:
+    for n in range(1,(60 if p<11 else 25)):
+        check(vp(Fr(a(p*n)-a(n),(p*n)**3),p)>=0, f"full Sun p={p} n={n}")
+print("Pan-Sun section checks done")
 print("all checks passed" if ok else "SOME CHECKS FAILED")

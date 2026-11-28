@@ -12,13 +12,16 @@ Paper: [`paper/five_oeis_conjectures.pdf`](paper/five_oeis_conjectures.pdf)
 | [A237757](https://oeis.org/A237757) | Σ q^{2(n+1)²} / (q;q)_{2n+1} (P. Bala, 2021) | partitions into exactly 2m parts ≥ m, minus those with all parts ≥ m+1 | `scripts/a237757.py` |
 | [A118301](https://oeis.org/A118301), [A118302](https://oeis.org/A118302) | limits of alternating sums of 1/(x;x²)ₙ (P. Bala, 2021) | telescoping, then Fine's refinement of Euler's partition theorem | `scripts/a118301.py`, `scripts/fine_refinement.py` |
 
-## Supercongruence: partial proof of Sun's conjecture for A208425
+## A208425: Sun's supercongruence (already proved by Pan and Sun, 2020)
 
 Paper: [`paper/a208425_supercongruence.pdf`](paper/a208425_supercongruence.pdf). Script: `scripts/a208425.py`.
 
-For a(n) = Σ_k (n+k)!/((n−2k)! k!³) ([A208425](https://oeis.org/A208425)), Z.-W. Sun (2016) conjectured that (a(pn) − a(n))/(pn)³ is a p-adic integer for every prime p > 3. We prove a(pn) ≡ a(n) (mod p³) for all n. This settles the conjecture when p ∤ n, and gives a short proof of the case n = 1 via a Lucas-sequence identity. The case p | n (modulus p^{3+3v_p(n)}) is still open. The paper states a stronger blockwise conjecture that would imply it (verified numerically to level s = 3, with the exponent sharp), and explains why the Beukers–Vlasenko and Alinquant–Osburn methods don't apply directly.
+**Correction:** Z.-W. Sun's conjecture that (a(pn) − a(n))/(pn)³ is a p-adic integer ([A208425](https://oeis.org/A208425)) was **proved in full by H. Pan and Z.-W. Sun** ([arXiv:2012.05121](https://arxiv.org/abs/2012.05121), Theorem 1.2; Frontiers in Combinatorics and Number Theory 2 (2026)). We missed this at first because the OEIS page and DeepMind's formal-conjectures still list the conjecture as open.
 
-Proof idea: split the sum into blocks of p consecutive k. The terms with p | k match a(n) by Jacobsthal's congruence. Modulo p³, each normalized block sum is a quadratic G₀Y + KY² in the single quantity Y = p(n − 2k/p). G₀ ≡ 0 by the Sun–Tauraso congruence for Σ C(2k,k)/k, and K ≡ 0 follows from the n = 1 case.
+Their proof uses MacMahon's identity to write a(n) = Σ_k C(n,k)³(−ω)^{2k−n}, where ω is a cube root of unity. The paper now presents:
+- their argument, credited;
+- our weaker independent result a(pn) ≡ a(n) (mod p³) for all n, via block sums;
+- a stronger blockwise statement that, as far as we know, is still open.
 
 ## Periodicity of A370092 modulo k (independent proof of Bala's conjecture)
 

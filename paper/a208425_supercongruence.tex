@@ -11,7 +11,7 @@
 \newtheorem{remark}{Remark}
 \newcommand{\Zp}{\mathbb{Z}_{(p)}}
 
-\title{A supercongruence for the lattice-path numbers of OEIS A208425}
+\title{A supercongruence for the lattice-path numbers of OEIS A208425\\ \large (revised: the full conjecture was proved by Pan and Sun)}
 \author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
 \date{November 2026}
 
@@ -19,7 +19,9 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)=\sum_{k}\frac{(n+k)!}{(n-2k)!\,k!^3}$, the number of lattice paths from $(0,0,0)$ to $(n,n,n)$ with steps $(1,1,0)$, $(1,0,1)$, $(0,1,1)$, $(1,1,1)$ (OEIS A208425). Z.-W.~Sun conjectured in 2016 that $(a(pn)-a(n))/(pn)^3$ is a $p$-adic integer for every prime $p>3$ and every $n\ge1$. We prove $a(pn)\equiv a(n)\pmod{p^3}$ for all $n\ge1$ and all primes $p>3$. This settles Sun's conjecture whenever $p\nmid n$. Along the way we give a short proof of the case $n=1$, $a(p)\equiv1\pmod{p^3}$, using a Lucas-sequence identity. The case $p\mid n$, which needs the stronger modulus $p^{3+3v_p(n)}$, remains open. We formulate a stronger blockwise conjecture that implies it, give numerical evidence for it, and explain why known general methods do not settle it.
+Let $a(n)=\sum_{k}\frac{(n+k)!}{(n-2k)!\,k!^3}$, the number of lattice paths from $(0,0,0)$ to $(n,n,n)$ with steps $(1,1,0)$, $(1,0,1)$, $(0,1,1)$, $(1,1,1)$ (OEIS A208425). Z.-W.~Sun conjectured in 2016 that $(a(pn)-a(n))/(pn)^3$ is a $p$-adic integer for every prime $p>3$ and every $n\ge1$. We prove $a(pn)\equiv a(n)\pmod{p^3}$ for all $n\ge1$ and all primes $p>3$. This settles Sun's conjecture whenever $p\nmid n$. Along the way we give a short proof of the case $n=1$, $a(p)\equiv1\pmod{p^3}$, using a Lucas-sequence identity.
+
+\emph{Note added.} After this note was first posted we learned that Sun's conjecture had already been proved in full, for all $n$, by H.~Pan and Z.-W.~Sun \cite[Theorem~1.2]{pansun} (arXiv 2020). Their proof rests on the identity $a(n)=\sum_k\binom nk^3(-\omega)^{2k-n}$ with $\omega=e^{2\pi i/3}$, which follows from MacMahon's formula. Our Theorem~\ref{main} is therefore a weaker, independent result obtained by a different method (block sums of the original summands). We keep it, together with a short account of the Pan--Sun argument (Section~\ref{secps}) and a blockwise strengthening (Conjecture~\ref{conj}) that, as far as we know, is still open.
 \end{abstract}
 
 \section{Statement}
@@ -96,10 +98,29 @@ Combine the block decomposition with Lemmas~\ref{jac} and~\ref{block}.
 \end{proof}
 
 \begin{remark}
-The argument shows more: for fixed $p$, the normalized block sums $\rho$ are, modulo $p^3$, a single quadratic function of $Y=p(n-2j)$ alone. Both of its coefficients vanish, for two different reasons, namely the Sun--Tauraso congruence and the Lucas identity at $n=1$. When $p\mid n$, Sun's conjecture requires $a(pn)\equiv a(n)\pmod{p^{3+3v_p(n)}}$. The block decomposition alone cannot give this, because the individual blocks are only $\equiv0\pmod{p^3}$ in general, and the gain must come from cancellation between blocks. That case remains open.
+The argument shows more: for fixed $p$, the normalized block sums $\rho$ are, modulo $p^3$, a single quadratic function of $Y=p(n-2j)$ alone. Both of its coefficients vanish, for two different reasons, namely the Sun--Tauraso congruence and the Lucas identity at $n=1$. When $p\mid n$, Sun's conjecture requires $a(pn)\equiv a(n)\pmod{p^{3+3v_p(n)}}$. The block decomposition alone cannot give this, because the individual blocks are only $\equiv0\pmod{p^3}$ in general, and the gain must come from cancellation between blocks. That case is settled by a different route in Section~\ref{secps}.
 \end{remark}
 
-\section{A blockwise conjecture for the case $p\mid n$}
+\section{The full conjecture (Pan and Sun)}\label{secps}
+For completeness we record the argument of Pan and Sun \cite{pansun}, which settles Sun's conjecture for all $n$. Let $\omega=e^{2\pi i/3}$, so that $-\omega$ is a primitive sixth root of unity. MacMahon's identity
+\[
+\sum_{k}\binom nk^3x^k=\sum_k\binom nk\binom{n-k}k\binom{n+k}k\,x^k(1+x)^{n-2k}
+\]
+at $x=\omega^2$ is used as follows. Here $1+x=-\omega$, so $x^k(1+x)^{n-2k}=\omega^{2k}(-\omega)^{n-2k}=(-\omega)^n$ for every $k$, and the right side equals $(-\omega)^na(n)$. Since $\omega^{2k}=(-\omega)^{2k}$, this gives
+\[
+a(n)=\sum_{k=0}^n\binom nk^3(-\omega)^{2k-n}
+\]
+(Pan--Sun, Lemma 3.1; we also checked it for $n\le 200$). Work in $\mathbb{Z}_p[\omega]$, in which $p$ is unramified for $p>3$. Write $\nu=v_p(n)$.
+\begin{itemize}
+\item If $p\nmid k$, then $\binom{pn}{k}=\frac{pn}{k}\binom{pn-1}{k-1}$ has valuation at least $1+\nu$, so its cube is divisible by $p^{3+3\nu}$.
+\item If $k=pj$, Jacobsthal's congruence gives $\binom{pn}{pj}=\binom nj(1+\varepsilon)$ with $v_p(\varepsilon)\ge3+v_p(nj(n-j))$. Since $v_p\binom nj\ge\nu-v_p(j)$ and $v_p\binom nj\ge\nu-v_p(n-j)$, one checks $v_p\bigl(\binom nj^3\varepsilon\bigr)\ge3+3\nu$. So $\binom{pn}{pj}^3\equiv\binom nj^3\pmod{p^{3+3\nu}}$.
+\item The weight is $(-\omega)^{p(2j-n)}$. If $p\equiv1\pmod 6$, this equals $(-\omega)^{2j-n}$. If $p\equiv5\pmod6$, it equals the complex conjugate, and then the resulting sum is $\overline{a(n)}=a(n)$.
+\end{itemize}
+Hence $a(pn)\equiv a(n)\pmod{p^{3+3\nu}}$, which is Sun's conjecture.
+
+The block-sum method of Section~4 works with the original summands $T(n,k)$, each of which carries only one factor $\binom{n}{\cdot}$, and this is why it stalls at $p\mid n$. The cube identity supplies three such factors at once.
+
+\section{A blockwise strengthening}
 For $s\ge0$ and integers $n\ge1$, $j\ge0$ put
 \[
 B_s(n,j)=\sum_{t=0}^{p^s-1}T(p^sn,\,p^sj+t),
@@ -113,7 +134,7 @@ For every prime $p>3$, all integers $s\ge1$, $n\ge1$ and $j\ge0$ with $T(n,j)\ne
 \]
 \end{conjecture}
 
-Multiplying by the integer $T(n,j)$ and summing over $j$ shows that the conjecture implies $a(p^sn)\equiv a(p^{s-1}n)\pmod{p^{3s}}$ for all $n$. This is equivalent to Sun's conjecture in full. Indeed, if $n=p^{s-1}m$ with $p\nmid m$, then $(pn)^3$ and $p^{3s}$ have the same $p$-adic valuation, and Sun's statement for $n$ is the case $(s,m)$.
+Multiplying by the integer $T(n,j)$ and summing over $j$ recovers $a(p^sn)\equiv a(p^{s-1}n)\pmod{p^{3s}}$, which is equivalent to Sun's conjecture and hence true by Section~\ref{secps}. Conjecture~\ref{conj} is a stronger, local statement about blocks of the original summands. It does not follow from the cube identity, and as far as we know it is open.
 
 \paragraph{Evidence.} We checked Conjecture~\ref{conj} in exact arithmetic for:
 \begin{itemize}
@@ -129,7 +150,7 @@ In every case the minimum of $v_p\bigl((B_s-B_{s-1})/T(n,j)\bigr)$ over the test
 \]
 for a constant $\lambda_p$ and a quadratic polynomial $R_p$. Here $\mathrm{Tel}$ is a creative-telescoping certificate: $T(N,k)\,\mathrm{Tel}(N,k)=(k+1)^3T(N,k+1)-k^3T(N,k)$. So at leading order the next factor $p^3$ comes from telescoping within each block. A proof would need to control $\varphi$ to precision $p^{3s}$ at every level.
 
-\paragraph{Known general methods.} Two general approaches do not apply directly:
+\paragraph{General methods.} For the blockwise statement, two general approaches do not apply directly. (For the summed statement, the Pan--Sun cube identity of Section~\ref{secps} is decisive; our earlier search for constant-term representations missed it because it involves the non-real root of unity $\omega$.)
 \begin{itemize}
 \item The Dwork-crystal approach of Beukers and Vlasenko \cite{bv} gives congruences modulo $p^{s}$, and modulo $p^{2s}$ in special cases. It does not reach $p^{3s}$.
 \item The method of Alinquant and Osburn \cite{ao} gives $p^{3s}$ for the sporadic sequence $(\delta)$. It relies on writing the sequence as the constant term of $\Lambda^n$, with $\Lambda$ a product of four linear forms divided by $xyz$. For $a(n)$ we found $a(n)=\mathrm{CT}\bigl[\bigl((1+x)(1+x+y+y^2)/(xy)\bigr)^n\bigr]$, which is equivalent to $a(n)=\sum_k\binom nk\binom k{n-k}\binom{2n-k}{n}$. However, a computer search found no representation of this kind as a product of linear forms with small coefficients, in two variables (up to four factors, coefficients in $\{-2,\dots,2\}$) or in three variables (three or four factors, coefficients in $\{-1,0,1\}$).
@@ -139,9 +160,12 @@ for a constant $\lambda_p$ and a quadratic polynomial $R_p$. Here $\mathrm{Tel}$
 A script that checks every lemma numerically (for $p\le43$ for Lemma~\ref{np} and the ingredients of its proof, and for $p\le19$ and many $n,j$ for Lemmas~\ref{jac} and~\ref{block} and Theorem~\ref{main}) is available at \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}.
 
 \section*{Acknowledgements}
+We thank H.~Pan and Z.-W.~Sun, whose paper \cite{pansun} settles the conjecture that this note originally left open in part.
+
 The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
 
 \begin{thebibliography}{9}
+\bibitem{pansun} H.~Pan and Z.-W.~Sun, Supercongruences for central trinomial coefficients, arXiv:2012.05121 (2020), Theorem 1.2 and Lemma 3.1.
 \bibitem{ao} B.~Alinquant and R.~Osburn, On sporadic sequences, arXiv:2312.07134.
 \bibitem{bv} F.~Beukers and M.~Vlasenko, Dwork crystals III: from excellent Frobenius lifts towards supercongruences, arXiv:2105.14841.
 \bibitem{granville} A.~Granville, Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers, \emph{CMS Conf. Proc.} \textbf{20} (1997), 253--275.
