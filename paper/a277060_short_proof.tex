@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A short elementary proof of Bala's congruences for OEIS A277060}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $a(n)=\frac12\sum_{k=0}^n\bigl(\binom nk\binom{n+k}{k+1}\bigr)^2$ (OEIS A277060), P.~Bala conjectured in 2023 that $a(p-1)\equiv1\pmod{p^4}$ for primes $p\ge5$, and $a(p^2-1)\equiv1\pmod{p^5}$ for primes $p\ge3$. These congruences were proved by A.~R.~Epstein in 2026 \cite{epstein}. We give a different, short proof. It uses only a product formula for the summands and the classical facts $\sum_{k=1}^{p-1}k^{-j}\equiv0\pmod p$ for $p-1\nmid j$.
+\end{abstract}
+
+\section{A product formula}
+For $N\ge2$ and $0\le k\le N-1$ put $b_k=\binom{N-1}k\binom{N+k-1}{k+1}$, so that $a(N-1)=\frac12\sum_{k=0}^{N-1}b_k^2$, and $b_0=N-1$.
+
+\begin{lemma}\label{prod}
+For $1\le k\le N-1$,
+\[
+b_k=(-1)^{k-1}\,\frac{N(N-1)(N-k)}{k^2(k+1)}\,P_k,\qquad P_k=\prod_{i=1}^{k-1}\Bigl(1-\frac{N^2}{i^2}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+We have $b_k=\frac{N-1}{k+1}\binom{N+k-1}{2k}\binom{2k}{k}$, and
+\[
+\binom{N+k-1}{2k}=\frac{1}{(2k)!}\prod_{i=-k}^{k-1}(N+i)=\frac{N(N-k)}{(2k)!}\prod_{i=1}^{k-1}(N^2-i^2).
+\]
+Finally, $\prod_{i=1}^{k-1}(N^2-i^2)=(-1)^{k-1}(k-1)!^2P_k$.
+\end{proof}
+
+Write $S_j=\sum_{k=1}^{p-1}k^{-j}$. For $p\ge5$ we use $S_2\equiv S_3\equiv0\pmod p$, and for $p\ge7$ also $S_4\equiv0\pmod p$. Substituting $k\mapsto p-k$ in $S_2$ gives $S_2=\sum_k k^{-2}(1-p/k)^{-2}=S_2+2pS_3+3p^2S_4+\cdots$. Hence $2S_3\equiv-3pS_4\pmod{p^2}$, so $S_3\equiv0\pmod{p^2}$ when $p\ge7$. We also write $h(j)=\sum_{i<j}i^{-2}$ and $T=\sum_{k=1}^{p-1}h(k)k^{-2}=\frac12(S_2^2-S_4)$.
+
+\section{The case $N=p$}
+\begin{theorem}
+For primes $p\ge5$, $a(p-1)\equiv1\pmod{p^4}$.
+\end{theorem}
+\begin{proof}
+We show $\sum_kb_k^2\equiv2\pmod{p^4}$. Here $b_0^2=(p-1)^2$.
+
+For $1\le k\le p-2$, Lemma~\ref{prod} gives $b_k^2=p^2(p-1)^2(p-k)^2P_k^2/(k^4(k+1)^2)$, where all denominators are units and $P_k^2\equiv1\pmod{p^2}$. Modulo $p^4$ this is $p^2(1-2p-2p/k)/(k^2(k+1)^2)$. Using
+\[
+\frac1{k^2(k+1)^2}=\frac1{k^2}+\frac1{(k+1)^2}-\frac2k+\frac2{k+1},\qquad
+\frac1{k^3(k+1)^2}=\frac1{k^3}-\frac2{k^2}+\frac3k-\frac3{k+1}-\frac1{(k+1)^2},
+\]
+we get $\sum_{k=1}^{p-2}\frac1{k^2(k+1)^2}\equiv2S_2-6-4p\pmod{p^2}$ and $\sum_{k=1}^{p-2}\frac1{k^3(k+1)^2}\equiv10\pmod p$. Hence
+\[
+\sum_{k=1}^{p-2}b_k^2\equiv p^2(2S_2-6-12p)\pmod{p^4}.
+\]
+For $k=p-1$, Lemma~\ref{prod} gives $b_{p-1}^2=P_{p-1}^2/(p-1)^2$. Here $P_{p-1}^2\equiv1-2p^2\bigl(S_2-(p-1)^{-2}\bigr)\pmod{p^4}$, so $b_{p-1}^2\equiv1+2p+5p^2+12p^3-2p^2S_2\pmod{p^4}$.
+
+Adding the three parts gives $(1-2p+p^2)+p^2(2S_2-6-12p)+(1+2p+5p^2+12p^3-2p^2S_2)=2$.
+\end{proof}
+
+\section{The case $N=p^2$}
+\begin{theorem}
+For primes $p\ge3$, $a(p^2-1)\equiv1\pmod{p^5}$.
+\end{theorem}
+\begin{proof}
+For $p=3,5$ this is a direct computation of $a(8)$ and $a(24)$. Let $p\ge7$ and $N=p^2$. We show $\sum_kb_k^2\equiv2\pmod{p^5}$, splitting $1\le k\le N-1$ into four classes. In $P_k$, a factor with $p\nmid i$ is $1-p^4/i^2\equiv1\pmod{p^4}$, and a factor with $i=pi'$ is $1-p^2/i'^2$. Put $Q_j=\prod_{i'<j}(1-p^2/i'^2)$.
+
+\emph{(A) $p\nmid k(k+1)$, $k\le N-2$.} Here $b_k^2=p^4\cdot(\text{unit})$, and modulo $p^5$ it equals $p^4/(k^2(k+1)^2)$. As $k$ runs over this class, each residue $s\in\{1,\dots,p-2\}$ occurs exactly $p$ times. So the class sum is $\equiv p^5\sum_s s^{-2}(s+1)^{-2}\equiv0$.
+
+\emph{(B) $k=pj$, $1\le j\le p-1$.} By Lemma~\ref{prod}, $b_k^2=p^2(1-p^2)^2(p-j)^2Q_j^2/(j^4(1+pj)^2)$ up to a factor $1+O(p^4)$. Expanding modulo $p^5$,
+\[
+b_{pj}^2\equiv p^2\Bigl[\frac1{j^2}-\frac{2p}{j^3}-\frac{2p}{j}+p^2\Bigl(3+\frac2{j^2}+\frac1{j^4}-\frac{2h(j)}{j^2}\Bigr)\Bigr].
+\]
+\emph{(C) $k=pm-1$, $1\le m\le p-1$.} Similarly $b_k^2=p^2(1-p^2)^2(p^2-pm+1)^2Q_m^2/((1-pm)^4m^2)$ up to $1+O(p^4)$, and
+\[
+b_{pm-1}^2\equiv p^2\Bigl[\frac1{m^2}+\frac{2p}{m}+p^2\Bigl(3-\frac{2h(m)}{m^2}\Bigr)\Bigr].
+\]
+Summing (B) and (C) over $j,m\in\{1,\dots,p-1\}$, and using $S_3\equiv S_4\equiv T\equiv S_2\equiv0\pmod p$ and $pS_3\equiv0\pmod{p^2}$, gives
+\[
+\textstyle\sum_{(B)}+\sum_{(C)}\equiv p^2\bigl[2S_2-2pS_3+p^2(6(p-1)+2S_2+S_4-4T)\bigr]\equiv2p^2S_2-6p^4\pmod{p^5}.
+\]
+\emph{(D) $k=N-1$.} Here $b_{N-1}^2=P_{N-1}^2/(1-p^2)^2$. The factors of $P_{N-1}$ with $p\nmid i$ multiply to $1-p^4\sum_{p\nmid i\le N-2}i^{-2}\equiv1+p^4\pmod{p^5}$, because the sum over all $p\nmid i<N$ is $\equiv pS_2\equiv0$, and the term $i=N-1$ contributes $1$. Also $Q_p^2\equiv1-2p^2S_2\pmod{p^5}$. Hence
+\[
+b_{N-1}^2\equiv(1-2p^2S_2)(1+2p^4)(1+2p^2+3p^4)\equiv1+2p^2+5p^4-2p^2S_2\pmod{p^5}.
+\]
+Adding $b_0^2=(1-p^2)^2=1-2p^2+p^4$, the total is $\equiv(1-2p^2+p^4)+0+(2p^2S_2-6p^4)+(1+2p^2+5p^4-2p^2S_2)=2\pmod{p^5}$.
+\end{proof}
+
+\section*{Verification}
+The script \texttt{scripts/a277060.py} at \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs} checks the following:
+\begin{itemize}
+\item both theorems for many primes;
+\item Lemma~\ref{prod};
+\item the partial fractions;
+\item each intermediate class congruence.
+\end{itemize}
+
+\section*{Acknowledgements}
+The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{epstein} A.~R.~Epstein, Proof of a conjecture in A277060, linked from OEIS A277060, 2026.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A277060, \url{https://oeis.org/A277060}.
+\end{thebibliography}
+\end{document}

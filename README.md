@@ -32,6 +32,12 @@ Proof idea:
 - Odd prime powers then follow from Euler's theorem.
 - For powers of 2, a sharp estimate v₂(Δᵏ[xⁿ(x^{2^{e−1}} − 1)](1)) ≥ e + ⌊k/3⌋ beats the denominators v₂(ψ_k) ≥ −⌊k/3⌋. The estimate uses Mahler coefficients and Waring's formula, with a finite range k ≤ 15 checked by computer.
 
+## A277060: a short alternative proof (already proved by Epstein)
+
+Paper: [`paper/a277060_short_proof.pdf`](paper/a277060_short_proof.pdf). Script: `scripts/a277060.py`.
+
+P. Bala's congruences a(p−1) ≡ 1 (mod p⁴) and a(p²−1) ≡ 1 (mod p⁵) for [A277060](https://oeis.org/A277060) were **first proved by A. R. Epstein (2026)**, linked from the OEIS entry. Here we give an independent short proof. It uses a product formula for the summands, splits the sum by residue classes mod p, and needs only the classical facts Σ k⁻ʲ ≡ 0 (mod p).
+
 See also the separate repositories:
 - [isthmus-free-toroidal-maps](https://github.com/markprizmic1-source/isthmus-free-toroidal-maps) (proof of the conjectured g.f. for [A343093](https://oeis.org/A343093))
 - [cyclic-latin-transversals](https://github.com/markprizmic1-source/cyclic-latin-transversals) (new terms of [A006717](https://oeis.org/A006717)/[A003111](https://oeis.org/A003111))
