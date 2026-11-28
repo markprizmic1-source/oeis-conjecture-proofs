@@ -47,17 +47,17 @@ Let A_n be the matrix with entries 1/C(i+j−2), where C(k) is the k-th Catalan 
 - This gives a(n+1)/a(n) = 4 C(2n−1)² (4n−1)(2n−1)²(2n−3) / (3(n+1)).
 - Kummer's carry theorem shows this ratio is a positive integer.
 
-## A183069 / A003162 / A003161: the cases k = 1 and k = 2 of Bala's supercongruence (partial result)
+## A183069 / A003162 / A003161 / A333592: Bala's supercongruence, full proof (independent; first proved by Wentao Li)
 
-Paper: [`paper/a183069_supercongruence.pdf`](paper/a183069_supercongruence.pdf). Script: `scripts/a183069.py`.
+Paper: [`paper/a183069_supercongruence.pdf`](paper/a183069_supercongruence.pdf). Script: `scripts/a183069.py` (standard library; 11,070 checks).
 
-For a(n) = Σ_k ((n−k)/n)·C(n+k−1,k)² ([A183069](https://oeis.org/A183069)), P. Bala conjectured that a(np^k) ≡ a(np^{k−1}) (mod p^{3k}) for p ≥ 5. The same conjecture is recorded at [A003162](https://oeis.org/A003162) and [A003161](https://oeis.org/A003161). We prove the cases k = 1 and k = 2: a(np) ≡ a(n) (mod p³) and a(np²) ≡ a(np) (mod p⁶), for all n.
+For a(n) = Σ_k ((n−k)/n)·C(n+k−1,k)² ([A183069](https://oeis.org/A183069)), P. Bala conjectured that a(np^k) ≡ a(np^{k−1}) (mod p^{3k}) for all primes p ≥ 5. The same conjecture is recorded at [A003162](https://oeis.org/A003162) and [A003161](https://oeis.org/A003161).
 
-For k = 1:
-- The terms with p ∤ k cancel in blocks, using only classical harmonic-sum congruences.
-- The terms with p | k match termwise by Jacobsthal's congruence.
-
-For k = 2, the difference splits exactly into three parts that each vanish mod p⁶. One part needs a new lemma: the odd Taylor coefficients of log(−Γ_p(1+pt)) from t³ on are divisible by p³. The general case k ≥ 3 remains open. The paper records the finer cancellation pattern, checked numerically, that a full proof would have to explain.
+**This was first proved by Wentao Li (October 2026)** in Lean, recorded in [google-deepmind/formal-conjectures PR #7108](https://github.com/google-deepmind/formal-conjectures/pull/7108). We give an independent, short human-readable proof:
+- Pfaff's transformation and a telescoping identity give a(N) = (3u(N) − C(2N,N)²)/2, where u(N) = C(2N,N)·Σ_j ((N−j)/(N+j))·C(N,j)².
+- The terms with p | j match termwise by Jacobsthal's congruence.
+- The terms with p ∤ j cancel by Jacobsthal again.
+- The A003161/A003162 consequences use the cubic ballot identity of Miana–Ohtsuka–Romero.
 
 ## A122251 / A122250: numerators of the Hankel transform of 1/(pn+1)
 
