@@ -41,14 +41,14 @@ Paper: [`paper/a277060_short_proof.pdf`](paper/a277060_short_proof.pdf). Script:
 
 P. Bala's congruences a(p−1) ≡ 1 (mod p⁴) and a(p²−1) ≡ 1 (mod p⁵) for [A277060](https://oeis.org/A277060) were **first proved by A. R. Epstein (2026)**, linked from the OEIS entry. Here we give an independent short proof. It uses a product formula for the summands, splits the sum by residue classes mod p, and needs only the classical facts Σ k⁻ʲ ≡ 0 (mod p).
 
-## A296056: the inverse "Catbert" determinants are integers (proof of T. Richardson's conjecture)
+## A296056: a product formula for the "Catbert" determinants
 
 Paper: [`paper/a296056_catbert.pdf`](paper/a296056_catbert.pdf). Script: `scripts/a296056.py` (needs sympy).
 
-Let A_n be the matrix with entries 1/C(i+j−2), where C(k) is the k-th Catalan number. T. Richardson (2017) conjectured that det(A_n⁻¹) is always an integer ([A296056](https://oeis.org/A296056)). We prove it:
-- Since 1/C(k) = (2)_k / ((1/2)_k 4ᵏ), det A_n is a Hankel determinant of beta-type moments, which can be evaluated through the norms of the Jacobi polynomials.
+Let A_n be the matrix with entries 1/C(i+j−2), where C(k) is the k-th Catalan number. The OEIS comment at [A296056](https://oeis.org/A296056) still calls the integrality of det(A_n⁻¹) a conjecture, but it **follows from T. M. Richardson's 2020 theorem** that A_n⁻¹ has integer entries ([arXiv:2005.08939](https://arxiv.org/abs/2005.08939)). We give a different proof that also yields an explicit product formula:
+- det A_n is a Hankel determinant of beta-type moments, which evaluates through the norms of the Jacobi polynomials.
 - This gives a(n+1)/a(n) = 4 C(2n−1)² (4n−1)(2n−1)²(2n−3) / (3(n+1)).
-- Kummer's carry theorem shows this ratio is a positive integer.
+- Kummer's theorem shows this ratio is an integer.
 
 ## A183069 / A003162 / A003161 / A333592: Bala's supercongruence, full proof (independent; first proved by Wentao Li)
 

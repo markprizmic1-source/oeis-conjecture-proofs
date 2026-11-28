@@ -6,7 +6,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 
-\title{The inverse ``Catbert'' determinants are integers}
+\title{A product formula for the ``Catbert'' determinants}
 \author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
 \date{November 2026}
 
@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-Let $A_n$ be the $n\times n$ matrix with entries $1/C_{i+j-2}$, where $C_k$ is the $k$-th Catalan number. T.~Richardson conjectured in 2017 that $a(n)=\det(A_n^{-1})$ is always an integer (OEIS A296056). We prove this. We evaluate $\det A_n$ in closed form as a Hankel determinant of beta-type moments, and then show that the ratio $a(n+1)/a(n)$ is an integer by a carry count with Kummer's theorem.
+Let $A_n$ be the $n\times n$ matrix with entries $1/C_{i+j-2}$, where $C_k$ is the $k$-th Catalan number. T.~Richardson conjectured in 2017 that $a(n)=\det(A_n^{-1})$ is always an integer (OEIS A296056). This follows from T.~M.~Richardson's 2020 theorem that $A_n^{-1}$ has integer entries \cite{richardson}. We give a different proof that also yields an explicit product formula: we evaluate $\det A_n$ in closed form as a Hankel determinant of beta-type moments, and then show that the ratio $a(n+1)/a(n)$ is an integer by a carry count with Kummer's theorem.
 \end{abstract}
 
 \section{Result}
@@ -88,12 +88,13 @@ The script \texttt{scripts/a296056.py} at \url{https://github.com/markprizmic1-s
 \item Lemma~\ref{hankel} for several parameter pairs, and the Jacobi-norm identity symbolically;
 \item the closed form and integrality of $R(n)$ for $n<3000$.
 \end{itemize}
-It also confirms numerically that $A_n^{-1}$ has integer entries for $n\le8$; we do not prove that stronger statement here.
+It also confirms numerically that $A_n^{-1}$ has integer entries for $n\le8$; that stronger statement is Richardson's theorem \cite{richardson}.
 
 \section*{Acknowledgements}
 The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
 
 \begin{thebibliography}{9}
+\bibitem{richardson} T.~M.~Richardson, Catalan numbers and Jacobi polynomials, arXiv:2005.08939, 2020.
 \bibitem{dlmf} NIST Digital Library of Mathematical Functions, \S18.3, \url{https://dlmf.nist.gov/18.3}.
 \bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A296056, \url{https://oeis.org/A296056}.
 \end{thebibliography}
