@@ -86,6 +86,8 @@ Bala conjectured that each of these sequences, taken mod any positive integer k,
 - **A276371, A365777, A365782, A365794:** proved for every k ≠ 4.
 - **k = 4 is false for these four:** a(n+2) − a(n) ≡ 2 (mod 4), so the period mod 4 is 4, which does not divide φ(4) = 2. The modulus-4 counterexample for A365777 and A365794 was found earlier and formalized in Lean by AttaQ ([open-math-agents #27983](https://github.com/lefttosolve2/open-math-agents/pull/27983), [#27885](https://github.com/lefttosolve2/open-math-agents/pull/27885)); we make no priority claim for it.
 
+**Note on prior work (added 28 Nov 2026):** Dyck paths with nondecreasing peaks (A048285) were enumerated by J.-G. Penaud and O. Roques (2002). Their generating function may already be equivalent to Bala's form, so our proof may only be a reformulation of known results; we have not been able to check their paper.
+
 See also the separate repositories:
 - [isthmus-free-toroidal-maps](https://github.com/markprizmic1-source/isthmus-free-toroidal-maps) (proof of the conjectured g.f. for [A343093](https://oeis.org/A343093))
 - [cyclic-latin-transversals](https://github.com/markprizmic1-source/cyclic-latin-transversals) (new terms of [A006717](https://oeis.org/A006717)/[A003111](https://oeis.org/A003111))
