@@ -47,6 +47,16 @@ Let A_n be the matrix with entries 1/C(i+j−2), where C(k) is the k-th Catalan 
 - This gives a(n+1)/a(n) = 4 C(2n−1)² (4n−1)(2n−1)²(2n−3) / (3(n+1)).
 - Kummer's carry theorem shows this ratio is a positive integer.
 
+## A183069 / A003162 / A003161: the k = 1 case of Bala's supercongruence (partial result)
+
+Paper: [`paper/a183069_supercongruence.pdf`](paper/a183069_supercongruence.pdf). Script: `scripts/a183069.py`.
+
+For a(n) = Σ_k ((n−k)/n)·C(n+k−1,k)² ([A183069](https://oeis.org/A183069)), P. Bala conjectured that a(np^k) ≡ a(np^{k−1}) (mod p^{3k}) for p ≥ 5. The same conjecture is recorded at [A003162](https://oeis.org/A003162) and [A003161](https://oeis.org/A003161). We prove the case k = 1, a(np) ≡ a(n) (mod p³), for all n:
+- The terms with p ∤ k cancel in blocks, using only classical harmonic-sum congruences.
+- The terms with p | k match termwise by Jacobsthal's congruence.
+
+The general case k ≥ 2 remains open. The paper records the finer cancellation pattern, checked numerically, that a full proof would have to explain.
+
 See also the separate repositories:
 - [isthmus-free-toroidal-maps](https://github.com/markprizmic1-source/isthmus-free-toroidal-maps) (proof of the conjectured g.f. for [A343093](https://oeis.org/A343093))
 - [cyclic-latin-transversals](https://github.com/markprizmic1-source/cyclic-latin-transversals) (new terms of [A006717](https://oeis.org/A006717)/[A003111](https://oeis.org/A003111))

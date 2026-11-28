@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{The first case of Bala's supercongruence for OEIS A183069}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a(n)=\sum_{k=0}^n\frac{n-k}{n}\binom{n+k-1}{k}^2$ (OEIS A183069). P.~Bala conjectured in 2023 that $a(np^k)\equiv a(np^{k-1})\pmod{p^{3k}}$ for all primes $p\ge5$ and all $n,k\ge1$. Equivalent conjectures are recorded at A003162 and A003161. We prove the case $k=1$, namely $a(np)\equiv a(n)\pmod{p^3}$ for all $n\ge1$ and all primes $p\ge5$, together with the corresponding $k=1$ cases at A003162 and A003161. The general case remains open. We describe numerically the finer cancellation pattern that a proof for $k\ge2$ would have to explain.
+\end{abstract}
+
+\section{Setup}
+A183069 is defined by the logarithmic generating function $\sum_{n\ge1,k\ge0}\mathrm{Cat}(n,k)^2x^{n+k}/n=\sum_{N\ge1}a(N)x^N/N$, where $\mathrm{Cat}(n,k)=\frac{n}{n+k}\binom{n+2k-1}{k}$. Collecting the terms with $n+k=N$ gives
+\[
+a(N)=\sum_{k=0}^{N}t(N,k),\qquad t(N,k)=\frac{N-k}{N}\binom{N+k-1}{k}^2 .
+\]
+Since $\frac{N-k}{N}\binom{N+k-1}{k}=\binom{N+k-1}k-\binom{N+k-1}{k-1}$ is a ballot number, every $t(N,k)$ is an integer. We use two further forms of $t$:
+\begin{equation}\label{forms}
+t(N,k)=\frac{N(N-k)}{k^2}\binom{N+k-1}{k-1}^2\quad(k\ge1),\qquad
+t(N,k)=\frac{N(N-k)}{(N+k)^2}\binom{N+k}{k}^2 .
+\end{equation}
+
+\begin{theorem}\label{main}
+For every prime $p\ge5$ and every integer $n\ge1$, $a(np)\equiv a(n)\pmod{p^3}$.
+\end{theorem}
+
+Split $a(np)=\sum_{p\nmid k}t(np,k)+\sum_{j=0}^{n}t(np,pj)$.
+
+\section{The terms with $p\nmid k$}
+\begin{lemma}\label{nonmult}
+Let $N=np$ and $0\le j\le n-1$. Then $\sum_{x=1}^{p-1}t(N,pj+x)\equiv0\pmod{p^3}$. In particular $\sum_{p\nmid k}t(N,k)\equiv0\pmod{p^3}$.
+\end{lemma}
+\begin{proof}
+Let $k=pj+x$ with $1\le x\le p-1$, and put $M=n+j$. Then
+\[
+\binom{N+k-1}{k-1}=\binom{pM+x-1}{pj+x-1}=\binom{pM}{pn}\prod_{i=1}^{x-1}\frac{1+pM/i}{1+pj/i}.
+\]
+Since $i<p$, the product is $\equiv1+pnH_{x-1}\pmod{p^2}$, where $H_m=\sum_{i\le m}1/i$. Write $B=\binom{pM}{pn}\in\mathbb Z$. By \eqref{forms},
+\[
+t(N,k)=\Bigl(\frac{N^2}{k^2}-\frac Nk\Bigr)\binom{N+k-1}{k-1}^2 .
+\]
+For the first part we need the cofactor only modulo $p$: $N^2/k^2\cdot\binom{N+k-1}{k-1}^2\equiv n^2p^2B^2/x^2\pmod{p^3}$. For the second part we need it modulo $p^2$:
+\[
+\frac1k\binom{N+k-1}{k-1}^2\equiv B^2\Bigl(\frac1x-\frac{pj}{x^2}+\frac{2pnH_{x-1}}{x}\Bigr)\pmod{p^2}.
+\]
+Summing over $x=1,\dots,p-1$ and using the classical facts
+\[
+\sum_{x=1}^{p-1}\frac1x\equiv0\pmod{p^2},\qquad\sum_{x=1}^{p-1}\frac1{x^2}\equiv0\pmod p,\qquad\sum_{x=1}^{p-1}\frac{H_{x-1}}x=\frac{H_{p-1}^2-\sum_x x^{-2}}2\equiv0\pmod p,
+\]
+valid for $p\ge5$, gives the claim. The blocks $j=0,\dots,n-1$ cover every $k\le N$ with $p\nmid k$.
+\end{proof}
+
+\section{The terms with $p\mid k$}
+\begin{lemma}\label{mult}
+For $0\le j\le n$, $t(np,pj)\equiv t(n,j)\pmod{p^3}$.
+\end{lemma}
+\begin{proof}
+For $j=0$ both sides equal $1$. Otherwise, by the second form in \eqref{forms},
+\[
+t(np,pj)=\frac{n(n-j)}{(n+j)^2}\binom{p(n+j)}{pj}^2=t(n,j)\,\rho^2,\qquad \rho=\binom{p(n+j)}{pj}\Big/\binom{n+j}{j}.
+\]
+By Jacobsthal's congruence \cite{granville}, $\rho\equiv1\pmod{p^3}$ for $p\ge5$. Since $t(n,j)\in\mathbb Z$, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Combine Lemmas~\ref{nonmult} and~\ref{mult}.
+\end{proof}
+
+\section{Consequences for A003162 and A003161}
+Let $S_3(m)=\sum_{k\le m/2}\bigl(\binom mk-\binom m{k-1}\bigr)^3$. Then A003161$(m)=S_3(m)$ and A003162$(m)=S_3(m)/\binom m{\lfloor m/2\rfloor}$. The OEIS records the identity $S_3(2n-1)=\binom{2n-1}{n}a(n)$. We have checked it for $n<60$ but do not re-prove it here; see A183069 and A003162. Assuming it, Bala's sequences $b(n)$ at A003162 and A003161 are $a(n)$ and $\binom{2n-1}n a(n)$.
+
+\begin{corollary}
+Assume the identity above. For primes $p\ge5$ and $n\ge1$, the sequences $b(n)=$ A003162$(2n-1)$ and $b(n)=$ A003161$(2n-1)$ both satisfy $b(np)\equiv b(n)\pmod{p^3}$.
+\end{corollary}
+\begin{proof}
+The first is Theorem~\ref{main}. For the second, $\binom{2np-1}{np}=\frac12\binom{2np}{np}\equiv\frac12\binom{2n}n=\binom{2n-1}n\pmod{p^3}$ by Jacobsthal's congruence. A product of two pairs of integers that are congruent modulo $p^3$ is congruent modulo $p^3$.
+\end{proof}
+
+\section{What remains}
+Bala's conjecture for $k\ge2$ asks for $a(np^r)\equiv a(np^{r-1})\pmod{p^{3r}}$. Termwise, Lemma~\ref{mult} only gives $p^{2r+1}$. The proof of Lemma~\ref{nonmult} extends formally, but its error terms then involve sums whose vanishing we have not proved. Numerically (for $p=5,7$, $r=2,3$ and small $n$), the following finer statements hold. Grouping the $k$ by $v_p(k)=s$:
+\begin{itemize}
+\item $\sum_{v_p(k)=0}t(np^r,k)\equiv0$;
+\item for $1\le s<r$, $\sum_{v_p(k)=s}t(np^r,k)\equiv\sum_{v_p(k)=s-1}t(np^{r-1},k)$;
+\item for $s=r$, the terms satisfy $t(np^r,p^rj)\equiv t(np^{r-1},p^{r-1}j)$ termwise (by Jacobsthal).
+\end{itemize}
+All of these hold modulo $p^{3r}$, and together they imply the conjecture. The non-multiple sum even vanishes block by block over blocks of length $p^r$. A proof of the first two statements, perhaps by the block-induction technique of Alinquant and Osburn \cite{ao}, would settle the conjecture.
+
+\section*{Verification}
+The script \texttt{a183069\_verify.py} checks the following:
+\begin{itemize}
+\item the data and the forms \eqref{forms};
+\item the integrality of $t(N,k)$;
+\item the harmonic facts and Jacobsthal's congruence in the ranges used;
+\item Lemmas~\ref{nonmult} and~\ref{mult} and Theorem~\ref{main} for $p\le31$ and small $n$;
+\item the identity $S_3(2n-1)=\binom{2n-1}na(n)$ for $n<60$;
+\item the full conjecture for several cases with $k=2,3$.
+\end{itemize}
+
+\section*{Acknowledgements}
+The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{ao} B.~Alinquant and R.~Osburn, On sporadic sequences, arXiv:2312.07134.
+\bibitem{granville} A.~Granville, Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers, \emph{CMS Conf. Proc.} \textbf{20} (1997), 253--275.
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A183069, A003161, A003162, \url{https://oeis.org}.
+\end{thebibliography}
+\end{document}
