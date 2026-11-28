@@ -86,6 +86,17 @@ Bala conjectured that each of these sequences, taken mod any positive integer k,
 - **A276371, A365777, A365782, A365794:** proved for every k ≠ 4.
 - **k = 4 is false for these four:** a(n+2) − a(n) ≡ 2 (mod 4), so the period mod 4 is 4, which does not divide φ(4) = 2. The modulus-4 counterexample for A365777 and A365794 was found earlier and formalized in Lean by AttaQ ([open-math-agents #27983](https://github.com/lefttosolve2/open-math-agents/pull/27983), [#27885](https://github.com/lefttosolve2/open-math-agents/pull/27885)); we make no priority claim for it.
 
+## Plane-partition congruences (A049505, A005157; also A008793): independent proofs
+
+Paper: [`paper/pp_congruences.pdf`](paper/pp_congruences.pdf). Script: `scripts/plane_partitions.py`.
+
+Independent, human-readable proofs of P. Bala's 2023 congruences:
+- symmetric plane partitions ([A049505](https://oeis.org/A049505)): S(p) ≡ 2^((p+1)/2) (mod p³), and its two companions at p² and p³;
+- totally symmetric plane partitions ([A005157](https://oeis.org/A005157)): T(p) ≡ 2^((p±…)/6) (mod p²);
+- as a remark, the calisson-tiling congruence at [A008793](https://oeis.org/A008793).
+
+**These are not new:** sorry-free Lean proofs already exist in the [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) repository (`proofs/oeis-a005157.lean`, `proofs/oeis-a049505.lean`, and PR #13260 for A008793). We make no priority claim.
+
 **Note on prior work (added 28 Nov 2026):** Dyck paths with nondecreasing peaks (A048285) were enumerated by J.-G. Penaud and O. Roques (2002). Their generating function may already be equivalent to Bala's form, so our proof may only be a reformulation of known results; we have not been able to check their paper.
 
 See also the separate repositories:
