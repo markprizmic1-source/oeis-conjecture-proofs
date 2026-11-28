@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Periodicity modulo $k$ of the sequence OEIS A370092}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a(n)$ be the sequence with exponential generating function $2e^x/(1+e^x+e^{2x}-e^{3x})$ (OEIS A370092). P.~Bala conjectured in 2024 that for every integer $k>2$ the sequence $a(n)\bmod k$ is eventually periodic, with period dividing $\varphi(k)$. We prove this. For odd prime powers the statement is elementary. The difficulty is the prime $2$: the poles of the generating function, as a function of $u=e^x$, are $2$-adically close to $u=1$. We handle it with an explicit finite-difference expansion and a sharp $2$-adic estimate. One finite range of the estimate ($k\le 15$) is checked by computer.
+\end{abstract}
+
+\section{Statement}
+The OEIS defines $a(0)=1$ and $a(n)=(-1)^n+\frac12\sum_{j=1}^n\bigl(1-(-1)^j-(-2)^j\bigr)\binom nj a(n-j)$ for $n\ge1$, so $a=1,1,3,16,105,856,8433,\dots$. Moving the $j=0$ term into the sum and comparing exponential generating functions shows that this recurrence is equivalent to
+\begin{equation}\label{egf}
+A(x)\,\bigl(1+e^x+e^{2x}-e^{3x}\bigr)=2e^x,\qquad A(x)=\sum_{n\ge0}a(n)\frac{x^n}{n!}.
+\end{equation}
+
+\begin{theorem}\label{main}
+Let $k>2$. There is $n_0$ such that $a(n+\varphi(k))\equiv a(n)\pmod k$ for all $n\ge n_0$.
+\end{theorem}
+
+By the Chinese remainder theorem, Theorem~\ref{main} follows from two facts:
+\begin{itemize}
+\item for an odd prime power $q$, the sequence $a(n)\bmod q$ eventually has period dividing $\varphi(q)$ (Proposition~\ref{odd});
+\item for $e\ge2$, the sequence $a(n)\bmod 2^e$ eventually has period dividing $2^{e-1}$ (Proposition~\ref{two}).
+\end{itemize}
+To see this, write $k=2^eq$ with $q$ odd. If $e\ge2$, the period divides $\operatorname{lcm}(2^{e-1},\varphi(q))$, which divides $2^{e-1}\varphi(q)=\varphi(k)$. If $e=1$, then $q>1$ because $k>2$. The case $e=2$ gives period dividing $2$ modulo $2$, and $\varphi(q)$ is even, so the period divides $\varphi(q)=\varphi(k)$. If $e=0$, the period divides $\varphi(q)$ directly.
+
+\section{A finite-difference formula}
+Let $S$ be the shift $P(x)\mapsto P(x+1)$ on $\mathbb{Q}[x]$, and $\Delta=S-1$. Define the linear functional $\mathcal L$ on $\mathbb{Q}[x]$ by $\mathcal L[x^n]=a(n)$. The coefficient of $x^n/n!$ in $e^{cx}A(x)$ is $\sum_j\binom nj c^ja(n-j)=\mathcal L[(x+c)^n]$. So \eqref{egf} says $\mathcal L[TP]=2P(1)$ for every polynomial $P$, where
+\[
+T=1+S+S^2-S^3=2-2\Delta^2-\Delta^3 .
+\]
+Let $\sum_{k\ge0}\psi_kw^k=1/(1-w^2-w^3/2)$, so that $\psi_k=\sum_{2i+3l=k}\binom{i+l}{l}2^{-l}$. Since $\Delta$ is nilpotent on each finite-dimensional space of polynomials, $T^{-1}=\frac12\sum_k\psi_k\Delta^k$ there. This gives:
+
+\begin{lemma}\label{rep}
+For every $g\in\mathbb{Q}[x]$, $\mathcal L[g]=2(T^{-1}g)(1)=\sum_{k\ge0}\psi_k\,(\Delta^kg)(1)$. Moreover $\psi_k\in\mathbb{Z}[\tfrac12]$ and $v_2(\psi_k)\ge-\lfloor k/3\rfloor$.
+\end{lemma}
+
+Throughout, $(\Delta^kg)(1)=\sum_{j=0}^k(-1)^{k-j}\binom kj g(1+j)$.
+
+\section{Odd prime powers}
+\begin{proposition}\label{odd}
+Let $q=p^e$ with $p$ an odd prime. Then $a(n+\varphi(q))\equiv a(n)\pmod q$ for all $n\ge e$.
+\end{proposition}
+\begin{proof}
+Put $g(x)=x^n(x^{\varphi(q)}-1)$. For every integer $y$, $g(y)\equiv0\pmod q$: if $p\mid y$ then $p^e\mid y^n$, and otherwise $y^{\varphi(q)}\equiv1$ by Euler's theorem. Hence every $(\Delta^kg)(1)$ is divisible by $q$. The numbers $\psi_k$ are $p$-integral, so $a(n+\varphi(q))-a(n)=\mathcal L[g]\equiv0\pmod q$ by Lemma~\ref{rep}.
+\end{proof}
+
+\section{Powers of two}
+\begin{proposition}\label{two}
+Let $e\ge2$ and $M=2^{e-1}$. Then $a(n+M)\equiv a(n)\pmod{2^e}$ for all $n\ge M+2e$.
+\end{proposition}
+
+The proof occupies the rest of this section. Fix $n\ge M+2e$ and put $f(x)=x^n(x^M-1)$, a polynomial of degree $n+M$. By Lemma~\ref{rep}, $a(n+M)-a(n)=\sum_{k=0}^{n+M}\psi_k(\Delta^kf)(1)$. It therefore suffices to show
+\begin{equation}\label{goal}
+v_2\bigl((\Delta^kf)(1)\bigr)\ge e+\lfloor k/3\rfloor\qquad(0\le k\le n+M).
+\end{equation}
+Split $(\Delta^kf)(1)=O_k+E_k$, where $O_k$ collects the terms with $1+j$ odd and $E_k$ the terms with $1+j$ even.
+
+\paragraph{Even arguments.} Every term of $E_k$ contains $(1+j)^n$ with $1+j$ even, so $v_2(E_k)\ge n$. Since $k\le n+M$ and $n\ge M+2e$, we have $n-e\ge (n+M)/3\ge\lfloor k/3\rfloor$, so $v_2(E_k)\ge e+\lfloor k/3\rfloor$.
+
+\paragraph{Odd arguments.} Put $F(i)=f(1+2i)=(1+2i)^n\bigl((1+2i)^M-1\bigr)$. Then $O_k=(-1)^k\sum_i\binom k{2i}F(i)$. Write the Mahler expansion $F(i)=\sum_{m\ge0}\beta_m\binom im$, where $\beta_m=(\Delta^mF)(0)$. Note $\beta_0=F(0)=0$. Then
+\begin{equation}\label{Ok}
+O_k=(-1)^k\sum_{m\ge1}\beta_m\,\mathcal E(k,m),\qquad \mathcal E(k,m)=\sum_i\binom k{2i}\binom im .
+\end{equation}
+
+\begin{lemma}\label{Ekm}
+For $k\ge1$ and $1\le m\le k/2$, $\mathcal E(k,m)=2^{k-2m-1}\bigl(\binom{k-m}m+\binom{k-m-1}{m-1}\bigr)$. For $m>k/2$, $\mathcal E(k,m)=0$. In particular $v_2(\mathcal E(k,m))\ge k-2m-1$.
+\end{lemma}
+\begin{proof}
+Put $s=\sqrt{1+t}$, $\alpha=1+s$ and $\beta=1-s$. Then $\sum_i\binom k{2i}(1+t)^i=\frac12(\alpha^k+\beta^k)$, and $\mathcal E(k,m)$ is the coefficient of $t^m$. Since $\alpha+\beta=2$ and $\alpha\beta=-t$, Waring's formula $\alpha^k+\beta^k=\sum_j(-1)^j\frac{k}{k-j}\binom{k-j}{j}(\alpha+\beta)^{k-2j}(\alpha\beta)^j$ gives $\alpha^k+\beta^k=\sum_j\frac k{k-j}\binom{k-j}j2^{k-2j}t^j$. Finally, $\frac k{k-m}\binom{k-m}m=\binom{k-m}m+\binom{k-m-1}{m-1}$. The second statement holds because $\binom im=0$ for $i\le k/2<m$.
+\end{proof}
+
+\begin{lemma}\label{beta}
+For $m\ge1$, $v_2(\beta_m)\ge e+m-1-\lfloor\log_2m\rfloor+v_2(m!)$.
+\end{lemma}
+\begin{proof}
+We have $F(i)=\sum_{d\ge1}c_di^d$ with $c_d=2^d\bigl(\binom{n+M}d-\binom nd\bigr)=2^d\sum_{t=1}^{d}\binom Mt\binom n{d-t}$. Since $v_2\binom Mt=e-1-v_2(t)$ for $1\le t\le M$ (and $\binom Mt=0$ for $t>M$),
+\[
+v_2(c_d)\ge d+e-1-\max_{t\le d}v_2(t)\ge e+d-1-\lfloor\log_2 d\rfloor .
+\]
+Next, $i^d=\sum_m m!\,S(d,m)\binom im$ with Stirling numbers $S(d,m)\in\mathbb{Z}$, so $\beta_m=\sum_{d\ge m}c_d\,m!\,S(d,m)$. The function $d\mapsto d-\lfloor\log_2d\rfloor$ is nondecreasing, which gives the bound.
+\end{proof}
+
+Combining \eqref{Ok} with Lemmas~\ref{Ekm} and~\ref{beta} gives $v_2(O_k)\ge e+B(k)$, where for $k\ge2$
+\[
+B(k)=\min_{1\le m\le k/2}\Bigl(m-1-\lfloor\log_2m\rfloor+v_2(m!)+v_2\bigl(\mathcal E(k,m)\bigr)\Bigr),
+\]
+and $O_0=O_1=0$.
+
+\begin{lemma}\label{Bk}
+$B(k)\ge\lfloor k/3\rfloor$ for all $k\ge2$ with $k\ne3$.
+\end{lemma}
+\begin{proof}
+Use $v_2(m!)=m-s_2(m)$, where $s_2$ is the binary digit sum, and $s_2(m)\le\lfloor\log_2m\rfloor+1$. With Lemma~\ref{Ekm} this gives $B(k)\ge k-3-2\lfloor\log_2(k/2)\rfloor\ge k-1-2\log_2k$. For $k\ge16$ this is at least $k/3$: at $k=16$ it equals $7>16/3$, and $k-1-2\log_2k-k/3$ is increasing for $k\ge5$. For $2\le k\le15$, the claim follows by evaluating $B(k)$ exactly; the script also checks all $k<400$.
+\end{proof}
+
+\paragraph{The exceptional case $k=3$.} Here $O_3=-(F(0)+3F(1))=-3\cdot3^n(3^M-1)$. Since $v_2(3^{2^{e-1}}-1)=e+1$, we get $v_2(O_3)=e+1=e+\lfloor3/3\rfloor$.
+
+So $v_2(O_k)\ge e+\lfloor k/3\rfloor$ for every $k$. Together with the bound for $E_k$, this proves \eqref{goal}. Since $v_2(\psi_k)\ge-\lfloor k/3\rfloor$, every term of $\sum_k\psi_k(\Delta^kf)(1)$ is divisible by $2^e$. This proves Proposition~\ref{two}, and hence Theorem~\ref{main}. \qed
+
+\begin{remark}
+The periods are sharp for powers of two: numerically, the exact period of $a(n)\bmod 2^e$ is $2^{e-1}$ for $1\le e\le 8$ (it is $2$ for $e=1$, which is why $k=2$ is excluded). The bound $n\ge M+2e$ on the preperiod is far from optimal; the observed preperiod is about $e+1$. The same method applies to any sequence whose e.g.f.\ is $R(e^x)$ with $R$ rational, given suitable control of the expansion of $1/R$ around $u=1$. Bala's more general conjecture recorded at A000670 may be accessible this way.
+\end{remark}
+
+\section*{Verification}
+The script \texttt{scripts/a370092.py} at \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs} checks the following:
+\begin{itemize}
+\item the data and the representation of Lemma~\ref{rep};
+\item the valuation bound for $\psi_k$, Lemma~\ref{Ekm}, and Lemma~\ref{Bk} for $k<400$;
+\item Proposition~\ref{two} for $e\le8$, and Proposition~\ref{odd} for several prime powers;
+\item Theorem~\ref{main} directly for all $3\le k\le200$ (using $900$ terms).
+\end{itemize}
+
+\section*{Acknowledgements}
+The proof, the computer checks and a first draft of this note were produced with the assistance of Claude, an AI model by Anthropic. The author directed the work and is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A370092 and A000670, \url{https://oeis.org}.
+\end{thebibliography}
+\end{document}

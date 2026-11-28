@@ -20,6 +20,18 @@ For a(n) = Σ_k (n+k)!/((n−2k)! k!³) ([A208425](https://oeis.org/A208425)), Z
 
 Proof idea: split the sum into blocks of p consecutive k. The terms with p | k match a(n) by Jacobsthal's congruence. Modulo p³, each normalized block sum is a quadratic G₀Y + KY² in the single quantity Y = p(n − 2k/p). G₀ ≡ 0 by the Sun–Tauraso congruence for Σ C(2k,k)/k, and K ≡ 0 follows from the n = 1 case.
 
+## Periodicity of A370092 modulo k (proof of Bala's conjecture)
+
+Paper: [`paper/a370092_periodicity.pdf`](paper/a370092_periodicity.pdf). Script: `scripts/a370092.py`.
+
+For a(n) with e.g.f. 2eˣ/(1 + eˣ + e²ˣ − e³ˣ) ([A370092](https://oeis.org/A370092)), P. Bala (2024) conjectured that a(n) mod k is eventually periodic with period dividing φ(k), for every k > 2. We prove it.
+
+Proof idea:
+- The e.g.f. identity says L[(1+S+S²−S³)P] = 2P(1) for the umbral functional L[xⁿ] = a(n), where S is the shift operator.
+- Inverting the operator gives a(n) = Σ_k ψ_k Δᵏ[xⁿ](1), where Σ ψ_k wᵏ = 1/(1 − w² − w³/2).
+- Odd prime powers then follow from Euler's theorem.
+- For powers of 2, a sharp estimate v₂(Δᵏ[xⁿ(x^{2^{e−1}} − 1)](1)) ≥ e + ⌊k/3⌋ beats the denominators v₂(ψ_k) ≥ −⌊k/3⌋. The estimate uses Mahler coefficients and Waring's formula, with a finite range k ≤ 15 checked by computer.
+
 See also the separate repositories:
 - [isthmus-free-toroidal-maps](https://github.com/markprizmic1-source/isthmus-free-toroidal-maps) (proof of the conjectured g.f. for [A343093](https://oeis.org/A343093))
 - [cyclic-latin-transversals](https://github.com/markprizmic1-source/cyclic-latin-transversals) (new terms of [A006717](https://oeis.org/A006717)/[A003111](https://oeis.org/A003111))
