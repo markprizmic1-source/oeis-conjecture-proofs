@@ -47,4 +47,22 @@ def phi(k): return sum(1 for i in range(1,k+1) if gcd(i,k)==1)
 for k in range(3,201):
     P=phi(k)
     check(all((a[n+P]-a[n])%k==0 for n in range(300,N-P)),f"conjecture k={k}")
+# General theorem (Bala at A000670): b(n)=sum_j g_j j! S(n,j), period divides Carmichael lambda(k)
+from sympy import reduced_totient as lam
+import random
+random.seed(1)
+def stir_row(Nmax,J):
+    S=[[0]*(J+1) for _ in range(Nmax)]; S[0][0]=1
+    for n in range(1,Nmax):
+        for j in range(1,J+1): S[n][j]=j*S[n-1][j]+S[n-1][j-1]
+    return S
+NN=260; JJ=NN; St=stir_row(NN,JJ)
+from math import factorial
+fac=[factorial(j) for j in range(JJ+1)]
+for trial in range(4):
+    g=[1]+[random.randint(-3,3) for _ in range(JJ)] if trial else [1]*(JJ+1)  # trial 0: Fubini numbers
+    b=[sum(g[j]*fac[j]*St[n][j] for j in range(n+1)) for n in range(NN)]
+    for k in range(1,60):
+        L=int(lam(k)); check(all((b[n+L]-b[n])%k==0 for n in range(10,NN-L)),f"general thm trial={trial} k={k}")
+
 print("all checks passed" if ok else "SOME CHECKS FAILED")

@@ -17,7 +17,7 @@
 \maketitle
 
 \begin{abstract}
-Let $a(n)$ be the sequence with exponential generating function $2e^x/(1+e^x+e^{2x}-e^{3x})$ (OEIS A370092). P.~Bala conjectured in 2024 that for every integer $k>2$ the sequence $a(n)\bmod k$ is eventually periodic, with period dividing $\varphi(k)$. We prove this. For odd prime powers the statement is elementary. The difficulty is the prime $2$: the poles of the generating function, as a function of $u=e^x$, are $2$-adically close to $u=1$. We handle it with an explicit finite-difference expansion and a sharp $2$-adic estimate. One finite range of the estimate ($k\le 15$) is checked by computer.
+Let $a(n)$ be the sequence with exponential generating function $2e^x/(1+e^x+e^{2x}-e^{3x})$ (OEIS A370092). P.~Bala conjectured in 2024 that for every integer $k>2$ the sequence $a(n)\bmod k$ is eventually periodic, with period dividing $\varphi(k)$. We prove this, and we also record a short proof of Bala's more general conjecture at A000670. For odd prime powers the statement is elementary. The difficulty is the prime $2$: the poles of the generating function, as a function of $u=e^x$, are $2$-adically close to $u=1$. We handle it with an explicit finite-difference expansion and a sharp $2$-adic estimate. One finite range of the estimate ($k\le 15$) is checked by computer.
 \end{abstract}
 
 \section{Statement}
@@ -112,8 +112,20 @@ Use $v_2(m!)=m-s_2(m)$, where $s_2$ is the binary digit sum, and $s_2(m)\le\lflo
 So $v_2(O_k)\ge e+\lfloor k/3\rfloor$ for every $k$. Together with the bound for $E_k$, this proves \eqref{goal}. Since $v_2(\psi_k)\ge-\lfloor k/3\rfloor$, every term of $\sum_k\psi_k(\Delta^kf)(1)$ is divisible by $2^e$. This proves Proposition~\ref{two}, and hence Theorem~\ref{main}. \qed
 
 \begin{remark}
-The periods are sharp for powers of two: numerically, the exact period of $a(n)\bmod 2^e$ is $2^{e-1}$ for $1\le e\le 8$ (it is $2$ for $e=1$, which is why $k=2$ is excluded). The bound $n\ge M+2e$ on the preperiod is far from optimal; the observed preperiod is about $e+1$. The same method applies to any sequence whose e.g.f.\ is $R(e^x)$ with $R$ rational, given suitable control of the expansion of $1/R$ around $u=1$. Bala's more general conjecture recorded at A000670 may be accessible this way.
-\end{remark}
+The periods are sharp for powers of two: numerically, the exact period of $a(n)\bmod 2^e$ is $2^{e-1}$ for $1\le e\le 8$ (it is $2$ for $e=1$, which is why $k=2$ is excluded). The bound $n\ge M+2e$ on the preperiod is far from optimal; the observed preperiod is about $e+1$. \end{remark}
+
+
+\section{Bala's general conjecture at A000670}
+At A000670 (the Fubini numbers), Bala conjectured in 2022 that the same periodicity holds for every integer sequence with e.g.f.\ $G(e^x-1)$, where $G$ is a power series with integer coefficients. This case is much easier than A370092, because no denominators occur. For completeness we record the short proof. It gives the slightly stronger conclusion that the period divides the Carmichael function $\lambda(k)$, and it holds for every $k\ge1$.
+
+\begin{theorem}\label{general}
+Let $G(x)=\sum_j g_jx^j\in\mathbb{Z}[[x]]$ and $b(n)=n![x^n]\,G(e^x-1)$. For every $k\ge1$ there is $n_0$ such that $b(n+\lambda(k))\equiv b(n)\pmod k$ for all $n\ge n_0$. In particular the period divides $\varphi(k)$.
+\end{theorem}
+\begin{proof}
+Since $(e^x-1)^j/j!=\sum_nS(n,j)x^n/n!$, we have $b(n)=\sum_jg_j\,j!\,S(n,j)$, and $j!\,S(n,j)=\sum_{i=0}^j(-1)^{j-i}\binom ji i^n$. Choose $J$ with $k\mid J!$. For $j\ge J$, the term $g_j\,j!\,S(n,j)$ is divisible by $k$. Hence $b(n)\equiv\sum_{i<J}d_i\,i^n\pmod k$ for certain integers $d_i$ independent of $n$. For each prime power $p^e\,\|\,k$ and each $i$, either $p\mid i$, and then $i^n\equiv0\pmod{p^e}$ for $n\ge e$, or $i^{n+\lambda(k)}\equiv i^n\pmod{p^e}$, because $\lambda(p^e)\mid\lambda(k)$. So the claim holds with $n_0=\max_{p^e\|k}e$.
+\end{proof}
+
+The sequence A370092 is not covered by Theorem~\ref{general}. Its e.g.f.\ is $G(e^x-1)$ with $G(w)=(1+w)/(1-w^2-w^3/2)$, which has non-integral coefficients. This is why the $2$-adic estimate of Section~4 is needed, and why the period $2^{e-1}$ modulo $2^e$ can exceed $\lambda(2^e)=2^{e-2}$.
 
 \section*{Verification}
 The script \texttt{scripts/a370092.py} at \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs} checks the following:
