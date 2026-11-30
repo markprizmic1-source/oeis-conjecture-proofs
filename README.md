@@ -117,6 +117,16 @@ Write-up: [`notes/a262242_a117547.md`](notes/a262242_a117547.md). Script: `scrip
 
 The deep inputs are published theorems; the reductions and finite checks are ours. As of 29 Nov 2026, neither OEIS page cites a proof, and both are listed as open in [open-math-agents](https://github.com/lefttosolve2/open-math-agents).
 
+## A286885 (Sun): 6n+1 = x²+3y²+54z². Partial results only, NOT proved
+
+- **Verification.** Every 6n+1 ≤ 10¹² is represented.
+- **Genus.** The genus has two classes, x²+3y²+54z² and 3x²+7y²−6yz+9z², in the same spinor genus.
+- **Reformulation.** An exact identity r_L = r₁ + 2r₂ with L = x²+3y²+6z² turns the conjecture into a counting inequality.
+- **Asymptotics.** Duke–Schulze-Pillot gives "all sufficiently large n" (ineffective).
+- **Obstructions.** The note also explains why elementary methods fail here.
+
+Write-up: [`notes/a286885_partial.md`](notes/a286885_partial.md). Code: `scripts/a286885/`.
+
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
 Sun's 2025 conjecture is a direct corollary of **Bugeaud–Luca–Mignotte–Siksek**, Crelle 611 (2007), Theorem 3. Their theorem says the only solutions of F_mF_n = y^p with 2 ≤ m < n are F_2F_6, F_3F_6 and F_2F_12. Details: [`notes/a049997_fibonacci_products.md`](notes/a049997_fibonacci_products.md).
