@@ -117,14 +117,14 @@ Write-up: [`notes/a262242_a117547.md`](notes/a262242_a117547.md). Script: `scrip
 
 The deep inputs are published theorems; the reductions and finite checks are ours. As of 29 Nov 2026, neither OEIS page cites a proof, and both are listed as open in [open-math-agents](https://github.com/lefttosolve2/open-math-agents).
 
-## A286885 (Sun): 6n+1 = x²+3y²+54z². Proved under GRH; verified unconditionally to 10¹²
+## A286885 (Sun): 6n+1 = x²+3y²+54z². Proved under GRH; verified unconditionally to 2.1·10¹²
 
 Paper: [`paper/a286885_ternary_grh.pdf`](paper/a286885_ternary_grh.pdf). Code: `scripts/a286885/`.
 
 - **Exact formula.** The genus of the form has two classes. Together with Siegel's formula for x²+3y²+6z², this gives, for squarefree N ≡ 1 (mod 6), r(N) = (2/3)(h(−8N) + c(N)).
 - **The cusp part.** c(N) is the coefficient of a weight-3/2 Hecke eigenform whose Shimura lift is the elliptic curve **54b1**. By Waldspurger's theorem, c(N)² = κ√N·L(1, E⊗χ₋₈N), with κ = 1.551740553690…
-- **Conditional theorem.** Combine Chandee's explicit GRH bound for L(1, E⊗χ) with the Lamzouri–Li–Soundararajan explicit GRH lower bound for L(1, χ), coupled through the shared χ(p). Then every squarefree N ≥ 1.25·10⁹ is represented, and the bound is in fact effective from about 4·10⁵. Together with the verification to 10¹², this proves the conjecture **assuming GRH** for L(s, χ₋₈N) and L(s, E⊗χ₋₈N).
-- **Unconditional results.** The conjecture is verified for all 6n+1 ≤ 10¹², and holds for all sufficiently large n by Duke–Schulze-Pillot.
+- **Conditional theorem.** Combine Chandee's explicit GRH bound for L(1, E⊗χ) with the Lamzouri–Li–Soundararajan explicit GRH lower bound for L(1, χ), coupled through the shared χ(p). Then every squarefree N ≥ 1.25·10⁹ is represented, and the bound is in fact effective from about 4·10⁵. Together with the verification to 2.1·10¹², this proves the conjecture **assuming GRH** for L(s, χ₋₈N) and L(s, E⊗χ₋₈N).
+- **Unconditional results.** The conjecture is verified for all 6n+1 ≤ 2.1·10¹² (3.5·10¹¹ values, z ≤ 68), and holds for all sufficiently large n by Duke–Schulze-Pillot.
 
 Related work: as of 30 Nov 2026, [open-math-agents](https://github.com/lefttosolve2/open-math-agents) has unconditional Lean reductions for A286885 (credited to @dogaozden). They cover prime 6n+1, which equal x²+3y² with z=0, and composite 6n+1 with n ≤ 2000; the general case is marked open there.
 

@@ -25,9 +25,9 @@ We prove the conjecture assuming the Generalized Riemann Hypothesis for the Diri
 \item an exact identity $r_1(N)=\tfrac23\bigl(h(-8N)+c(N)\bigr)$ for squarefree $N\equiv1\pmod 6$;
 \item Waldspurger's theorem, giving $c(N)^2=\kappa\sqrt N\,L(1,E\otimes\chi_{-8N})$;
 \item Chandee's explicit GRH bound for $L$-functions on the critical line, coupled through the common character $\chi_{-8N}$ with the explicit GRH lower bound for $L(1,\chi)$ of Lamzouri, Li and Soundararajan, which makes the conditional argument effective from $N\approx4\cdot10^5$;
-\item a computer verification of all $N\equiv1\pmod 6$ up to $10^{12}$.
+\item a computer verification of all $N\equiv1\pmod 6$ up to $2.1\cdot10^{12}$.
 \end{itemize}
-Unconditionally, the conjecture holds for all $6n+1\le10^{12}$ and for all sufficiently large $n$, by Duke--Schulze-Pillot.
+Unconditionally, the conjecture holds for all $6n+1\le2.1\cdot10^{12}$ and for all sufficiently large $n$, by Duke--Schulze-Pillot.
 \end{abstract}
 
 \section{Statement}
@@ -38,7 +38,7 @@ Assume GRH for $L(s,\chi_{-8N})$ and for $L(s,E\otimes\chi_{-8N})$, where $E$ is
 \end{theorem}
 
 \begin{theorem}[unconditional]\label{uncond}
-$r_1(6n+1)>0$ for all $6n+1\le 10^{12}$. Moreover $r_1(6n+1)>0$ for all sufficiently large $n$, with an ineffective bound.
+$r_1(6n+1)>0$ for all $6n+1\le 2.1\cdot10^{12}$. Moreover $r_1(6n+1)>0$ for all sufficiently large $n$, with an ineffective bound.
 \end{theorem}
 
 Throughout, $L=\langle1,3,6\rangle=x^2+3y^2+6z^2$. Lattice computations use PARI/GP \cite{pari}. Scripts are in \texttt{scripts/a286885/} of the repository.
@@ -137,13 +137,13 @@ K+0.2158\log N+\text{(explicit constants)}+0.0109\log(8N/\pi),
 while the right side is $\log\frac8{\pi^2\kappa}+\frac12\log N$. The difference (right minus left) is positive for all $N\ge4.0\cdot10^5$ and increasing in $N$. It is at least $2.1$ for $N\ge1.25\cdot10^9$, the range where we apply the $L(1,\chi)$ bound, and $4.03$ at $N=10^{12}$. Hence, under GRH, every squarefree $N\equiv1\pmod6$ with $N\ge1.25\cdot10^{9}$ is represented by $f_1$. Section~6 covers all smaller $N$ with a wide margin.
 
 \begin{remark}
-As a cross-check, the decoupled argument gives a weaker but independent threshold of $1.83\cdot10^{12}$. It uses the closed-form bound \cite[Thm.~1.5]{lls} for $1/L(1,\chi)$ together with Chandee's bound with the worst case over $\chi(p)$ ($x=1800$); see \texttt{grh\_threshold\_decoupled.py}. We sanity-checked the bounds on $13$ twists with $10^4<N<8\cdot10^4$: the true value of $\log L_E(1)-2\log L(1,\chi)$, computed from $h(-8N)$ and PARI's \texttt{lfun}, always lies below both the bound with the true $\chi(p)$ and the worst-case bound.
+As a cross-check, the decoupled argument gives a weaker but independent threshold of $1.83\cdot10^{12}$. It uses the closed-form bound \cite[Thm.~1.5]{lls} for $1/L(1,\chi)$ together with Chandee's bound with the worst case over $\chi(p)$ ($x=1800$); see \texttt{grh\_threshold\_decoupled.py}. This threshold is also covered by the computation of \S6. We sanity-checked the bounds on $13$ twists with $10^4<N<8\cdot10^4$: the true value of $\log L_E(1)-2\log L(1,\chi)$, computed from $h(-8N)$ and PARI's \texttt{lfun}, always lies below both the bound with the true $\chi(p)$ and the worst-case bound.
 \end{remark}
 
 \section{Computation}
 For each $N\equiv1\pmod6$ we search for $z\ge0$ such that $N-54z^2$ is represented by $x^2+3y^2$. Membership in that set is precomputed as a segmented bitmap of all $m\equiv1\pmod 6$.
 
-All $N\le10^{12}$ are represented, and $z\le64$ always suffices. The range $[5.5\cdot10^{11},10^{12}]$ was checked twice, by independent runs.
+All $3.5\cdot10^{11}$ values $N\le2.1\cdot10^{12}$ are represented, and $z\le68$ always suffices. The range $[5.5\cdot10^{11},10^{12}]$ was checked twice, by independent runs.
 
 The program agrees with brute force below $2\cdot10^5$. With $54$ replaced by $150$ it reproduces exactly the $2666$ failures below $10^5$, so it does detect failures.
 
