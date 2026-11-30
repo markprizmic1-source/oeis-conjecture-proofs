@@ -97,6 +97,13 @@ Independent, human-readable proofs of P. Bala's 2023 congruences:
 
 **These are not new:** sorry-free Lean proofs already exist in the [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) repository (`proofs/oeis-a005157.lean`, `proofs/oeis-a049505.lean`, and PR #13260 for A008793). We make no priority claim.
 
+## A188475 and A002067: independent proofs (Lean proofs already exist)
+
+**These are not new.** Sorry-free Lean proofs of both already exist in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) (`proofs/oeis-a188475.lean`, `proofs/oeis-a002067.lean`), adapted from The Omega Institute's [trureturing](https://github.com/The-Omega-Institute/trureturing). We found them after finishing and make no priority claim.
+
+- **[A188475](https://oeis.org/A188475)** (P. Barry): the Hankel transform of A137398(n+1) is (2n³+3n²+n+3)/3. We give an explicit J-fraction, prove its tail identity symbolically in k, and then telescope via Heilermann's formula. Write-up: [`notes/a188475_hankel.md`](notes/a188475_hankel.md). Script: `scripts/a188475.py` (needs sympy).
+- **[A002067](https://oeis.org/A002067)** (D. Callan, 2017): a(n) equals the Hafnian of u(i,j) = i, and also the total weight of Dyck paths with weight Π (position × height). The Hafnian counts increasing triangular cacti, whose e.g.f. satisfies B′ = exp(B²/2). Callan's own opener-set formula then gives the Dyck weight. Write-up: [`notes/a002067_callan.md`](notes/a002067_callan.md). Script: `scripts/a002067.py`.
+
 **Note on prior work (added 28 Nov 2026):** Dyck paths with nondecreasing peaks (A048285) were enumerated by J.-G. Penaud and O. Roques (2002). Their generating function may already be equivalent to Bala's form, so our proof may only be a reformulation of known results; we have not been able to check their paper.
 
 See also the separate repositories:
