@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Zp}{\mathbb{Z}_{(p)}}
+\emergencystretch=3em
+
+\title{Proof of Bala's supercongruence for OEIS A333593\\ and its two-parameter generalization}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a(n)=\sum_{k=0}^{n}(-1)^{n+k}\binom{n+k-1}{k}^2$ (OEIS A333593). Peter Bala conjectured that $a(mp^r)\equiv a(mp^{r-1})\pmod{p^{3r}}$ for all primes $p\ge5$ and all $m,r\ge1$, and proved the case $m=r=1$. We prove the conjecture in full. More generally, for all integers $A,B\ge1$ the sequence $a_{A,B}(n)=\sum_{k=0}^{An}(-1)^{n+k}\binom{Bn+k-1}{k}^2$ satisfies the same supercongruences. This is the case $B>0$ of Bala's more general conjecture on the same OEIS page. The proof splits the sum according to whether $p\mid k$. The terms with $p\mid k$ reproduce $a_{A,B}(n/p)$ by Jacobsthal's congruence. The remaining terms vanish because of an odd-symmetry lemma for alternating sums $\sum_{K<L}(-1)^K\binom{M+K}{K}^2\varphi(K)$, which we prove by induction on the $p$-adic valuation.
+\end{abstract}
+
+\section{Statement}
+
+Throughout, $p\ge5$ is a prime, $v=v_p$ is the $p$-adic valuation, and $\Zp$ is the ring of rationals whose denominator is prime to $p$. For integers $A,B\ge1$ put
+\[
+a_{A,B}(n)=\sum_{k=0}^{An}(-1)^{n+k}\binom{Bn+k-1}{k}^2\quad(n\ge1),\qquad a_{A,B}(0)=1 .
+\]
+Then $a_{1,1}$ is OEIS A333593, $a(n)=\sum_{k=0}^n(-1)^{n+k}\binom{n+k-1}{k}^2$, with terms $1,0,6,72,910,12000,\dots$
+
+\begin{theorem}\label{thm:main}
+For all primes $p\ge5$, all integers $A,B\ge1$ and all $m,r\ge1$,
+\[
+a_{A,B}(mp^r)\equiv a_{A,B}(mp^{r-1})\pmod{p^{3r}}.
+\]
+In particular $a(mp^r)\equiv a(mp^{r-1})\pmod{p^{3r}}$, which is Bala's conjecture for A333593.
+\end{theorem}
+
+Bala~\cite{Bala2020} proved $a(p)\equiv0\pmod{p^3}$, that is, the case $m=r=1$. On the same OEIS page he states the more general family above, for positive $A$ and integer $B$, as conjecturally satisfying these congruences. Theorem~\ref{thm:main} settles the case $B\ge1$; see Remark~\ref{rem:negB} for $B\le-1$.
+
+\paragraph{Tools.} We use Jacobsthal's congruence~\cite{Granville}: for $p\ge5$ and integers $x\ge y\ge0$,
+\begin{equation}\label{eq:jac}
+\binom{px}{py}\equiv\binom{x}{y}\pmod{p^{\,3+v(x)+v(y)+v(x-y)}}.
+\end{equation}
+We also use the elementary identity $\binom{X+b}{Y+b}=\binom{X}{Y}\prod_{t=1}^{b}\frac{X+t}{Y+t}$.
+
+\section{An odd-symmetry lemma}
+
+Call a polynomial $\varphi\in\Zp[x]$ \emph{odd} if $\varphi(-1-x)=-\varphi(x)$; for example $(2x+1)^e$ with $e$ odd.
+
+\begin{lemma}\label{lem:odd}
+Let $\varphi\in\Zp[x]$ be odd, and let $L,M\ge1$ be integers. Then
+\[
+S_\varphi(L,M):=\sum_{K=0}^{L-1}(-1)^K\binom{M+K}{K}^2\varphi(K)\equiv0\pmod{p^{\,\min(v(L),v(M))}}.
+\]
+\end{lemma}
+
+\begin{proof}
+We use induction on $s=\min(v(L),v(M))$. The case $s=0$ is trivial. Let $s\ge1$ and write $L=pL'$, $M=pM'$. Write each $K\in[0,L)$ uniquely as $K=pK'+b$ with $0\le K'<L'$ and $0\le b<p$. Then
+\[
+\binom{M+K}{K}=\binom{p(M'+K')}{pK'}\prod_{t=1}^{b}\frac{p(M'+K')+t}{pK'+t}.
+\]
+Each factor of the product equals $1+M/(pK'+t)$ with $pK'+t$ prime to $p$, so the product is $\equiv1\pmod{p^{v(M)}}$. By~\eqref{eq:jac} with $x-y=M'$,
+\[
+\binom{p(M'+K')}{pK'}\equiv\binom{M'+K'}{K'}\pmod{p^{3+v(M')}},
+\]
+and $3+v(M')\ge s+2$. Hence $\binom{M+K}{K}\equiv\binom{M'+K'}{K'}\pmod{p^s}$. Since $(-1)^K=(-1)^{K'+b}$,
+\[
+S_\varphi(L,M)\equiv\sum_{K'=0}^{L'-1}(-1)^{K'}\binom{M'+K'}{K'}^2 I(K')\pmod{p^s},\qquad I(x):=\sum_{b=0}^{p-1}(-1)^b\varphi(px+b).
+\]
+We claim that $I=pJ$ with $J\in\Zp[x]$ odd.
+
+\emph{Oddness.} Substitute $b\mapsto p-1-b$ and use that $p-1$ is even:
+\[
+I(-1-x)=\sum_b(-1)^b\varphi(-p-px+b)=-\sum_b(-1)^b\varphi\big(px+(p-1-b)\big)=-I(x).
+\]
+
+\emph{Divisibility.} Expanding $\varphi(px+b)$ in powers of $px$, the coefficient of $x^i$ for $i\ge1$ is divisible by $p^i$. The constant term is $\sum_{b=0}^{p-1}(-1)^b\varphi(b)$. Pair $b$ with $p-1-b$: both have the same sign, and $\varphi(p-1-b)\equiv\varphi(-1-b)=-\varphi(b)\pmod p$, so each pair contributes $0\bmod p$. The unpaired index $b=(p-1)/2\equiv-1/2$ contributes $\varphi(-1/2)\equiv0$, because $\varphi(-1/2)=-\varphi(-1/2)$ in $\Zp$.
+
+Hence $S_\varphi(L,M)\equiv p\,S_J(L',M')\pmod{p^s}$. Since $\min(v(L'),v(M'))=s-1$, the induction hypothesis gives $S_J(L',M')\equiv0\pmod{p^{s-1}}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Fix $A,B\ge1$, write $a=a_{A,B}$, and let $n=mp^r$ and $N=n/p=mp^{r-1}$. Put $\rho=v(Bn)\ge r$; then $v(BN)=\rho-1\ge r-1$ and $v(AN)\ge r-1$. Split
+\[
+a(n)=\Sigma_0+\Sigma_1,\qquad \Sigma_0=\sum_{\substack{0\le k\le An\\ p\mid k}}(-1)^{n+k}\binom{Bn+k-1}{k}^2,\quad \Sigma_1=\sum_{\substack{1\le k\le An\\ p\nmid k}}(-1)^{n+k}\binom{Bn+k-1}{k}^2 .
+\]
+
+\subsection*{Step 1: $\Sigma_0\equiv a(N)\pmod{p^{3r}}$}
+
+Write $k=pj$ with $0\le j\le AN$, and note $(-1)^{n+pj}=(-1)^{N+j}$. We show that each term is congruent to the corresponding term of $a(N)$:
+\[
+C_1:=\binom{Bn+pj-1}{pj}\quad\text{and}\quad C_2:=\binom{BN+j-1}{j}\quad\text{satisfy}\quad C_1^2\equiv C_2^2\pmod{p^{3r}}.
+\]
+For $j=0$ both are $1$. For $j\ge1$, use $\binom{X-1}{Y}=\frac{X-Y}{X}\binom{X}{Y}$ to write
+\[
+C_1=\frac{BN}{BN+j}\binom{p(BN+j)}{pj},\qquad C_2=\frac{BN}{BN+j}\binom{BN+j}{j}.
+\]
+By~\eqref{eq:jac}, $D:=C_1-C_2$ satisfies
+\[
+v(D)\ge v(BN)-v(BN+j)+3+v(BN+j)+v(j)+v(BN)=3+2v(BN)+v(j)\ge 2r+1+v(j).
+\]
+Also $C_2=\frac{BN}{j}\binom{BN+j-1}{j-1}$, so $v(C_2)\ge\max(0,\,r-1-v(j))$. Hence
+\[
+v(C_1^2-C_2^2)=v\big(D(2C_2+D)\big)\ge 2r+1+v(j)+\max(0,\,r-1-v(j))\ge 3r.
+\]
+Summing over $j$ gives $\Sigma_0\equiv\sum_{j=0}^{AN}(-1)^{N+j}\binom{BN+j-1}{j}^2=a(N)\pmod{p^{3r}}$.
+
+\subsection*{Step 2: $\Sigma_1\equiv0\pmod{p^{3r}}$}
+
+Each $k$ with $1\le k\le An$ and $p\nmid k$ is written uniquely as $k=pK+j$ with $0\le K<AN$ and $1\le j\le p-1$; then $\lfloor (k-1)/p\rfloor=K$. Grouping the factors of $\binom{Bn+k-1}{k-1}=\prod_{t=1}^{k-1}\frac{Bn+t}{t}$ according to whether $p\mid t$ gives
+\[
+\begin{gathered}
+\binom{Bn+k-1}{k}=\frac{Bn}{k}\binom{Bn+k-1}{k-1}=\frac{Bn}{k}\binom{BN+K}{K}P(k),\\
+P(k)=\prod_{\substack{t<k\\ p\nmid t}}\Big(1+\frac{Bn}{t}\Big)\equiv1\pmod{p^{\rho}}.
+\end{gathered}
+\]
+Therefore, with $(-1)^{n+k}=(-1)^n(-1)^{K+j}$,
+\[
+\Sigma_1=(-1)^n(Bn)^2\sum_{K=0}^{AN-1}\sum_{j=1}^{p-1}(-1)^{K+j}\frac{1}{(pK+j)^2}\binom{BN+K}{K}^2P(pK+j)^2 .
+\]
+Since $v((Bn)^2)=2\rho$ and $3r-2\rho\le r\le\rho$, replacing $P^2$ by $1$ changes $\Sigma_1$ by a multiple of $p^{3r}$. It therefore suffices to show
+\begin{equation}\label{eq:need}
+T:=\sum_{K=0}^{AN-1}(-1)^K\binom{BN+K}{K}^2\psi(K)\equiv0\pmod{p^{r}},\qquad \psi(K)=\sum_{j=1}^{p-1}\frac{(-1)^j}{(pK+j)^2}.
+\end{equation}
+
+\emph{Expansion of $\psi$.} Put $y=p(2K+1)/2$ and $u_j=j-p/2$, so that $pK+j=y+u_j$, each $u_j$ is a $p$-adic unit, and $v(y)\ge1$. Then
+\[
+\frac{1}{(y+u_j)^2}=\sum_{e\ge0}(e+1)(-1)^e\frac{y^e}{u_j^{e+2}}\quad\text{in }\mathbb{Z}_p .
+\]
+The involution $j\mapsto p-j$ maps $u_j\mapsto-u_j$ and $(-1)^j\mapsto-(-1)^j$. Hence the sums $\beta_e=\sum_j(-1)^ju_j^{-e-2}\in\Zp$ vanish for even $e$. Therefore
+\[
+\psi(K)=\sum_{e\ \mathrm{odd}}\gamma_e\,p^e(2K+1)^e,\qquad \gamma_e=(e+1)(-1)^e2^{-e}\beta_e\in\Zp .
+\]
+The terms with $e\ge r$ are divisible by $p^r$, so
+\[
+T\equiv\sum_{\substack{e\ \mathrm{odd}\\ e<r}}\gamma_e\,p^e\,S_{(2x+1)^e}(AN,BN)\pmod{p^r}.
+\]
+Each $(2x+1)^e$ with $e$ odd is an odd polynomial, so Lemma~\ref{lem:odd} gives $S_{(2x+1)^e}(AN,BN)\equiv0\pmod{p^{r-1}}$. Hence each term is divisible by $p^{e+r-1}$, which is a multiple of $p^r$. This proves~\eqref{eq:need}.
+
+Combining Steps 1 and 2, $a(n)=\Sigma_0+\Sigma_1\equiv a(N)\pmod{p^{3r}}$. \qed
+
+\section{Remarks}
+
+\begin{remark}
+Steps 1 and 2 show more than the theorem: the subsum over $p\mid k$ and the subsum over $p\nmid k$ separately satisfy the congruences. Lemma~\ref{lem:odd} holds with the square replaced by any power $\binom{M+K}{K}^a$ (the proof is unchanged). Numerically, $N$ divides $\sum_{K=0}^{N-1}(-1)^K(2K+1)\binom{N+K}{K}^a\,(K(K+1))^t$ for all $N<70$, $a\in\{1,2,3\}$ and $t\le4$; this includes the primes $2$ and $3$, which the lemma does not cover.
+\end{remark}
+
+\begin{remark}\label{rem:negB}
+For $B\le-1$ the sum becomes a partial alternating sum $\sum_{k=0}^{An}(-1)^{n+k}\binom{|B|n}{k}^2$. We checked the congruences numerically for $1\le A\le3$, $1\le|B|\le4$ and $p\in\{5,7\}$, $r\le2$. The same two-step argument should apply, with $\binom{BN+K}{K}$ replaced by $\binom{|B|N-1}{K}$ and the sign changes squared away. We do not give the details here.
+\end{remark}
+
+\paragraph{Verification.} The accompanying script \texttt{scripts/a333593.py} checks Theorem~\ref{thm:main} for $p\in\{5,7,11,13\}$ and small $m,r$ (including $5^4$ and $7^3$). It also checks the two-step split, Lemma~\ref{lem:odd}, and the generalization for $1\le A,B\le3$.
+
+\begin{thebibliography}{9}
+\bibitem{Bala2020} P.~Bala, A supercongruence for A333593, note attached to OEIS A333593 (March 2020), \url{https://oeis.org/A333593/a333593.pdf}.
+\bibitem{Granville} A.~Granville, Arithmetic properties of binomial coefficients I: Binomial coefficients modulo prime powers, \emph{CMS Conf. Proc.} 20 (1997) 253--276.
+\bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, A333593, \url{https://oeis.org/A333593}.
+\end{thebibliography}
+\end{document}

@@ -62,6 +62,17 @@ For a(n) = Σ_k ((n−k)/n)·C(n+k−1,k)² ([A183069](https://oeis.org/A183069)
 - The terms with p ∤ j cancel by Jacobsthal again.
 - The A003161/A003162 consequences use the cubic ballot identity of Miana–Ohtsuka–Romero.
 
+## A333593: Bala's supercongruence, full proof (new); also the family a_{A,B}
+
+Paper: [`paper/a333593_supercongruence.pdf`](paper/a333593_supercongruence.pdf). Script: `scripts/a333593.py` (standard library).
+
+For a(n) = Σ_{k=0..n} (−1)^{n+k} C(n+k−1,k)² ([A333593](https://oeis.org/A333593)), P. Bala conjectured (2020) that a(mp^r) ≡ a(mp^{r−1}) (mod p^{3r}) for all primes p ≥ 5. He proved only the case a(p) ≡ 0 (mod p³). **We prove the full conjecture.** The proof also covers Bala's two-parameter family a_{A,B}(n) = Σ_{k=0..An} (−1)^{n+k} C(Bn+k−1,k)² for all A, B ≥ 1. The B ≤ −1 case is checked numerically only.
+- Terms with p | k: these match a(n/p) termwise, by Jacobsthal's congruence.
+- Terms with p ∤ k: these reduce to Σ_{K<N} (−1)^K C(N+K,K)² ψ(K), where ψ is an alternating sum of inverse squares.
+  - ψ expands in odd powers of p(2K+1).
+  - A new odd-symmetry lemma finishes the proof: Σ_{K<L} (−1)^K C(M+K,K)² φ(K) ≡ 0 (mod p^{min(v(L),v(M))}) for every φ with φ(−1−x) = −φ(x). The lemma is proved by induction on the valuation, using Jacobsthal.
+- Prior work: we found no proof in the OEIS entry, in open-math-agents, or by web search (29 Nov 2026).
+
 ## A122251 / A122250: numerators of the Hankel transform of 1/(pn+1)
 
 Paper: [`paper/a122251_hankel.pdf`](paper/a122251_hankel.pdf). Script: `scripts/a122251.py`.
