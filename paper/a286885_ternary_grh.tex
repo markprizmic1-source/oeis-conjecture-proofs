@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Sun's conjecture $6n+1=x^2+3y^2+54z^2$ (OEIS A286885)\\ holds under GRH}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Z.-W.~Sun conjectured in 2017 (OEIS A286885) that every positive integer of the form $6n+1$ can be written as $x^2+3y^2+54z^2$ with $x,y,z\in\mathbb Z$. The form is not regular: its genus contains a second class, and the two classes lie in the same spinor genus. Elementary methods therefore do not apply.
+
+We prove the conjecture assuming the Generalized Riemann Hypothesis for the Dirichlet $L$-functions $L(s,\chi_{-8N})$ and for the quadratic twists $L(s,E\otimes\chi_{-8N})$ of the elliptic curve $E=\texttt{54b1}$. The proof combines four ingredients:
+\begin{itemize}
+\item an exact identity $r_1(N)=\tfrac23\bigl(h(-8N)+c(N)\bigr)$ for squarefree $N\equiv1\pmod 6$;
+\item Waldspurger's theorem, giving $c(N)^2=\kappa\sqrt N\,L(1,E\otimes\chi_{-8N})$;
+\item Chandee's explicit GRH bound for $L$-functions on the critical line, coupled through the common character $\chi_{-8N}$ with the explicit GRH lower bound for $L(1,\chi)$ of Lamzouri, Li and Soundararajan, which makes the conditional argument effective from $N\approx4\cdot10^5$;
+\item a computer verification of all $N\equiv1\pmod 6$ up to $10^{12}$.
+\end{itemize}
+Unconditionally, the conjecture holds for all $6n+1\le10^{12}$ and for all sufficiently large $n$, by Duke--Schulze-Pillot.
+\end{abstract}
+
+\section{Statement}
+Let $f_1=x^2+3y^2+54z^2$, and let $r_1(N)$ denote the number of representations of $N$ by $f_1$.
+
+\begin{theorem}\label{main}
+Assume GRH for $L(s,\chi_{-8N})$ and for $L(s,E\otimes\chi_{-8N})$, where $E$ is the elliptic curve \texttt{54b1}: $y^2+xy+y=x^3-x^2+x-1$ and $N$ runs over squarefree $N\equiv1\pmod6$. Then $r_1(6n+1)>0$ for every $n\ge0$.
+\end{theorem}
+
+\begin{theorem}[unconditional]\label{uncond}
+$r_1(6n+1)>0$ for all $6n+1\le 10^{12}$. Moreover $r_1(6n+1)>0$ for all sufficiently large $n$, with an ineffective bound.
+\end{theorem}
+
+Throughout, $L=\langle1,3,6\rangle=x^2+3y^2+6z^2$. Lattice computations use PARI/GP \cite{pari}. Scripts are in \texttt{scripts/a286885/} of the repository.
+
+\section{Reduction to squarefree $N$}
+Suppose $N=tm^2$ with $t$ squarefree and $\gcd(N,6)=1$. Then $m^2\equiv1\pmod{24}$, so $t\equiv N\pmod{6}$. Moreover $f_1(m v)=m^2f_1(v)$. Hence it suffices to treat squarefree $N\equiv1\pmod6$, and we assume this from now on.
+
+\section{The genus and an exact formula}
+\begin{lemma}\label{genus}
+The genus of $f_1$ consists of exactly two classes: $f_1$, with $|O(f_1)|=8$, and $f_2=3x^2+7y^2-6yz+9z^2$, with $|O(f_2)|=4$. The genus of $L$ consists of $L$ alone.
+\end{lemma}
+\begin{proof}
+We enumerate all Minkowski-reduced positive ternary lattices with integral Gram matrix of determinant $162$ (resp.\ $18$) and remove isometric duplicates with \texttt{qfisom}; there are $36$ (resp.\ $7$) classes. Lattices in one genus have identical local representation numbers. Comparing the counts of $Q(v)\equiv m$ modulo $3^5$ and $2^6$ leaves only $f_1,f_2$ (resp.\ only $L$).
+
+Conversely, $f_1$ and $f_2$ are both isometric to index-$3$ sublattices of $L$ (Lemma~\ref{sub}), and these sublattices agree away from $3$. At $3$ their local counts modulo $3^5$ agree, and $3^5$ exceeds the largest Jordan scale $3^4$, so they are $\mathbb Z_3$-isometric. Automorphism groups were computed with \texttt{qfauto}.
+\end{proof}
+
+\begin{lemma}\label{sub}
+For $N\equiv1\pmod 3$ we have $r_L(N)=r_1(N)+2r_2(N)$.
+\end{lemma}
+\begin{proof}
+Index-$3$ sublattices of $L$ are kernels $M_\ell=\{v:\ell\cdot v\equiv0\pmod3\}$. One checks with \texttt{qfisom} that $M_{(0,0,1)}=\{3\mid z\}\cong f_1$ and $M_{(1,0,\pm1)}=\{x\equiv\mp z\}\cong f_2$.
+
+If $Q(v)=N\equiv1\pmod3$, then $3\nmid x$. So either $3\mid z$, or $3\nmid z$ and exactly one of $x\equiv z$, $x\equiv-z$ holds. Conversely, vectors of norm $N$ in $M_{(1,0,\pm1)}$ have $3\nmid z$.
+\end{proof}
+
+\begin{lemma}\label{siegel}
+For squarefree $N\equiv1\pmod6$, $r_L(N)=2h(-8N)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{genus}, $r_L$ equals the genus average, which Siegel's formula gives as
+\[
+r_L(N)=\frac{2\pi\sqrt N}{\sqrt{18}}\prod_p\beta_p(N)
+\]
+in terms of local densities $\beta_p$. The local densities are as follows (each is also confirmed by direct counting modulo $p^k$):
+\begin{itemize}
+\item $\beta_p=1+\chi_{-8N}(p)/p$ for $p\nmid6N$;
+\item $\beta_p=1-p^{-2}$ for $p\,\|\,N$;
+\item $\beta_2=1$ for odd $N$;
+\item $\beta_3=2$ for $N\equiv1\pmod3$, by Hensel's lemma.
+\end{itemize}
+Writing $1+\chi(p)/p=(1-p^{-2})(1-\chi(p)/p)^{-1}$, with $\chi=\chi_{-8N}$, $\chi(2)=0$ and $\chi(3)=1$, the product equals $\tfrac{6}{\pi^2}L(1,\chi)\cdot2$. Hence
+\[
+r_L(N)=\frac{2\cdot2\sqrt2}{\pi}\sqrt N\,L(1,\chi)=2h(-8N).
+\]
+(This is also checked for all squarefree $N\equiv1\pmod 6$ below $6\cdot10^4$.)
+\end{proof}
+
+Put $c(N)=r_1(N)-r_2(N)$. Lemmas~\ref{sub} and \ref{siegel} give:
+\begin{corollary}\label{formula}
+For squarefree $N\equiv1\pmod6$,
+\[
+r_1(N)=\tfrac23\bigl(h(-8N)+c(N)\bigr).
+\]
+In particular $r_1(N)=0$ implies $h(-8N)\le|c(N)|$.
+\end{corollary}
+
+\section{The cusp form}
+$\theta_{f_1}-\theta_{f_2}=\sum c(N)q^N$ is a cusp form in $S_{3/2}(\Gamma_0(216),\chi_8)$, an $11$-dimensional space. In PARI's basis its coordinates are $(2,0,6,0,0,2,0,\dots,0)$.
+
+By exact linear algebra in this space, it is an eigenform of $T(p^2)$ with eigenvalue $a_p(E)$ for $p=5,7,11,13$, where $E=\texttt{54b1}$. Among weight-$2$ newforms of level dividing $108$, namely \texttt{27a}, \texttt{36a}, \texttt{54a}, \texttt{54b} and \texttt{108a}, only \texttt{54b} has $a_5=-3$. Unary theta series have $T(p^2)$-eigenvalues $\pm(1+p)$. Hence $\sum c(N)q^N$ lies in the $E$-isotypic subspace; indeed all its Shimura lifts are multiples of $f_E(z)+2f_E(2z)$.
+
+By Waldspurger's theorem \cite{wald}, $c(N)^2/(\sqrt N\,L(1,E\otimes\chi_{-8N}))$ is constant on each class of squarefree $N$ modulo squares in $\mathbb Q_2^\times$ and $\mathbb Q_3^\times$. Our $N$ fill four classes, $N\bmod 8\in\{1,3,5,7\}$, since $N\equiv1\pmod3$ is a $3$-adic square. In each class we computed the ratio to $38$ digits. The same value occurs in every class:
+\[
+c(N)^2=\kappa\sqrt N\,L(1,E\otimes\chi_{-8N}),\qquad \kappa=1.5517405536905559092101871869561312147\ldots
+\]
+(It was checked at $N=7,31,37,43,55,61,67,73,79,1009,2011,3001$ and at $40$ random squarefree $N<6\cdot10^4$.) The twist has conductor $q_E=1728N^2$.
+
+\begin{remark}
+The constant $\kappa$ and the identification of the twisting character are determined numerically, to $38$ digits. Waldspurger's theorem guarantees that such a constant exists on each class. We use only $\kappa\le1.5517405537$.
+\end{remark}
+
+\section{Analytic bounds (GRH)}
+Combining Corollary~\ref{formula}, the class number formula $h(-8N)=\sqrt{8N}\,L(1,\chi_{-8N})/\pi$ and Waldspurger's formula: if $r_1(N)=0$, then
+\begin{equation}\label{star}
+\log L(1,E\otimes\chi_{-8N})-2\log L(1,\chi_{-8N})\;\ge\;\log\frac{8}{\pi^2\kappa}+\frac12\log N .
+\end{equation}
+
+\paragraph{Upper bound for $L_E(1)$.} We use Chandee \cite[Thm.~2.1]{chandee}, which needs GRH for $L(s,E\otimes\chi)$. Take $x=1000$ and $\lambda=0.4913\ge\lambda_0=0.4912251\ldots$, analytic conductor $C=q_E/(2\pi^2)$ and degree $d=2$. Then
+\[
+\log L_E(1)\le \Re\!\sum_{n\le x}\frac{\Lambda_E(n)\chi(n)}{n^{1+\lambda/\log x}\log n}\frac{\log(x/n)}{\log x}+\frac{(1+\lambda)\log C}{2\log x}+\frac{2(\lambda^2+\lambda)}{\log^2x}+\frac{8e^{-\lambda}}{x^{1/2}\log^2x},
+\]
+where $\Lambda_E(p^k)=(\alpha_p^k+\beta_p^k)\log p$. The twist has additive reduction at $2$ and $3$, so these primes contribute nothing.
+
+\paragraph{Lower bound for $L(1,\chi)$.} We use Lamzouri--Li--Soundararajan \cite[eq.~(5.2)]{lls}, which needs GRH for $L(s,\chi)$ and RH. It is valid for every $y\ge132$, and we apply it with $q=8N\ge10^{10}$, as in their \S5.2. With $y=1000$:
+\[
+\log L(1,\chi)\ge\Re\sum_{n\le y}\Lambda(n)\chi(n)\Bigl(\frac1{n\log n}-\frac1{y\log y}\Bigr)-\frac{\log(q/\pi)}{(\sqrt y-1)\log y}\Bigl(1+\frac{1+1/\sqrt y}{\log y}\Bigr)-\frac2{\sqrt y}.
+\]
+
+\paragraph{Combining.} Both prime sums involve the same character $\chi=\chi_{-8N}$, with $\chi(2)=0$ and $\chi(3)=+1$. We group the left side of \eqref{star} prime by prime. For each prime $5\le p\le1000$ we take the larger of the values at $\chi(p)\in\{-1,0,1\}$; for $p=3$ we use $\chi(3)=1$. This bounds the combined prime-power sums by $K=2.22191$, uniformly in $N$.
+
+The left side of \eqref{star} is then at most
+\[
+K+0.2158\log N+\text{(explicit constants)}+0.0109\log(8N/\pi),
+\]
+while the right side is $\log\frac8{\pi^2\kappa}+\frac12\log N$. The difference (right minus left) is positive for all $N\ge4.0\cdot10^5$ and increasing in $N$. It is at least $2.1$ for $N\ge1.25\cdot10^9$, the range where we apply the $L(1,\chi)$ bound, and $4.03$ at $N=10^{12}$. Hence, under GRH, every squarefree $N\equiv1\pmod6$ with $N\ge1.25\cdot10^{9}$ is represented by $f_1$. Section~6 covers all smaller $N$ with a wide margin.
+
+\begin{remark}
+As a cross-check, the decoupled argument gives a weaker but independent threshold of $1.83\cdot10^{12}$. It uses the closed-form bound \cite[Thm.~1.5]{lls} for $1/L(1,\chi)$ together with Chandee's bound with the worst case over $\chi(p)$ ($x=1800$); see \texttt{grh\_threshold\_decoupled.py}. We sanity-checked the bounds on $13$ twists with $10^4<N<8\cdot10^4$: the true value of $\log L_E(1)-2\log L(1,\chi)$, computed from $h(-8N)$ and PARI's \texttt{lfun}, always lies below both the bound with the true $\chi(p)$ and the worst-case bound.
+\end{remark}
+
+\section{Computation}
+For each $N\equiv1\pmod6$ we search for $z\ge0$ such that $N-54z^2$ is represented by $x^2+3y^2$. Membership in that set is precomputed as a segmented bitmap of all $m\equiv1\pmod 6$.
+
+All $N\le10^{12}$ are represented, and $z\le64$ always suffices. The range $[5.5\cdot10^{11},10^{12}]$ was checked twice, by independent runs.
+
+The program agrees with brute force below $2\cdot10^5$. With $54$ replaced by $150$ it reproduces exactly the $2666$ failures below $10^5$, so it does detect failures.
+
+Together with \S5 this proves Theorem~\ref{main}. The unconditional tail statement of Theorem~\ref{uncond} is Duke--Schulze-Pillot \cite{dsp}: the genus has one spinor genus and $\gcd(N,6)=1$.
+
+\begin{remark}
+In November 2026 L.~Alpöge announced a Lean-verified proof of GRH for Dirichlet $L$-functions. That covers the hypothesis on $L(s,\chi_{-8N})$, though its status is still debated. GRH for the twists $L(s,E\otimes\chi_{-8N})$ remains open, and it is needed for Chandee's bound.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{chandee} V.~Chandee, Explicit upper bounds for $L$-functions on the critical line, \emph{Proc.\ AMS} 137 (2009), 4049--4063; arXiv:0906.4177.
+\bibitem{dsp} W.~Duke and R.~Schulze-Pillot, Representation of integers by positive ternary quadratic forms and equidistribution of lattice points on ellipsoids, \emph{Invent.\ Math.} 99 (1990), 49--57.
+\bibitem{lls} Y.~Lamzouri, X.~Li and K.~Soundararajan, Conditional bounds for the least quadratic non-residue and related problems, \emph{Math.\ Comp.} 84 (2015), 2391--2412.
+\bibitem{os} K.~Ono and K.~Soundararajan, Ramanujan's ternary quadratic form, \emph{Invent.\ Math.} 130 (1997), 415--454.
+\bibitem{pari} The PARI Group, PARI/GP, version 2.19.1 (via cypari2).
+\bibitem{sun} Z.-W.~Sun, OEIS A286885 (2017).
+\bibitem{wald} J.-L.~Waldspurger, Sur les coefficients de Fourier des formes modulaires de poids demi-entier, \emph{J.\ Math.\ Pures Appl.} 60 (1981), 375--484.
+\end{thebibliography}
+\end{document}

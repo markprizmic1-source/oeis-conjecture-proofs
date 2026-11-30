@@ -1,6 +1,8 @@
 # A286885 (Sun): 6n+1 = x² + 3y² + 54z². Partial results
 
-**Status: not proved.** This note records verification to 10¹², the genus structure, an exact identity reducing the conjecture to a counting inequality, and an asymptotic (ineffective) result from the literature. It also explains why the elementary methods that worked for Sun's neighbouring forms fail here.
+> **Superseded (30 Nov 2026):** the conjecture is now proved **assuming GRH**. See [`paper/a286885_ternary_grh.pdf`](../paper/a286885_ternary_grh.pdf). This note is kept for its record of the elementary approaches that fail.
+
+**Status (29 Nov): not proved.** This note records verification to 10¹², the genus structure, an exact identity reducing the conjecture to a counting inequality, and an asymptotic (ineffective) result from the literature. It also explains why the elementary methods that worked for Sun's neighbouring forms fail here.
 
 Conjecture (Z.-W. Sun, Aug 2 2017; [A286885](https://oeis.org/A286885)): every N = 6n+1 is of the form x² + 3y² + 54z² with x, y, z ∈ ℤ. As of 29 Nov 2026, no proof is linked from OEIS, none appears in the cited Wu–Sun or Hejda–Kala papers, and none is in lefttosolve2/open-math-agents.
 
