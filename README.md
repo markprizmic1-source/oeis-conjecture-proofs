@@ -97,6 +97,15 @@ Independent, human-readable proofs of P. Bala's 2023 congruences:
 
 **These are not new:** sorry-free Lean proofs already exist in the [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) repository (`proofs/oeis-a005157.lean`, `proofs/oeis-a049505.lean`, and PR #13260 for A008793). We make no priority claim.
 
+## A262242 and A117547: Barker's conjectures, via exponential Diophantine equations
+
+Write-up: [`notes/a262242_a117547.md`](notes/a262242_a117547.md). Script: `scripts/a262242_a117547.py` (needs sympy).
+
+- **[A262242](https://oeis.org/A262242)** (triangular numbers of the form 2^x + 2^y). Barker's closed form a(n) = 2^{n−5}(2^n+4), his recurrence and his g.f. follow from **Szalay's theorem (2002)** on 2^a + 2^b + 1 = z².
+- **[A117547](https://oeis.org/A117547)** (k with 2k²+1 a perfect power). We show 2k² + 1 = yⁿ (n ≥ 3) has only k = 11, which the OEIS page calls the "only known" solution. The argument: unique factorization in ℤ[√−2], then the **Bilu–Hanrot–Voutier** primitive divisor theorem to get p ≤ 13, then a finite check. Barker's recurrence and g.f. follow.
+
+The deep inputs are published theorems; the reductions and finite checks are ours. As of 29 Nov 2026, neither OEIS page cites a proof, and both are listed as open in [open-math-agents](https://github.com/lefttosolve2/open-math-agents).
+
 ## A188475 and A002067: independent proofs (Lean proofs already exist)
 
 **These are not new.** Sorry-free Lean proofs of both already exist in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) (`proofs/oeis-a188475.lean`, `proofs/oeis-a002067.lean`), adapted from The Omega Institute's [trureturing](https://github.com/The-Omega-Institute/trureturing). We found them after finishing and make no priority claim.
