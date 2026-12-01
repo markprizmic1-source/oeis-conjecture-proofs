@@ -166,7 +166,8 @@ This proves Bala's conjecture on the [A357508](https://oeis.org/A357508) page fo
   - creative-telescoping moment recursions;
   - Taylor coefficients in N.
 - This extends Liu's mod p^{3m+1} theorem (arXiv:2404.16636) to p^{3m+3} on prime powers. It uses two cited harmonic-sum congruences and symbolic computation, and has not been refereed. Write-up: [`notes/bala_p3r3_hypothesisQ.md`](notes/bala_p3r3_hypothesisQ.md).
-- **Still open:** p = 5 (verified for r = 2, 3) and the A005259 half (A357507).
+- **A005259 half (A357507): also proved for p ≥ 7.** It uses a 3-dimensional moment basis with a polynomial telescoping certificate and needs no harmonic-sum congruences. Write-up: [`notes/bala_p3r3_hypothesisQ_part2.md`](notes/bala_p3r3_hypothesisQ_part2.md). So **all three of A352655, A357506 and A357507 are proved for p ≥ 7, r ≥ 2.**
+- **Still open:** p = 5. Verified directly for r = 2, 3, 4.
 
 Write-up: [`notes/bala_p3r3_supercongruences.md`](notes/bala_p3r3_supercongruences.md). Scripts: `scripts/bala_p3r3/`.
 
