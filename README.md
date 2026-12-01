@@ -222,3 +222,23 @@ Mark Vladimir Prizmic (markvprizmic@alumni.ucla.edu). The proofs, computer check
 
 ## License
 Text: CC BY 4.0. Code: MIT.
+
+## December 2026 batch (100-target sweep)
+
+Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scripts/dec2026/). Each script checks the result it accompanies against the OEIS data.
+
+| Sequence(s) | Result | Note |
+|---|---|---|
+| A346982–A346985, A365555–A365557 | Bala's S-fraction conjectures (production matrix) | `bala_sfraction.md` |
+| A274052, A274244, A274256–A274259 | factor-free Dyck word g.f.s (Duchon + Bizley + Lagrange) | `factor_free_dyck.md` |
+| A143007 | ζ(3) diagonal identity (new contiguous relation + WZ certificate) | `a143007_zeta3_diagonals.md` |
+| A000275, A180048, A230059 | small identities | `small_identities.md` |
+| A113411, A033686, A045831 | q-series identities (A045831: theta of the sodalite net, up to the factor 24) | `qseries_notes.md` |
+| A376226, A384830; A355151, A354651 (C1, C2) | Hanna-type congruences via Frobenius over F_p | `hanna_congruences.md` |
+| A001006, A248802 (conj 2–3) | p ∣ M_{p−2} via M_{p−2} ≡ ((−3/p)−1)/2; periodicity of 2^(2^n) mod q | `nt_notes.md` |
+| A185095 | conj 2, 3 proved; conj 1 false as stated (limit should be q) | `a185095.md` |
+| A117414 | row sums = Euler numbers (under Critzer's e.g.f.) | `a185095.md` |
+| A364116, A364117, A364301, A364302 | Bala's supercongruences for a(p) and a(p−1), p ≥ 5; A364116 conj 1 fails at p = 3 | `legendre_family.md` |
+| A003440 | Stephan's g.f. follows from Hanna's sum formula | `a003440.md` |
+
+Partial: A195055 (ζ(2) part), A143062, A002895 (reduced to one 2-adic congruence). These are marked as partial in the notes.
