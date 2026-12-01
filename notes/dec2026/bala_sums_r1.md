@@ -89,3 +89,26 @@ Hence a(p) ≡ a(1) (mod p⁵) for every prime p ≥ 7 in all of these, and for 
 
 ## Verification
 `sums_r1.py` checks all four forms (two linear, two product) for m = 1..4 and every prime 7 ≤ p < 48, and checks Lemma B(a). `s2.py` reproduces the weights −2m² and m(m+2) numerically.
+
+## Addendum: exact prime ranges and the small primes
+The stated prime ranges, checked against the OEIS text on 2 Dec 2026, are:
+
+- **Conjecture 3**, the general-m level-1 statements, are claimed for p ≥ 7 in A357565, A357671, A357672, A357673 and A357674. **They are fully proved above.** A357566 Conjecture 3 is claimed for p ≥ 5, so only its p = 5 case (all m) remains open.
+- **Conjecture 1** is claimed for the following small primes, each a single finite check:
+
+  | Entry | Small primes claimed |
+  |---|---|
+  | A357565 | 3 |
+  | A357566 | 3 |
+  | A357672 | 3 |
+  | A357673 | 3 and 5 |
+  | A357674 | 3 and 5 |
+  | A357671 | none (claimed only for p ≥ 7) |
+
+  Direct computation confirms each of these. It also confirms the stated exceptions: p = 5 genuinely fails for A357565, A357566 and A357672, and p = 3, 5 fail for A357671. **So Conjecture 1 is now completely proved in all six entries.**
+
+**Level r ≥ 2 (Conjecture 2), numerical status.** The modulus p^{3r+3} holds for p = 5 and p = 7 at r = 2.
+
+At p = 3, the general-m linear forms can fail. For example, with m = 1, 2·C(2n,n) + 2·S_2(n) has 3-adic valuation 7 < 9 at r = 2. This is consistent with Bala restricting A357671 Conjecture 2 to p ≥ 5. The stated p = 3 claims of A357565, A357672, A357673 and A357674 hold numerically at r = 2, 3.
+
+The level-r proof remains open here. A357565 Conjecture 2 is proved in OEIS Open.
