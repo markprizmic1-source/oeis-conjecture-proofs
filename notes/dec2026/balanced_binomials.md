@@ -1,4 +1,4 @@
-# A357509: Bala's higher-level conjecture u(p^r) ≡ u(p^{r−1}) (mod p^{3r+3}), r ≥ 2
+# Balanced binomial combinations: A357509, A357568, A357569 — Bala's level-r conjectures mod p^{3r+3}
 
 Mark Vladimir Prizmic, December 2026.
 
@@ -76,3 +76,32 @@ This works because v_p(λ_r) ≥ 3r, the bracket vanishes mod p³, and the error
 The valuation of u(p^r) − u(p^{r−1}) is often exactly 3r + 3, so the modulus is sharp.
 
 **Prior art.** As of 2 Dec 2026, neither open-math-agents nor laurits-rognerud/bala-apery-supercongruences lists A357509. The OEIS entry records only the r = 1 proof.
+
+## General form, covering A357568 and A357569
+**Theorem (balanced products).** Let
+
+    u(n) = Σ_i c_i Π_t C(A_{it} n, B_{it} n)^{e_{it}},
+
+with integers c_i, e_{it} ≥ 0 and A_{it} > B_{it} ≥ 1. Put P_i = Π_t C(A_{it}, B_{it})^{e_{it}} and w_i = Σ_t e_{it} A_{it} B_{it} (A_{it} − B_{it}). Suppose the combination is balanced:
+
+    Σ_i c_i · P_i · w_i = 0.
+
+Then u(p^r) ≡ u(p^{r−1}) (mod p^{3r+3}) for p ≥ 7 and r ≥ 2, and for p = 5 and r ≥ 3. At r = 1 the same argument gives u(p) ≡ u(1) (mod p⁵) for p ≥ 7.
+
+*Proof.* By the Lemma, each product changes from level r−1 to level r by a factor 1 + λ_r·w_i + O(p^{5r}). Its value at level r−1 is ≡ P_i (mod p³), by Jacobsthal when r ≥ 2, or exactly P_i when r = 1. So u(p^r) − u(p^{r−1}) ≡ λ_r·Σ_i c_i P_i w_i ≡ 0 (mod p^{3r+3}). ∎
+
+**Applications.**
+
+- **A357509**, and Bala's (j,k)-family in that entry: the products C(jn,n) and C(kn,n) have w = j(j−1) and k(k−1). The combination is balanced.
+- **A357568**, 9·C(2n,n)^k − k·2^k·C(3n,n): the check is 9·2^k·(2k) − k·2^k·3·6 = 0. This proves **Conjecture 2 (all k ≥ 1)** and **Conjecture 1 (k = 2)** for p ≥ 7 (r ≥ 2) and for p = 5 (r ≥ 3).
+- **A357569**, 2·C(3n,n)^k − k·3^{k+1}·C(2n,n): the check is 2·3^k·(6k) − k·3^{k+1}·2·2 = 0. This proves **Conjecture 2 (all k)** in the same ranges.
+  - Conjecture 1 (k = 2) was already proved, in the OEIS Open paper (Adamczewski, arXiv:2608.11941, Appendix A).
+
+**Not covered:** Bala states Conjecture 1 for all p ≥ 3. The cases p = 3 (all r) and p = 5 with r = 2 are only numerical here. `balanced.py` checks:
+
+- k = 1..4 for both families, plus (j,k) = (5,2) for A357509;
+- p ∈ {3, 5, 7, 11, 13} and r ∈ {2, 3}.
+
+Every check passes, with valuation excess ≥ 0 over 3r+3.
+
+**Prior art.** OEIS Open solved only A357569 Conjecture 1. Neither open-math-agents nor laurits-rognerud lists A357509 or A357568.
