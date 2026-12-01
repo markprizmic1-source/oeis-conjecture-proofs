@@ -183,23 +183,18 @@ Write-up: [`notes/bala_p3r3_supercongruences.md`](notes/bala_p3r3_supercongruenc
 
 Write-up: [`notes/a228143_apery_hankel.md`](notes/a228143_apery_hankel.md). Scripts: `scripts/a228143/`.
 
-## A244973: Sun's (pn)³ supercongruence holds whenever p² ∤ n (new partial result)
-Z.-W. Sun conjectured (arXiv:1610.03384, Conj. 5.6) that (a(pn) − a(n))/(pn)³ ∈ Z_p for p > 5, where a(n) = Σ(−1)^k C(n,k)²C(2k,k). Sun proved the case p ∤ n. **We prove the new case v_p(n) = 1**: a(p²m) ≡ a(pm) (mod p⁶) for p ∤ m. So the conjecture holds for all n with p² ∤ n.
+## A244973: Sun's (pn)³ supercongruence: proved for all n (new; the last step uses Coleman theory)
+Z.-W. Sun conjectured (arXiv:1610.03384, Conj. 5.6) that (a(pn) − a(n))/(pn)³ ∈ Z_p for all n and all p > 5, where a(n) = Σ(−1)^k C(n,k)²C(2k,k). Sun proved the case p ∤ n. The proof has three steps:
 
-How the proof works:
-- A block-telescoping reduction shows it suffices that Φ(n) = p²H(pn) − H(n) is divisible by p^{t+3}, where H(n) = Σ_{k≤n}(−1)^k C(2k,k)/k².
-- The level t = 1 is proved by evaluating H(2p−1) mod p² through Sun's identity H(n) = (2/5)[W(n) − 2H_n^{(2)}]. The W-sum is expanded over three ranges into harmonic sums with known values.
-- Along the way we give an independent proof of Tauraso's congruence H(p−1) ≡ −(4/15)pB_{p−3}.
+1. **p² ∤ n (elementary).** Block telescoping reduces the conjecture to congruences KL_t for Φ(n) = p²H(pn) − H(n), where H(n) = Σ(−1)^k C(2k,k)/k². KL₁ follows from Sun's identity H(n) = (2/5)[W(n) − 2H_n^{(2)}] at n = 2p−1. Write-up: [`notes/a244973_sun_pn3.md`](notes/a244973_sun_pn3.md).
+2. **Λ-reduction (elementary).** Φ(N) ≡ Λ_p·Σ_{j<N}(−1)^j C(2j,j) (mod p³N) for a single constant Λ_p. So the full conjecture ⟺ Λ_p = 0. Finite computations already prove the cases v_p(n) ≤ 2 for 7 ≤ p < 100, and v_p(n) ≤ 6 for p = 7. Write-up: [`notes/a244973_lambda_reduction.md`](notes/a244973_lambda_reduction.md).
+3. **Λ_p = 0 (Coleman integration).**
+   - Λ_p = (5/p)√5·D(−φ^{−2}), where D = p²𝔊 − 𝔊∘σ is a Frobenius-twisted dilogarithm with 𝔊 = −2Li₂(−c) − 2log²(1+c).
+   - Since ζ_p(2) = 0, the p-adic Landen, duplication, inversion and reflection equations give Li₂,p(φ^{−2}) = −log_p²φ. This is the p-adic shadow of Li₂(φ^{−2}) = π²/15 − log²φ. Hence Λ_p = 0.
+   - Checks: the weight-1 analogue reproduces the computed nonzero constant exactly, and Li₂,p(φ^{−2}) + log_p²φ ≡ 0 mod p⁸ (p = 11, 19, 29).
+   - Write-up: [`notes/a244973_lambda_zero_coleman.md`](notes/a244973_lambda_zero_coleman.md).
 
-Write-up: [`notes/a244973_sun_pn3.md`](notes/a244973_sun_pn3.md). Scripts: `scripts/a244973/`.
-
-**The case p² | n: Λ-reduction.** For every p ≥ 7 there is a single p-adic constant Λ_p such that Φ(N) ≡ Λ_p·Σ_{j<N}(−1)^j C(2j,j) (mod p³N) for all N.
-- Hence the **full conjecture is equivalent to Λ_p = 0**.
-- For each fixed v, the case v_p(n) ≤ v reduces to one finite computation of Φ(p^v).
-- These finite computations **prove the conjecture for all n with v_p(n) ≤ 2 (every 7 ≤ p < 100), v_p(n) ≤ 3 (7 ≤ p < 40), and v_p(n) ≤ 6 for p = 7**.
-- A truncated series gives Λ_p ≡ 0 (mod ≈p²³) numerically for p ≤ 29.
-
-Write-up: [`notes/a244973_lambda_reduction.md`](notes/a244973_lambda_reduction.md).
+**Caveat:** step 3 cites standard facts of Coleman integration (functoriality under a rigid Frobenius lift, the identity principle, and Li₂(1) = 0). None of this is refereed. Consolidated summary: [`notes/a244973_full_proof.md`](notes/a244973_full_proof.md). Scripts: `scripts/a244973/`.
 
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
