@@ -145,6 +145,9 @@ P. Bala conjectured that for many integral factorial ratios u(n), the values u(n
 
 Write-up: [`notes/bala_fractional_factorials.md`](notes/bala_fractional_factorials.md). Scripts: `scripts/bala_fractional/`.
 
+## A035378: Bala's mod 5 congruences for the strange series at q = −1 (third congruence new)
+a(n) = [xⁿ] Σ_k (x−1;x−1)_k. Bala's a(5n+3) ≡ a(5n+4) ≡ 0 (mod 5) **was already proved** by A. Goswami (arXiv:2006.09659, Remark 3.4, even mod 5^λ). We prove the remaining congruence a(5n+2) ≡ 2a(5n+1) (mod 5), its lift a(5^λm−4) ≡ 3a(5^λm−3) (mod 5^λ), and a (p+1)/2-dimensional family of mod-p linear relations for every prime p ≥ 5. Method: Zagier's strange identity at ζ = −1 gives an L-value formula with the character χ₁₂χ₈. The Guerzhoy–Kent–Rolen p-adic lemma then applies, followed by Lucas/Kummer digit arguments. Write-up: [`notes/a035378_strange_series.md`](notes/a035378_strange_series.md). Scripts: `scripts/a035378/`.
+
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
 Sun's 2025 conjecture is a direct corollary of **Bugeaud–Luca–Mignotte–Siksek**, Crelle 611 (2007), Theorem 3. Their theorem says the only solutions of F_mF_n = y^p with 2 ≤ m < n are F_2F_6, F_3F_6 and F_2F_12. Details: [`notes/a049997_fibonacci_products.md`](notes/a049997_fibonacci_products.md).
