@@ -246,6 +246,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A278847 | Sun's Conj 1: composite 2n+1 divides perm(i²+j²) (rank-2 permanent expansion + squares mod p) | `a278847.md` |
 | A263010 | all terms composite: every prime p ≡ 7 (mod 8) represents +2 by x² − py² (classical, Legendre) | `a263010.md` |
 | A014068 | Bala's a(2p) ≡ p(2p+1) mod p⁴ (p ≥ 5): Jacobsthal ratio form, since C(2p+1,2) has valuation 1 | `a014068.md` |
+| A260667 | Bala's a(p−1) ≡ 1 mod p³ (p ≥ 5), given van Hoeij's closed form in terms of Apéry numbers A005258 | `a260667.md` |
 | A357509, A357568, A357569 | Bala's level-r conjectures mod p^(3r+3) (incl. general-k Conjecture 2 of A357568/A357569) via a scaled Jacobsthal lemma for balanced binomial products; p ≥ 7 (r ≥ 2), p = 5 (r ≥ 3). A357569 Conj 1 was already proved in OEIS Open | `balanced_binomials.md` |
 | A357565, A357566, A357671, A357672, A357673, A357674 | Bala's level-1 conjectures a(p) ≡ a(1) mod p⁵ (Conj 1, and Conj 3 for all m at level 1), p ≥ 7, via weights −2m², m(m+2) for sums of squares/cubes of C(n+k−1,k) and the harmonic identity 2pH(1,2) ≡ 3H⁽²⁾ mod p³. (A357565 Conj 2, A357674 Conj 1 were already proved in OEIS Open) | `bala_sums_r1.md` |
 
