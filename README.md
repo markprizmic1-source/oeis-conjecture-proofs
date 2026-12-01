@@ -130,6 +130,9 @@ Related work: as of 30 Nov 2026, [open-math-agents](https://github.com/lefttosol
 
 The earlier status note (elementary approaches that fail) is [`notes/a286885_partial.md`](notes/a286885_partial.md).
 
+## A193236, A193237, A202210, A111984, A202438: Bala's mod 5 / mod 7 congruences (new)
+For F = Σ (2n+1) cⁿ (±x)^{n(n+1)/2} with **any** integer c, the coefficients of F^{±1/3} satisfy a(5n+4) ≡ 0 (mod 5), and the coefficients of F^{−1/3} satisfy a(7n+5) ≡ 0 (mod 7). This proves P. Bala's 2021 conjectures for [A193236](https://oeis.org/A193236) and [A193237](https://oeis.org/A193237) (mod 5 and mod 7), [A202210](https://oeis.org/A202210) and [A111984](https://oeis.org/A111984) (mod 5), and [A202438](https://oeis.org/A202438) (mod 7). Proof: split off a p-th power (G^p ≡ G(x^p) mod p), which reduces the claim to F^k. Then 8T_n+1 = (2n+1)², and the squares mod 5 and mod 7 force some factor (2nᵢ+1) to be ≡ 0. The mod 25 conjecture for A202438 remains open. Write-up: [`notes/theta_cube_root_congruences.md`](notes/theta_cube_root_congruences.md). Script: `scripts/theta_cube_root.py`.
+
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
 Sun's 2025 conjecture is a direct corollary of **Bugeaud–Luca–Mignotte–Siksek**, Crelle 611 (2007), Theorem 3. Their theorem says the only solutions of F_mF_n = y^p with 2 ≤ m < n are F_2F_6, F_3F_6 and F_2F_12. Details: [`notes/a049997_fibonacci_products.md`](notes/a049997_fibonacci_products.md).
