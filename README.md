@@ -245,5 +245,6 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A328825; A344409 | class number 3: negative list proved complete; A344409 conj 1 proved, conj 2 **false** (k = 1332), corrected version proved | `class_number_3.md` |
 | A278847 | Sun's Conj 1: composite 2n+1 divides perm(i²+j²) (rank-2 permanent expansion + squares mod p) | `a278847.md` |
 | A263010 | all terms composite: every prime p ≡ 7 (mod 8) represents +2 by x² − py² (classical, Legendre) | `a263010.md` |
+| A357509 | Bala's level-r conjecture u(p^r) ≡ u(p^(r−1)) mod p^(3r+3) for u = k²(k−1)C(jn,n) − j²(j−1)C(kn,n): proved for p ≥ 7 (r ≥ 2) and p = 5 (r ≥ 3), via a scaled Jacobsthal lemma with explicit cubic term | `a357509.md` |
 
 Partial: A195055 (ζ(2) part), A143062, A002895 (reduced to one 2-adic congruence). These are marked as partial in the notes.
