@@ -154,6 +154,15 @@ Each series, e.g. Σ qⁿ ∏_{k≥2n}(1−q^k), equals an explicit sum over tri
 ## A058265: Bala's product formula for the tribonacci constant (classical in substance)
 With the exponents read as exp(−π√11) and exp(−π/√11) (the OEIS formula has the sign and the parentheses wrong), A(e^{−π√11})·A(e^{−π/√11})/√2 = t, where A = ∏(1+x^{2n+1})/(1−x^{2n+1}). Proof: the left side equals 𝔣(√−11)³/2 (Weber). The value j((1+√−11)/2) = −2¹⁵ and two resultants then show that 𝔣(√−11) is the real root of x³−2x²+2x−2, and that x³/2 is the tribonacci constant. The underlying fact (Weber class polynomial for D = −44) is classical, so this is mainly a verification of the exact product form. Write-up: [`notes/a058265_tribonacci_weber.md`](notes/a058265_tribonacci_weber.md). Scripts: `scripts/a058265/`.
 
+## Bala's p^{3r+3} supercongruences: the full A357508 family (new); A352655, A357506, A357507 reduced to one hypothesis
+**Theorem 1.** Let w(n) = Σ eᵢ C(aᵢn, bᵢn) satisfy Σ eᵢ aᵢbᵢ(aᵢ−bᵢ)C(aᵢ,bᵢ) = 0. Then w(p^r) ≡ w(p^{r−1}) (mod p^{3r+3}) for all p ≥ 5 and r ≥ 2.
+
+This proves Bala's conjecture on the [A357508](https://oeis.org/A357508) page for the whole family u(n) = C((m+2)n,(k+1)n) − C(m,k)C((m+2)n,n). Only m = 2, k = 1 was previously settled, in Lean, by open-math-agents. The proof expands log Γ_p(1+pM): even terms vanish, the M³ term cancels by the balance condition, and higher terms are negligible for r ≥ 2.
+
+**Conditional result.** [A352655](https://oeis.org/A352655), [A357506](https://oeis.org/A357506) and the r ≥ 2 part of [A357507](https://oeis.org/A357507) follow from an explicit "Hypothesis Q". Q says the Apéry numbers at p^r and p^r−1 move by 15, −15, 42 and −6 times the Γ_p coefficient d₃. Q is verified for p ≤ 23 (r = 2) and p = 5, 7 (r = 3), but not proved.
+
+Write-up: [`notes/bala_p3r3_supercongruences.md`](notes/bala_p3r3_supercongruences.md). Scripts: `scripts/bala_p3r3/`.
+
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
 Sun's 2025 conjecture is a direct corollary of **Bugeaud–Luca–Mignotte–Siksek**, Crelle 611 (2007), Theorem 3. Their theorem says the only solutions of F_mF_n = y^p with 2 ≤ m < n are F_2F_6, F_3F_6 and F_2F_12. Details: [`notes/a049997_fibonacci_products.md`](notes/a049997_fibonacci_products.md).
