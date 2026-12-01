@@ -240,5 +240,6 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A117414 | row sums = Euler numbers (under Critzer's e.g.f.) | `a185095.md` |
 | A364116, A364117, A364301, A364302 | Bala's supercongruences for a(p) and a(p−1), p ≥ 5; A364116 conj 1 fails at p = 3 | `legendre_family.md` |
 | A003440 | Stephan's g.f. follows from Hanna's sum formula | `a003440.md` |
+| A320410 | the explicit pattern (Cam's conjecture) satisfies CF(4t) = 6·CF(t), and identities (2)–(9) follow; uniqueness checked numerically only | `a320410.md` |
 
 Partial: A195055 (ζ(2) part), A143062, A002895 (reduced to one 2-adic congruence). These are marked as partial in the notes.
