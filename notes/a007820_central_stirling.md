@@ -1,7 +1,8 @@
 # A007820: for odd m, m² divides S(2m, m)
 
 **Status:** proved for all odd m (conjecture of Peter Bala, Mar 30 2025). The proof is elementary.
-**Priority check (1 Dec 2026):** OEIS A007820 has no proof link. Its %H link (Chan–Manna) and the cited references (Adelberg–Lengyel 2025, Lengyel) are 2-adic only. Searches of arXiv and Google found no result on S(2n,n) mod n². Also checked arXiv:2608.07293 (mixed Stirling, mod p and p²; different objects) and arXiv:2102.07561 (realizability).
+**Prior proof (correction, 1 Dec 2026):** Bala's conjecture was already proved formally in Lean 4 in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents), file `proofs/oeis-a007820.lean` (proof credit @grp06, statement @divmxnd0x). It is present and sorry-free there by 29 Nov 2026. Their proof uses the same pairing of j with m − j, carried out in Z/m². Ours is an independent human-readable proof, and it also gives the general congruence for S(m+k, m) below. We make no priority claim for the case k = m.
+**Original priority check (1 Dec 2026; it missed the Lean proof above):** OEIS A007820 has no proof link. Its %H link (Chan–Manna) and the cited references (Adelberg–Lengyel 2025, Lengyel) are 2-adic only. Searches of arXiv and Google found no result on S(2n,n) mod n². Also checked arXiv:2608.07293 (mixed Stirling, mod p and p²; different objects) and arXiv:2102.07561 (realizability).
 
 ## Theorem
 Let m be odd and k odd. Put R = {−(m−1)/2, …, (m−1)/2} and n = m.
@@ -43,7 +44,7 @@ Here h_k is the complete homogeneous symmetric polynomial. (m+k)/2 is an integer
 - If m | k, then mk/2 · h_{k−1}(R) is divisible by m², so S(m+k, m) ≡ 0. ∎
 
 ## Remarks
-- **Sharpness.** For every odd prime p < 400 tested, v_p(S(2m,m)) = 2v_p(m) exactly, for all odd m < 402 with p | m. So m² cannot be improved to m³ in general.
+- **Sharpness (corrected).** For prime m = p the exponent is exact: v_p(S(2p, p)) = 2 for every prime 3 ≤ p < 400. So m² cannot be improved to m³ in general. For composite m the valuation is often larger than 2v_p(m), for example v₃(S(18,9)) = 5, v₅(S(30,15)) = 4 and v₃(S(90,45)) = 8. An earlier version of this note wrongly said that v_p(S(2m,m)) = 2v_p(m) for all tested m.
 - **Odd m is necessary.** For even m, R is not symmetric, and the statement fails (e.g. m = 2: S(4,2) = 7).
 - **Corollary.** m² | S(m+k, m) for every odd multiple k of m, e.g. m² | S(4m, m) for odd m.
 
