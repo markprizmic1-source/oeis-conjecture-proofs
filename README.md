@@ -136,6 +136,15 @@ For F = Σ (2n+1) cⁿ (±x)^{n(n+1)/2} with **any** integer c, the coefficients
 ## A007820: m² divides S(2m, m) for odd m (Bala's conjecture; new)
 More generally, for odd m and odd k: S(m+k, m) ≡ (mk/2)·h_{k−1}(R) (mod m²), where R = {−(m−1)/2,…,(m−1)/2}. So m² | S(m+k, m) whenever m | k. Proof: write S(m+k,m) = h_k(1,…,m) and shift each j into the symmetric residue set R. Odd-degree h_j(R) vanish, and the first-order term is computed exactly by the translation identity Σᵢ∂ᵢh_k = (n+k−1)h_{k−1}. The exponent is sharp: v_p(S(2m,m)) = 2v_p(m) for all tested p. Write-up: [`notes/a007820_central_stirling.md`](notes/a007820_central_stirling.md). Script: `scripts/a007820_verify.py`.
 
+## Bala's fractional-factorial integrality conjectures: 24 OEIS entries, plus A324478 (new, except A364175)
+P. Bala conjectured that for many integral factorial ratios u(n), the values u(n/2), u(n/3) and u(n/4) are integers, with x! = Γ(x+1). We prove all 24 such conjectures: A061164, A295433/A347856, A295437 (n/2, n/3), A295445/A364175, A295454, A295456 (n/2, n/3), A295458 (n/2, n/3), A295460 (n/2, n/4), A295464, A295465, A295468, A295470, A295471, A295475, A295477 (n/2, n/4), A295479, A295481, A347855 and A347857.
+- **Theorem A** extends Landau's criterion. If the non-integer fractional parts pair off between numerator and denominator, and L(v) = Σ±⌊c_i v⌋ ≥ 0, then v_p ≥ 0 for every p ∤ D.
+- For the primes p | D we use Legendre's formula, which gives linear growth, plus a finite exact check.
+- **Prior work:** A364175 (= A295445 at n/3) was proved earlier by D. Radcliffe (Jul 2026, linked on the OEIS page); ours is an independent proof of that case.
+- **A324478:** we also prove Bala's conjecture that ((4r)!/(8·r!))·(4n)!/(n!(n+r)!³) is an integer. Odd p is a floor inequality; p = 2 is a minimum-weight path computation over binary carries.
+
+Write-up: [`notes/bala_fractional_factorials.md`](notes/bala_fractional_factorials.md). Scripts: `scripts/bala_fractional/`.
+
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
 Sun's 2025 conjecture is a direct corollary of **Bugeaud–Luca–Mignotte–Siksek**, Crelle 611 (2007), Theorem 3. Their theorem says the only solutions of F_mF_n = y^p with 2 ≤ m < n are F_2F_6, F_3F_6 and F_2F_12. Details: [`notes/a049997_fibonacci_products.md`](notes/a049997_fibonacci_products.md).

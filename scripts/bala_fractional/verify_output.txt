@@ -1,0 +1,26 @@
+PROVED A061164 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=12 M1=1
+PROVED A295433 a(n/2) (=A347856)              D=2 pairing=ok minL=0 r=1:p=2 lam=4 M1=1
+PROVED A295437 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=16 M1=1
+PROVED A295437 a(n/3)                         D=3 pairing=ok minL=0 r=1:p=3 lam=9/2 M1=1; r=2:p=3 lam=9/2 M1=1
+PROVED A295445 a(n/3) (=A364175, Radcliffe)   D=3 pairing=ok minL=0 r=1:p=3 lam=9/2 M1=1; r=2:p=3 lam=9/2 M1=1
+PROVED A295454 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=4 M1=2
+PROVED A295456 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=20 M1=1
+PROVED A295456 a(n/3)                         D=3 pairing=ok minL=0 r=1:p=3 lam=9/2 M1=2; r=2:p=3 lam=9/2 M1=1
+PROVED A295458 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=20 M1=1
+PROVED A295458 a(n/3)                         D=3 pairing=ok minL=0 r=1:p=3 lam=27/2 M1=1; r=2:p=3 lam=27/2 M1=1
+PROVED A295460 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=24 M1=1
+PROVED A295460 a(n/4)                         D=4 pairing=ok minL=0 r=1:p=2 lam=4 M1=1; r=2:p=2 lam=24 M1=1; r=3:p=2 lam=4 M1=1
+PROVED A295464 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=28 M1=1
+PROVED A295465 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=16 M1=1
+PROVED A295468 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=16 M1=1
+PROVED A295470 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=4 M1=4
+PROVED A295471 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=4 M1=1
+PROVED A295475 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=12 M1=1
+PROVED A295477 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=8 M1=1
+PROVED A295477 a(n/4)                         D=4 pairing=ok minL=0 r=1:p=2 lam=12 M1=1; r=2:p=2 lam=8 M1=1; r=3:p=2 lam=12 M1=1
+PROVED A295479 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=12 M1=1
+PROVED A295481 a(n/2)                         D=2 pairing=ok minL=0 r=1:p=2 lam=12 M1=1
+PROVED A347855                                D=3 pairing=ok minL=0 r=1:p=3 lam=9/2 M1=1; r=2:p=3 lam=9/2 M1=1
+PROVED A347857                                D=2 pairing=ok minL=0 r=1:p=2 lam=4 M1=1
+ALL OK
+min over n>=0, r>=1 of v_2((4r)!/r! * (4n)!/(n!(n+r)!^3)) = 3
