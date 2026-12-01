@@ -111,3 +111,32 @@ Here (−1)^{p−1} = 1, so there are no sign issues. ∎
 
 ## Verification
 `leg.py` computes all four sequences from the y-form. It matches the OEIS data and confirms every congruence above for 5 ≤ p ≤ 37, as well as the p = 3 failure of A364116 conjecture 1.
+
+## Addendum (2 Dec 2026): the general case a(p^k − 1) for A364117 and A364302
+**Theorem.** For p ≥ 5 and every k ≥ 1:
+
+    A364117(p^k − 1) ≡ 1 (mod p^{k+3})   and   A364302(p^k − 1) ≡ 1 (mod p^{k+3}).
+
+This is Bala's conjecture 3 in both entries, for p ≥ 5.
+
+**Proof.** Let n = p^k − 1. By the y-form above, a(n) = [yⁿ](1+y)ⁿ V^e with e = ±p^k. Write V = 1 + W, with
+
+    W = Σ_{1≤j≤n} c_j y^j,   c_j = C(n,j)·C(n+j,j).
+
+**Size of the coefficients c_j.** Since C(n+j, j) = (p^k/j)·Π_{i<j}(1 + p^k/i) and every factor of the product is a p-adic unit, we get v_p(c_j) = k − v_p(j) ≥ 1. For j = a·p^{k−1} with 1 ≤ a ≤ p−1, Lucas' theorem gives c_j = p·u(a) with u(a) ≡ (−1)^a/a (mod p).
+
+**Binomial expansion.** We have (1+W)^{±p^k} = Σ_i C(±p^k, i) W^i, where v_p(C(±p^k, i)) = k − v_p(i), and [yⁿ](1+y)ⁿ = 1. Treat each i ≥ 1 in turn.
+
+- **i = 1.** The contribution is ±p^k·(A005258(n) − 1), since Σ_j C(n,j)² C(n+j,j) = A005258(n). The Beukers–Coster supercongruence A005258(mp^r − 1) ≡ A005258(mp^{r−1} − 1) (mod p^{3r}) (M. Coster, *Supercongruences*, thesis, Leiden 1988), applied repeatedly, gives A005258(p^k − 1) ≡ A005258(p − 1) ≡ 1 (mod p³). So this term is ≡ 0 (mod p^{k+3}).
+- **i ≥ 3.** The valuation is at least k − v_p(i) + i ≥ k + 3, because i − v_p(i) ≥ 3 when p ≥ 5.
+- **i = 2.** The prefactor C(±p^k, 2) has valuation k. Terms of W² of valuation at least 3 are harmless. The only terms of valuation exactly 2 come from j₁ = a·p^{k−1} and j₂ = b·p^{k−1} with a + b ≤ p − 1. By Lucas, C(n, j₁+j₂) ≡ (−1)^{a+b}, so modulo p³ these terms sum to
+
+      p²·Σ_{a+b≤p−1} 1/(ab) = p²(H_{p−1}² − H^{(2)}_{p−1}) ≡ 0 (mod p³),
+
+  as in part (B) of the k = 1 proof.
+
+Every contribution is therefore ≡ 0 (mod p^{k+3}), and the leading term is 1. ∎
+
+**Verification.** `legk.py` checks both congruences for (p,k) = (5,2), (7,2), (11,2) and (5,3).
+
+**Still open:** the a(p^k) generalisations for A364116 and A364301, and the a(p^k − p^{k−1}) versions.
