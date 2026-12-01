@@ -191,7 +191,15 @@ How the proof works:
 - The level t = 1 is proved by evaluating H(2p−1) mod p² through Sun's identity H(n) = (2/5)[W(n) − 2H_n^{(2)}]. The W-sum is expanded over three ranges into harmonic sums with known values.
 - Along the way we give an independent proof of Tauraso's congruence H(p−1) ≡ −(4/15)pB_{p−3}.
 
-The case p² | n remains open. Write-up: [`notes/a244973_sun_pn3.md`](notes/a244973_sun_pn3.md). Scripts: `scripts/a244973/`.
+Write-up: [`notes/a244973_sun_pn3.md`](notes/a244973_sun_pn3.md). Scripts: `scripts/a244973/`.
+
+**The case p² | n: Λ-reduction.** For every p ≥ 7 there is a single p-adic constant Λ_p such that Φ(N) ≡ Λ_p·Σ_{j<N}(−1)^j C(2j,j) (mod p³N) for all N.
+- Hence the **full conjecture is equivalent to Λ_p = 0**.
+- For each fixed v, the case v_p(n) ≤ v reduces to one finite computation of Φ(p^v).
+- These finite computations **prove the conjecture for all n with v_p(n) ≤ 2 (every 7 ≤ p < 100), v_p(n) ≤ 3 (7 ≤ p < 40), and v_p(n) ≤ 6 for p = 7**.
+- A truncated series gives Λ_p ≡ 0 (mod ≈p²³) numerically for p ≤ 29.
+
+Write-up: [`notes/a244973_lambda_reduction.md`](notes/a244973_lambda_reduction.md).
 
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
