@@ -1,5 +1,8 @@
 # Bala's Legendre-power supercongruences: A364116, A364117, A364301, A364302 (case k = 1)
 
+> **Priority note (added 2 Dec 2026).** These results are **not new**. A364116 and A364117 (diagonal claims) were proved earlier by Dabish. All four entries, including every general-k claim and Bala's full row problem A364113/A364298, are proved by L. Rognerud in *bala_supercongruences.pdf* ([laurits-rognerud/bala-apery-supercongruences](https://github.com/laurits-rognerud/bala-apery-supercongruences), Nov 2026), which also explains the p = 3 behaviour. We found this only after completing the work below. What follows is an **independent** proof by a different route (the y-substitution, binomial expansion in W, and harmonic double sums); we make no priority claim.
+
+
 Mark Vladimir Prizmic, December 2026.
 
 **Setup.** Write P_n = Legendre_P(n, ·). The four sequences are:
