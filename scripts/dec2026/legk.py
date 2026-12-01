@@ -20,7 +20,8 @@ def A(n,e,sign,M):
     ve=polpow([x%M for x in V(n)],e,n,M)
     return (sign**n*sum(comb(n,j)*ve[j] for j in range(n+1)))%M
 def A5258(n): return sum(comb(n,k)**2*comb(n+k,k) for k in range(n+1))
-for p,k in [(5,2),(7,2),(11,2),(5,3)]:
-    n=p**k-1; M=p**(k+4)
-    r117=A(n,n+1,1,M); r302=A(n,-n-1,-1,M)
-    print(p,k,'A364117 a(p^k-1)-1 mod p^(k+3):',(r117-1)%p**(k+3),' A364302:',(r302-1)%p**(k+3),' A005258(p^k-1)-1 mod p^3:',(A5258(n)-1)%p**3)
+if __name__=="__main__":
+ for p,k in [(5,2),(7,2),(11,2),(5,3)]:
+     n=p**k-1; M=p**(k+4)
+     r117=A(n,n+1,1,M); r302=A(n,-n-1,-1,M)
+     print(p,k,'A364117 a(p^k-1)-1 mod p^(k+3):',(r117-1)%p**(k+3),' A364302:',(r302-1)%p**(k+3),' A005258(p^k-1)-1 mod p^3:',(A5258(n)-1)%p**3)

@@ -127,7 +127,7 @@ This is Bala's conjecture 3 in both entries, for p ≥ 5.
 
 **Binomial expansion.** We have (1+W)^{±p^k} = Σ_i C(±p^k, i) W^i, where v_p(C(±p^k, i)) = k − v_p(i), and [yⁿ](1+y)ⁿ = 1. Treat each i ≥ 1 in turn.
 
-- **i = 1.** The contribution is ±p^k·(A005258(n) − 1), since Σ_j C(n,j)² C(n+j,j) = A005258(n). The Beukers–Coster supercongruence A005258(mp^r − 1) ≡ A005258(mp^{r−1} − 1) (mod p^{3r}) (M. Coster, *Supercongruences*, thesis, Leiden 1988), applied repeatedly, gives A005258(p^k − 1) ≡ A005258(p − 1) ≡ 1 (mod p³). So this term is ≡ 0 (mod p^{k+3}).
+- **i = 1.** The contribution is ±p^k·(A005258(n) − 1), since Σ_j C(n,j)² C(n+j,j) = A005258(n). By the Lemma below, A005258(p^k − 1) ≡ 1 (mod p³), so this term is ≡ 0 (mod p^{k+3}).
 - **i ≥ 3.** The valuation is at least k − v_p(i) + i ≥ k + 3, because i − v_p(i) ≥ 3 when p ≥ 5.
 - **i = 2.** The prefactor C(±p^k, 2) has valuation k. Terms of W² of valuation at least 3 are harmless. The only terms of valuation exactly 2 come from j₁ = a·p^{k−1} and j₂ = b·p^{k−1} with a + b ≤ p − 1. By Lucas, C(n, j₁+j₂) ≡ (−1)^{a+b}, so modulo p³ these terms sum to
 
@@ -136,6 +136,17 @@ This is Bala's conjecture 3 in both entries, for p ≥ 5.
   as in part (B) of the k = 1 proof.
 
 Every contribution is therefore ≡ 0 (mod p^{k+3}), and the leading term is 1. ∎
+
+**Lemma.** For p ≥ 5 and k ≥ 1, A005258(p^k − 1) ≡ 1 (mod p³).
+
+This is a special case of the Beukers–Coster supercongruences; here is a direct proof. Let n = p^k − 1. Then A005258(n) − 1 = Σ_{j≥1} C(n,j)²·C(n+j,j), and the j-th term has valuation k − v_p(j). Terms with v_p(j) ≤ k−3 therefore vanish mod p³, and two cases remain.
+
+- **v_p(j) = k−1**, i.e. j = a·p^{k−1} with 1 ≤ a ≤ p−1. Modulo p²,
+
+      C(n,j) ≡ (−1)^a (1 − pH_a),   C(n+j,j) ≡ (p/a)(1 + pH_{a−1}),
+
+  since only the factors with v_p(i) = k−1 matter. Summing over a gives pH_{p−1} − p²Σ_a(H_a/a + 1/a²) ≡ 0 (mod p³), by Wolstenholme and Σ H_a/a ≡ Σ 1/a² ≡ 0 (mod p). This case occurs for every k ≥ 1.
+- **v_p(j) = k−2**, i.e. j = s·p^{k−2} with p ∤ s and s < p². This case occurs only for k ≥ 2. The term is p²·C(n,j)²/s·(unit ≡ 1) ≡ p²/s (mod p³). The sum of 1/s over these s is p·Σ_{r=1}^{p−1} 1/r ≡ 0 (mod p), because each residue class mod p occurs p times. ∎
 
 **Verification.** `legk.py` checks both congruences for (p,k) = (5,2), (7,2), (11,2) and (5,3).
 
