@@ -243,5 +243,6 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A320410 | the explicit pattern (Cam's conjecture) satisfies CF(4t) = 6·CF(t), and identities (2)–(9) follow; uniqueness checked numerically only | `a320410.md` |
 | A006415 | Irvine's binomial formula proved: core decomposition makes a(n) = 2N·Σ α_k C(N+2,k+2), 4 constants fixed by data (α_3 checked by direct enumeration) | `a006415.md` |
 | A328825; A344409 | class number 3: negative list proved complete; A344409 conj 1 proved, conj 2 **false** (k = 1332), corrected version proved | `class_number_3.md` |
+| A278847 | Sun's Conj 1: composite 2n+1 divides perm(i²+j²) (rank-2 permanent expansion + squares mod p) | `a278847.md` |
 
 Partial: A195055 (ζ(2) part), A143062, A002895 (reduced to one 2-adic congruence). These are marked as partial in the notes.
