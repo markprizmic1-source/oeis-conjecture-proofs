@@ -151,3 +151,61 @@ This is a special case of the Beukers–Coster supercongruences; here is a direc
 **Verification.** `legk.py` checks both congruences for (p,k) = (5,2), (7,2), (11,2) and (5,3).
 
 **Still open:** the a(p^k) generalisations for A364116 and A364301, and the a(p^k − p^{k−1}) versions.
+
+## Addendum 2 (2 Dec 2026): the remaining general cases. With this, every conjecture in all four entries is proved for p ≥ 5.
+
+**Theorem.** For p ≥ 5 and every k ≥ 1:
+
+- A364116(p^k) ≡ 2p^k + 1 (mod p^{k+3}) and A364301(p^k) ≡ 2p^k − 1 (mod p^{k+3});
+- A364116((p−1)p^{k−1}) ≡ 1 and A364301((p−1)p^{k−1}) ≡ 1 (mod p^{k+2}).
+
+Throughout we use the y-form a = ±[yⁿ](1+y)ⁿ(1+W)^e with e = ±n and W = Σ_j c_j y^j, c_j = C(n,j)·C(n+j,j). We also use Jacobsthal's congruence in the form C(ap^r, bp^r) = C(a,b)·(1 + O(p³)), valid for p ≥ 5.
+
+### (I) n = p^k
+**Valuations.** For 1 ≤ j < p^k we have v_p(C(p^k, j)) = k − v_p(j) ≥ 1, while C(p^k+j, j) is a unit. So W′ = Σ_{j<p^k} c_j y^j has all coefficients divisible by p.
+
+**Splitting off the top term.** The top coefficient is c_{p^k} = C(2p^k, p^k) ≡ 2 (mod p³). Since that term has degree n,
+
+    [yⁿ](1+y)ⁿ(1+W)^e = [yⁿ](1+y)ⁿ(1+W′)^e + e·C(2p^k, p^k).
+
+The second part is ≡ ±2p^k (mod p^{k+3}).
+
+**Expanding (1+W′)^e.** We have v_p(C(±p^k, i)) = k − v_p(i), so the terms with i ≥ 3 vanish mod p^{k+3}.
+
+- **i = 1.** The contribution is ±p^k·(A005258(p^k) − 1 − C(2p^k, p^k)). The middle terms j = d·p^{k−1} are, by Jacobsthal, ≡ C(p,d)²C(p+d,d) ≡ p²/d² (mod p³), and they sum to p²H^{(2)}_{p−1} ≡ 0. All other middle terms have valuation at least 4. So this contribution is ≡ 0 (mod p^{k+3}).
+- **i = 2.** Only pairs j₁ = d₁p^{k−1}, j₂ = d₂p^{k−1} have valuation 2, with c/p ≡ (−1)^{d−1}/d. By Lucas, C(p^k, j₁+j₂) ≡ 0 unless d₁ + d₂ = p, in which case it is 1. The surviving sum is −Σ_d 1/(d(p−d)) ≡ H^{(2)}_{p−1} ≡ 0 (mod p).
+
+Hence a(p^k) ≡ ±(1 ± 2p^k) (mod p^{k+3}). The outer sign is (−1)^{p^k} = −1 for A364301, which gives 2p^k + 1 and 2p^k − 1 respectively. ∎
+
+### (II) n = (p−1)p^{k−1}, k ≥ 2
+The case k = 1 is the a(p−1) theorem above.
+
+**Valuations.** Let t = v_p(j), and let d be the base-p digit of j in position k−1. By Kummer's theorem:
+
+- if t ≤ k−2, then v_p(C(n,j)) = k−1−t and v_p(C(n+j, j)) = [d ≥ 1];
+- if j = d·p^{k−1}, then v_p(c_j) = 1.
+
+So every c_j has valuation at least 1. Valuation exactly 1 occurs for type X, j = d·p^{k−1}, and for type Y, j = s·p^{k−2} with 1 ≤ s ≤ p−1. Modulo p:
+
+- c/p ≡ (−1)^d/d for type X;
+- c/p ≡ (−1)^s/s for type Y.
+
+These follow from Jacobsthal and C(p²−p, s) ≡ (−1)^s·p/s (mod p²).
+
+**Expanding (1+W)^e.** Now v_p(C(±n, i)) ≥ k−1−v_p(i), so the terms with i ≥ 3 vanish mod p^{k+2}.
+
+- **i = 1.** The contribution is ±n·(A005258(n) − 1), and A005258(n) ≡ 1 (mod p³). Indeed:
+  - the type-X terms are ≡ the k = 1 terms C(p−1,d)²C(p−1+d,d), whose sum is ≡ 0 (mod p³);
+  - the type-Y terms are ≡ p²/s², which sum to ≡ 0 (mod p³);
+  - all other terms have valuation at least 3.
+- **i = 2.** v_p(C(±n, 2)) = k−1, so it suffices that the valuation-2 part of [yⁿ](1+y)ⁿW² vanishes mod p³. By Lucas, C(n, j₁+j₂) ≢ 0 (mod p) only in two cases:
+  - X + X with d₁ + d₂ ≤ p−1, where it is ≡ (−1)^{d₁+d₂};
+  - Y + Y with s₁ + s₂ = p, where it is ≡ −1.
+
+  The resulting sum is Σ_{d₁+d₂≤p−1} 1/(d₁d₂) + Σ_{s₁+s₂=p} 1/(s₁s₂) ≡ (H² − H^{(2)}) − H^{(2)} ≡ 0 (mod p).
+
+Hence a(n) ≡ 1 (mod p^{k+2}), and the sign (−1)ⁿ is +1 because n is even. ∎
+
+**Verification.** `legk2.py` checks all four congruences, and the two A005258 lemmas, for (p,k) = (5,2), (7,2), (5,3), with (11,2) as well for the lemmas.
+
+**Summary.** Every conjecture in A364116, A364117, A364301 and A364302 is proved for p ≥ 5. Where an entry claims p ≥ 3, the case p = 3 is not covered. It fails for A364116 conjecture 1, and at p = 3 it holds numerically for the a(p−1) mod p⁴ claims.
