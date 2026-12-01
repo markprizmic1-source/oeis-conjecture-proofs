@@ -183,6 +183,16 @@ Write-up: [`notes/bala_p3r3_supercongruences.md`](notes/bala_p3r3_supercongruenc
 
 Write-up: [`notes/a228143_apery_hankel.md`](notes/a228143_apery_hankel.md). Scripts: `scripts/a228143/`.
 
+## A244973: Sun's (pn)³ supercongruence holds whenever p² ∤ n (new partial result)
+Z.-W. Sun conjectured (arXiv:1610.03384, Conj. 5.6) that (a(pn) − a(n))/(pn)³ ∈ Z_p for p > 5, where a(n) = Σ(−1)^k C(n,k)²C(2k,k). Sun proved the case p ∤ n. **We prove the new case v_p(n) = 1**: a(p²m) ≡ a(pm) (mod p⁶) for p ∤ m. So the conjecture holds for all n with p² ∤ n.
+
+How the proof works:
+- A block-telescoping reduction shows it suffices that Φ(n) = p²H(pn) − H(n) is divisible by p^{t+3}, where H(n) = Σ_{k≤n}(−1)^k C(2k,k)/k².
+- The level t = 1 is proved by evaluating H(2p−1) mod p² through Sun's identity H(n) = (2/5)[W(n) − 2H_n^{(2)}]. The W-sum is expanded over three ranges into harmonic sums with known values.
+- Along the way we give an independent proof of Tauraso's congruence H(p−1) ≡ −(4/15)pB_{p−3}.
+
+The case p² | n remains open. Write-up: [`notes/a244973_sun_pn3.md`](notes/a244973_sun_pn3.md). Scripts: `scripts/a244973/`.
+
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
 Sun's 2025 conjecture is a direct corollary of **Bugeaud–Luca–Mignotte–Siksek**, Crelle 611 (2007), Theorem 3. Their theorem says the only solutions of F_mF_n = y^p with 2 ≤ m < n are F_2F_6, F_3F_6 and F_2F_12. Details: [`notes/a049997_fibonacci_products.md`](notes/a049997_fibonacci_products.md).
