@@ -159,7 +159,14 @@ With the exponents read as exp(−π√11) and exp(−π/√11) (the OEIS formul
 
 This proves Bala's conjecture on the [A357508](https://oeis.org/A357508) page for the whole family u(n) = C((m+2)n,(k+1)n) − C(m,k)C((m+2)n,n). Only m = 2, k = 1 was previously settled, in Lean, by open-math-agents. The proof expands log Γ_p(1+pM): even terms vanish, the M³ term cancels by the balance condition, and higher terms are negligible for r ≥ 2.
 
-**Conditional result.** [A352655](https://oeis.org/A352655), [A357506](https://oeis.org/A357506) and the r ≥ 2 part of [A357507](https://oeis.org/A357507) follow from an explicit "Hypothesis Q". Q says the Apéry numbers at p^r and p^r−1 move by 15, −15, 42 and −6 times the Γ_p coefficient d₃. Q is verified for p ≤ 23 (r = 2) and p = 5, 7 (r = 3), but not proved.
+**Apéry siblings.** [A352655](https://oeis.org/A352655), [A357506](https://oeis.org/A357506) and the r ≥ 2 part of [A357507](https://oeis.org/A357507) all follow from an explicit "Hypothesis Q". Q says that, mod p^{3r+3}, the Apéry numbers at p^r and p^r−1 move by fixed multiples of the Γ_p coefficient d₃.
+- **Proved for A005258 and p ≥ 7.** This settles Bala's conjectures for **A352655 and A357506 (all r ≥ 2, p ≥ 7)**. The method has four parts:
+  - a symmetry 𝔅(−1−n) = (−1)ⁿB(n), so both lines of Q become one statement;
+  - a Γ_p block kernel;
+  - creative-telescoping moment recursions;
+  - Taylor coefficients in N.
+- This extends Liu's mod p^{3m+1} theorem (arXiv:2404.16636) to p^{3m+3} on prime powers. It uses two cited harmonic-sum congruences and symbolic computation, and has not been refereed. Write-up: [`notes/bala_p3r3_hypothesisQ.md`](notes/bala_p3r3_hypothesisQ.md).
+- **Still open:** p = 5 (verified for r = 2, 3) and the A005259 half (A357507).
 
 Write-up: [`notes/bala_p3r3_supercongruences.md`](notes/bala_p3r3_supercongruences.md). Scripts: `scripts/bala_p3r3/`.
 
