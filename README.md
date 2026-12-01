@@ -167,7 +167,7 @@ This proves Bala's conjecture on the [A357508](https://oeis.org/A357508) page fo
   - Taylor coefficients in N.
 - This extends Liu's mod p^{3m+1} theorem (arXiv:2404.16636) to p^{3m+3} on prime powers. It uses two cited harmonic-sum congruences and symbolic computation, and has not been refereed. Write-up: [`notes/bala_p3r3_hypothesisQ.md`](notes/bala_p3r3_hypothesisQ.md).
 - **A005259 half (A357507): also proved for p ≥ 7.** It uses a 3-dimensional moment basis with a polynomial telescoping certificate and needs no harmonic-sum congruences. Write-up: [`notes/bala_p3r3_hypothesisQ_part2.md`](notes/bala_p3r3_hypothesisQ_part2.md). So **all three of A352655, A357506 and A357507 are proved for p ≥ 7, r ≥ 2.**
-- **Still open:** p = 5. Verified directly for r = 2, 3, 4.
+- **p = 5: proved (computer-assisted).** It uses exact 5-adic coefficients to precision 5^77, direct computation for ν = 1, 2, and certified bounds beyond. `scripts/bala_p3r3/p5/run_all.sh` reruns it in about 3 minutes. Write-up: [`notes/bala_p3r3_hypothesisQ_p5.md`](notes/bala_p3r3_hypothesisQ_p5.md). **So A352655, A357506 and A357507 hold for every prime p ≥ 5 and all r ≥ 2** (not refereed).
 
 Write-up: [`notes/bala_p3r3_supercongruences.md`](notes/bala_p3r3_supercongruences.md). Scripts: `scripts/bala_p3r3/`.
 
