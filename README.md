@@ -248,7 +248,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A014068 | Bala's a(2p) ≡ p(2p+1) mod p⁴ (p ≥ 5): Jacobsthal ratio form, since C(2p+1,2) has valuation 1 | `a014068.md` |
 | A260667 | Bala's a(p−1) ≡ 1 mod p³ (p ≥ 5), given van Hoeij's closed form in terms of Apéry numbers A005258 | `a260667.md` |
 | A143413, A143415 | Bala's congruences for Apéry-like numbers for e, in the stronger form a(n+m) ≡ (−1)^m a(n), b(n+m) ≡ b(n) (mod m) for every m | `a143413.md` |
-| A278070 (general) | Bala's conjecture b(n+k) ≡ b(n) mod k for b(n) = n![xⁿ]exp(xG)Fⁿ, any integer F, G with F(0)=G(0)=1 (special case was proved by an AI agent in Lean) | `a278070.md` |
+| A278070 (general), A361036 (general) | Bala's conjectures b(n+k) ≡ b(n) mod k for b(n) = n![xⁿ] F^{Q(n)} exp(x G^{P(n)}) with integer F, G (F(0)=G(0)=1) and integer polynomials P, Q; special cases were proved by AI agents in Lean | `a278070.md` |
 | A357509, A357568, A357569 | Bala's level-r conjectures mod p^(3r+3) (incl. general-k Conjecture 2 of A357568/A357569) via a scaled Jacobsthal lemma for balanced binomial products; p ≥ 7 (r ≥ 2), p = 5 (r ≥ 3). A357569 Conj 1 was already proved in OEIS Open | `balanced_binomials.md` |
 | A357565, A357566, A357671, A357672, A357673, A357674 | Bala's level-1 conjectures a(p) ≡ a(1) mod p⁵ (Conj 1, and Conj 3 for all m at level 1), p ≥ 7, via weights −2m², m(m+2) for sums of squares/cubes of C(n+k−1,k) and the harmonic identity 2pH(1,2) ≡ 3H⁽²⁾ mod p³. (A357565 Conj 2, A357674 Conj 1 were already proved in OEIS Open) | `bala_sums_r1.md` |
 
