@@ -163,6 +163,18 @@ This proves Bala's conjecture on the [A357508](https://oeis.org/A357508) page fo
 
 Write-up: [`notes/bala_p3r3_supercongruences.md`](notes/bala_p3r3_supercongruences.md). Scripts: `scripts/bala_p3r3/`.
 
+## A228143 and Sun's companion conjecture for the ζ(2)-Apéry numbers: positivity of b(n) and the n²-asymptotics (new)
+**New results:**
+- **Positivity.** The ζ(2) Apéry numbers B_n = A005258 satisfy B_n = ∫ xⁿρ(x)dx, where ρ > 0 on [−φ⁻⁵, φ⁵]. The proof uses Stieltjes inversion of Beukers' weight-1 Γ₁(5) parametrization. Hence b(n) = det[B_{i+j}] > 0, which, combined with Zhu–Sun (2018) for 10ⁿ | b(n), completes Sun's conjecture that b(n)/10ⁿ is a positive integer.
+- **Asymptotics.** Via Erdős–Turán and Stahl–Totik: b(n)^{1/n²} → 5√5/4, and a(n)^{1/n²} → (1+√2)⁴/4. The second is Kotesovec's conjecture; it uses Edgar's density (arXiv:2005.10733).
+- **Counterexample.** det[B_{i+j+1}]_{0..10} < 0, so B_n is **not** a Stieltjes moment sequence. This refutes the B-part of Wang–Zhu Conjecture 5.2.
+
+**Already known:** 24ⁿ | a(n) and 10ⁿ | b(n) (Zhu–Sun 2018); the integrality of A(x/3)^{1/8} (AlphaProof Nexus 2026).
+
+**Still open:** p | b((p−1)/2) for the stated primes (verified for p < 400).
+
+Write-up: [`notes/a228143_apery_hankel.md`](notes/a228143_apery_hankel.md). Scripts: `scripts/a228143/`.
+
 ## A049997: Fibonacci products that are perfect powers (known theorem; citation only)
 
 Sun's 2025 conjecture is a direct corollary of **Bugeaud–Luca–Mignotte–Siksek**, Crelle 611 (2007), Theorem 3. Their theorem says the only solutions of F_mF_n = y^p with 2 ≤ m < n are F_2F_6, F_3F_6 and F_2F_12. Details: [`notes/a049997_fibonacci_products.md`](notes/a049997_fibonacci_products.md).
