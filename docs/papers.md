@@ -1,0 +1,20 @@
+# Papers
+
+Typeset write-ups. Each PDF has a LaTeX source next to it in [`paper/`](../paper/) and a checking script in [`scripts/`](../scripts/). None of these papers has been refereed.
+
+| Paper | Sequences | Status |
+|---|---|---|
+| [Proof of Bala's supercongruence for A333593 and its two-parameter generalization](../paper/a333593_supercongruence.pdf) | A333593 | **new** |
+| [Sun's conjecture 6n+1 = x²+3y²+54z² holds under GRH](../paper/a286885_ternary_grh.pdf) | A286885 | **new** (conditional on GRH; verified unconditionally to 2.1·10¹²) |
+| [The numerators of the Hankel transform of 1/(pn+1)](../paper/a122251_hankel.pdf) | A122251, A122250 | **new** |
+| [A product formula for the "Catbert" determinants](../paper/a296056_catbert.pdf) | A296056 | new product formula; integrality already followed from Richardson (2020) |
+| [Proofs of conjectured generating functions for five OEIS sequences](../paper/five_oeis_conjectures.pdf) | A048285, A225114, A167638, A237757, A118301, A118302 | proofs; A048285 may be a reformulation of Penaud–Roques (2002) |
+| [Periodicity modulo k of five sequences of Bala, and a counterexample at k = 4](../paper/bala2_periodicity.pdf) | A179929, A276371, A365777, A365782, A365794 | proofs for k ≠ 4, plus a counterexample at k = 4 (found first by AttaQ for two of the entries) |
+| [A short proof of Bala's supercongruences for A183069, A333592, A003161 and A003162](../paper/a183069_supercongruence.pdf) | A183069, A333592, A003161, A003162 | independent proof (first proved by Wentao Li in Lean) |
+| [Periodicity modulo k of A370092: an independent proof](../paper/a370092_periodicity.pdf) | A370092, A000670 | independent proof (first proved by P. Danesh) |
+| [Bala's periodicity conjectures for OEIS sequences with e.g.f. G(eˣ−1)](../paper/bala_egf_periodicity.pdf) | 26 entries | corollaries of Danesh's theorem, checked entry by entry |
+| [A short elementary proof of Bala's congruences for A277060](../paper/a277060_short_proof.pdf) | A277060 | independent proof (first proved by A. R. Epstein) |
+| [A supercongruence for the lattice-path numbers of A208425](../paper/a208425_supercongruence.pdf) | A208425 | weaker independent result; the full conjecture was proved by Pan and Sun |
+| [Prime congruences for symmetric and totally symmetric plane partitions](../paper/pp_congruences.pdf) | A049505, A005157, A008793 | independent proofs (Lean proofs already in open-math-agents) |
+
+Longer Markdown write-ups that never became papers, for example the A244973 supercongruence via Coleman integration and the A357508 p^{3r+3} family, are listed in [highlights.md](highlights.md).
