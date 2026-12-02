@@ -2,10 +2,11 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **48** (corrected: 2, proved: 46). Partial results (not counted): 3.
+Entries settled so far: **51** (corrected: 3, proved: 48). Partial results (not counted): 3.
 
 | Note | Entry / result | Status |
 |---|---|---|
+| [a001250_gladkovskii_cf.md](a001250_gladkovskii_cf.md) | A001250 — S. N. Gladkovskii's conjectural continued fraction (Nov 19 2013) | corrected. As printed, the conjecture refers to an undefined Q(k+1), and it is off by one in the offset. Reading Q as T, the continued fract |
 | [a001523_stacks_reid.md](a001523_stacks_reid.md) | A001523 (stacks) — C. Reid's conjecture a(n) - a(n-1) = A342528(n-1): proved | proved, with a bijective step and the crank partial-fraction identity. |
 | [a010913_janjic_hessenberg.md](a010913_janjic_hessenberg.md) | A010913 — Janjić's Hessenberg-determinant conjecture: proved | proved. It follows from the recurrence a(n) = 6a(n-1) - 2a(n-2), which Sloane proved with PtoRv, together with the standard composition expa |
 | [a020748_a048582_pisot.md](a020748_a048582_pisot.md) | A020748 (Pisot T(4,10)) and A048582 (Pisot L(4,9)): the conjectured g.f. and recurrence are proved | proved, with a computer-assisted argument: an exact check over a finite range plus an explicit tail bound. The entries warn that conjectured |
@@ -20,6 +21,7 @@ Entries settled so far: **48** (corrected: 2, proved: 46). Partial results (not 
 | [a094294_recurrence.md](a094294_recurrence.md) | A094294 — Mathar's homogeneous recurrence: proved | proved, by eliminating the inhomogeneous term. |
 | [a097042_fine_numbers_bala.md](a097042_fine_numbers_bala.md) | A097042 — Bala's conjectural g.f. for twice Fine's numbers L(n) | proved (Peter Bala's conjecture of Feb 19 2021). It follows from two formulas that the OEIS already lists without proof (V. Jovovic's g.f. f |
 | [a120778_a141244_catalan_partial_sums.md](a120778_a141244_catalan_partial_sums.md) | A120778 and A141244 — numerators of Σ C(k)/4^k | proved. The conjectural formula a(n) = A141244(2n+2) = A141244(2n+3) (G. Martin 2014, corrected by M. F. Hasler) is true. So is A. Hernandez |
+| [a136577_hankel_hfraction.md](a136577_hankel_hfraction.md) | A136577 (and A136576, A086616) — the conjectured Hankel transform | proved. Three claims are settled: |
 | [a138155_nondecreasing_peaks.md](a138155_nondecreasing_peaks.md) | A138155 — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. |
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
 | [a163945_bivariate_gf.md](a163945_bivariate_gf.md) | A163945 — Bala's conjectural g.f. sqrt(1+t)/(1+(1-4x)t)^(3/2): proved | proved. This is a signed binomial transform. |
