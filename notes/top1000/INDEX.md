@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **15** (corrected: 2, disproved: 1, proved: 12). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **17** (corrected: 2, disproved: 1, proved: 14). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -99,10 +99,12 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 
 | Note | Entry / result | Status |
 |---|---|---|
+| [a005411_qed_continued_fraction.md](a005411_qed_continued_fraction.md) | A005411: the conjectured continued fraction is the odd part of the Stieltjes fraction | **Proved.** The ingredients are close to P. Bala's 2022 comment in the entry, which gives the Stieltjes fraction via Stokes's theorem and it |
 | [a007106_odd_degree_trees.md](a007106_odd_degree_trees.md) | A007106: the e.g.f. of odd-degree trees, as a series reversion and as an x-adic limit | **Proved** (both). |
 | [a059970_nim_factorials.md](a059970_nim_factorials.md) | A059970: nim-factorials at 2^n − 1 and 2^n + 2^(n−1) − 1 | Both are proved below for all n ≥ 1. |
 | [a098411_hankel_determinants.md](a098411_hankel_determinants.md) | A098411: Hankel determinants of 1/√(1 − 16x + 48x²) | As written, the comment is **false for every n ≥ 9**. The correct evaluation is |
 | [a122249_hankel_numerators.md](a122249_hankel_numerators.md) | A122249: numerators of the Hankel transform of 1/(2n+1) are 4^A122247(n) | **Proved.** |
+| [a153641_swiss_knife_ogf.md](a153641_swiss_knife_ogf.md) | A153641: Bala's conjectural o.g.f. for the Swiss-Knife polynomials | **Proved.** We also found an index slip in the entry's %F definition, described at the end. |
 | [a161800_theta_quadrasection.md](a161800_theta_quadrasection.md) | A161800: the vanishing quadrasections and the theta quotient | **Proved.** |
 | [a221834_frozen_compositions.md](a221834_frozen_compositions.md) | A221834: the "frozen single 1" interpretation fails at n = 8 | **Disproved.** The interpretation agrees with the data for n ≤ 7 and fails for every n from 8 to 16. The first counterexample is n = 8, wher |
 | [a232820_gaussian_square_sums.md](a232820_gaussian_square_sums.md) | A232820: Im Σ (a+bi)^{4n} = 0 | Proved below, together with three companion identities. |
