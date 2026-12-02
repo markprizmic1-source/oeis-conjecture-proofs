@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **66** (corrected: 5, disproved: 1, proved: 60). Partial results (not counted): 7.
+Entries settled so far: **68** (corrected: 5, disproved: 1, proved: 62). Partial results (not counted): 7.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -22,6 +22,7 @@ Entries settled so far: **66** (corrected: 5, disproved: 1, proved: 60). Partial
 | [a062747_recurrence.md](a062747_recurrence.md) | A062747 — Bala's conjectural recurrence: proved | proved, by direct algebra on the explicit sum. |
 | [a063019_scambler_dyck.md](a063019_scambler_dyck.md) | A063019 — Scambler's interpretation (Dyck paths whose ascents have length ≡ 0 or 1 mod 4): proved | proved. |
 | [a090238_lists_of_permutations.md](a090238_lists_of_permutations.md) | A090238 — Bala's conjectural o.g.f. and continued fraction: proved | proved. Both of Bala's claims (May 27 2017) follow from the combinatorial definition and Euler's continued fraction. |
+| [a090494_a092143_padic_products.md](a090494_a092143_padic_products.md) | A090494 and A092143 — Bala's conjectured prime factorizations | both proved by elementary counting. The related A092287 (including the rectangle case) and A129454 already have Lean proofs in Open Math Age |
 | [a094294_recurrence.md](a094294_recurrence.md) | A094294 — Mathar's homogeneous recurrence: proved | proved, by eliminating the inhomogeneous term. |
 | [a097042_fine_numbers_bala.md](a097042_fine_numbers_bala.md) | A097042 — Bala's conjectural g.f. for twice Fine's numbers L(n) | proved (Peter Bala's conjecture of Feb 19 2021). It follows from two formulas that the OEIS already lists without proof (V. Jovovic's g.f. f |
 | [a098384_hook_factorizations.md](a098384_hook_factorizations.md) | A098384 (and A098348) — Bala's conjectural formulas | all four formulas Bala lists as conjectural in A098384 (Apr 20 2012) hold. So does his conjectural formula in A098348. |
