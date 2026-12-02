@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **59** (corrected: 4, proved: 55). Partial results (not counted): 6.
+Entries settled so far: **60** (corrected: 4, proved: 56). Partial results (not counted): 6.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -23,9 +23,11 @@ Entries settled so far: **59** (corrected: 4, proved: 55). Partial results (not 
 | [a090238_lists_of_permutations.md](a090238_lists_of_permutations.md) | A090238 — Bala's conjectural o.g.f. and continued fraction: proved | proved. Both of Bala's claims (May 27 2017) follow from the combinatorial definition and Euler's continued fraction. |
 | [a094294_recurrence.md](a094294_recurrence.md) | A094294 — Mathar's homogeneous recurrence: proved | proved, by eliminating the inhomogeneous term. |
 | [a097042_fine_numbers_bala.md](a097042_fine_numbers_bala.md) | A097042 — Bala's conjectural g.f. for twice Fine's numbers L(n) | proved (Peter Bala's conjecture of Feb 19 2021). It follows from two formulas that the OEIS already lists without proof (V. Jovovic's g.f. f |
+| [a098384_hook_factorizations.md](a098384_hook_factorizations.md) | A098384 (and A098348) — Bala's conjectural formulas | all four formulas Bala lists as conjectural in A098384 (Apr 20 2012) hold. So does his conjectural formula in A098348. |
 | [a103905_vandermonde_sum.md](a103905_vandermonde_sum.md) | A103905 — Bala's formula as a sum of squared Vandermonde determinants | corrected. As printed, the formula fails: with the entry's indexing (k ≥ 0, row 1 = 1, 2, 3, …) the sum is 0 whenever k < n, yet T(2,1) = 6. |
 | [a104977_somos_cfraction.md](a104977_somos_cfraction.md) | A104977 — Somos's continued fraction with coefficients (−1)^{A090678(n+1)} | proved (Michael Somos's conjecture, Jan 03 2013). |
 | [a120778_a141244_catalan_partial_sums.md](a120778_a141244_catalan_partial_sums.md) | A120778 and A141244 — numerators of Σ C(k)/4^k | proved. The conjectural formula a(n) = A141244(2n+2) = A141244(2n+3) (G. Martin 2014, corrected by M. F. Hasler) is true. So is A. Hernandez |
+| [a122835_planar_topologies.md](a122835_planar_topologies.md) | A122835 — Reshetnikov's conjectured closed form | proved. Below we also prove the recurrence in %F, which the entry states without proof. |
 | [a136577_hankel_hfraction.md](a136577_hankel_hfraction.md) | A136577 (and A136576, A086616) — the conjectured Hankel transform | proved, but the main identity is prior art. The A136576/A136577 Hankel identity also has a formal Lean proof in open-math-agents (`proofs/oe |
 | [a138155_nondecreasing_peaks.md](a138155_nondecreasing_peaks.md) | A138155 — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. |
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
