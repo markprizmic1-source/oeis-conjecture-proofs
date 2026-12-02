@@ -2,9 +2,9 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **93** (corrected: 7, disproved: 2, proved: 84). Partial results (not counted): 8.
+Entries settled in the main run (top-1000 targets plus companion entries): **95** (corrected: 7, disproved: 2, proved: 86). Partial results (not counted): 8.
 
-Bonus entries ranked above 1000, settled after the top-1000 list was worked through: **10** (corrected: 2, disproved: 1, proved: 7). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **10** (corrected: 2, disproved: 1, proved: 7). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -24,6 +24,7 @@ Bonus entries ranked above 1000, settled after the top-1000 list was worked thro
 | [a054120_mcgarvey_conj2.md](a054120_mcgarvey_conj2.md) | A054120 — McGarvey's second conjecture: proved (assuming the first, proved by R. J. Hendel in 2015) | proved, given conjecture 1, which R. J. Hendel's comment in the entry proves. |
 | [a055615_abel_sum_disproof.md](a055615_abel_sum_disproof.md) | A055615 — McGarvey's Abel-limit conjectures are false | both are disproved. With x = 1/b and x = b respectively, the two conjectures say the same thing: F(t) := Σ_{n≥1} n μ(n) e^{−nt} → −12 as t → |
 | [a062747_recurrence.md](a062747_recurrence.md) | A062747 — Bala's conjectural recurrence: proved | proved, by direct algebra on the explicit sum. |
+| [a062870_displacement_values.md](a062870_displacement_values.md) | A062870: the total displacement takes exactly the even values 0, 2, …, 2⌊n²/4⌋ | **Proved.** For n ≥ 1, D takes exactly the values 0, 2, 4, …, 2⌊n²/4⌋ on S_n. So both statements hold. The maximum ⌊n²/2⌋ is the classical b |
 | [a063019_scambler_dyck.md](a063019_scambler_dyck.md) | A063019 — Scambler's interpretation (Dyck paths whose ascents have length ≡ 0 or 1 mod 4): proved | proved. |
 | [a090238_lists_of_permutations.md](a090238_lists_of_permutations.md) | A090238 — Bala's conjectural o.g.f. and continued fraction: proved | proved. Both of Bala's claims (May 27 2017) follow from the combinatorial definition and Euler's continued fraction. |
 | [a090494_a092143_padic_products.md](a090494_a092143_padic_products.md) | A090494 and A092143 — Bala's conjectured prime factorizations | both proved by elementary counting. The related A092287 (including the rectangle case) and A129454 already have Lean proofs in Open Math Age |
@@ -64,6 +65,7 @@ Bonus entries ranked above 1000, settled after the top-1000 list was worked thro
 | [a256037_a256038_brauer_idempotents.md](a256037_a256038_brauer_idempotents.md) | A256037 (proved) and A256038 (data corrected) — idempotents in R-classes of the Brauer monoid |  |
 | [a259557_harmonic_binomial_sum.md](a259557_harmonic_binomial_sum.md) | A259557 — Bala's harmonic-number sum for binomial(4n-1, 2n): proved | proved, by differentiating a generalized Chu–Vandermonde identity. |
 | [a260844_tower_discriminants_r5.md](a260844_tower_discriminants_r5.md) | A260844: a(n)² divides a(n+1) (start r = 5) | Proved for every n ≥ 0. The proof is the one written for A260481 (start r = 1), in `a260481_tower_discriminants.md`. It works unchanged for  |
+| [a260876_m_shape_recurrence.md](a260876_m_shape_recurrence.md) | A260876: Hadjicostas's recurrence and closed formula for m-shape set partitions | **Proved** (both, for every m ≥ 1). The Maple and Mathematica programs in the entry already compute the array with recurrence 2, so this als |
 | [a266489_hanna_divisibility.md](a266489_hanna_divisibility.md) | A266489: divisibility conjectures for [x^n] A(x/A(x)^n) = 0 | Both are proved below. |
 | [a267090_square_rows.md](a267090_square_rows.md) | A267090 — the three conjectures: proved (the first one, read in its evident sense) | proved. These are direct binary computations. |
 | [a267482_gaussian_chebyshev.md](a267482_gaussian_chebyshev.md) | A267482 — the general Gaussian-polynomial conjecture | proved. The general-m conjecture stated in the entry is a direct consequence of the q-binomial theorem. Baruchel's conjecture was already pr |
