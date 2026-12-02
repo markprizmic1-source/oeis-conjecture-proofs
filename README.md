@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A373312, A393172 | parity iff n=2^k−1; a(n)≡2 mod 4 iff n power of 2 | Proved (Frobenius over F₂, telescoping) | [note](notes/dec2026/A373312_A393172.md) |
 | A393856, A393857, A393858, A393859, A274479, A157308 | a(n)≡1 mod (k+1); parity iff power of 2; a(n)≡1 mod 3; parity iff power of 2 | Proved (mod-m candidate x/(1−x); Artin–Schreier) | [note](notes/dec2026/A393856_family_A274479_A157308.md) |
 | A158119, A361047 | parity / mod-3 'powers of p' patterns | Proved (Artin–Schreier / Frobenius-additive reversion); A361047 conjecture has an off-by-one index | [note](notes/dec2026/A158119_A361047.md) |
 | A184894 | a(m) ≡ 0 mod 3 except at m = (3^n+1)/2 | Proved (Frobenius-additive iteration; exact residue C(n,j)); converse false at m=365 | [note](notes/dec2026/A184894.md) |
