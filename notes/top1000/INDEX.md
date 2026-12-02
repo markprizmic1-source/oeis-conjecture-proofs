@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **69** (corrected: 6, disproved: 2, proved: 61). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **70** (corrected: 6, disproved: 3, proved: 61). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -133,6 +133,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a276472_modified_pascal.md](a276472_modified_pascal.md) | A276472: the 35 conjectured relations of the modified Pascal triangle | - **34 of the 35 relations are proved.** **Relation 8 is false as printed.** It should read T(2n,n+1) − T(2n,n) = A026671(**n−2**) for n ≥ 2 |
 | [a277506_hochschild_chains.md](a277506_hochschild_chains.md) | A277506: maximal chains in the Hochschild lattices (Chapoton's conjecture) | Chapoton's conjecture (Aug 2026) is proved. Along the way, the variant of the triword poset without the condition u₁ ≠ 2 is shown to have ex |
 | [a284365_discrepancy_counterexample.md](a284365_discrepancy_counterexample.md) | A284365: the upper bound in Kimberling's conjecture fails (−2 < n·r − a(n) < 2, r = (9+√21)/6) | Disproved (the upper bound). There is a certified counterexample at n = 16229874, where n·r − a(n) = 2.0207659531… > 2. The exact supremum i |
+| [a284366_discrepancy_counterexample.md](a284366_discrepancy_counterexample.md) | A284366: the upper bound in Kimberling's conjecture fails (−1 < n·s − a(n) < 2, s = (−1+√21)/2) | Disproved (the upper bound). There is a certified counterexample at n = 5409958, where n·s − a(n) = 2.0207659531… > 2. The exact supremum is |
 | [a284753_discrepancy_bounds.md](a284753_discrepancy_bounds.md) | A284753: −2 < n(1+√3) − a(n) < 3 for all n ≥ 1 (Kimberling's conjecture) | Proved. The lower bound −2 is sharp: it is the exact infimum and is never attained. The supremum is about 2.732 (numerically 1 + √3), so the |
 | [a285078_discrepancy_bounds.md](a285078_discrepancy_bounds.md) | A285078: −1 + √2 < n·r − a(n) < √2 with r = 1 + √2 — true for n ≥ 2, equality at n = 1 | Corrected and proved. |
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
