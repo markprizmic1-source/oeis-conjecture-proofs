@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **22** (corrected: 2, disproved: 1, proved: 19). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **25** (corrected: 4, disproved: 1, proved: 20). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -110,6 +110,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a161800_theta_quadrasection.md](a161800_theta_quadrasection.md) | A161800: the vanishing quadrasections and the theta quotient | **Proved.** |
 | [a173238_shifted_partition_triangles.md](a173238_shifted_partition_triangles.md) | A173238: Adamson's conjectures on the shifted partition triangles | **Proved** (both). |
 | [a187968_complement.md](a187968_complement.md) | A187968: "complement (conjectured) of A098021" holds by the current definitions | **Proved**, trivially. |
+| [a205497_zigzag_columns.md](a205497_zigzag_columns.md) | A205497 family (zig-zag Eulerian numbers): column g.f.s, ratio limits, and two formula typos | A205495 proved; A205496 g.f. corrected (2 coefficients); A205497 Conj. 5.4 corrected (sign of x^14); rest prior art. |
 | [a221834_frozen_compositions.md](a221834_frozen_compositions.md) | A221834: the "frozen single 1" interpretation fails at n = 8 | **Disproved.** The interpretation agrees with the data for n ≤ 7 and fails for every n from 8 to 16. The first counterexample is n = 8, wher |
 | [a232820_gaussian_square_sums.md](a232820_gaussian_square_sums.md) | A232820: Im Σ (a+bi)^{4n} = 0 | Proved below, together with three companion identities. |
 | [a260481_tower_discriminants.md](a260481_tower_discriminants.md) | A260481: a(n)² divides a(n+1) | Proved below, for every n ≥ 0. As a by-product, every a(n) is odd, because 2 is inert in each field. |
