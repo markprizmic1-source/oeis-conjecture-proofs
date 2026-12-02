@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **21** (corrected: 2, disproved: 1, proved: 18). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **22** (corrected: 2, disproved: 1, proved: 19). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -108,6 +108,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a122249_hankel_numerators.md](a122249_hankel_numerators.md) | A122249: numerators of the Hankel transform of 1/(2n+1) are 4^A122247(n) | **Proved.** |
 | [a153641_swiss_knife_ogf.md](a153641_swiss_knife_ogf.md) | A153641: Bala's conjectural o.g.f. for the Swiss-Knife polynomials | **Proved.** We also found an index slip in the entry's %F definition, described at the end. |
 | [a161800_theta_quadrasection.md](a161800_theta_quadrasection.md) | A161800: the vanishing quadrasections and the theta quotient | **Proved.** |
+| [a173238_shifted_partition_triangles.md](a173238_shifted_partition_triangles.md) | A173238: Adamson's conjectures on the shifted partition triangles | **Proved** (both). |
 | [a187968_complement.md](a187968_complement.md) | A187968: "complement (conjectured) of A098021" holds by the current definitions | **Proved**, trivially. |
 | [a221834_frozen_compositions.md](a221834_frozen_compositions.md) | A221834: the "frozen single 1" interpretation fails at n = 8 | **Disproved.** The interpretation agrees with the data for n ≤ 7 and fails for every n from 8 to 16. The first counterexample is n = 8, wher |
 | [a232820_gaussian_square_sums.md](a232820_gaussian_square_sums.md) | A232820: Im Σ (a+bi)^{4n} = 0 | Proved below, together with three companion identities. |
