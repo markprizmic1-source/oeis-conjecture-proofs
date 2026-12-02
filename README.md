@@ -234,7 +234,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A380678 | odd iff n in A027383 (proved) | notes/dec2026/A380678_A389476_A380558.md |
 | A389476 | odd iff n in A027383 (proved) | notes/dec2026/A380678_A389476_A380558.md |
 | A380558 | odd iff n=2*A004760(k), k>1 (proved) | notes/dec2026/A380678_A389476_A380558.md |
-| A378576 | a(n)≡1 mod 5 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
+| A378576 | a(n)≡1 mod 5 (independent proof; already covered by general proof in a comment on A196523) | notes/dec2026/functional_eq_parity_batch4.md |
 | A378578 | a(n)≡C(3n,n)/(2n+1) mod 2 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
 | A361033 | odd iff n=2^k-1 (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
 | A361034 | odd iff n=2^k-2 (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
@@ -244,7 +244,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A380709 | a(n)≡C(4n-1,n) mod 2 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
 | A383377 | even for n>1 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
 | A240998 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch4.md |
-| A378575 | a(n)≡1 mod 4 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
+| A378575 | a(n)≡1 mod 4 (independent proof; already covered by general proof in a comment on A196523) | notes/dec2026/functional_eq_parity_batch4.md |
 | A392525 | odd iff 2^k; ≡5 mod 10 iff 2^k, k≥1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |
 | A374570 | odd iff 2^k+1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |
 | A380708 | odd iff 2*fibbinary+1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |

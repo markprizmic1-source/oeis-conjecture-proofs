@@ -17,14 +17,14 @@ As in batches 2 and 3, each exact equation is a triangular recursion with a unit
 
 **Proof.** Mod 2 the equation reads A² ≡ x + A, so A ≡ Σ_k x^{2^k}. ∎
 
-### A378575: A = x + x·A^{∘5}
+### A378575: A = x + x·A^{∘5} (prior art: a general proof is given in a comment on A196523; this is an independent short proof)
 **Conjecture.** a(n) ≡ 1 (mod 4) for n ≥ 1.
 
 **Proof.** Take A = x/(1−x). Its k-th iterate is x/(1−kx), so x + x·A^{∘5} = x(1 − 4x)/(1 − 5x) ≡ x/(1−x) (mod 4), since 5 ≡ 1 and 4 ≡ 0 (mod 4). So x/(1−x) solves the equation mod 4. The diagonal coefficient is 1: a(n) enters A^{∘5} at x^n with coefficient 5, and the right side then multiplies by x. So the mod-4 solution is unique, and A ≡ x/(1−x) (mod 4). ∎
 
 The same argument shows A ≡ x/(1−x) (mod m) whenever k ≡ 1 (mod m), for the "shifts left under k-th self-composition" family.
 
-### A378576: A = x + x·A^{∘6}
+### A378576: A = x + x·A^{∘6} (prior art: see the comment on A196523)
 **Conjecture.** a(n) ≡ 1 (mod 5).
 
 **Proof.** This is the k ≡ 1 (mod m) case above with k = 6 and m = 5. The iterate formula gives x + x·A^{∘6} = x(1 − 5x)/(1 − 6x) ≡ x/(1−x) (mod 5). ∎
