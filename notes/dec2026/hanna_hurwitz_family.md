@@ -51,3 +51,6 @@ Each line was checked rigorously with `scripts/dec2026/hurwitz_fixedpoint_run.py
 - The **all-k** statements (2^k, 3^k, 5^k, 7^k for every k). Each k is a finite check, but a uniform proof is not done.
 - A232686: a(2n) ≡ 2ⁿ mod 2^{n+1}.
 - A232696 (A' = A(x/A')): x/A' is not finitely supported, so the finite check does not apply.
+
+## Addendum: A231866
+**A231866** (A' = A(x·A'²)) states a(n) ≡ 1 mod 4. This is the d = 2 case of the even-d lemma in "Constant residues, by hand": eˣ is a fixed point mod 2d = 4.

@@ -229,6 +229,8 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A276231 | a(n) ≡ 0 mod 3 iff n ≡ 5 mod 6, else ≡ 1 | Proved (explicit Lagrange/Abel sum + Lucas) | [note](notes/dec2026/A276231.md) |
+| A231866 | a(n) ≡ 1 mod 4 | Proved (corollary, Hurwitz e^x fixed point) | [note](notes/dec2026/hanna_hurwitz_family.md) |
 | A368630, A368631 | mod 3 and mod 2 conjectures | Independent proof (prior: L.-H. Su 2026) via divided-power algebra over F₂ | [note](notes/dec2026/A368630_A368631.md) |
 | A231899, A232694, A232695, A232686, A233319, A233860 | Hanna's e.g.f. congruences: every finite-modulus conjecture; all-k families verified for small k | Proved (Hurwitz fixed point) | [note](notes/dec2026/hanna_hurwitz_family.md) |
 | A231619 | All 4 congruence conjectures (mod 2, 3, 27, 4) + mod 8 (n≥18), mod 16 (n≥26) | Proved (Hurwitz-series fixed point, finite exact check) | [note](notes/dec2026/A231619.md) |
