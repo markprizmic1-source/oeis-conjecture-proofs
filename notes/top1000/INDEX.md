@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **78** (corrected: 5, disproved: 2, proved: 71). Partial results (not counted): 7.
+Entries settled so far: **79** (corrected: 5, disproved: 2, proved: 72). Partial results (not counted): 7.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -46,6 +46,7 @@ Entries settled so far: **78** (corrected: 5, disproved: 2, proved: 71). Partial
 | [a204217_consecutive_parts.md](a204217_consecutive_parts.md) | A204217 — Pol's conjecture (total number of parts in partitions into consecutive parts): proved | proved, by reading off the g.f. |
 | [a208730_a208731_a208732_torus_knot_sfractions.md](a208730_a208731_a208732_torus_knot_sfractions.md) | A208730, A208731, A208732 — Bala's S-fractions for Hikami's sequences b_n(5), b_n(7), b_n(9) | proved (all three conjectured S-fractions, Peter Bala, Mar 01 2012). The case p = 3 is A079144, which Bala proved; the argument below covers |
 | [a211898_3adic_valuation.md](a211898_3adic_valuation.md) | A211898 — the conjectured 3-adic valuation | proved. |
+| [a215041_real_cyclotomic_discriminant.md](a215041_real_cyclotomic_discriminant.md) | A215041: n^δ(n)/disc(C(n,x)) for the minimal polynomial of 2cos(π/n) |  |
 | [a215594_cf_theta_quotient.md](a215594_cf_theta_quotient.md) | A215594 — Bala's observations on the continued fractions of A(1/(2m)) | proved, for all four explicit claims (Peter Bala, Jun 10 2025). The general remark that these expansions "may be predictable" is made precis |
 | [a226513_meixner_sfraction.md](a226513_meixner_sfraction.md) | A226513 rows (A226515, A226738, A226739, A226740): Bala's S-fractions — proved | proved for every row n >= 0 at once. The rows are moment sequences of the negative binomial (Meixner) distribution with c = 1/2, and the cla |
 | [a254048_identity.md](a254048_identity.md) | A254048 — "a(n) = A126760(A139391(n))": proved | proved. The entry calls this a conjecture and says the proof "should be easy"; it is. |
