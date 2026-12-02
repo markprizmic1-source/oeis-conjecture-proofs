@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **89** (corrected: 6, disproved: 2, proved: 81). Partial results (not counted): 8.
+Entries settled in the main run (top-1000 targets plus companion entries): **90** (corrected: 6, disproved: 2, proved: 82). Partial results (not counted): 8.
 
 Bonus entries ranked above 1000, settled after the top-1000 list was worked through: **10** (corrected: 2, disproved: 1, proved: 7). They are listed separately below.
 
@@ -61,6 +61,7 @@ Bonus entries ranked above 1000, settled after the top-1000 list was worked thro
 | [a254048_identity.md](a254048_identity.md) | A254048 — "a(n) = A126760(A139391(n))": proved | proved. The entry calls this a conjecture and says the proof "should be easy"; it is. |
 | [a256037_a256038_brauer_idempotents.md](a256037_a256038_brauer_idempotents.md) | A256037 (proved) and A256038 (data corrected) — idempotents in R-classes of the Brauer monoid |  |
 | [a259557_harmonic_binomial_sum.md](a259557_harmonic_binomial_sum.md) | A259557 — Bala's harmonic-number sum for binomial(4n-1, 2n): proved | proved, by differentiating a generalized Chu–Vandermonde identity. |
+| [a260844_tower_discriminants_r5.md](a260844_tower_discriminants_r5.md) | A260844: a(n)² divides a(n+1) (start r = 5) | Proved for every n ≥ 0. The proof is the one written for A260481 (start r = 1), in `a260481_tower_discriminants.md`. It works unchanged for  |
 | [a266489_hanna_divisibility.md](a266489_hanna_divisibility.md) | A266489: divisibility conjectures for [x^n] A(x/A(x)^n) = 0 | Both are proved below. |
 | [a267090_square_rows.md](a267090_square_rows.md) | A267090 — the three conjectures: proved (the first one, read in its evident sense) | proved. These are direct binary computations. |
 | [a267482_gaussian_chebyshev.md](a267482_gaussian_chebyshev.md) | A267482 — the general Gaussian-polynomial conjecture | proved. The general-m conjecture stated in the entry is a direct consequence of the q-binomial theorem. Baruchel's conjecture was already pr |
