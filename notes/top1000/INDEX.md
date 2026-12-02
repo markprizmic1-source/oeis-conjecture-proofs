@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **100** (corrected: 7, disproved: 3, proved: 90). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **35** (corrected: 4, disproved: 1, proved: 30). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **36** (corrected: 4, disproved: 1, proved: 31). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -125,6 +125,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
 | [a298300_typeD_motzkin.md](a298300_typeD_motzkin.md) | A298300: the algebraic equation for type-D Motzkin numbers | **Proved.** |
 | [a330445_log_product_egf.md](a330445_log_product_egf.md) | A330445: a(n) ~ (n−1)!/log(2)^{n−1} | The conjecture is proved, with relative error O(n^{−1/6}·log n). Convergence is slow: the ratio still fluctuates by about 6% at n ≈ 100–400. |
+| [a333603_hamiltonian_walks_7rows.md](a333603_hamiltonian_walks_7rows.md) | A333603: Mathar's order-18 recurrence for Hamiltonian walks in the 7 × (2n+1) grid | Proved. R. J. Mathar's conjectured recurrence (2023) is exactly the minimal linear recurrence of the sequence, so it holds for all n ≥ 18. |
 | [a336244_two_row_subdivisions.md](a336244_two_row_subdivisions.md) | A336244: the coefficient conjectures for subdivisions of a two-row grid | **Proved** (all four). |
 | [a342645_major_index_diagonals.md](a342645_major_index_diagonals.md) | A342645: the diagonals of the stable major-index triangle | **Proved** (all of them). |
 | [a350520_compositional_squares.md](a350520_compositional_squares.md) | A350520: compositional squares over F₂ — the odd case | - **Odd case proved** for every n ≥ 1. |
