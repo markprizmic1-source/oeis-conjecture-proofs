@@ -50,3 +50,19 @@ So a(n) = 2·3ⁿ − 2^{n+1}, the k = 2 count minus the k = 1 count for m = n +
 Hence A067742(n) ≡ [n is a square] + [n is twice a square] ≡ σ(n) (mod 2). ∎ (Checked for n < 20000.)
 
 **A168017 and A168018 (Pol).** The claim is that the rows list p(n/d) over the divisors d of n. Partitions of n into parts divisible by d correspond to partitions of n/d, by dividing every part by d. ∎
+
+**A062544 (Layman).** The claim is that a(n) counts the nonempty subsets of [n] with no gap larger than 3.
+
+**Proof.** Let f(n) count such subsets whose maximum is exactly n. Then f(n) = 1 + f(n−1) + f(n−2) + f(n−3): either the subset is {n}, or its previous element is n − 1, n − 2 or n − 3. So F(x) = Σ f(n)xⁿ = x/((1−x)(1 − x − x² − x³)), and the subset count is F/(1−x) = x/((1−x)²(1 − x − x² − x³)). That is exactly the g.f. of the recurrence a(n) = n + a(n−1) + a(n−2) + a(n−3) with a(0) = 0, because Σ n xⁿ = x/(1−x)². ∎ (Brute force agrees for n ≤ 11.)
+
+**A087034 (minimum of Σ p(i)·p(n+1−i) over permutations).** The claim is that the minimum equals C(n+2, 3).
+
+**Proof.** Σ_i p_i p_{n+1−i} = Σ p_i² − ½Σ_i (p_i − p_{n+1−i})². The first sum is fixed, so we must maximize Σ_pairs (a − b)² over the pairs {p_i, p_{n+1−i}}; for odd n the middle entry is unpaired.
+- For a fixed set S = {s₁ < … < s_{2m}} of paired values, the best matching is s_i ↔ s_{2m+1−i}, by the usual exchange argument.
+- Its i-th difference is at most (n+1−i) − i = n + 1 − 2i. Equality holds for S = [n], or for S = [n]∖{(n+1)/2} when n is odd.
+
+Hence the minimum is Σ_{k≤n} k² − Σ_{i≤⌊n/2⌋} (n+1−2i)² = C(n+2, 3). ∎ (Brute force agrees for n ≤ 8.)
+
+**A095718.** The claim is that a(n) = (2^{n+1} − 2)/(n+1) when p = n + 1 is prime.
+
+**Proof.** C(n, k)/(k+1) = C(p, k+1)/p. For 1 ≤ k+1 ≤ p − 1 this is an integer, because p | C(p, k+1). For k = n it is 1/p, whose floor is 0. So a(n) = Σ_{j=1}^{p−1} C(p, j)/p = (2^p − 2)/p. ∎
