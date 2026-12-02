@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **30** (corrected: 4, disproved: 1, proved: 25). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **31** (corrected: 4, disproved: 1, proved: 26). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -105,6 +105,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a059970_nim_factorials.md](a059970_nim_factorials.md) | A059970: nim-factorials at 2^n − 1 and 2^n + 2^(n−1) − 1 | Both are proved below for all n ≥ 1. |
 | [a082582_nonnesting_graphs.md](a082582_nonnesting_graphs.md) | A082582: maximal graphs without weakly nesting edges | **Proved.** The proof also establishes A. Heinz's comment that a(n) counts the lattice paths from (0,0) to (n,n) with steps (1,k) and (k,1), |
 | [a098411_hankel_determinants.md](a098411_hankel_determinants.md) | A098411: Hankel determinants of 1/√(1 − 16x + 48x²) | As written, the comment is **false for every n ≥ 9**. The correct evaluation is |
+| [a109143_e6_cube_root.md](a109143_e6_cube_root.md) | A109143: the growth constant of the cube root of the E6 theta series | Le Duy Phuc's conjecture for d is proved. The proof gives the constant c as well. |
 | [a119537_denumerant_determinants.md](a119537_denumerant_determinants.md) | A119537: the denumerant determinants vanish for every n ≥ 8 | **Proved.** |
 | [a122249_hankel_numerators.md](a122249_hankel_numerators.md) | A122249: numerators of the Hankel transform of 1/(2n+1) are 4^A122247(n) | **Proved.** |
 | [a153641_swiss_knife_ogf.md](a153641_swiss_knife_ogf.md) | A153641: Bala's conjectural o.g.f. for the Swiss-Knife polynomials | **Proved.** We also found an index slip in the entry's %F definition, described at the end. |
