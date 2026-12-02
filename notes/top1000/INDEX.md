@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **70** (corrected: 5, disproved: 2, proved: 63). Partial results (not counted): 7.
+Entries settled so far: **71** (corrected: 5, disproved: 2, proved: 64). Partial results (not counted): 7.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -30,6 +30,7 @@ Entries settled so far: **70** (corrected: 5, disproved: 2, proved: 63). Partial
 | [a104977_somos_cfraction.md](a104977_somos_cfraction.md) | A104977 — Somos's continued fraction with coefficients (−1)^{A090678(n+1)} | proved (Michael Somos's conjecture, Jan 03 2013). |
 | [a120778_a141244_catalan_partial_sums.md](a120778_a141244_catalan_partial_sums.md) | A120778 and A141244 — numerators of Σ C(k)/4^k | proved. The conjectural formula a(n) = A141244(2n+2) = A141244(2n+3) (G. Martin 2014, corrected by M. F. Hasler) is true. So is A. Hernandez |
 | [a122835_planar_topologies.md](a122835_planar_topologies.md) | A122835 — Reshetnikov's conjectured closed form | proved. Below we also prove the recurrence in %F, which the entry states without proof. |
+| [a136092_usp6_moments_weiner.md](a136092_usp6_moments_weiner.md) | A136092 — Weiner's sum formula and recurrence for the USp(6) trace moments | both of Weiner's conjectures (May 2016) are proved. Open Math Agents has a Lean statement (`statements/oeis-a136092.lean`) but no proof. |
 | [a136577_hankel_hfraction.md](a136577_hankel_hfraction.md) | A136577 (and A136576, A086616) — the conjectured Hankel transform | proved, but the main identity is prior art. The A136576/A136577 Hankel identity also has a formal Lean proof in open-math-agents (`proofs/oe |
 | [a138155_nondecreasing_peaks.md](a138155_nondecreasing_peaks.md) | A138155 — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. |
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
