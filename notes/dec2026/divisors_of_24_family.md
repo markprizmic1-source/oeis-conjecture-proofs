@@ -29,3 +29,7 @@ which is 0 iff every k < √n divides n. For a square n = m², the remaining k =
 - An even column k = 2h starts at row h(h+1) and is nonzero exactly at the multiples of h from there on.
 
 Row n contains every column whose starting row is ≤ n. So row n is zero-free iff every j with j² ≤ n divides n; the even-column conditions are then implied. By the lemma this happens iff n | 24. (The reconstruction from these rules matches the OEIS data.) ∎
+
+**A228813.** This has the same column structure as A228814, but with entries 1. So the same argument applies: zero-free rows occur exactly at n | 24. ∎
+
+**A212119.** T(n, k) is the number of divisors d of n with min(d, n/d) = k, for k ≤ ⌊√n⌋. This is nonzero iff k | n. By the lemma, the zero-free rows are exactly n | 24. ∎
