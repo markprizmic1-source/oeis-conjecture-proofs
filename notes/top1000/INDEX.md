@@ -2,7 +2,9 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **88** (corrected: 5, disproved: 2, proved: 81). Partial results (not counted): 6.
+Entries settled in the main run (top-1000 targets plus companion entries): **88** (corrected: 5, disproved: 2, proved: 81). Partial results (not counted): 6.
+
+Bonus entries ranked above 1000, settled after the top-1000 list was worked through: **8** (corrected: 1, proved: 7). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -14,7 +16,7 @@ Entries settled so far: **88** (corrected: 5, disproved: 2, proved: 81). Partial
 | [a010913_janjic_hessenberg.md](a010913_janjic_hessenberg.md) | A010913 — Janjić's Hessenberg-determinant conjecture: proved | proved. It follows from the recurrence a(n) = 6a(n-1) - 2a(n-2), which Sloane proved with PtoRv, together with the standard composition expa |
 | [a020748_a048582_pisot.md](a020748_a048582_pisot.md) | A020748 (Pisot T(4,10)) and A048582 (Pisot L(4,9)): the conjectured g.f. and recurrence are proved | proved, with a computer-assisted argument: an exact check over a finite range plus an explicit tail bound. The entries warn that conjectured |
 | [a024283_tangent_cf.md](a024283_tangent_cf.md) | A024283 — Bala's conjectural continued fraction: proved | proved. Contracting Bala's fraction gives a J-fraction, and the same J-fraction comes from the classical Stieltjes–Rogers S-fraction for the |
-| [a025358_four_positive_squares.md](a025358_four_positive_squares.md) | A025358: even numbers that are a sum of 4 positive squares in exactly 2 ways |  |
+| [a025358_four_positive_squares.md](a025358_four_positive_squares.md) | A025358: even numbers that are a sum of 4 positive squares in exactly 2 ways | Proved below (computer-assisted). OMA has a statement (oeis-a025358.lean) but no proof. |
 | [a026010_recurrence.md](a026010_recurrence.md) | A026010 — Mathar's conjectural recurrence: proved | proved. Reflection gives a three-binomial formula, so the sequence is hypergeometric on each parity class, and the recurrence reduces to one |
 | [a028362_heine_sfraction.md](a028362_heine_sfraction.md) | A028362 — Bala's S-fraction for the self-dual code counts: proved | proved. It is the case c = 0, b = 1 of Heine's continued fraction; a self-contained proof is below. |
 | [a038505_pascal_quarters.md](a038505_pascal_quarters.md) | A038505 — Dement's conjectured identity: proved | proved, using roots-of-unity filters. |
@@ -34,7 +36,7 @@ Entries settled so far: **88** (corrected: 5, disproved: 2, proved: 81). Partial
 | [a136092_usp6_moments_weiner.md](a136092_usp6_moments_weiner.md) | A136092 — Weiner's sum formula and recurrence for the USp(6) trace moments | both of Weiner's conjectures (May 2016) are proved. Open Math Agents has a Lean statement (`statements/oeis-a136092.lean`) but no proof. |
 | [a136577_hankel_hfraction.md](a136577_hankel_hfraction.md) | A136577 (and A136576, A086616) — the conjectured Hankel transform | proved, but the main identity is prior art. The A136576/A136577 Hankel identity also has a formal Lean proof in open-math-agents (`proofs/oe |
 | [a138155_nondecreasing_peaks.md](a138155_nondecreasing_peaks.md) | A138155 — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. |
-| [a139544_same_primes.md](a139544_same_primes.md) | A139544: forms x² + nxy + y² and x² + my² representing the same primes |  |
+| [a139544_same_primes.md](a139544_same_primes.md) | A139544: forms x² + nxy + y² and x² + my² representing the same primes | Proved below. |
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
 | [a163940_divergent_series_triangle.md](a163940_divergent_series_triangle.md) | A163940 — Bala's explicit formula and row recurrence | partial. Bala's conjectural explicit formula (Jul 2013) and his row-polynomial recurrence are proved here. His third observation, that the r |
 | [a163945_bivariate_gf.md](a163945_bivariate_gf.md) | A163945 — Bala's conjectural g.f. sqrt(1+t)/(1+(1-4x)t)^(3/2): proved | proved. This is a signed binomial transform. |
@@ -42,43 +44,53 @@ Entries settled so far: **88** (corrected: 5, disproved: 2, proved: 81). Partial
 | [a173102_partitions_sum.md](a173102_partitions_sum.md) | A173102 — Barker's formulas and Hurt's double sum: proved | proved. |
 | [a176848_compositions.md](a176848_compositions.md) | A176848 — Barker's conjectural g.f.: proved | proved, using the standard composition g.f. |
 | [a186433_inverse_square_triangle.md](a186433_inverse_square_triangle.md) | A186433 — Bala's conjectural e.g.f. for the inverse of the "squares" triangle A186432: proved | proved. The e.g.f. is the unique solution of the linear equation that says the matrix product is the identity. |
-| [a188288_lunar_divisors.md](a188288_lunar_divisors.md) | A188288: lunar (base 2) divisors of 2ⁿ − 3, Sloane's generating function |  |
-| [a194530_rigid_interval_posets.md](a194530_rigid_interval_posets.md) | A194530: rigid interval posets with 2 maximal elements |  |
+| [a188288_lunar_divisors.md](a188288_lunar_divisors.md) | A188288: lunar (base 2) divisors of 2ⁿ − 3, Sloane's generating function | Proved below for all n ≥ 3. The cases n = 1, 2 are conventions and match the series. |
+| [a194530_rigid_interval_posets.md](a194530_rigid_interval_posets.md) | A194530: rigid interval posets with 2 maximal elements | Both forms are proved below. The proof combines a short functional-equation computation with the identity F₁ = F₃ of Andrews–Jelínek ("On q- |
 | [a195442_a195443_mod4_catalan.md](a195442_a195443_mod4_catalan.md) | A195442 and A195443 — all of Hanna's conjectures | all conjectures in both entries are proved: |
 | [a203246_ogf.md](a203246_ogf.md) | A203246 — Bala's conjectural o.g.f.: proved | proved. Both sides are quasi-polynomials of period 2 and degree <= 4. |
 | [a204021_charpoly.md](a204021_charpoly.md) | A204021 — Bala's three conjectures (o.g.f., explicit coefficients, link with A211957): proved | proved, from a determinant recurrence obtained by one row and one column operation. |
 | [a204217_consecutive_parts.md](a204217_consecutive_parts.md) | A204217 — Pol's conjecture (total number of parts in partitions into consecutive parts): proved | proved, by reading off the g.f. |
 | [a208730_a208731_a208732_torus_knot_sfractions.md](a208730_a208731_a208732_torus_knot_sfractions.md) | A208730, A208731, A208732 — Bala's S-fractions for Hikami's sequences b_n(5), b_n(7), b_n(9) | proved (all three conjectured S-fractions, Peter Bala, Mar 01 2012). The case p = 3 is A079144, which Bala proved; the argument below covers |
 | [a211898_3adic_valuation.md](a211898_3adic_valuation.md) | A211898 — the conjectured 3-adic valuation | proved. |
-| [a215041_real_cyclotomic_discriminant.md](a215041_real_cyclotomic_discriminant.md) | A215041: n^δ(n)/disc(C(n,x)) for the minimal polynomial of 2cos(π/n) |  |
+| [a215041_real_cyclotomic_discriminant.md](a215041_real_cyclotomic_discriminant.md) | A215041: n^δ(n)/disc(C(n,x)) for the minimal polynomial of 2cos(π/n) | All three are proved below from standard facts about cyclotomic fields. (OMA has a formal statement, oeis-a215041.lean, but no proof yet.) |
 | [a215594_cf_theta_quotient.md](a215594_cf_theta_quotient.md) | A215594 — Bala's observations on the continued fractions of A(1/(2m)) | proved, for all four explicit claims (Peter Bala, Jun 10 2025). The general remark that these expansions "may be predictable" is made precis |
 | [a226513_meixner_sfraction.md](a226513_meixner_sfraction.md) | A226513 rows (A226515, A226738, A226739, A226740): Bala's S-fractions — proved | proved for every row n >= 0 at once. The rows are moment sequences of the negative binomial (Meixner) distribution with c = 1/2, and the cla |
-| [a235140_israel_formula.md](a235140_israel_formula.md) | A235140: a(n) = (2n+7)/3 when every prime factor of n is ≡ 1 (mod 3) |  |
+| [a235140_israel_formula.md](a235140_israel_formula.md) | A235140: a(n) = (2n+7)/3 when every prime factor of n is ≡ 1 (mod 3) | Proved below. |
 | [a254048_identity.md](a254048_identity.md) | A254048 — "a(n) = A126760(A139391(n))": proved | proved. The entry calls this a conjecture and says the proof "should be easy"; it is. |
 | [a256037_a256038_brauer_idempotents.md](a256037_a256038_brauer_idempotents.md) | A256037 (proved) and A256038 (data corrected) — idempotents in R-classes of the Brauer monoid |  |
 | [a259557_harmonic_binomial_sum.md](a259557_harmonic_binomial_sum.md) | A259557 — Bala's harmonic-number sum for binomial(4n-1, 2n): proved | proved, by differentiating a generalized Chu–Vandermonde identity. |
-| [a266489_hanna_divisibility.md](a266489_hanna_divisibility.md) | A266489: divisibility conjectures for [x^n] A(x/A(x)^n) = 0 |  |
+| [a266489_hanna_divisibility.md](a266489_hanna_divisibility.md) | A266489: divisibility conjectures for [x^n] A(x/A(x)^n) = 0 | Both are proved below. |
 | [a267090_square_rows.md](a267090_square_rows.md) | A267090 — the three conjectures: proved (the first one, read in its evident sense) | proved. These are direct binary computations. |
 | [a267482_gaussian_chebyshev.md](a267482_gaussian_chebyshev.md) | A267482 — the general Gaussian-polynomial conjecture | proved. The general-m conjecture stated in the entry is a direct consequence of the q-binomial theorem. Baruchel's conjecture was already pr |
-| [a272102_elliptic_F_recurrence.md](a272102_elliptic_F_recurrence.md) | A272102: recurrence for the Taylor coefficients of F(m, φ) |  |
+| [a272102_elliptic_F_recurrence.md](a272102_elliptic_F_recurrence.md) | A272102: recurrence for the Taylor coefficients of F(m, φ) | - The recurrence, the boundary values and the t(h,1) formula are proved below. |
 | [a272266_a272267_a272398_unions.md](a272266_a272267_a272398_unions.md) | A272266, A272267, A272398 — unions of figurate numbers: all conjectured formulas proved | proved. In each case the union is an exact quasi-polynomial in n, so the conjectured g.f.s, recurrences and closed forms all hold. |
 | [a276469_cyclotomic_mod_n.md](a276469_cyclotomic_mod_n.md) | A276469 — cyclotomic values C_m(k) mod m: all conjectures settled (conjecture 2 is false as stated; corrected version proved) | settled in full. |
 | [a277410_hanna_column_gf.md](a277410_hanna_column_gf.md) | A277410 — Hanna's column-g.f. conjecture | proved, including the degree claim. Hanna's remark that the top coefficient of P(k,x) is A059332(k+1) holds up to the sign (−1)^k. Open Math |
-| [a279840_3adic_valuation.md](a279840_3adic_valuation.md) | A279840: the 3-adic valuation of n![x^n] exp(∫₀ˣ e^{t²} dt) |  |
+| [a279840_3adic_valuation.md](a279840_3adic_valuation.md) | A279840: the 3-adic valuation of n![x^n] exp(∫₀ˣ e^{t²} dt) | Both conjectures are proved below. The proof also gives the exact residue of a(n)/3^{⌊(n+6)/9⌋} mod 3. |
 | [a281000_catalan_triangle.md](a281000_catalan_triangle.md) | A281000 — three conjectures for T(n,k) = C(2n+1,2k+1)·Catalan(n-k): (1) and (3) proved; (2) proved after correcting its indexing | - (1) proved; |
 | [a292042_euler_real_part.md](a292042_euler_real_part.md) | A292042 — Bala's conjectural g.f. for Re((ix;x)_inf): proved | proved, using Euler's identity at z = i. |
-| [a294115_hanna_reversion_log.md](a294115_hanna_reversion_log.md) | A294115: Hanna's conjectures on exp(Σ L(n)xⁿ/n) with Σ L(n)xⁿ/n! = Reversion(log G) |  |
-| [a295738_residues_legendre.md](a295738_residues_legendre.md) | A295738: residues mod 24 and Legendre symbols |  |
+| [a294115_hanna_reversion_log.md](a294115_hanna_reversion_log.md) | A294115: Hanna's conjectures on exp(Σ L(n)xⁿ/n) with Σ L(n)xⁿ/n! = Reversion(log G) | Both are proved below. |
+| [a295738_residues_legendre.md](a295738_residues_legendre.md) | A295738: residues mod 24 and Legendre symbols | Both are proved below, for every term that exists. Whether the sequence is infinite is a separate question that the conjectures don't addres |
 | [a298826_twin_prime_dirichlet.md](a298826_twin_prime_dirichlet.md) | A298826 (and A298825) — the closed form behind the conjectures | settled. The entry lists conjectures by D. Suteu, M. Granvik, R. Oudra, S. F. Clark, V. Kotesovec and W. Schulte, and A298825 repeats one of |
-| [a305756_roots_of_j.md](a305756_roots_of_j.md) | A305756: integrality of (q·(j(q) + b))^{1/f(b)} |  |
+| [a305756_roots_of_j.md](a305756_roots_of_j.md) | A305756: integrality of (q·(j(q) + b))^{1/f(b)} | Proved below. |
 | [a320591_euler_identity.md](a320591_euler_identity.md) | A320591 — Bala's conjectural o.g.f. for Prod (1 + x^k/(1+x)^k): proved | proved. It is Euler's identity, after the substitution y = x/(1+x). |
 | [a325173_squares.md](a325173_squares.md) | A325173 — Barker's formula and Spezia's e.g.f.: proved | proved, by an elementary factorization. |
 | [a325686_strict_compositions.md](a325686_strict_compositions.md) | A325686 — Barker's conjectured g.f. and recurrence | proved. Barker (May 2019) conjectured a g.f. and a recurrence of order 9; Cariboni confirmed them for n ≤ 5000. |
 | [a334596_symmetric_xor_triangles.md](a334596_symmetric_xor_triangles.md) | A334596 — rotationally symmetric XOR-triangles | the conjectured formula is proved. It reads a(1) = 2; a(n) = 0 if n = 2^k + 1; otherwise a(n) = 2^{A008611(n−4)}. |
 | [a340883_periodicity_mod_m.md](a340883_periodicity_mod_m.md) | A340883 — periodicity modulo m: conjecture 1 is false as stated, conjecture 2 is true | - **Conjecture 1** says a(n) mod m is eventually periodic, with pre-period 0 or 1 and minimal period dividing φ(m). It is **disproved**: for |
 | [a341920_simple_strong_triangulations_pentagon.md](a341920_simple_strong_triangulations_pentagon.md) | A341920 — simple strong triangulations of a pentagon: Bala's closed form | proved (both of Peter Bala's conjectures, Feb 06 2022). The proof uses Tutte's census of strong triangulations (the formula in A341856 / A34 |
-| [a348484_four_grids.md](a348484_four_grids.md) | A348484: no two chosen squares two steps apart in a row or column |  |
-| [a348567_symmetric_sandpiles.md](a348567_symmetric_sandpiles.md) | A348567: fully symmetric recurrent sandpiles, a(n)² = b(n)·2^{A030451(n)} |  |
+| [a348484_four_grids.md](a348484_four_grids.md) | A348484: no two chosen squares two steps apart in a row or column | Proved below. |
+| [a348567_symmetric_sandpiles.md](a348567_symmetric_sandpiles.md) | A348567: fully symmetric recurrent sandpiles, a(n)² = b(n)·2^{A030451(n)} | Proved below. The proof also establishes J. Guillochon's product formula for a(n) (Nov 2026). |
 | [a376628_nu_mock_theta.md](a376628_nu_mock_theta.md) | A376628 — Bala's conjectural g.f. via the mock theta function nu: proved | proved (telescoping plus a first-order q-difference equation). |
 | [a377979_pentagonal_halves.md](a377979_pentagonal_halves.md) | A377979 — both of Bala's conjectures: proved, with a closed form for the series | proved. The series is the even part, in p = q^(1/2), of (1+p)(p;p)_inf. So the exponents are the numbers ceil(g/2), where g runs over the ge |
 | [a398189_v2_schenker_sums.md](a398189_v2_schenker_sums.md) | A398189 — the conjectured 2-adic valuations of generalized Schenker sums | proved. This covers all four listed cases. The case n odd, k ≡ 14 (mod 16) is excluded in the entry itself. |
+
+## Bonus items (rank > 1000)
+
+| Note | Entry / result | Status |
+|---|---|---|
+| [a059970_nim_factorials.md](a059970_nim_factorials.md) | A059970: nim-factorials at 2^n − 1 and 2^n + 2^(n−1) − 1 | Both are proved below for all n ≥ 1. |
+| [a098411_hankel_determinants.md](a098411_hankel_determinants.md) | A098411: Hankel determinants of 1/√(1 − 16x + 48x²) | As written, the comment is **false for every n ≥ 9**. The correct evaluation is |
+| [a232820_gaussian_square_sums.md](a232820_gaussian_square_sums.md) | A232820: Im Σ (a+bi)^{4n} = 0 | Proved below, together with three companion identities. |
+| [a260481_tower_discriminants.md](a260481_tower_discriminants.md) | A260481: a(n)² divides a(n+1) | Proved below, for every n ≥ 0. As a by-product, every a(n) is odd, because 2 is inert in each field. |
+| [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
