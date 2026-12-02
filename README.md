@@ -229,105 +229,105 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
-| 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
-| 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | Bala: a(n) mod k eventually periodic, period \| φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
-| A382124 | integrality (Dold) + a(n)≡A382125(3n) mod 3 (proved) | notes/dec2026/A382124_A382125_A222014.md |
-| A382125 | a(3n)≡A382124(n), a(3n+1)≡a(3n+2)≡0 mod 3 (proved) | notes/dec2026/A382124_A382125_A222014.md |
-| A222014 | odd iff 2^k-1 (proved; same argument as the A222013 comment) | notes/dec2026/A382124_A382125_A222014.md |
-| A380678 | odd iff n in A027383 (proved) | notes/dec2026/A380678_A389476_A380558.md |
-| A389476 | odd iff n in A027383 (proved) | notes/dec2026/A380678_A389476_A380558.md |
-| A380558 | odd iff n=2*A004760(k), k>1 (proved) | notes/dec2026/A380678_A389476_A380558.md |
-| A378576 | a(n)≡1 mod 5 (independent proof; already covered by general proof in a comment on A196523) | notes/dec2026/functional_eq_parity_batch4.md |
-| A378578 | a(n)≡C(3n,n)/(2n+1) mod 2 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
-| A361033 | odd iff n=2^k-1 (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
-| A361034 | odd iff n=2^k-2 (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
-| A361035 | odd iff n=2^k-3 (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
-| A000139 | odd iff n in A022341 (Bala) (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
-| A007228 | odd iff n=4*A263133+3 (Bala) (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
-| A380709 | a(n)≡C(4n-1,n) mod 2 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
-| A383377 | even for n>1 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
-| A240998 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch4.md |
-| A378575 | a(n)≡1 mod 4 (independent proof; already covered by general proof in a comment on A196523) | notes/dec2026/functional_eq_parity_batch4.md |
-| A392525 | odd iff 2^k; ≡5 mod 10 iff 2^k, k≥1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |
-| A374570 | odd iff 2^k+1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |
-| A380708 | odd iff 2*fibbinary+1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |
-| A380710 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch3.md |
-| A380711 | both parity conjectures (proved) | notes/dec2026/functional_eq_parity_batch3.md |
-| A382122 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch3.md |
-| A374571 | odd iff fibbinary (proved) | notes/dec2026/functional_eq_parity_batch2.md |
-| A397588 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
-| A389472 | a(2n-1)≡0 mod 2, a(3n-1)≡0 mod 3 (proved) | notes/dec2026/functional_eq_parity_batch2.md |
-| A375439 | odd iff 3^k or 2*3^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
-| A389540 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
-| A377106 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
-| A374568 | odd iff 4^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
-| A338184 | a(n)≡2 mod 4 iff gen. pentagonal (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
-| A219431 | a(odd)≡2, a(even)≡0 mod 4 (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
-| A395839 | parity + mod 3 via C³≡C(x³) (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
-| A363308 | odd iff n=0 or 2^k (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
+| 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
+| 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala: a(n) mod k eventually periodic, period \ | φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A382124 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); integrality (Dold) + a(n)≡A382125(3n) mod 3 (proved) | notes/dec2026/A382124_A382125_A222014.md |
+| A382125 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(3n)≡A382124(n), a(3n+1)≡a(3n+2)≡0 mod 3 (proved) | notes/dec2026/A382124_A382125_A222014.md |
+| A222014 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k-1 (proved; same argument as the A222013 comment) | notes/dec2026/A382124_A382125_A222014.md |
+| A380678 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n in A027383 (proved) | notes/dec2026/A380678_A389476_A380558.md |
+| A389476 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n in A027383 (proved) | notes/dec2026/A380678_A389476_A380558.md |
+| A380558 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n=2*A004760(k), k>1 (proved) | notes/dec2026/A380678_A389476_A380558.md |
+| A378576 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡1 mod 5 (independent proof; already covered by general proof in a comment on A196523) | notes/dec2026/functional_eq_parity_batch4.md |
+| A378578 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡C(3n,n)/(2n+1) mod 2 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
+| A361033 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n=2^k-1 (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
+| A361034 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n=2^k-2 (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
+| A361035 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n=2^k-3 (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
+| A000139 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n in A022341 (Bala) (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
+| A007228 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n=4*A263133+3 (Bala) (proved) | notes/dec2026/legendre_parity_batch_dec2.md |
+| A380709 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡C(4n-1,n) mod 2 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
+| A383377 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); even for n>1 (proved) | notes/dec2026/functional_eq_parity_batch4.md |
+| A240998 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch4.md |
+| A378575 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡1 mod 4 (independent proof; already covered by general proof in a comment on A196523) | notes/dec2026/functional_eq_parity_batch4.md |
+| A392525 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k; ≡5 mod 10 iff 2^k, k≥1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |
+| A374570 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k+1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |
+| A380708 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2*fibbinary+1 (proved) | notes/dec2026/functional_eq_parity_batch3.md |
+| A380710 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch3.md |
+| A380711 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); both parity conjectures (proved) | notes/dec2026/functional_eq_parity_batch3.md |
+| A382122 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch3.md |
+| A374571 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff fibbinary (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A397588 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A389472 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(2n-1)≡0 mod 2, a(3n-1)≡0 mod 3 (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A375439 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 3^k or 2*3^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A389540 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A377106 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A374568 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff 4^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A338184 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡2 mod 4 iff gen. pentagonal (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
+| A219431 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(odd)≡2, a(even)≡0 mod 4 (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
+| A395839 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); parity + mod 3 via C³≡C(x³) (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
+| A363308 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff n=0 or 2^k (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
 | A355350 | columns 1,2 = A000716, A023005 (proved) | notes/dec2026/A355350_A355360_A355870.md |
 | A355360 | columns 1,2 = A000716, 2*A023005 (proved) | notes/dec2026/A355350_A355360_A355870.md |
-| A355870 | T(n,1)=A000716(n) (proved) | notes/dec2026/A355350_A355360_A355870.md |
-| A380681 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
-| A380682 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
-| A380683 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
-| A380684 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
-| A380685 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
-| A380686 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
-| A359914 | a(n)/2≡p(n) mod 2; cross-congruence with A361552 (n≥1; n=0 fails) (proved) | notes/dec2026/A359914_A361552.md |
-| A361552 | a(n)/2≡p(n-1) mod 2; ≡A359914(n-1) mod 4 (proved) | notes/dec2026/A359914_A361552.md |
-| A380066 | a(n)≡2 mod 4 (proved) | notes/dec2026/A380066_A381362_A381365.md |
-| A381362 | a(n)≡2 mod 4 (proved) | notes/dec2026/A380066_A381362_A381365.md |
-| A381363 | a(n)≡2 mod 4 (proved) | notes/dec2026/A380066_A381362_A381365.md |
-| A381364 | a(n)≡6 mod 9 (proved) | notes/dec2026/A380066_A381362_A381365.md |
-| A381365 | a(n)≡6 mod 9 (proved) | notes/dec2026/A380066_A381362_A381365.md |
-| A363104 | A ≡ θ₃(x) mod 4 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
-| A363184 | A ≡ θ₃(x²) mod 4 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
-| A379202 | a(n) even for n>1 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
-| A379204 | even; ≡2 mod 4 iff n=m²+1 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
-| A356508 | a(n)≡2 mod 4 iff n=2k, p(k) odd (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
-| A292180 | a((2n-1)²)/4 odd; a(n)≡4d(n) mod 8 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
-| A380060 | a(n)≡2 mod 4 iff n square (proved) | notes/dec2026/A380060_A379764.md |
-| A379764 | odd iff square; ≡(-1)^(n-1) mod 4 (proved) | notes/dec2026/A380060_A379764.md |
-| A380680 | mod 4: a(n)≡2 iff n=2m² (OEIS wording 'n square' is false; corrected + proved) | notes/dec2026/A380680.md |
-| A397347 | a(n) ≡ [1,3,3,3] mod 4 | Proved (2-adic log expansion) | [note](notes/dec2026/A397347_mod4.md) |
-| A337949, A337951, A337950, A337948 (with index-typo note) | mod-3/mod-5 patterns | Proved (b ≡ −1 parity; Jacobi triple product + divisor sums) | [note](notes/dec2026/A337949_A337950_A337951.md) |
-| A396793, A396794, A396795 | a(n) ≡ 0 mod 3/4/5 for n > 1 | Proved (rescale A = x + cB; divided recursion has unit leading coefficient) | [note](notes/dec2026/A396793_A396794_A396795.md) |
+| A355870 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); T(n,1)=A000716(n) (proved) | notes/dec2026/A355350_A355360_A355870.md |
+| A380681 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
+| A380682 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
+| A380683 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
+| A380684 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
+| A380685 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
+| A380686 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
+| A359914 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)/2≡p(n) mod 2; cross-congruence with A361552 (n≥1; n=0 fails) (proved) | notes/dec2026/A359914_A361552.md |
+| A361552 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)/2≡p(n-1) mod 2; ≡A359914(n-1) mod 4 (proved) | notes/dec2026/A359914_A361552.md |
+| A380066 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡2 mod 4 (proved) | notes/dec2026/A380066_A381362_A381365.md |
+| A381362 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡2 mod 4 (proved) | notes/dec2026/A380066_A381362_A381365.md |
+| A381363 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡2 mod 4 (proved) | notes/dec2026/A380066_A381362_A381365.md |
+| A381364 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡6 mod 9 (proved) | notes/dec2026/A380066_A381362_A381365.md |
+| A381365 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡6 mod 9 (proved) | notes/dec2026/A380066_A381362_A381365.md |
+| A363104 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); A ≡ θ₃(x) mod 4 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A363184 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); A ≡ θ₃(x²) mod 4 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A379202 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n) even for n>1 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A379204 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); even; ≡2 mod 4 iff n=m²+1 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A356508 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡2 mod 4 iff n=2k, p(k) odd (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A292180 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a((2n-1)²)/4 odd; a(n)≡4d(n) mod 8 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A380060 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡2 mod 4 iff n square (proved) | notes/dec2026/A380060_A379764.md |
+| A379764 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); odd iff square; ≡(-1)^(n-1) mod 4 (proved) | notes/dec2026/A380060_A379764.md |
+| A380680 | **Prior art: open-math-agents already has a Lean proof or disproof** (independent result here); mod 4: a(n)≡2 iff n=2m² (OEIS wording 'n square' is false; corrected + proved) | notes/dec2026/A380680.md |
+| A397347 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n) ≡ [1,3,3,3] mod 4 | Proved (2-adic log expansion) | [note](notes/dec2026/A397347_mod4.md) |
+| A337949, A337951, A337950, A337948 (with index-typo note) | **Prior art: open-math-agents already has a Lean proof** (independent proof here); mod-3/mod-5 patterns | Proved (b ≡ −1 parity; Jacobi triple product + divisor sums) | [note](notes/dec2026/A337949_A337950_A337951.md) |
+| A396793, A396794, A396795 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n) ≡ 0 mod 3/4/5 for n > 1 | Proved (rescale A = x + cB; divided recursion has unit leading coefficient) | [note](notes/dec2026/A396793_A396794_A396795.md) |
 | A246538 | a(n) ≡ 1 mod 3 iff n ∈ 4·A005836, else 0 | Proved (Lucas + Frobenius digit-product factorization) | [note](notes/dec2026/A246538.md) |
-| A000364 | secant numbers: a(2n) ≡ 5, a(2n+1) ≡ 1 (mod 60) | Proved (recurrence + periodic closed-form check mod 60) | [note](notes/dec2026/A000364_mod60.md) |
-| A364822, A355407, A355414, A355257, A345652, A350759 (1.5 of 2), A372239, A372420, A372611 | prime-index congruences (Tebni) | Proved (Fermat/Wilson; cyclic-group action on set partitions; Lucas for C(2k,k)) | [note](notes/dec2026/tebni_prime_congruences.md) |
-| A000262, A082579, A255807, A255819, A294361, A294362, A294363, A293013, A361281 | a(n+k) ≡ a(n) (mod k) (Bala et al.); A361281 also ≡1 mod 4 and a(5n+2)≡0 mod 5 | Proved (corollaries of the general shift-by-k theorem, a278070.md) | [note](notes/dec2026/periodicity_corollaries.md) |
-| A008705 | a(p) ≡ −1−p, a(2p) ≡ p−1 (mod p²) (Bala) | Proved (Frobenius expansion of E(x)^p mod p²) | [note](notes/dec2026/A008705.md) |
-| A281817 | a(2p) ≡ 1 mod p | Proved (Fermat on the Stirling sum) | [note](notes/dec2026/A281817.md) |
-| A111984, A193236, A193237, A202210, A202438 (mod 7) | Bala's a(5n+4)≡0 mod 5 / a(7n+5)≡0 mod 7 for theta cube roots | Proved (support of theta series mod p + Frobenius splitting of the exponent) | [note](notes/dec2026/bala_theta_cuberoots.md) |
+| A000364 | **Prior art: open-math-agents already has a Lean proof or disproof** (independent result here); secant numbers: a(2n) ≡ 5, a(2n+1) ≡ 1 (mod 60) | Proved (recurrence + periodic closed-form check mod 60) | [note](notes/dec2026/A000364_mod60.md) |
+| A364822, A355407, A355414, A355257, A345652, A350759 (1.5 of 2), A372239, A372420, A372611 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); prime-index congruences (Tebni) | Proved (Fermat/Wilson; cyclic-group action on set partitions; Lucas for C(2k,k)) | [note](notes/dec2026/tebni_prime_congruences.md) |
+| A000262, A082579, A255807, A255819, A294361, A294362, A294363, A293013, A361281 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n+k) ≡ a(n) (mod k) (Bala et al.); A361281 also ≡1 mod 4 and a(5n+2)≡0 mod 5 | Proved (corollaries of the general shift-by-k theorem, a278070.md) | [note](notes/dec2026/periodicity_corollaries.md) |
+| A008705 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(p) ≡ −1−p, a(2p) ≡ p−1 (mod p²) (Bala) | Proved (Frobenius expansion of E(x)^p mod p²) | [note](notes/dec2026/A008705.md) |
+| A281817 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(2p) ≡ 1 mod p | Proved (Fermat on the Stirling sum) | [note](notes/dec2026/A281817.md) |
+| A111984, A193236, A193237, A202210, A202438 (mod 7) | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala's a(5n+4)≡0 mod 5 / a(7n+5)≡0 mod 7 for theta cube roots | Proved (support of theta series mod p + Frobenius splitting of the exponent) | [note](notes/dec2026/bala_theta_cuberoots.md) |
 | A000712 | a(n) ≡ 0 mod 5 for n ≡ 2,3,4 mod 5 | Proved (Jacobi triple product, classical-type) | [note](notes/dec2026/A000712_mod5.md) |
-| A364174–A364184 (11 entries, "only conjecturally integral") | integrality | Proved (same automaton; A364174 new run, others = A2954xx ratios) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
-| A295437 (n/3) = A364172, A295445, A276101, A295477 (n/4) | Bala: thirds-factorial ratios integral | Proved (q-fraction Legendre automaton, uniform over primes) | [note](notes/dec2026/bala_fractional_factorial_ratios_q3.md) |
-| A324478 | (11!/12)·a(n) divisible by ((n+1)(n+2)(n+3))² (Bala); optimal constant 11!/24 | Proved (Landau digit automaton for p ≤ 13, direct for p ≥ 13) | [note](notes/dec2026/A324478.md) |
-| A211417 (all 4), A295431 (all 4), A211420 (all 3), A211419 | Bala: C·a(n)/(αn+β) integral for factorial ratios (constants optimal) | Proved (exact Landau digit automaton) | [note](notes/dec2026/bala_factorial_ratio_divisibility.md) |
-| A211419 | 5a(n)/(n+1), a(n)/(4n+1) integral; (6n−1) \| a(n) (Bala) | Proved (Landau floor-function brackets) | [note](notes/dec2026/A211419.md) |
-| A193437, A193438 | p^⌊n/p⌋ \| a(n) for p ≡ 1 mod 3 / mod 4 (in fact p^{v_p(n!)}) | Proved (roots-of-unity factorization into p-integral binomial series; Dieudonné–Dwork) | [note](notes/dec2026/A193437_A193438.md) |
-| A226838, A226890, A138738, A380056 | a(n) ≡ 1 mod 6 / 30 / 6 / 4 ("why?") | Proved (Hurwitz: exponent = x + M·h ⇒ exp ≡ e^x mod M) | [note](notes/dec2026/egf_exp_batch.md) |
-| A338328 | parity iff power of 2 | Proved (F₂: S²+S=x makes 1+nx−S a monomial times a unit) | [note](notes/dec2026/A338328_parity.md) |
-| A393170, A393173 | parity iff power of 2 (mod-4 conj open; verified to 300) | Proved (F₂ analysis → A ≡ 1/Catalan) | [note](notes/dec2026/A393170_A393173_parity.md) |
-| A395833 (mod 3), A303563 | a(n)≡0 mod 3 (n≥2); parity iff n=2^k−1 | Proved (unique mod-p solution; candidate 1+x resp. Catalan; C(3j,j)≡0 mod 3, C(k²,k) even) | [note](notes/dec2026/A395833_A303563.md) |
-| A246056, A246423 | mod-3 pattern (2·A005836); mod-4 pattern (powers of 2) | Proved (Legendre g.f. of Σ C(n,k)²t^k under x/(1+x)² substitution; 3-adic/2-adic binomials) | [note](notes/dec2026/A246056_A246423.md) |
-| A226839, A382318, A382319, A217280 | ≡1 mod 3 ("why?"); mod-3 transfer between the pair; mod 5 digit pattern | Proved (Hurwitz exp; Frobenius + uniqueness; Lucas) | [note](notes/dec2026/batch_A226839_A382318_A217280.md) |
-| A396846 | a(n) ≡ [1,7,5,7] mod 8 | Proved (2-adic expansion of the log; induction) | [note](notes/dec2026/A396846_mod8.md) |
-| A363560 + A396099, A396807, A107099, A373308, A202943 | mod-3/4/10/parity patterns | Proved (exact rational checks mod 4; Möbius iterates; Frobenius half-iterate; 2-adic Lucas) | [note](notes/dec2026/batch_iterates_frobenius.md) |
-| A363560 | a(n) ≡ 0 mod 3 unless n ≡ 1 mod 7 | Proved (derived integral form A=1+xΦ(A); Φ(1+y)≡1+y^7 mod 3; Fuss–Catalan residues) | [note](notes/dec2026/A363560.md) |
-| A372577, A377100, A397349 (mod 3), A245658, A369083, A261594 | mod-4/mod-3/parity patterns | Proved (rational-candidate exact check; 3-adic log; Artin–Schreier; Cartier split) | [note](notes/dec2026/batch_rational_frobenius.md) |
-| A396102, A389536, A389537, A389542, A372527, A265942 | mod-3 / mod-4 residue patterns | Proved (Frobenius + one 2-adic lift + Artin–Schreier; induction for A265942) | [note](notes/dec2026/mod4_functional_batch.md) |
-| A338632 | a(n)≡2 mod 4; mod-3 classes = A191107 / Stanley S(0,2) | Proved (CF tail uniqueness mod m, Schröder g.f. mod 4, 3-adic Lucas for (1+x)^{-1/2}) | [note](notes/dec2026/A338632.md) |
-| A373312, A393172 | parity iff n=2^k−1; a(n)≡2 mod 4 iff n power of 2 | Proved (Frobenius over F₂, telescoping) | [note](notes/dec2026/A373312_A393172.md) |
-| A393856, A393857, A393858, A393859, A274479, A157308 | a(n)≡1 mod (k+1); parity iff power of 2; a(n)≡1 mod 3; parity iff power of 2 | Proved (mod-m candidate x/(1−x); Artin–Schreier) | [note](notes/dec2026/A393856_family_A274479_A157308.md) |
-| A158119, A361047 | parity / mod-3 'powers of p' patterns | Proved (Artin–Schreier / Frobenius-additive reversion); A361047 conjecture has an off-by-one index | [note](notes/dec2026/A158119_A361047.md) |
-| A184894 | a(m) ≡ 0 mod 3 except at m = (3^n+1)/2 | Proved (Frobenius-additive iteration; exact residue C(n,j)); converse false at m=365 | [note](notes/dec2026/A184894.md) |
+| A364174–A364184 (11 entries, "only conjecturally integral") | **Prior art: open-math-agents already has a Lean proof** (independent proof here); integrality | Proved (same automaton; A364174 new run, others = A2954xx ratios) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
+| A295437 (n/3) = A364172, A295445, A276101, A295477 (n/4) | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala: thirds-factorial ratios integral | Proved (q-fraction Legendre automaton, uniform over primes) | [note](notes/dec2026/bala_fractional_factorial_ratios_q3.md) |
+| A324478 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); (11!/12)·a(n) divisible by ((n+1)(n+2)(n+3))² (Bala); optimal constant 11!/24 | Proved (Landau digit automaton for p ≤ 13, direct for p ≥ 13) | [note](notes/dec2026/A324478.md) |
+| A211417 (all 4), A295431 (all 4), A211420 (all 3), A211419 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala: C·a(n)/(αn+β) integral for factorial ratios (constants optimal) | Proved (exact Landau digit automaton) | [note](notes/dec2026/bala_factorial_ratio_divisibility.md) |
+| A211419 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); 5a(n)/(n+1), a(n)/(4n+1) integral; (6n−1) \ | a(n) (Bala) | Proved (Landau floor-function brackets) | [note](notes/dec2026/A211419.md) |
+| A193437, A193438 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); p^⌊n/p⌋ \ | a(n) for p ≡ 1 mod 3 / mod 4 (in fact p^{v_p(n!)}) | Proved (roots-of-unity factorization into p-integral binomial series; Dieudonné–Dwork) | [note](notes/dec2026/A193437_A193438.md) |
+| A226838, A226890, A138738, A380056 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n) ≡ 1 mod 6 / 30 / 6 / 4 ("why?") | Proved (Hurwitz: exponent = x + M·h ⇒ exp ≡ e^x mod M) | [note](notes/dec2026/egf_exp_batch.md) |
+| A338328 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); parity iff power of 2 | Proved (F₂: S²+S=x makes 1+nx−S a monomial times a unit) | [note](notes/dec2026/A338328_parity.md) |
+| A393170, A393173 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); parity iff power of 2 (mod-4 conj open; verified to 300) | Proved (F₂ analysis → A ≡ 1/Catalan) | [note](notes/dec2026/A393170_A393173_parity.md) |
+| A395833 (mod 3), A303563 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡0 mod 3 (n≥2); parity iff n=2^k−1 | Proved (unique mod-p solution; candidate 1+x resp. Catalan; C(3j,j)≡0 mod 3, C(k²,k) even) | [note](notes/dec2026/A395833_A303563.md) |
+| A246056, A246423 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); mod-3 pattern (2·A005836); mod-4 pattern (powers of 2) | Proved (Legendre g.f. of Σ C(n,k)²t^k under x/(1+x)² substitution; 3-adic/2-adic binomials) | [note](notes/dec2026/A246056_A246423.md) |
+| A226839, A382318, A382319, A217280 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); ≡1 mod 3 ("why?"); mod-3 transfer between the pair; mod 5 digit pattern | Proved (Hurwitz exp; Frobenius + uniqueness; Lucas) | [note](notes/dec2026/batch_A226839_A382318_A217280.md) |
+| A396846 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n) ≡ [1,7,5,7] mod 8 | Proved (2-adic expansion of the log; induction) | [note](notes/dec2026/A396846_mod8.md) |
+| A363560 + A396099, A396807, A107099, A373308, A202943 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); mod-3/4/10/parity patterns | Proved (exact rational checks mod 4; Möbius iterates; Frobenius half-iterate; 2-adic Lucas) | [note](notes/dec2026/batch_iterates_frobenius.md) |
+| A363560 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n) ≡ 0 mod 3 unless n ≡ 1 mod 7 | Proved (derived integral form A=1+xΦ(A); Φ(1+y)≡1+y^7 mod 3; Fuss–Catalan residues) | [note](notes/dec2026/A363560.md) |
+| A372577, A377100, A397349 (mod 3), A245658, A369083, A261594 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); mod-4/mod-3/parity patterns | Proved (rational-candidate exact check; 3-adic log; Artin–Schreier; Cartier split) | [note](notes/dec2026/batch_rational_frobenius.md) |
+| A396102, A389536, A389537, A389542, A372527, A265942 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); mod-3 / mod-4 residue patterns | Proved (Frobenius + one 2-adic lift + Artin–Schreier; induction for A265942) | [note](notes/dec2026/mod4_functional_batch.md) |
+| A338632 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡2 mod 4; mod-3 classes = A191107 / Stanley S(0,2) | Proved (CF tail uniqueness mod m, Schröder g.f. mod 4, 3-adic Lucas for (1+x)^{-1/2}) | [note](notes/dec2026/A338632.md) |
+| A373312, A393172 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); parity iff n=2^k−1; a(n)≡2 mod 4 iff n power of 2 | Proved (Frobenius over F₂, telescoping) | [note](notes/dec2026/A373312_A393172.md) |
+| A393856, A393857, A393858, A393859, A274479, A157308 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(n)≡1 mod (k+1); parity iff power of 2; a(n)≡1 mod 3; parity iff power of 2 | Proved (mod-m candidate x/(1−x); Artin–Schreier) | [note](notes/dec2026/A393856_family_A274479_A157308.md) |
+| A158119, A361047 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); parity / mod-3 'powers of p' patterns | Proved (Artin–Schreier / Frobenius-additive reversion); A361047 conjecture has an off-by-one index | [note](notes/dec2026/A158119_A361047.md) |
+| A184894 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); a(m) ≡ 0 mod 3 except at m = (3^n+1)/2 | Proved (Frobenius-additive iteration; exact residue C(n,j)); converse false at m=365 | [note](notes/dec2026/A184894.md) |
 | A233319 | infinite family a(n) ≡ 0 mod 3^k for n ≥ 3k−2 (all k) | Proved (rescaling by π³=3 + invariant set) | [note](notes/dec2026/A233319_3adic.md) |
 | A232686 | ALL conjectures incl. the infinite family 2^k for n≥2k−1 and a(2n) ≡ 2^n mod 2^{n+1} | Proved (ramified rescaling A(x/√2) + invariant set under Picard map) | [note](notes/dec2026/A232686.md) |
 | A276231 | a(n) ≡ 0 mod 3 iff n ≡ 5 mod 6, else ≡ 1 | Proved (explicit Lagrange/Abel sum + Lucas) | [note](notes/dec2026/A276231.md) |
 | A231866 | a(n) ≡ 1 mod 4 | Proved (corollary, Hurwitz e^x fixed point) | [note](notes/dec2026/hanna_hurwitz_family.md) |
-| A368630, A368631 | mod 3 and mod 2 conjectures | Independent proof (prior: L.-H. Su 2026) via divided-power algebra over F₂ | [note](notes/dec2026/A368630_A368631.md) |
+| A368630, A368631 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); mod 3 and mod 2 conjectures | Independent proof (prior: L.-H. Su 2026) via divided-power algebra over F₂ | [note](notes/dec2026/A368630_A368631.md) |
 | A231899, A232694, A232695, A232686, A233319, A233860 | Hanna's e.g.f. congruences: every finite-modulus conjecture; all-k families verified for small k | Proved (Hurwitz fixed point) | [note](notes/dec2026/hanna_hurwitz_family.md) |
 | A231619 | All 4 congruence conjectures (mod 2, 3, 27, 4) + mod 8 (n≥18), mod 16 (n≥26) | Proved (Hurwitz-series fixed point, finite exact check) | [note](notes/dec2026/A231619.md) |
 | A346982–A346985, A365555–A365557 | Bala's S-fraction conjectures (production matrix) | `bala_sfraction.md` |
@@ -349,7 +349,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A014068 | Bala's a(2p) ≡ p(2p+1) mod p⁴ (p ≥ 5): Jacobsthal ratio form, since C(2p+1,2) has valuation 1 | `a014068.md` |
 | A260667 | Bala's a(p−1) ≡ 1 mod p³ (p ≥ 5), given van Hoeij's closed form in terms of Apéry numbers A005258 | `a260667.md` |
 | A143413, A143415 | Bala's congruences for Apéry-like numbers for e, in the stronger form a(n+m) ≡ (−1)^m a(n), b(n+m) ≡ b(n) (mod m) for every m | `a143413.md` |
-| A278070 (general), A361036 (general) | Bala's conjectures b(n+k) ≡ b(n) mod k for b(n) = n![xⁿ] F^{Q(n)} exp(x G^{P(n)}) with integer F, G (F(0)=G(0)=1) and integer polynomials P, Q; special cases were proved by AI agents in Lean | `a278070.md` |
+| A278070 (general), A361036 (general) | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala's conjectures b(n+k) ≡ b(n) mod k for b(n) = n![xⁿ] F^{Q(n)} exp(x G^{P(n)}) with integer F, G (F(0)=G(0)=1) and integer polynomials P, Q; special cases were proved by AI agents in Lean | `a278070.md` |
 | A300326 | Hasler's conjecture: a(n) mod p is p(p−1)-periodic for p ≥ 5 (closed form of L(b), CRT, harmonic sums) | `a300326.md` |
 | A326584 | Luschny's three conjectures (Bernoulli gcd = n iff prime/Carmichael; odd a(n)=1 iff A121707; Korselt fixed points) via von Staudt–Clausen and Faulhaber | `a326584.md` |
 | A363574, A363568 | Hanna's two conjectures: n[xⁿ]log A ≡ 2σ(n) mod 4 (mod-4 reduction + Jacobi's (q;q)³ + theta identities) | `a363574.md` |
