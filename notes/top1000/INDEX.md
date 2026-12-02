@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **87** (corrected: 5, disproved: 2, proved: 80). Partial results (not counted): 6.
+Entries settled so far: **88** (corrected: 5, disproved: 2, proved: 81). Partial results (not counted): 6.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -70,6 +70,7 @@ Entries settled so far: **87** (corrected: 5, disproved: 2, proved: 80). Partial
 | [a294115_hanna_reversion_log.md](a294115_hanna_reversion_log.md) | A294115: Hanna's conjectures on exp(Σ L(n)xⁿ/n) with Σ L(n)xⁿ/n! = Reversion(log G) |  |
 | [a295738_residues_legendre.md](a295738_residues_legendre.md) | A295738: residues mod 24 and Legendre symbols |  |
 | [a298826_twin_prime_dirichlet.md](a298826_twin_prime_dirichlet.md) | A298826 (and A298825) — the closed form behind the conjectures | settled. The entry lists conjectures by D. Suteu, M. Granvik, R. Oudra, S. F. Clark, V. Kotesovec and W. Schulte, and A298825 repeats one of |
+| [a305756_roots_of_j.md](a305756_roots_of_j.md) | A305756: integrality of (q·(j(q) + b))^{1/f(b)} |  |
 | [a320591_euler_identity.md](a320591_euler_identity.md) | A320591 — Bala's conjectural o.g.f. for Prod (1 + x^k/(1+x)^k): proved | proved. It is Euler's identity, after the substitution y = x/(1+x). |
 | [a325173_squares.md](a325173_squares.md) | A325173 — Barker's formula and Spezia's e.g.f.: proved | proved, by an elementary factorization. |
 | [a325686_strict_compositions.md](a325686_strict_compositions.md) | A325686 — Barker's conjectured g.f. and recurrence | proved. Barker (May 2019) conjectured a g.f. and a recurrence of order 9; Cariboni confirmed them for n ≤ 5000. |
