@@ -25,7 +25,7 @@ for k in range(1, 260):
     Mx, Mn = nMx, nMn
     hist.append((k, Mx['0'], Mn['0']))
 # x = lim mu^k(0); every prefix of x ending in 1 is a prefix of mu^k(0) for k large, and conversely.
-supD, infD = Mx['0'], Mn['0']
+supD, infD = Mx['0'], min(Mn.values())   # upper bound: min over all letters (a long prefix ends in a prefix of mu^k(c), any c)
 # tail: one more level changes the values by at most 3*f1*|lam|^k/(1-|lam|); at k = 259 this is < 1e-33
 tail = 3 * f1 * abs(lam) ** 259 / (1 - abs(lam))
 print('sup of n*r - a(n) =', mp.nstr(-r * infD, 30), ' (conjectured bound 3)')
