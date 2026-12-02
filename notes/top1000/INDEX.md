@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **25** (corrected: 4, disproved: 1, proved: 20). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **27** (corrected: 4, disproved: 1, proved: 22). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -99,6 +99,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 
 | Note | Entry / result | Status |
 |---|---|---|
+| [a000071_a349948_strong_divisibility.md](a000071_a349948_strong_divisibility.md) | A000071 and A349948: Bala's strong-divisibility conjectures for a(k^n) | Both conjectures proved. They follow from the classical fact that the orbit of 0 under an integer polynomial is a strong divisibility sequen |
 | [a005411_qed_continued_fraction.md](a005411_qed_continued_fraction.md) | A005411: the conjectured continued fraction is the odd part of the Stieltjes fraction | **Proved.** The ingredients are close to P. Bala's 2022 comment in the entry, which gives the Stieltjes fraction via Stokes's theorem and it |
 | [a007106_odd_degree_trees.md](a007106_odd_degree_trees.md) | A007106: the e.g.f. of odd-degree trees, as a series reversion and as an x-adic limit | **Proved** (both). |
 | [a059970_nim_factorials.md](a059970_nim_factorials.md) | A059970: nim-factorials at 2^n − 1 and 2^n + 2^(n−1) − 1 | Both are proved below for all n ≥ 1. |
