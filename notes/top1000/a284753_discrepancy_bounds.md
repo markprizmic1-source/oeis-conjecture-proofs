@@ -2,7 +2,9 @@
 
 **Bonus item.** Rank 4104, outside the top 1000.
 
-**Status:** Proved. The lower bound −2 is sharp: it is the exact infimum and is never attained. The supremum is about 2.732 (numerically 1 + √3), so the upper bound 3 has room to spare.
+**Prior art.** Fokkink and Joshi, Ramanujan J. 69 (2026), Theorem 19, already prove this conjecture; the entry notes it. This note is an independent re-derivation that also gives the exact infimum −2.
+
+**Status (independent re-derivation; not counted as new):** Proved. The lower bound −2 is sharp: it is the exact infimum and is never attained. The supremum is about 2.732 (numerically 1 + √3), so the upper bound 3 has room to spare.
 
 Script: `scripts/top1000/check_a284753.py`.
 

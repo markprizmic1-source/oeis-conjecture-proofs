@@ -2,7 +2,9 @@
 
 **Bonus item.** Rank 4861, outside the top 1000.
 
-**Status:** Proved. The upper bound 1 is sharp: it is the supremum and is never attained. The infimum is −1.0786893…, so the lower bound −2 has room to spare.
+**Prior art.** Dekking (Aug 2019) already proves this conjecture in the entry. This note is an independent re-derivation with the exact supremum and infimum.
+
+**Status (independent re-derivation; not counted as new):** Proved. The upper bound 1 is sharp: it is the supremum and is never attained. The infimum is −1.0786893…, so the lower bound −2 has room to spare.
 
 Script: `scripts/top1000/check_a287664.py`. It uses `scripts/top1000/morphic_discrepancy.py`.
 

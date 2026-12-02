@@ -2,7 +2,9 @@
 
 **Bonus item.** Rank 3621, outside the top 1000. This is the companion of A284365.
 
-**Status:** Disproved (the upper bound). There is a certified counterexample at n = 5409958, where n·s − a(n) = 2.0207659531… > 2. The exact supremum is 2.1165151389911…; the infimum is −0.8834848610…, so the lower bound −1 is true.
+**Prior art.** Amiram Eldar (Apr 2025) already notes in the entry that the upper bound 2 is false, with a smaller witness: n = 2977771, a(n) = 5334043. This note adds the exact extremes: sup 2.1165151389…, inf −0.8834848610….
+
+**Status (known; extremes added here, not counted as new):** Disproved (the upper bound). There is a certified counterexample at n = 5409958, where n·s − a(n) = 2.0207659531… > 2. The exact supremum is 2.1165151389911…; the infimum is −0.8834848610…, so the lower bound −1 is true.
 
 Script: `scripts/top1000/check_a284366.py`. The rigorous enclosure uses `scripts/top1000/morphic_discrepancy.py`.
 

@@ -2,7 +2,9 @@
 
 **Bonus item.** Rank 4548, outside the top 1000.
 
-**Status:** Corrected and proved.
+**Prior art.** Dekking (Sep 2017) already notes in the entry that the conjecture can be proved for n ≥ 2, via A285073 and A285075. This note independently confirms that, including the equality at n = 1.
+
+**Status (independent re-derivation; not counted as new):** Corrected and proved.
 
 - The conjecture as stated ("for n ≥ 1") fails at n = 1 by equality: a(1) = 1, so 1·r − a(1) = √2.
 - For every n ≥ 2 both strict inequalities hold.
