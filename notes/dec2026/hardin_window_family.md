@@ -28,3 +28,16 @@ All 11 recurrences are proved. ∎
 
 ## 2-D: A250497, A250820, A251187 ((n+2)×3 binary arrays with a nondecreasing statistic of every three consecutive values in every row and column)
 The statistic is the median, max − min, and sum respectively. A row-transfer automaton whose state is the last three rows (S = 8³ = 512) checks the column windows of length 4; for width 3 the row condition is vacuous. The empirical recurrences (orders 40, 10, 26) are verified up to N = 596, 536, 568 (≥ d + S + n₀ + 4), which proves them. All OEIS data match. Script: scripts/dec2026/hardin_2d_window_transfer.py. ∎
+
+## 23 more window families (script: scripts/dec2026/hardin_window_transfer2.py)
+Every recurrence is verified up to N = d + S + n₀ + 4 with S = (k+1)^{w−1}, which proves it. All OEIS data match.
+
+| entries | condition | window |
+|---|---|---|
+| A248456–A248460 (k = 3..7) | no three consecutive terms in which some two sum to twice the third | 3 |
+| A248533–A248536 (k = 4..7) | every four consecutive terms: some three sum to 3× the fourth | 4 |
+| A249284–A249286 (k = 2..4) | no four consecutive terms with that property | 4 |
+| A249701–A249706 (k = 2..7) | every four consecutive terms: the max of some two equals the min of the other two | 4 |
+| A250382–A250386 (k = 3..7) | no four consecutive terms with that property | 4 |
+
+All 23 empirical recurrences are proved. ∎
