@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A396846 | a(n) ≡ [1,7,5,7] mod 8 | Proved (2-adic expansion of the log; induction) | [note](notes/dec2026/A396846_mod8.md) |
 | A363560 + A396099, A396807, A107099, A373308, A202943 | mod-3/4/10/parity patterns | Proved (exact rational checks mod 4; Möbius iterates; Frobenius half-iterate; 2-adic Lucas) | [note](notes/dec2026/batch_iterates_frobenius.md) |
 | A363560 | a(n) ≡ 0 mod 3 unless n ≡ 1 mod 7 | Proved (derived integral form A=1+xΦ(A); Φ(1+y)≡1+y^7 mod 3; Fuss–Catalan residues) | [note](notes/dec2026/A363560.md) |
 | A372577, A377100, A397349 (mod 3), A245658, A369083, A261594 | mod-4/mod-3/parity patterns | Proved (rational-candidate exact check; 3-adic log; Artin–Schreier; Cartier split) | [note](notes/dec2026/batch_rational_frobenius.md) |
