@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A231899, A232694, A232695, A232686, A233319, A233860 | Hanna's e.g.f. congruences: every finite-modulus conjecture; all-k families verified for small k | Proved (Hurwitz fixed point) | [note](notes/dec2026/hanna_hurwitz_family.md) |
 | A231619 | All 4 congruence conjectures (mod 2, 3, 27, 4) + mod 8 (n≥18), mod 16 (n≥26) | Proved (Hurwitz-series fixed point, finite exact check) | [note](notes/dec2026/A231619.md) |
 | A346982–A346985, A365555–A365557 | Bala's S-fraction conjectures (production matrix) | `bala_sfraction.md` |
 | A274052, A274244, A274256–A274259 | factor-free Dyck word g.f.s (Duchon + Bizley + Lagrange) | `factor_free_dyck.md` |
