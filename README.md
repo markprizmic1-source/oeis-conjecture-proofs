@@ -231,6 +231,9 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | Bala: a(n) mod k eventually periodic, period \| φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A382124 | integrality (Dold) + a(n)≡A382125(3n) mod 3 (proved) | notes/dec2026/A382124_A382125_A222014.md |
+| A382125 | a(3n)≡A382124(n), a(3n+1)≡a(3n+2)≡0 mod 3 (proved) | notes/dec2026/A382124_A382125_A222014.md |
+| A222014 | odd iff 2^k-1 (proved; same argument as the A222013 comment) | notes/dec2026/A382124_A382125_A222014.md |
 | A380678 | odd iff n in A027383 (proved) | notes/dec2026/A380678_A389476_A380558.md |
 | A389476 | odd iff n in A027383 (proved) | notes/dec2026/A380678_A389476_A380558.md |
 | A380558 | odd iff n=2*A004760(k), k>1 (proved) | notes/dec2026/A380678_A389476_A380558.md |
