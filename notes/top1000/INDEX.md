@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **88** (corrected: 5, disproved: 2, proved: 81). Partial results (not counted): 7.
+Entries settled in the main run (top-1000 targets plus companion entries): **88** (corrected: 5, disproved: 2, proved: 81). Partial results (not counted): 8.
 
 Bonus entries ranked above 1000, settled after the top-1000 list was worked through: **9** (corrected: 1, disproved: 1, proved: 7). They are listed separately below.
 
@@ -54,6 +54,7 @@ Bonus entries ranked above 1000, settled after the top-1000 list was worked thro
 | [a211898_3adic_valuation.md](a211898_3adic_valuation.md) | A211898 — the conjectured 3-adic valuation | proved. |
 | [a215041_real_cyclotomic_discriminant.md](a215041_real_cyclotomic_discriminant.md) | A215041: n^δ(n)/disc(C(n,x)) for the minimal polynomial of 2cos(π/n) | All three are proved below from standard facts about cyclotomic fields. (OMA has a formal statement, oeis-a215041.lean, but no proof yet.) |
 | [a215594_cf_theta_quotient.md](a215594_cf_theta_quotient.md) | A215594 — Bala's observations on the continued fractions of A(1/(2m)) | proved, for all four explicit claims (Peter Bala, Jun 10 2025). The general remark that these expansions "may be predictable" is made precis |
+| [a224928_triangular_pairs_powers_of_two.md](a224928_triangular_pairs_powers_of_two.md) | A224928: T(x) + T(y) = 2^n — conjecture 1 proved, conjecture 2 reduced | - **Partial.** Conjecture 1 is proved below. |
 | [a226513_meixner_sfraction.md](a226513_meixner_sfraction.md) | A226513 rows (A226515, A226738, A226739, A226740): Bala's S-fractions — proved | proved for every row n >= 0 at once. The rows are moment sequences of the negative binomial (Meixner) distribution with c = 1/2, and the cla |
 | [a235140_israel_formula.md](a235140_israel_formula.md) | A235140: a(n) = (2n+7)/3 when every prime factor of n is ≡ 1 (mod 3) | Proved below. |
 | [a254048_identity.md](a254048_identity.md) | A254048 — "a(n) = A126760(A139391(n))": proved | proved. The entry calls this a conjecture and says the proof "should be easy"; it is. |
