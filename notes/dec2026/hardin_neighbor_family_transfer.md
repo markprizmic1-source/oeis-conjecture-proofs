@@ -47,3 +47,6 @@ With P the truncation of H at degree n₀, the polynomial R = C·A − P·Q has 
 - Accepting states are those in which all flags are set.
 
 The same degree-bound argument applies, with S = 4^k. The recurrences (orders 4, 8, 20, 46) are verified for all n₀ < n ≤ N = d + S + n₀ + 3, i.e. up to N = 27, 83, 299, 1119. This proves all four empirical recurrences, and all OEIS data match. Script: scripts/dec2026/A180762_A180765_transfer.py. ∎
+
+## A180752–A180754 (half the number of n×k binary arrays, k = 3, 4, 5, in which each element equals at least two of its neighbors)
+This is the same row-transfer scheme, except that each column carries a count of equal neighbors capped at 2, so S = 2^k·3^k. A new row is allowed iff every element of the previous row reaches count 2 once its lower neighbor is added. The recurrences (orders 5, 14, 29) are verified up to N = 229, 1327, 7837 (≥ d + S + n₀ + 3), which proves them. Script: scripts/dec2026/A180752_A180754_transfer.py. ∎
