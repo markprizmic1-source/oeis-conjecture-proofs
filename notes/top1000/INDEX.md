@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **83** (corrected: 5, disproved: 2, proved: 76). Partial results (not counted): 6.
+Entries settled so far: **84** (corrected: 5, disproved: 2, proved: 77). Partial results (not counted): 6.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -74,6 +74,7 @@ Entries settled so far: **83** (corrected: 5, disproved: 2, proved: 76). Partial
 | [a340883_periodicity_mod_m.md](a340883_periodicity_mod_m.md) | A340883 — periodicity modulo m: conjecture 1 is false as stated, conjecture 2 is true | - **Conjecture 1** says a(n) mod m is eventually periodic, with pre-period 0 or 1 and minimal period dividing φ(m). It is **disproved**: for |
 | [a341920_simple_strong_triangulations_pentagon.md](a341920_simple_strong_triangulations_pentagon.md) | A341920 — simple strong triangulations of a pentagon: Bala's closed form | proved (both of Peter Bala's conjectures, Feb 06 2022). The proof uses Tutte's census of strong triangulations (the formula in A341856 / A34 |
 | [a348484_four_grids.md](a348484_four_grids.md) | A348484: no two chosen squares two steps apart in a row or column |  |
+| [a348567_symmetric_sandpiles.md](a348567_symmetric_sandpiles.md) | A348567: fully symmetric recurrent sandpiles, a(n)² = b(n)·2^{A030451(n)} |  |
 | [a376628_nu_mock_theta.md](a376628_nu_mock_theta.md) | A376628 — Bala's conjectural g.f. via the mock theta function nu: proved | proved (telescoping plus a first-order q-difference equation). |
 | [a377979_pentagonal_halves.md](a377979_pentagonal_halves.md) | A377979 — both of Bala's conjectures: proved, with a closed form for the series | proved. The series is the even part, in p = q^(1/2), of (1+p)(p;p)_inf. So the exponents are the numbers ceil(g/2), where g runs over the ge |
 | [a398189_v2_schenker_sums.md](a398189_v2_schenker_sums.md) | A398189 — the conjectured 2-adic valuations of generalized Schenker sums | proved. This covers all four listed cases. The case n odd, k ≡ 14 (mod 16) is excluded in the entry itself. |
