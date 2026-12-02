@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **90** (corrected: 6, disproved: 2, proved: 82). Partial results (not counted): 8.
+Entries settled in the main run (top-1000 targets plus companion entries): **92** (corrected: 6, disproved: 2, proved: 84). Partial results (not counted): 8.
 
 Bonus entries ranked above 1000, settled after the top-1000 list was worked through: **10** (corrected: 2, disproved: 1, proved: 7). They are listed separately below.
 
@@ -58,6 +58,7 @@ Bonus entries ranked above 1000, settled after the top-1000 list was worked thro
 | [a224928_triangular_pairs_powers_of_two.md](a224928_triangular_pairs_powers_of_two.md) | A224928: T(x) + T(y) = 2^n — conjecture 1 proved, conjecture 2 reduced | - **Partial.** Conjecture 1 is proved below. |
 | [a226513_meixner_sfraction.md](a226513_meixner_sfraction.md) | A226513 rows (A226515, A226738, A226739, A226740): Bala's S-fractions — proved | proved for every row n >= 0 at once. The rows are moment sequences of the negative binomial (Meixner) distribution with c = 1/2, and the cla |
 | [a235140_israel_formula.md](a235140_israel_formula.md) | A235140: a(n) = (2n+7)/3 when every prime factor of n is ≡ 1 (mod 3) | Proved below. |
+| [a249457_a249458_curvature_denominators.md](a249457_a249458_curvature_denominators.md) | A249457, A249458: the curvature denominators are 7·3^n and 3·7^n | Both are proved below. |
 | [a254048_identity.md](a254048_identity.md) | A254048 — "a(n) = A126760(A139391(n))": proved | proved. The entry calls this a conjecture and says the proof "should be easy"; it is. |
 | [a256037_a256038_brauer_idempotents.md](a256037_a256038_brauer_idempotents.md) | A256037 (proved) and A256038 (data corrected) — idempotents in R-classes of the Brauer monoid |  |
 | [a259557_harmonic_binomial_sum.md](a259557_harmonic_binomial_sum.md) | A259557 — Bala's harmonic-number sum for binomial(4n-1, 2n): proved | proved, by differentiating a generalized Chu–Vandermonde identity. |
