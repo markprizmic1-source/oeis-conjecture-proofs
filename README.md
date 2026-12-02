@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A226838, A226890, A138738, A380056 | a(n) ≡ 1 mod 6 / 30 / 6 / 4 ("why?") | Proved (Hurwitz: exponent = x + M·h ⇒ exp ≡ e^x mod M) | [note](notes/dec2026/egf_exp_batch.md) |
 | A338328 | parity iff power of 2 | Proved (F₂: S²+S=x makes 1+nx−S a monomial times a unit) | [note](notes/dec2026/A338328_parity.md) |
 | A393170, A393173 | parity iff power of 2 (mod-4 conj open; verified to 300) | Proved (F₂ analysis → A ≡ 1/Catalan) | [note](notes/dec2026/A393170_A393173_parity.md) |
 | A395833 (mod 3), A303563 | a(n)≡0 mod 3 (n≥2); parity iff n=2^k−1 | Proved (unique mod-p solution; candidate 1+x resp. Catalan; C(3j,j)≡0 mod 3, C(k²,k) even) | [note](notes/dec2026/A395833_A303563.md) |
