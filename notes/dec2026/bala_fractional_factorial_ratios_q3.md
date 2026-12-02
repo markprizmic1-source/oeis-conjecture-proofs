@@ -6,7 +6,7 @@
 - **A295437, the n/3 conjecture**, which is the same ratio as A364172: (6n)!(n/3)!/((3n)!(2n)!(4n/3)!).
 - **A295445**: (6n)!(2n/3)!/((3n)!(2n)!(5n/3)!).
 
-**Still running:** A276102, A295456 (n/3), A295458 (n/3), A295460 (n/4). Results will be appended below.
+**Still running:** A276102, A295458 (n/3), A295460 (n/4). (A295456 n/3 is done; see the output below.) Results will be appended below.
 
 ## Method
 The scripts are `scripts/dec2026/qfrac_factorial_prover.py` and `run_qfrac.py`.
@@ -36,5 +36,8 @@ A276101 PROVED {0: (237600, 30, 8, []), 1: (972000, 30, 8, []), 2: (1188000, 30,
 A295477 (n/4) PROVED {0: (124416, 120, 32, []), 1: (663552, 120, 32, []), 2: (368640, 120, 32, []), 3: (884736, 120, 32, [])}
 A295437/A364172 (n/3) PROVED {0: (54432, 36, 12, []), 1: (225504, 36, 12, []), 2: (272160, 36, 12, [])}
 A295445 (n/3) PROVED {0: (54432, 90, 24, []), 1: (225504, 90, 24, []), 2: (272160, 90, 24, [])}
+A295456 (n/3) PROVED {0: (237600, 60, 16, []), 1: (972000, 60, 16, []), 2: (1188000, 60, 16, [])}
 ```
+
+Note: all of these variants are also covered by the general Theorem A in notes/bala_fractional_factorials.md and by the Lean proofs in open-math-agents. The automaton runs are an independent cross-check.
 Each entry is keyed by s = n mod Q and lists (P₁, M, number of residue classes, failures); every failure list is empty.
