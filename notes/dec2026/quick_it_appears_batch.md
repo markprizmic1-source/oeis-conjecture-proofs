@@ -8,7 +8,7 @@ Prior art: none of these is in open-math-agents (2 Dec 07:52 UTC), and none has 
 
   Σ_n [xⁿ](a + bx + cx²)ⁿ tⁿ = 1/√(1 − 2bt + (b² − 4ac)t²),
 
-which follows by Lagrange inversion: the sum equals 1/(1 − tφ′(w)) with w = tφ(w), where φ(w) = a + bw + cw². With a = 16, b = c = 1, we have b² − 4ac = −63. ∎ (Equivalently, a(n) = Σ_k C(n,k)C(n−k,k)16^{n−2k}; checked against the data.)
+which follows by Lagrange inversion: the sum equals 1/(1 − tφ′(w)) with w = tφ(w), where φ(w) = a + bw + cw². With a = 16, b = c = 1, we have b² − 4ac = −63. ∎ (Equivalently, a(n) = Σ_k C(n,k)C(n−k,k)·16^k; checked against the data.)
 
 **A002378 (Peralta).** The claim is that the positive integers n for which x⌊x⌋ = n has no real solution are exactly the pronic numbers m(m+1).
 - For ⌊x⌋ = m ≥ 1, the map x ↦ x⌊x⌋ = mx covers [m², m² + m).
