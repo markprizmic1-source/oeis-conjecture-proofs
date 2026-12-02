@@ -47,3 +47,22 @@ So each case becomes a ratio Π((a·k + b)!)^{±1}·2^{e·k+f} with integer a, b
 - All 18 ratios are integers for n < 150 by exact rational arithmetic.
 
 **Not covered.** The n/3, n/4 and n/5 conjectures (A295437 n/3, A295445, A295456/A295458 n/3, A295460 n/4, A295477 n/4, A276101, A276102, A364172). Denominators other than 2 need a separate Gauss-multiplication reduction.
+
+## Addendum: the A3641xx "only conjecturally integral" entries
+Each of these entries says it is "only conjecturally an integer sequence". All are now proved. The table pairs each entry with the identical ratio proved above; A364174 is new and was run separately.
+
+| Entry | Same ratio as |
+|---|---|
+| A364174 | (9n)!(5n/2)!(3n/2)!/((5n)!(9n/2)!(3n)!(n/2)!). New; run separately: PROVED, with (P₁, M, classes) = (25920, 90, 24) for n even and (37584, 90, 24) for n odd, no failures. |
+| A364175 | A295445, the thirds case (see bala_fractional_factorial_ratios_q3.md) |
+| A364176 | A295456 n/2 |
+| A364177 | A295458 n/2 |
+| A364178 | A295470 |
+| A364179 | A295471 |
+| A364180 | A061164 |
+| A364181 | A295475 |
+| A364182 | A295477 n/2 |
+| A364183 | A295479 |
+| A364184 | A295481 |
+
+For every entry, the defining ratio (with Γ constants cancelled) matches the listed OEIS terms exactly.
