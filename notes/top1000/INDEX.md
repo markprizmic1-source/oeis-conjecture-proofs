@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **236** (corrected: 7, disproved: 22, proved: 207). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **241** (corrected: 8, disproved: 22, proved: 211). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -141,8 +141,11 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a285078_discrepancy_bounds.md](a285078_discrepancy_bounds.md) | A285078: −1 + √2 < n·r − a(n) < √2 with r = 1 + √2 — true for n ≥ 2, equality at n = 1 |  |
 | [a285137_kimberling_discrepancy_batch.md](a285137_kimberling_discrepancy_batch.md) | Kimberling's discrepancy conjectures L < n·r − a(n) < U: 48 proved, 10 disproved | 48 conjectures proved and 10 disproved, all rigorous. Of the 48, 35 hold with a margin and 13 are sharp: there the conjectured bound is the  |
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
+| [a285352_limit_digit_slips.md](a285352_limit_digit_slips.md) | A285352 and A285303: the stated limits 0.55… and 0.78… are impossible | typo report only. This is not counted as a settled conjecture. |
+| [a285353_a285354_decorated_fixed_point.md](a285353_a285354_decorated_fixed_point.md) | A285353 and A285354: positions of 0 and 1 in A285351, where A285351(n) = 2n + 1 − A285346(n) | - **A285353: proved.** The conjecture is 3n − 2 − a(n) ∈ {0,1}. |
 | [a285516_run_halving_transform_limits.md](a285516_run_halving_transform_limits.md) | Kimberling's limit conjectures for the {00→0, 11→1}-transforms of three limiting words: 6 proved | 6 proved: A285516, A285517, A285590, A285591, A285593, A285594. |
 | [a285669_discrepancy_bounds.md](a285669_discrepancy_bounds.md) | A285669: −1 < n·r − a(n) < 4 with r = (5+√17)/2 (Kimberling's conjecture) | Proved, with room to spare: n·r − a(n) always lies in [−0.17981, 3.10098]. Dekking had proved the "weak form" (the limit of a(n)/n) in the e |
+| [a285678_fibonacci_transform_gaps.md](a285678_fibonacci_transform_gaps.md) | A285678, A285681, A285682: gap conjectures for {u→2}-transforms of the Fibonacci word | all three proved. |
 | [a286050_thue_morse_110_transform.md](a286050_thue_morse_110_transform.md) | A286050 and A286051: 2n − a(n) ∈ {0,1} for the {110→1}-transform of Thue–Morse | proved, for both entries. |
 | [a287664_discrepancy_bounds.md](a287664_discrepancy_bounds.md) | A287664: −2 < n·r − a(n) < 1 with r = (7+√5)/6 (Kimberling's corrected conjecture) |  |
 | [a298300_typeD_motzkin.md](a298300_typeD_motzkin.md) | A298300: the algebraic equation for type-D Motzkin numbers | **Proved.** |

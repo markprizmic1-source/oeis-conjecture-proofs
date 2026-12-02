@@ -1,0 +1,63 @@
+{
+ "A285678": {
+  "u": "0010",
+  "t": "0",
+  "claimed": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "gaps": [
+   2,
+   3,
+   5
+  ],
+  "status": "proved",
+  "W": 118,
+  "max_sync_distance": 10,
+  "observed_1e6": [
+   2,
+   3,
+   5
+  ]
+ },
+ "A285681": {
+  "u": "1010",
+  "t": "0",
+  "claimed": [
+   1,
+   2
+  ],
+  "gaps": [
+   1,
+   2
+  ],
+  "status": "proved",
+  "W": 112,
+  "max_sync_distance": 7,
+  "observed_1e6": [
+   1,
+   2
+  ]
+ },
+ "A285682": {
+  "u": "1010",
+  "t": "1",
+  "claimed": [
+   5,
+   7
+  ],
+  "gaps": [
+   5,
+   7
+  ],
+  "status": "proved",
+  "W": 112,
+  "max_sync_distance": 7,
+  "observed_1e6": [
+   5,
+   7
+  ]
+ }
+}
