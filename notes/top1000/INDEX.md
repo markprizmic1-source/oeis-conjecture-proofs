@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **82** (corrected: 5, disproved: 2, proved: 75). Partial results (not counted): 6.
+Entries settled so far: **83** (corrected: 5, disproved: 2, proved: 76). Partial results (not counted): 6.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -55,6 +55,7 @@ Entries settled so far: **82** (corrected: 5, disproved: 2, proved: 75). Partial
 | [a254048_identity.md](a254048_identity.md) | A254048 — "a(n) = A126760(A139391(n))": proved | proved. The entry calls this a conjecture and says the proof "should be easy"; it is. |
 | [a256037_a256038_brauer_idempotents.md](a256037_a256038_brauer_idempotents.md) | A256037 (proved) and A256038 (data corrected) — idempotents in R-classes of the Brauer monoid |  |
 | [a259557_harmonic_binomial_sum.md](a259557_harmonic_binomial_sum.md) | A259557 — Bala's harmonic-number sum for binomial(4n-1, 2n): proved | proved, by differentiating a generalized Chu–Vandermonde identity. |
+| [a266489_hanna_divisibility.md](a266489_hanna_divisibility.md) | A266489: divisibility conjectures for [x^n] A(x/A(x)^n) = 0 |  |
 | [a267090_square_rows.md](a267090_square_rows.md) | A267090 — the three conjectures: proved (the first one, read in its evident sense) | proved. These are direct binary computations. |
 | [a267482_gaussian_chebyshev.md](a267482_gaussian_chebyshev.md) | A267482 — the general Gaussian-polynomial conjecture | proved. The general-m conjecture stated in the entry is a direct consequence of the q-binomial theorem. Baruchel's conjecture was already pr |
 | [a272102_elliptic_F_recurrence.md](a272102_elliptic_F_recurrence.md) | A272102: recurrence for the Taylor coefficients of F(m, φ) |  |
