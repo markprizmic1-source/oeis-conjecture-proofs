@@ -25,3 +25,6 @@ As in hardin_neighbor_family_transfer.md, an empirical recurrence of order d val
 | A250139 | 7 | 4 | 48 | 612 |
 
 All 11 recurrences are proved. ∎
+
+## 2-D: A250497, A250820, A251187 ((n+2)×3 binary arrays with a nondecreasing statistic of every three consecutive values in every row and column)
+The statistic is the median, max − min, and sum respectively. A row-transfer automaton whose state is the last three rows (S = 8³ = 512) checks the column windows of length 4; for width 3 the row condition is vacuous. The empirical recurrences (orders 40, 10, 26) are verified up to N = 596, 536, 568 (≥ d + S + n₀ + 4), which proves them. All OEIS data match. Script: scripts/dec2026/hardin_2d_window_transfer.py. ∎
