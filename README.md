@@ -231,6 +231,13 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | Bala: a(n) mod k eventually periodic, period \| φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A374571 | odd iff fibbinary (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A397588 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A389472 | a(2n-1)≡0 mod 2, a(3n-1)≡0 mod 3 (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A375439 | odd iff 3^k or 2*3^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A389540 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A377106 | odd iff 2^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
+| A374568 | odd iff 4^k (proved) | notes/dec2026/functional_eq_parity_batch2.md |
 | A338184 | a(n)≡2 mod 4 iff gen. pentagonal (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
 | A219431 | a(odd)≡2, a(even)≡0 mod 4 (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
 | A395839 | parity + mod 3 via C³≡C(x³) (proved) | notes/dec2026/batch_A338184_A219431_A395839_A363308.md |
