@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Proofs and disproofs of OEIS conjectures"
+authors:
+  - family-names: "Prizmic"
+    given-names: "Mark Vladimir"
+    email: "markvprizmic@alumni.ucla.edu"
+repository-code: "https://github.com/markprizmic1-source/oeis-conjecture-proofs"
+date-released: 2026-12-02
+license: MIT
+abstract: >-
+  Proofs, counterexamples and corrections for open conjectures recorded in the On-Line Encyclopedia of Integer Sequences, each with a written argument and a verification script. Produced with the assistance of Claude (Anthropic); not refereed.
+keywords:
+  - "OEIS"
+  - "integer sequences"
+  - "combinatorics"
+  - "number theory"
+  - "congruences"
+  - "generating functions"
