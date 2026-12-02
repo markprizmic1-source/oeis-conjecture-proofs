@@ -76,3 +76,11 @@ Hence the minimum is Σ_{k≤n} k² − Σ_{i≤⌊n/2⌋} (n+1−2i)² = C(n+2,
   a_k(m) = Σ_{j≥1} [p(m − kj) − p(m − 1 − kj)].
 
 Summing over m = n+1, …, n+k telescopes, first in m and then in j, to Σ_{j≥1} [p(n + k − kj) − p(n − kj)] = p(n). ∎ (The formula for a₃ matches the data.)
+
+**A221684 (Hardin, empirical a(n) = 33n − 32 for n > 3).** This counts length-5 arrays over 0..n, starting with 0, in which each element is within 1 of at least one neighbor.
+
+**Proof.** Split the array into clusters: maximal blocks whose adjacent entries differ by at most 1. An element's close neighbor must lie in its own cluster, so the condition says exactly that every cluster has size ≥ 2. For length 5 the possible cluster structures are (5), (2,3) and (3,2). Consecutive clusters start with a jump of at least 2.
+- *Structure (5).* The array is a lazy ±1 walk from 0. For n ≥ 4, every such walk staying ≥ 0 also stays ≤ n, so this contributes a constant.
+- *Structures (2,3) and (3,2).* The first cluster has bounded values (at most 2). For each step pattern of the second cluster, its starting value w ranges over an interval [lo, n − hi] with lo, hi ≤ 2. From this interval we remove the at most three values within 1 of the previous cluster's last entry, all of which lie in [0, 2]. For n ≥ 4 the number removed no longer depends on n, so the contribution is linear in n.
+
+Hence a(n) is linear for n ≥ 4. Brute force gives a(4) = 100 and a(5) = 133, which matches 33n − 32 (and also a(6..9)). ∎
