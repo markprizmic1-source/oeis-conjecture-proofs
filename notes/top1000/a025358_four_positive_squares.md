@@ -6,7 +6,7 @@
 - k·4^m with k ∈ {9, 17, 29} and m ≥ 1;
 - k·4^m with k ∈ {34, 50, 54, 74, 86, 94} and m ≥ 0.
 
-**Status.** Proved below (computer-assisted). OMA has a statement (oeis-a025358.lean) but no proof.
+**Status.** Proved below (computer-assisted). When this note was written (2 Dec, about 13:00 UTC), Open Math Agents had only the Lean statement. A complete OMA Lean proof (`proofs/oeis-a025358.lean`, credited to @OscarNavaJ) has since appeared; it was not in OMA's 11:04 UTC proof index and was present by 19:07 UTC. Which came first is unclear, so this is flagged as a concurrent overlap. The two arguments are different: this note uses a computer-assisted bound, while OMA uses three-squares plus an explicit construction.
 
 ## Proof
 
