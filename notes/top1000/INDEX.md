@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **100** (corrected: 7, disproved: 3, proved: 90). Partial results (not counted): 9.
+Entries settled in the main run (top-1000 targets plus companion entries): **104** (corrected: 7, disproved: 3, proved: 94). Partial results (not counted): 9.
 
 Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **36** (corrected: 4, disproved: 1, proved: 31). They are listed separately below.
 
@@ -40,6 +40,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a136577_hankel_hfraction.md](a136577_hankel_hfraction.md) | A136577 (and A136576, A086616) — the conjectured Hankel transform | proved, but the main identity is prior art. The A136576/A136577 Hankel identity also has a formal Lean proof in open-math-agents (`proofs/oe |
 | [a138155_nondecreasing_peaks.md](a138155_nondecreasing_peaks.md) | A138155 — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. |
 | [a139544_same_primes.md](a139544_same_primes.md) | A139544: forms x² + nxy + y² and x² + my² representing the same primes | Proved below. |
+| [a145027_a000382_tribonacci_differences.md](a145027_a000382_tribonacci_differences.md) | A145027: the conditional statement about A000382 (and a definition/data clash in A000382) | Proved, as a conditional statement. The note also finds that A000382's data and its comment disagree from a(8) on. Under the comment's defin |
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
 | [a163940_divergent_series_triangle.md](a163940_divergent_series_triangle.md) | A163940 — Bala's explicit formula and row recurrence | partial. Bala's conjectural explicit formula (Jul 2013) and his row-polynomial recurrence are proved here. His third observation, that the r |
 | [a163945_bivariate_gf.md](a163945_bivariate_gf.md) | A163945 — Bala's conjectural g.f. sqrt(1+t)/(1+(1-4x)t)^(3/2): proved | proved. This is a signed binomial transform. |
@@ -56,6 +57,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a204021_charpoly.md](a204021_charpoly.md) | A204021 — Bala's three conjectures (o.g.f., explicit coefficients, link with A211957): proved | proved, from a determinant recurrence obtained by one row and one column operation. |
 | [a204217_consecutive_parts.md](a204217_consecutive_parts.md) | A204217 — Pol's conjecture (total number of parts in partitions into consecutive parts): proved | proved, by reading off the g.f. |
 | [a208730_a208731_a208732_torus_knot_sfractions.md](a208730_a208731_a208732_torus_knot_sfractions.md) | A208730, A208731, A208732 — Bala's S-fractions for Hikami's sequences b_n(5), b_n(7), b_n(9) | proved (all three conjectured S-fractions, Peter Bala, Mar 01 2012). The case p = 3 is A079144, which Bala proved; the argument below covers |
+| [a209863_fixed_points_even.md](a209863_fixed_points_even.md) | A209863: from a(2) on, the number of fixed points of A209861 per binary block is even | Proved. This is a short corollary of A209860, whose conjecture is proved in Lean in the OMA corpus (Open Math Agents). The A209863 comment ( |
 | [a211898_3adic_valuation.md](a211898_3adic_valuation.md) | A211898 — the conjectured 3-adic valuation | proved. |
 | [a215041_real_cyclotomic_discriminant.md](a215041_real_cyclotomic_discriminant.md) | A215041: n^δ(n)/disc(C(n,x)) for the minimal polynomial of 2cos(π/n) | All three are proved below from standard facts about cyclotomic fields. (OMA has a formal statement, oeis-a215041.lean, but no proof yet.) |
 | [a215594_cf_theta_quotient.md](a215594_cf_theta_quotient.md) | A215594 — Bala's observations on the continued fractions of A(1/(2m)) | proved, for all four explicit claims (Peter Bala, Jun 10 2025). The general remark that these expansions "may be predictable" is made precis |
@@ -83,6 +85,8 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a295738_residues_legendre.md](a295738_residues_legendre.md) | A295738: residues mod 24 and Legendre symbols | Both are proved below, for every term that exists. Whether the sequence is infinite is a separate question that the conjectures don't addres |
 | [a298826_twin_prime_dirichlet.md](a298826_twin_prime_dirichlet.md) | A298826 (and A298825) — the closed form behind the conjectures | settled. The entry lists conjectures by D. Suteu, M. Granvik, R. Oudra, S. F. Clark, V. Kotesovec and W. Schulte, and A298825 repeats one of |
 | [a305756_roots_of_j.md](a305756_roots_of_j.md) | A305756: integrality of (q·(j(q) + b))^{1/f(b)} | Proved below. |
+| [a307107_primorial_quotients.md](a307107_primorial_quotients.md) | A307107: both conjectures are true | Proved, both of them. |
+| [a319687_stern_multiplicative_even.md](a319687_stern_multiplicative_even.md) | A319687: all terms are even | Proved, as a two-line corollary of the parity rule for Stern's sequence. That rule is in A261179 (Karttunen, 2025) and in OMA's Lean proof ` |
 | [a320591_euler_identity.md](a320591_euler_identity.md) | A320591 — Bala's conjectural o.g.f. for Prod (1 + x^k/(1+x)^k): proved | proved. It is Euler's identity, after the substitution y = x/(1+x). |
 | [a325173_squares.md](a325173_squares.md) | A325173 — Barker's formula and Spezia's e.g.f.: proved | proved, by an elementary factorization. |
 | [a325686_strict_compositions.md](a325686_strict_compositions.md) | A325686 — Barker's conjectured g.f. and recurrence | proved. Barker (May 2019) conjectured a g.f. and a recurrence of order 9; Cariboni confirmed them for n ≤ 5000. |
