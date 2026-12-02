@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **34** (corrected: 2, proved: 32).
+Entries settled so far: **36** (corrected: 2, proved: 34).
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -15,6 +15,7 @@ Entries settled so far: **34** (corrected: 2, proved: 32).
 | [a063019_scambler_dyck.md](a063019_scambler_dyck.md) | A063019 — Scambler's interpretation (Dyck paths whose ascents have length ≡ 0 or 1 mod 4): proved | proved. |
 | [a090238_lists_of_permutations.md](a090238_lists_of_permutations.md) | A090238 — Bala's conjectural o.g.f. and continued fraction: proved | proved. Both of Bala's claims (May 27 2017) follow from the combinatorial definition and Euler's continued fraction. |
 | [a094294_recurrence.md](a094294_recurrence.md) | A094294 — Mathar's homogeneous recurrence: proved | proved, by eliminating the inhomogeneous term. |
+| [a138155_nondecreasing_peaks.md](a138155_nondecreasing_peaks.md) | A138155 — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. |
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
 | [a163945_bivariate_gf.md](a163945_bivariate_gf.md) | A163945 — Bala's conjectural g.f. sqrt(1+t)/(1+(1-4x)t)^(3/2): proved | proved. This is a signed binomial transform. |
 | [a171814_bivariate_gf.md](a171814_bivariate_gf.md) | A171814 — Bala's conjectural bivariate g.f.: proved | proved. This is a binomial convolution. |
@@ -34,3 +35,4 @@ Entries settled so far: **34** (corrected: 2, proved: 32).
 | [a320591_euler_identity.md](a320591_euler_identity.md) | A320591 — Bala's conjectural o.g.f. for Prod (1 + x^k/(1+x)^k): proved | proved. It is Euler's identity, after the substitution y = x/(1+x). |
 | [a325173_squares.md](a325173_squares.md) | A325173 — Barker's formula and Spezia's e.g.f.: proved | proved, by an elementary factorization. |
 | [a376628_nu_mock_theta.md](a376628_nu_mock_theta.md) | A376628 — Bala's conjectural g.f. via the mock theta function nu: proved | proved (telescoping plus a first-order q-difference equation). |
+| [a377979_pentagonal_halves.md](a377979_pentagonal_halves.md) | A377979 — both of Bala's conjectures: proved, with a closed form for the series | proved. The series is the even part, in p = q^(1/2), of (1+p)(p;p)_inf. So the exponents are the numbers ceil(g/2), where g runs over the ge |
