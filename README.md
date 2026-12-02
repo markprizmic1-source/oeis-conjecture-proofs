@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A396102, A389536, A389537, A389542, A372527, A265942 | mod-3 / mod-4 residue patterns | Proved (Frobenius + one 2-adic lift + Artin–Schreier; induction for A265942) | [note](notes/dec2026/mod4_functional_batch.md) |
 | A338632 | a(n)≡2 mod 4; mod-3 classes = A191107 / Stanley S(0,2) | Proved (CF tail uniqueness mod m, Schröder g.f. mod 4, 3-adic Lucas for (1+x)^{-1/2}) | [note](notes/dec2026/A338632.md) |
 | A373312, A393172 | parity iff n=2^k−1; a(n)≡2 mod 4 iff n power of 2 | Proved (Frobenius over F₂, telescoping) | [note](notes/dec2026/A373312_A393172.md) |
 | A393856, A393857, A393858, A393859, A274479, A157308 | a(n)≡1 mod (k+1); parity iff power of 2; a(n)≡1 mod 3; parity iff power of 2 | Proved (mod-m candidate x/(1−x); Artin–Schreier) | [note](notes/dec2026/A393856_family_A274479_A157308.md) |
