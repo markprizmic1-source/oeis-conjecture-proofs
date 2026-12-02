@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **122** (corrected: 5, disproved: 11, proved: 106). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **171** (corrected: 5, disproved: 18, proved: 148). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -134,6 +134,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a277506_hochschild_chains.md](a277506_hochschild_chains.md) | A277506: maximal chains in the Hochschild lattices (Chapoton's conjecture) | Chapoton's conjecture (Aug 2026) is proved. Along the way, the variant of the triword poset without the condition u₁ ≠ 2 is shown to have ex |
 | [a284365_discrepancy_counterexample.md](a284365_discrepancy_counterexample.md) | A284365: the upper bound in Kimberling's conjecture fails (−2 < n·r − a(n) < 2, r = (9+√21)/6) |  |
 | [a284366_discrepancy_counterexample.md](a284366_discrepancy_counterexample.md) | A284366: the upper bound in Kimberling's conjecture fails (−1 < n·s − a(n) < 2, s = (−1+√21)/2) |  |
+| [a284469_kimberling_limit_conjectures.md](a284469_kimberling_limit_conjectures.md) | Kimberling's limit conjectures a(n)/n → θ for letter positions in morphic words: 42 proved, 7 disproved | 42 proved and 7 disproved. In the 7 disproved entries the conjectured closed form for the limit is wrong; the true limit is given. |
 | [a284753_discrepancy_bounds.md](a284753_discrepancy_bounds.md) | A284753: −2 < n(1+√3) − a(n) < 3 for all n ≥ 1 (Kimberling's conjecture) |  |
 | [a285078_discrepancy_bounds.md](a285078_discrepancy_bounds.md) | A285078: −1 + √2 < n·r − a(n) < √2 with r = 1 + √2 — true for n ≥ 2, equality at n = 1 |  |
 | [a285137_kimberling_discrepancy_batch.md](a285137_kimberling_discrepancy_batch.md) | Kimberling's discrepancy conjectures L < n·r − a(n) < U: 48 proved, 10 disproved | 48 conjectures proved and 10 disproved, all rigorous. Of the 48, 35 hold with a margin and 13 are sharp: there the conjectured bound is the  |
