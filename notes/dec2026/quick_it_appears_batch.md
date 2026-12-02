@@ -40,3 +40,13 @@ So A057682(n) = (−1)ⁿ A000748(n)/3 exactly for n ≥ 1, and the floor matter
 *Proof.* For m ≤ k every permutation qualifies. For m > k, deleting m from a valid permutation leaves a valid one, because its predecessor a satisfies a ≥ m − k, so the new jump a → b is < k. Conversely, m can be inserted into a valid permutation of [m−1] in exactly k + 1 ways: at the front, or directly after one of m−k, …, m−1. Hence count(m) = (k+1)·count(m−1). ∎
 
 So a(n) = 2·3ⁿ − 2^{n+1}, the k = 2 count minus the k = 1 count for m = n + 2. (Brute force confirms the lemma for k = 2, 3 with m ≤ 8.)
+
+**A053866 (Pol).** The claim is that the parity of σ(n) equals the parity of A067742(n), the number of divisors of n in [√(n/2), √(2n)).
+
+**Proof.** The map d ↦ n/d sends this half-open interval to (√(n/2), √(2n)]. So divisors pair off inside the interval, with two exceptions:
+- the fixed point d = √n, which occurs iff n is a square;
+- d = √(n/2), whose partner √(2n) is excluded; this occurs iff n is twice a square.
+
+Hence A067742(n) ≡ [n is a square] + [n is twice a square] ≡ σ(n) (mod 2). ∎ (Checked for n < 20000.)
+
+**A168017 and A168018 (Pol).** The claim is that the rows list p(n/d) over the divisors d of n. Partitions of n into parts divisible by d correspond to partitions of n/d, by dividing every part by d. ∎

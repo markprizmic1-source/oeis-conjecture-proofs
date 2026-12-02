@@ -35,3 +35,5 @@ Row n contains every column whose starting row is ≤ n. So row n is zero-free i
 **A212119.** T(n, k) is the number of divisors d of n with min(d, n/d) = k, for k ≤ ⌊√n⌋. This is nonzero iff k | n. By the lemma, the zero-free rows are exactly n | 24. ∎
 
 **A228813, second comment (rows nonincreasing ⇔ n ∈ A066522).** Read in column order, row n is the sequence [t | n] for t = 1, 2, … with t² ≤ n, each value repeated once or twice. Such a 0/1 sequence is nonincreasing iff the t ≤ √n dividing n form an initial segment {1, …, k}. That is exactly the definition of A066522. ∎ (Checked against the A066522 data.)
+
+**A078152** = A055086(n) − d(n). Here A055086(n) = ⌊√(4n+1)⌋ − 1 = #{k ≥ 1 : k² ≤ n} + #{k ≥ 1 : k(k+1) ≤ n}. For a divisor k ≤ √n, the complementary divisor n/k exceeds k iff k(k+1) ≤ n. So d(n) = #{k | n : k² ≤ n} + #{k | n : k(k+1) ≤ n}. Hence a(n) counts the non-divisors k in the same two ranges, and a(n) = 0 iff every k ≤ √n divides n, i.e. n | 24. ∎ (The formula matches the data.)
