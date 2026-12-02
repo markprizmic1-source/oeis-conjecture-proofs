@@ -231,6 +231,8 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala: a(n) mod k eventually periodic, period \ | φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A251568 | n(n-1) | a(n)-1 (Bala; proved) | notes/dec2026/A251568_A273845.md |
+| A273845 | g.f. = F(x)^3 identity (Bala; proved) | notes/dec2026/A251568_A273845.md |
 | A361529 | periodic mod 2 (period 4) and mod 3 (period 18), via Kreweras' formula (proved) | notes/dec2026/A361529.md |
 | A392203 | A ≡ x²(1+3x)/(1−x²) mod 8 (proved; exact rational check) | notes/dec2026/A392203_A115066.md |
 | A115066 | Bala: m²|T_m(m) (m odd); 2T_m(m) ≡ ±2 mod m⁴ (proved) | notes/dec2026/A392203_A115066.md |
