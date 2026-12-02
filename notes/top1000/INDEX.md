@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **13** (corrected: 2, disproved: 1, proved: 10). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **15** (corrected: 2, disproved: 1, proved: 12). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -99,6 +99,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 
 | Note | Entry / result | Status |
 |---|---|---|
+| [a007106_odd_degree_trees.md](a007106_odd_degree_trees.md) | A007106: the e.g.f. of odd-degree trees, as a series reversion and as an x-adic limit | **Proved** (both). |
 | [a059970_nim_factorials.md](a059970_nim_factorials.md) | A059970: nim-factorials at 2^n − 1 and 2^n + 2^(n−1) − 1 | Both are proved below for all n ≥ 1. |
 | [a098411_hankel_determinants.md](a098411_hankel_determinants.md) | A098411: Hankel determinants of 1/√(1 − 16x + 48x²) | As written, the comment is **false for every n ≥ 9**. The correct evaluation is |
 | [a122249_hankel_numerators.md](a122249_hankel_numerators.md) | A122249: numerators of the Hankel transform of 1/(2n+1) are 4^A122247(n) | **Proved.** |
@@ -108,5 +109,6 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a260481_tower_discriminants.md](a260481_tower_discriminants.md) | A260481: a(n)² divides a(n+1) | Proved below, for every n ≥ 0. As a by-product, every a(n) is odd, because 2 is inert in each field. |
 | [a276472_modified_pascal.md](a276472_modified_pascal.md) | A276472: the 35 conjectured relations of the modified Pascal triangle | - **34 of the 35 relations are proved.** **Relation 8 is false as printed.** It should read T(2n,n+1) − T(2n,n) = A026671(**n−2**) for n ≥ 2 |
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
+| [a298300_typeD_motzkin.md](a298300_typeD_motzkin.md) | A298300: the algebraic equation for type-D Motzkin numbers | **Proved.** |
 | [a336244_two_row_subdivisions.md](a336244_two_row_subdivisions.md) | A336244: the coefficient conjectures for subdivisions of a two-row grid | **Proved** (all four). |
 | [a350520_compositional_squares.md](a350520_compositional_squares.md) | A350520: compositional squares over F₂ — the odd case | - **Odd case proved** for every n ≥ 1. |
