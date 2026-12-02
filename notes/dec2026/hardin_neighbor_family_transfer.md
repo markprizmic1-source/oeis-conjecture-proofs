@@ -39,3 +39,11 @@ With P the truncation of H at degree n₀, the polynomial R = C·A − P·Q has 
 | A221520–A221523 | ≥2, 0..4 to 0..7, any start | 6/6/8/8 | proved |
 | A221569–A221572 | ≠1, 0..4 to 0..7, any start | 5–8 | proved |
 | A221593–A221595 | ≤1, 0..5 to 0..7, any start | 6/8/8 | proved |
+
+## 2-D entries: A180762–A180765 (half the number of n×k binary arrays, k = 2..5, in which each element equals at least one horizontal or vertical neighbor)
+**Row-transfer automaton.** The state is (previous row, satisfaction flags of the previous row), giving at most 4^k states.
+- A new row r is allowed iff every unsatisfied element of the previous row equals the element directly below it in r.
+- The new flags record horizontal equality within r, or vertical equality with the previous row.
+- Accepting states are those in which all flags are set.
+
+The same degree-bound argument applies, with S = 4^k. The recurrences (orders 4, 8, 20, 46) are verified for all n₀ < n ≤ N = d + S + n₀ + 3, i.e. up to N = 27, 83, 299, 1119. This proves all four empirical recurrences, and all OEIS data match. Script: scripts/dec2026/A180762_A180765_transfer.py. ∎
