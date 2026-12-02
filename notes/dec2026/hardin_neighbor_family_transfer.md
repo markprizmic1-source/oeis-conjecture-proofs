@@ -26,3 +26,16 @@ So the true g.f. is G = A/Q with Q = det(I − xM) and deg A, deg Q ≤ S, the n
 | A221567 | ≠1; 0..2; any start | proved |
 | A221677 | ≤1; 0..2; start 0 | proved |
 | A221454 | ≠ (unequal); 0..3; restricted growth | proved |
+
+## Recurrence-only entries (17 more)
+For entries that state only "Empirical: a(n) = Σ c_i·a(n−i) (for n > n₀)", let C(x) = 1 − Σ c_i x^i. The claim says that H = C·G is a polynomial of degree ≤ n₀.
+
+With P the truncation of H at degree n₀, the polynomial R = C·A − P·Q has degree ≤ n₀ + S. Since R/Q = H − P, it suffices to check that the recurrence holds for all n₀ < n ≤ N = d + S + n₀ + 3, where d is the order. This is checked exactly from the automaton counts (scripts/dec2026/hardin_neighbor_recurrences.py), and all OEIS data also match.
+
+| entry | relation, alphabet | order d, n₀ | result |
+|---|---|---|---|
+| A221455–A221458 | unequal, restricted growth, 0..4 to 0..7 | 6/8/10/12 | proved |
+| A221461, A221462 | unequal, 0..6 and 0..7, start 0 | 2 | proved |
+| A221520–A221523 | ≥2, 0..4 to 0..7, any start | 6/6/8/8 | proved |
+| A221569–A221572 | ≠1, 0..4 to 0..7, any start | 5–8 | proved |
+| A221593–A221595 | ≤1, 0..5 to 0..7, any start | 6/8/8 | proved |
