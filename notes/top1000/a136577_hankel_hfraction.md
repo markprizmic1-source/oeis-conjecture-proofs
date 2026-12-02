@@ -1,6 +1,6 @@
 # A136577 (and A136576, A086616) — the conjectured Hankel transform
 
-**Status:** proved. Three claims are settled:
+**Status:** proved, but the main identity is prior art. The A136576/A136577 Hankel identity also has a formal Lean proof in open-math-agents (`proofs/oeis-a136576.lean`, statement credited to @connoranderson). This note gives an independent proof via H-fractions, which also covers Barry's A086616 comment. Three claims are settled:
 
 * A136577 is the Hankel transform of A136576(n+1). This is the "conjecture" in the names and comments of A136577 and A136576.
 * P. Barry's comment in A136577 that a(n+1) is the Hankel transform of A086616.

@@ -2,12 +2,13 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **57** (corrected: 4, proved: 53). Partial results (not counted): 3.
+Entries settled so far: **56** (corrected: 4, proved: 52). Partial results (not counted): 4.
 
 | Note | Entry / result | Status |
 |---|---|---|
 | [a001250_gladkovskii_cf.md](a001250_gladkovskii_cf.md) | A001250 — S. N. Gladkovskii's conjectural continued fraction (Nov 19 2013) | corrected. As printed, the conjecture refers to an undefined Q(k+1), and it is off by one in the offset. Reading Q as T, the continued fract |
 | [a001523_stacks_reid.md](a001523_stacks_reid.md) | A001523 (stacks) — C. Reid's conjecture a(n) - a(n-1) = A342528(n-1): proved | proved, with a bijective step and the crank partial-fraction identity. |
+| [a003185_a063164_cusp_dimension.md](a003185_a063164_cusp_dimension.md) | A003185 (and A063164) — R. J. Mathar's conjecture a(n+1) − a(n) = A063164(n+2) | proved. open-math-agents has a Lean statement for this conjecture (`statements/oeis-a003185.lean`), with partial sub-goal proofs (R1.H2, R1. |
 | [a005321_a289314_a289315_fishburn_cf.md](a005321_a289314_a289315_fishburn_cf.md) | A005321, A289314, A289315 — Bala's two continued fractions for primitive Fishburn matrices | proved, for every q. Peter Bala conjectured (Jul 2017) two continued fractions for the o.g.f.s of A005321 (q = 2), A289314 (q = 3) and A2893 |
 | [a005799_bernoulli_formula.md](a005799_bernoulli_formula.md) | A005799 — Bala's Bernoulli-number formula for the generalized Euler numbers of type 2ⁿ | proved. Peter Bala's "Conjectures" block (Dec 21 2019) contains two statements. The continued fraction for the e.g.f. was later proved by Fu |
 | [a010913_janjic_hessenberg.md](a010913_janjic_hessenberg.md) | A010913 — Janjić's Hessenberg-determinant conjecture: proved | proved. It follows from the recurrence a(n) = 6a(n-1) - 2a(n-2), which Sloane proved with PtoRv, together with the standard composition expa |
@@ -24,7 +25,7 @@ Entries settled so far: **57** (corrected: 4, proved: 53). Partial results (not 
 | [a097042_fine_numbers_bala.md](a097042_fine_numbers_bala.md) | A097042 — Bala's conjectural g.f. for twice Fine's numbers L(n) | proved (Peter Bala's conjecture of Feb 19 2021). It follows from two formulas that the OEIS already lists without proof (V. Jovovic's g.f. f |
 | [a103905_vandermonde_sum.md](a103905_vandermonde_sum.md) | A103905 — Bala's formula as a sum of squared Vandermonde determinants | corrected. As printed, the formula fails: with the entry's indexing (k ≥ 0, row 1 = 1, 2, 3, …) the sum is 0 whenever k < n, yet T(2,1) = 6. |
 | [a120778_a141244_catalan_partial_sums.md](a120778_a141244_catalan_partial_sums.md) | A120778 and A141244 — numerators of Σ C(k)/4^k | proved. The conjectural formula a(n) = A141244(2n+2) = A141244(2n+3) (G. Martin 2014, corrected by M. F. Hasler) is true. So is A. Hernandez |
-| [a136577_hankel_hfraction.md](a136577_hankel_hfraction.md) | A136577 (and A136576, A086616) — the conjectured Hankel transform | proved. Three claims are settled: |
+| [a136577_hankel_hfraction.md](a136577_hankel_hfraction.md) | A136577 (and A136576, A086616) — the conjectured Hankel transform | proved, but the main identity is prior art. The A136576/A136577 Hankel identity also has a formal Lean proof in open-math-agents (`proofs/oe |
 | [a138155_nondecreasing_peaks.md](a138155_nondecreasing_peaks.md) | A138155 — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. |
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
 | [a163945_bivariate_gf.md](a163945_bivariate_gf.md) | A163945 — Bala's conjectural g.f. sqrt(1+t)/(1+(1-4x)t)^(3/2): proved | proved. This is a signed binomial transform. |
