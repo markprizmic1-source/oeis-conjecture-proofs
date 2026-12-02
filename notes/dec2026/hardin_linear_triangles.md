@@ -21,7 +21,9 @@ So each empirical formula is proved once it matches the true value at two points
 | A195001 | 5 | =1 | a(7)=13754, a(8)=16706 | 2952n − 6910 ✓ |
 | A195250 | 4 | king ≤2 | a(5)=533142, a(6)=709613 | 176471n − 349213 ✓ |
 | A195251 | 5 | king ≤2 | a(7)=421064386, a(8)=513095495 | 92031109n − 223153377 ✓ |
+| A194935 | 6 | ≤1 | a(9)=829390016, a(10)=945720119 | 116330103n − 217580911 ✓ |
+| A195002 | 6 | =1 | a(9)=384292, a(10)=445780 | 61488n − 169100 ✓ |
 
-These seven formulas are proved for every n in the stated range. ∎
+These nine formulas are proved for every n in the stated range. ∎
 
-For k = 6 and 7 (A194935, A194936, A195002, A195003, A195252, A195253), linearity from n ≥ 2k − 3 is proved by the same lemma. Each formula then follows from the OEIS data values at two such points, which match. Independent DP confirmation for k = 6 is running.
+For the remaining entries (A194936, A195003, A195252, A195253), linearity from n ≥ 2k − 3 is proved by the same lemma. Each formula then follows from the OEIS data values at two such points, which match. (DP for these was too slow to finish in the session.)

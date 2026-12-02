@@ -238,9 +238,9 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A195001 | Hardin empirical linear formula proved (shape-translation lemma + exact DP) | notes/dec2026/hardin_linear_triangles.md |
 | A195250 | Hardin empirical linear formula proved (shape-translation lemma + exact DP) | notes/dec2026/hardin_linear_triangles.md |
 | A195251 | Hardin empirical linear formula proved (shape-translation lemma + exact DP) | notes/dec2026/hardin_linear_triangles.md |
-| A194935 | linearity proved; formula proved given OEIS data at two points | notes/dec2026/hardin_linear_triangles.md |
+| A194935 | Hardin empirical linear formula proved (shape-translation lemma + exact DP) | notes/dec2026/hardin_linear_triangles.md |
 | A194936 | linearity proved; formula proved given OEIS data at two points | notes/dec2026/hardin_linear_triangles.md |
-| A195002 | linearity proved; formula proved given OEIS data at two points | notes/dec2026/hardin_linear_triangles.md |
+| A195002 | Hardin empirical linear formula proved (shape-translation lemma + exact DP) | notes/dec2026/hardin_linear_triangles.md |
 | A195003 | linearity proved; formula proved given OEIS data at two points | notes/dec2026/hardin_linear_triangles.md |
 | A195252 | linearity proved; formula proved given OEIS data at two points | notes/dec2026/hardin_linear_triangles.md |
 | A195253 | linearity proved; formula proved given OEIS data at two points | notes/dec2026/hardin_linear_triangles.md |
