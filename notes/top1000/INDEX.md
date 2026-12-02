@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **97** (corrected: 7, disproved: 2, proved: 88). Partial results (not counted): 9.
+Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
 Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **10** (corrected: 2, disproved: 1, proved: 7). They are listed separately below.
 
@@ -33,6 +33,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a098384_hook_factorizations.md](a098384_hook_factorizations.md) | A098384 (and A098348) — Bala's conjectural formulas | all four formulas Bala lists as conjectural in A098384 (Apr 20 2012) hold. So does his conjectural formula in A098348. |
 | [a103905_vandermonde_sum.md](a103905_vandermonde_sum.md) | A103905 — Bala's formula as a sum of squared Vandermonde determinants | corrected. As printed, the formula fails: with the entry's indexing (k ≥ 0, row 1 = 1, 2, 3, …) the sum is 0 whenever k < n, yet T(2,1) = 6. |
 | [a104977_somos_cfraction.md](a104977_somos_cfraction.md) | A104977 — Somos's continued fraction with coefficients (−1)^{A090678(n+1)} | proved (Michael Somos's conjecture, Jan 03 2013). |
+| [a120078_hydrogen_ogf.md](a120078_hydrogen_ogf.md) | A120078 and A027451: the denominators A(n) = (lcm(1..n)/n)² | - 1 and 2 are **proved**. |
 | [a120778_a141244_catalan_partial_sums.md](a120778_a141244_catalan_partial_sums.md) | A120778 and A141244 — numerators of Σ C(k)/4^k | proved. The conjectural formula a(n) = A141244(2n+2) = A141244(2n+3) (G. Martin 2014, corrected by M. F. Hasler) is true. So is A. Hernandez |
 | [a122835_planar_topologies.md](a122835_planar_topologies.md) | A122835 — Reshetnikov's conjectured closed form | proved. Below we also prove the recurrence in %F, which the entry states without proof. |
 | [a136092_usp6_moments_weiner.md](a136092_usp6_moments_weiner.md) | A136092 — Weiner's sum formula and recurrence for the USp(6) trace moments | both of Weiner's conjectures (May 2016) are proved. Open Math Agents has a Lean statement (`statements/oeis-a136092.lean`) but no proof. |
