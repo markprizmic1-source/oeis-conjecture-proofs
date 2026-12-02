@@ -2,12 +2,13 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **51** (corrected: 3, proved: 48). Partial results (not counted): 3.
+Entries settled so far: **53** (corrected: 3, proved: 50). Partial results (not counted): 3.
 
 | Note | Entry / result | Status |
 |---|---|---|
 | [a001250_gladkovskii_cf.md](a001250_gladkovskii_cf.md) | A001250 — S. N. Gladkovskii's conjectural continued fraction (Nov 19 2013) | corrected. As printed, the conjecture refers to an undefined Q(k+1), and it is off by one in the offset. Reading Q as T, the continued fract |
 | [a001523_stacks_reid.md](a001523_stacks_reid.md) | A001523 (stacks) — C. Reid's conjecture a(n) - a(n-1) = A342528(n-1): proved | proved, with a bijective step and the crank partial-fraction identity. |
+| [a005799_bernoulli_formula.md](a005799_bernoulli_formula.md) | A005799 — Bala's Bernoulli-number formula for the generalized Euler numbers of type 2ⁿ | proved. Peter Bala's "Conjectures" block (Dec 21 2019) contains two statements. The continued fraction for the e.g.f. was later proved by Fu |
 | [a010913_janjic_hessenberg.md](a010913_janjic_hessenberg.md) | A010913 — Janjić's Hessenberg-determinant conjecture: proved | proved. It follows from the recurrence a(n) = 6a(n-1) - 2a(n-2), which Sloane proved with PtoRv, together with the standard composition expa |
 | [a020748_a048582_pisot.md](a020748_a048582_pisot.md) | A020748 (Pisot T(4,10)) and A048582 (Pisot L(4,9)): the conjectured g.f. and recurrence are proved | proved, with a computer-assisted argument: an exact check over a finite range plus an explicit tail bound. The entries warn that conjectured |
 | [a024283_tangent_cf.md](a024283_tangent_cf.md) | A024283 — Bala's conjectural continued fraction: proved | proved. Contracting Bala's fraction gives a J-fraction, and the same J-fraction comes from the classical Stieltjes–Rogers S-fraction for the |
@@ -41,6 +42,7 @@ Entries settled so far: **51** (corrected: 3, proved: 48). Partial results (not 
 | [a276469_cyclotomic_mod_n.md](a276469_cyclotomic_mod_n.md) | A276469 — cyclotomic values C_m(k) mod m: all conjectures settled (conjecture 2 is false as stated; corrected version proved) | settled in full. |
 | [a281000_catalan_triangle.md](a281000_catalan_triangle.md) | A281000 — three conjectures for T(n,k) = C(2n+1,2k+1)·Catalan(n-k): (1) and (3) proved; (2) proved after correcting its indexing | - (1) proved; |
 | [a292042_euler_real_part.md](a292042_euler_real_part.md) | A292042 — Bala's conjectural g.f. for Re((ix;x)_inf): proved | proved, using Euler's identity at z = i. |
+| [a298826_twin_prime_dirichlet.md](a298826_twin_prime_dirichlet.md) | A298826 (and A298825) — the closed form behind the conjectures | settled. The entry lists conjectures by D. Suteu, M. Granvik, R. Oudra, S. F. Clark, V. Kotesovec and W. Schulte, and A298825 repeats one of |
 | [a320591_euler_identity.md](a320591_euler_identity.md) | A320591 — Bala's conjectural o.g.f. for Prod (1 + x^k/(1+x)^k): proved | proved. It is Euler's identity, after the substitution y = x/(1+x). |
 | [a325173_squares.md](a325173_squares.md) | A325173 — Barker's formula and Spezia's e.g.f.: proved | proved, by an elementary factorization. |
 | [a341920_simple_strong_triangulations_pentagon.md](a341920_simple_strong_triangulations_pentagon.md) | A341920 — simple strong triangulations of a pentagon: Bala's closed form | proved (both of Peter Bala's conjectures, Feb 06 2022). The proof uses Tutte's census of strong triangulations (the formula in A341856 / A34 |
