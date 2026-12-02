@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **32** (corrected: 4, disproved: 1, proved: 27). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **33** (corrected: 4, disproved: 1, proved: 28). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -119,6 +119,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a258900_a258924_generalized_sine.md](a258900_a258924_generalized_sine.md) | A258900 and A258924: Kotesovec's constants for the generalized sines | Both conjectured constants are proved by singularity analysis. The script confirms each to 40 digits. |
 | [a260481_tower_discriminants.md](a260481_tower_discriminants.md) | A260481: a(n)² divides a(n+1) | Proved below, for every n ≥ 0. As a by-product, every a(n) is odd, because 2 is inert in each field. |
 | [a276472_modified_pascal.md](a276472_modified_pascal.md) | A276472: the 35 conjectured relations of the modified Pascal triangle | - **34 of the 35 relations are proved.** **Relation 8 is false as printed.** It should read T(2n,n+1) − T(2n,n) = A026671(**n−2**) for n ≥ 2 |
+| [a277506_hochschild_chains.md](a277506_hochschild_chains.md) | A277506: maximal chains in the Hochschild lattices (Chapoton's conjecture) | Chapoton's conjecture (Aug 2026) is proved. Along the way, the variant of the triword poset without the condition u₁ ≠ 2 is shown to have ex |
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
 | [a298300_typeD_motzkin.md](a298300_typeD_motzkin.md) | A298300: the algebraic equation for type-D Motzkin numbers | **Proved.** |
 | [a336244_two_row_subdivisions.md](a336244_two_row_subdivisions.md) | A336244: the coefficient conjectures for subdivisions of a two-row grid | **Proved** (all four). |
