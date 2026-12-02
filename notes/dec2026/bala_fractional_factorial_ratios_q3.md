@@ -1,10 +1,12 @@
 # Bala's fractional factorial ratios (thirds, quarters, fifths)
 
 **Proved so far** (integral for every n ≥ 0):
+- **A276101**: (10n)!(n/3)!/((5n)!(10n/3)!(2n)!), which the entry calls only conjecturally integral.
+- **A295477, the n/4 conjecture**: (6n)!(n/4)!/((3n)!(2n)!(5n/4)!).
 - **A295437, the n/3 conjecture**, which is the same ratio as A364172: (6n)!(n/3)!/((3n)!(2n)!(4n/3)!).
 - **A295445**: (6n)!(2n/3)!/((3n)!(2n)!(5n/3)!).
 
-**Running when this note was written:** A276101, A276102, A295477 (n/4), A295456 (n/3), A295458 (n/3), A295460 (n/4). Results will be appended below.
+**Still running:** A276102, A295456 (n/3), A295458 (n/3), A295460 (n/4). Results will be appended below.
 
 ## Method
 The scripts are `scripts/dec2026/qfrac_factorial_prover.py` and `run_qfrac.py`.
@@ -30,6 +32,8 @@ All of this is a finite automaton on the base-p digits of k. As before, digit cl
 
 ## Output
 ```
+A276101 PROVED {0: (237600, 30, 8, []), 1: (972000, 30, 8, []), 2: (1188000, 30, 8, [])}
+A295477 (n/4) PROVED {0: (124416, 120, 32, []), 1: (663552, 120, 32, []), 2: (368640, 120, 32, []), 3: (884736, 120, 32, [])}
 A295437/A364172 (n/3) PROVED {0: (54432, 36, 12, []), 1: (225504, 36, 12, []), 2: (272160, 36, 12, [])}
 A295445 (n/3) PROVED {0: (54432, 90, 24, []), 1: (225504, 90, 24, []), 2: (272160, 90, 24, [])}
 ```

@@ -237,7 +237,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A111984, A193236, A193237, A202210, A202438 (mod 7) | Bala's a(5n+4)≡0 mod 5 / a(7n+5)≡0 mod 7 for theta cube roots | Proved (support of theta series mod p + Frobenius splitting of the exponent) | [note](notes/dec2026/bala_theta_cuberoots.md) |
 | A000712 | a(n) ≡ 0 mod 5 for n ≡ 2,3,4 mod 5 | Proved (Jacobi triple product, classical-type) | [note](notes/dec2026/A000712_mod5.md) |
 | A364174–A364184 (11 entries, "only conjecturally integral") | integrality | Proved (same automaton; A364174 new run, others = A2954xx ratios) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
-| A295437 (n/3) = A364172, A295445 | Bala: thirds-factorial ratios integral | Proved (q-fraction Legendre automaton, uniform over primes) | [note](notes/dec2026/bala_fractional_factorial_ratios_q3.md) |
+| A295437 (n/3) = A364172, A295445, A276101, A295477 (n/4) | Bala: thirds-factorial ratios integral | Proved (q-fraction Legendre automaton, uniform over primes) | [note](notes/dec2026/bala_fractional_factorial_ratios_q3.md) |
 | A324478 | (11!/12)·a(n) divisible by ((n+1)(n+2)(n+3))² (Bala); optimal constant 11!/24 | Proved (Landau digit automaton for p ≤ 13, direct for p ≥ 13) | [note](notes/dec2026/A324478.md) |
 | A211417 (all 4), A295431 (all 4), A211420 (all 3), A211419 | Bala: C·a(n)/(αn+β) integral for factorial ratios (constants optimal) | Proved (exact Landau digit automaton) | [note](notes/dec2026/bala_factorial_ratio_divisibility.md) |
 | A211419 | 5a(n)/(n+1), a(n)/(4n+1) integral; (6n−1) \| a(n) (Bala) | Proved (Landau floor-function brackets) | [note](notes/dec2026/A211419.md) |
