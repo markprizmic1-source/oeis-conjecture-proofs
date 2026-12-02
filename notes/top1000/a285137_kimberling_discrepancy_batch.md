@@ -1,8 +1,8 @@
-# Kimberling's discrepancy conjectures L < n·r − a(n) < U: 35 proved, 10 disproved
+# Kimberling's discrepancy conjectures L < n·r − a(n) < U: 50 proved, 10 disproved
 
 **Bonus item.** These are mostly unranked companion entries; A285669 was ranked at 4860.
 
-**Status:** 35 conjectures proved and 10 disproved, all rigorous. Fifteen further cases are sharp, with the bound equal to the exact extreme; they are listed at the end and **not** counted.
+**Status:** 50 conjectures proved and 10 disproved, all rigorous. Of the 50, 35 hold with a margin and 15 are sharp: there the conjectured bound is the exact extreme, and it is shown never to be attained.
 
 Scripts: `scripts/top1000/kimberling_batch.py` (batch driver) and `scripts/top1000/morphic_discrepancy.py`.
 
@@ -87,11 +87,38 @@ Put D(u) = |u|/r − |u|_t and E(c) = D(δ(c)).
 
 Each violation is visible already in the OEIS data, so a direct check confirms it.
 
-## Sharp cases (15, not counted)
+## Proved, sharp (15)
 
-In these the computed extreme equals a conjectured bound to at least 20 digits. A proof would need the exact closed forms of the prefix extrema, as done in the separate notes for A284753, A287664 and A285078 (all three prior art).
+**Script.** `scripts/top1000/kimberling_sharp.py`.
 
-A284654, A284657, A284752, A285081, A285082, A285084, A285085, A285275, A285278, A285342, A285359, A287675, A287723, A287724, A287726
+**Method.** For each letter c, compute Mx_k(c) and Mn_k(c) exactly in ℚ(√d) for k ≤ 12. Each turns out to have the closed form A + B·λ^k, with A and B depending on the parity of k; this holds for every k from 3 to 12.
+
+**Induction.** For the step from k to k+1, every option in the recursion is affine in L = λ^k. The script checks that the claimed closed form at level k+1 is one of the options and is extremal at both endpoints of the range of L. So the closed forms hold for all k ≥ 3.
+
+**Conclusion.** The extreme of n·r − a(n) over all n is therefore the limit −r·A, which equals the conjectured bound. Equality is impossible:
+
+- for a rational bound, because r is irrational;
+- for the bound r (A285081, A285084), because n·r − a(n) = r forces n = 1 and a(1) = 0.
+
+So the strict inequalities hold, and they are best possible.
+
+| A-number | base | t | r | conjectured (L, U) | exact inf | exact sup |
+|---|---|---|---|---|---|---|
+| A284654 | A284653 | 0 | (3+sqrt(3))/2 | (-1, 3) | -1 | sqrt(3)/2 + 3/2 |
+| A284657 | A284656 | 0 | (3+sqrt(3))/2 | (-1, 3) | -1 | sqrt(3)/2 + 3/2 |
+| A284752 | A284751 | 0 | (3+sqrt(3))/3 | (-1, 3) | -1 | 1 + 2*sqrt(3)/3 |
+| A285081 | A285080 | 0 | (3+sqrt(5))/2 | (0, sqrt(5)/2 + 3/2) | 0 | sqrt(5)/2 + 3/2 |
+| A285082 | A285080 | 1 | (1+sqrt(5))/2 | (-1, 1) | -1 | 1 |
+| A285084 | A285083 | 0 | (3+sqrt(5))/2 | (0, sqrt(5)/2 + 3/2) | 0 | sqrt(5)/2 + 3/2 |
+| A285085 | A285083 | 1 | (1+sqrt(5))/2 | (-1, 1) | -1 | 1 |
+| A285275 | A285274 | 0 | 2+sqrt(2) | (0, 6) | 0 | 2*sqrt(2) + 3 |
+| A285278 | A285277 | 0 | 2+sqrt(2) | (0, 6) | 0 | 2*sqrt(2) + 3 |
+| A285342 | A285341 | 0 | 2 + sqrt(2) | (0, 4) | 0 | sqrt(2) + 2 |
+| A285359 | A285358 | 0 | 2 + sqrt(2) | (-1, 1) | -1 | 1 |
+| A287675 | A287674 | 0 | (7 + sqrt(5))/4 | (-1, 2) | 1/4 - sqrt(5)/4 | 2 |
+| A287723 | A287722 | 0 | (7 + sqrt(5))/4 | (-1, 1) | 1/4 - sqrt(5)/4 | 1 |
+| A287724 | A287722 | 1 | 4 - sqrt(5) | (0, 3) | 0 | -1 + sqrt(5) |
+| A287726 | A287725 | 0 | (7 + sqrt(5))/2 | (2, 3) | 2 | 3 |
 
 ## Prior art (excluded from the counts)
 
