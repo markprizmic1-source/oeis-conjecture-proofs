@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **64** (corrected: 5, disproved: 1, proved: 58). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **65** (corrected: 5, disproved: 1, proved: 59). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -132,6 +132,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a260481_tower_discriminants.md](a260481_tower_discriminants.md) | A260481: a(n)² divides a(n+1) | Proved below, for every n ≥ 0. As a by-product, every a(n) is odd, because 2 is inert in each field. |
 | [a276472_modified_pascal.md](a276472_modified_pascal.md) | A276472: the 35 conjectured relations of the modified Pascal triangle | - **34 of the 35 relations are proved.** **Relation 8 is false as printed.** It should read T(2n,n+1) − T(2n,n) = A026671(**n−2**) for n ≥ 2 |
 | [a277506_hochschild_chains.md](a277506_hochschild_chains.md) | A277506: maximal chains in the Hochschild lattices (Chapoton's conjecture) | Chapoton's conjecture (Aug 2026) is proved. Along the way, the variant of the triword poset without the condition u₁ ≠ 2 is shown to have ex |
+| [a284753_discrepancy_bounds.md](a284753_discrepancy_bounds.md) | A284753: −2 < n(1+√3) − a(n) < 3 for all n ≥ 1 (Kimberling's conjecture) | Proved. The lower bound −2 is sharp: it is the exact infimum and is never attained. The supremum is about 2.732 (numerically 1 + √3), so the |
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
 | [a298300_typeD_motzkin.md](a298300_typeD_motzkin.md) | A298300: the algebraic equation for type-D Motzkin numbers | **Proved.** |
 | [a330445_log_product_egf.md](a330445_log_product_egf.md) | A330445: a(n) ~ (n−1)!/log(2)^{n−1} | The conjecture is proved, with relative error O(n^{−1/6}·log n). Convergence is slow: the ratio still fluctuates by about 6% at n ≈ 100–400. |
