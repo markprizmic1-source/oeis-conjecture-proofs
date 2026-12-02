@@ -229,7 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
-| A211417 (all 4), A295431 (2 of 4), A211420 (2 of 3) | Bala: C·a(n)/(αn+β) integral for factorial ratios | Proved (automatic Landau-bracket prover with compensation levels) | [note](notes/dec2026/bala_factorial_ratio_divisibility.md) |
+| A211417 (all 4), A295431 (all 4), A211420 (all 3), A211419 | Bala: C·a(n)/(αn+β) integral for factorial ratios (constants optimal) | Proved (exact Landau digit automaton) | [note](notes/dec2026/bala_factorial_ratio_divisibility.md) |
 | A211419 | 5a(n)/(n+1), a(n)/(4n+1) integral; (6n−1) \| a(n) (Bala) | Proved (Landau floor-function brackets) | [note](notes/dec2026/A211419.md) |
 | A193437, A193438 | p^⌊n/p⌋ \| a(n) for p ≡ 1 mod 3 / mod 4 (in fact p^{v_p(n!)}) | Proved (roots-of-unity factorization into p-integral binomial series; Dieudonné–Dwork) | [note](notes/dec2026/A193437_A193438.md) |
 | A226838, A226890, A138738, A380056 | a(n) ≡ 1 mod 6 / 30 / 6 / 4 ("why?") | Proved (Hurwitz: exponent = x + M·h ⇒ exp ≡ e^x mod M) | [note](notes/dec2026/egf_exp_batch.md) |

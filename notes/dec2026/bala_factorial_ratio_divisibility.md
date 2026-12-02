@@ -1,13 +1,48 @@
-# Bala's divisibility conjectures for integral factorial ratios: an automatic Landau-bracket prover
+# Bala's divisibility conjectures for factorial ratios, settled by an exact digit automaton
 
-## Results
-- **A211417**, a(n) = (30n)!·n!/((15n)!(10n)!(6n)!): **all four conjectures proved**. These are: 7a(n)/(2n+1), a(n)/(3n+1) and a(n)/(5n+1) are integers, and so is 42a(n)/((2n+1)(3n+1)(5n+1)).
-- **A295431**, a(n) = (12n)!·n!/((6n)!(4n)!(3n)!): 5a(n)/(2n+1) and a(n)/(3n+1) are integers. Proved.
-- **A211420**, a(n) = (8n)!·n!/((4n)!(3n)!(2n)!): 3a(n)/(2n+1) and 5a(n)/(3n+1) are integers. Proved.
-- **A211419**: see A211419.md (hand proof, including the case 5a(n)/(n+1)).
-- **Still open** (the automatic bound is too weak): 385a(n)/(n+1) and the joint 770 statement for A295431, and 35a(n)/(n+1) for A211420.
+## Results (all proved)
+- **A211417**: 7a/(2n+1), a/(3n+1), a/(5n+1) and 42a/((2n+1)(3n+1)(5n+1)) are integers (all four).
+- **A295431**: 385a/(n+1), 5a/(2n+1), a/(3n+1) and 770a/((n+1)(2n+1)(3n+1)) are integers (all four).
+- **A211420**: 35a/(n+1), 3a/(2n+1) and 5a/(3n+1) are integers (all three).
+- **A211419**: 5a/(n+1), a/(4n+1) and a/(6n−1) are integers (also proved by hand in A211419.md).
 
-## The prover (`scripts/dec2026/landau_prover.py`)
+In every case the computed minimum margin is exactly 0, so Bala's constants cannot be made smaller.
+
+## Method: `scripts/dec2026/landau_automaton.py` (exact)
+Let R(n) = Π(a·n)!/Π(b·n)!. Landau's formula gives v_p(R(n)) = Σ_{i≥1} g(t_i), where t_i = frac(n/p^i) and g(t) = Σ⌊a·t⌋ − Σ⌊b·t⌋.
+
+Reading the base-p digits d_i of n from the least significant end, t_{i+1} = (d_i + t_i)/p. The function g is constant on the cells [j/D, (j+1)/D), where D = lcm(a, b). The image of cell j under t ↦ (d + t)/p lies inside the single cell ⌊(dD + j)/p⌋. So the sequence of cells, and hence of g-values, is computed exactly by a finite automaton.
+
+Divisibility p^i | αn + β is tracked by the integer c_i = (α·(n mod p^i) + β)/p^i, with the update c_{i+1} = (c_i + α·d_i)/p. Once this is not an integer, it is never an integer again.
+
+The quantity v_p(C·R(n)) − Σ_j v_p(L_j(n)) is therefore a path weight in a finite graph. Every n corresponds to a finite digit string followed by zeros. The script computes the exact minimum over all n ≥ 0 by min-plus relaxation; there are no negative cycles, so it converges. A nonnegative minimum proves the claim for that prime.
+
+**Which primes are checked.** The automaton is run for:
+- every prime at which the local check in `landau_brackets.check` fails (finitely many);
+- every prime dividing a pairwise resultant α_iβ_j − α_jβ_i, since only these can charge the same level twice.
+
+For every other prime, each charged level already has g ≥ 1 and is charged by at most one factor. So the margin is ≥ 0 automatically.
+
+Output (for each prime: (minimum margin, number of automaton states)):
+```
+A211419 [(1, 1)] 5 ({2: (0, 17), 5: (0, 15)}, [])
+A211419 [(4, 1)] 1 ({}, [])
+A211419 [(6, -1)] 1 ({}, [])
+A295431 [(1, 1)] 385 ({2: (0, 17), 3: (0, 16), 5: (0, 15), 7: (0, 15), 11: (0, 15)}, [])
+A295431 [(2, 1)] 5 ({3: (0, 15), 5: (0, 15)}, [])
+A295431 [(3, 1)] 1 ({2: (0, 16)}, [])
+A295431 [(1, 1), (2, 1), (3, 1)] 770 ({2: (0, 19), 3: (0, 18), 5: (0, 19), 7: (0, 17), 11: (0, 18)}, [])
+A211417 [(2, 1)] 7 ({3: (0, 34), 5: (0, 33), 7: (0, 33)}, [])
+A211417 [(3, 1)] 1 ({2: (0, 36), 5: (0, 34)}, [])
+A211417 [(5, 1)] 1 ({2: (0, 37), 3: (0, 36)}, [])
+A211417 [(2, 1), (3, 1), (5, 1)] 42 ({2: (0, 41), 3: (0, 38), 5: (0, 36), 7: (0, 39)}, [])
+A211420 [(1, 1)] 35 ({2: (0, 30), 3: (0, 28), 5: (0, 27), 7: (0, 27)}, [])
+A211420 [(2, 1)] 3 ({3: (0, 28)}, [])
+A211420 [(3, 1)] 5 ({2: (0, 29), 5: (0, 28)}, [])
+```
+
+## Earlier, weaker prover (kept for reference)
+### Landau-bracket prover with compensation levels (`scripts/dec2026/landau_prover.py`)
 For R(n) = Π(a·n)!/Π(b·n)! with Σa = Σb, Landau's formula gives
 
   v_p(R(n)) = Σ_{i≥1} g(frac(n/p^i)),  where g(t) = Σ⌊a·t⌋ − Σ⌊b·t⌋.
