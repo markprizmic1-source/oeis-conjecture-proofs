@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A232686 | ALL conjectures incl. the infinite family 2^k for n≥2k−1 and a(2n) ≡ 2^n mod 2^{n+1} | Proved (ramified rescaling A(x/√2) + invariant set under Picard map) | [note](notes/dec2026/A232686.md) |
 | A276231 | a(n) ≡ 0 mod 3 iff n ≡ 5 mod 6, else ≡ 1 | Proved (explicit Lagrange/Abel sum + Lucas) | [note](notes/dec2026/A276231.md) |
 | A231866 | a(n) ≡ 1 mod 4 | Proved (corollary, Hurwitz e^x fixed point) | [note](notes/dec2026/hanna_hurwitz_family.md) |
 | A368630, A368631 | mod 3 and mod 2 conjectures | Independent proof (prior: L.-H. Su 2026) via divided-power algebra over F₂ | [note](notes/dec2026/A368630_A368631.md) |
