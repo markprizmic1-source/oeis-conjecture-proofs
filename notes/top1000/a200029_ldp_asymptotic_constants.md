@@ -2,7 +2,7 @@
 
 **Bonus item.** Ranks 1002–1370, outside the top 1000.
 
-**Status:** Proved: 20 algebraic cases, plus 6 more (A212383, A200757, A187925, A082489, A229049, A075514) in the section at the end. In each case the conjectured closed form for c is an exact algebraic identity in the number field ℚ(ρ), where ρ = 1/d. The asymptotic form itself is also justified.
+**Status:** Proved: 20 algebraic cases, plus 7 more (A212383, A200757, A187925, A082489, A229049, A075514, A246455) in the section at the end. In each case the conjectured closed form for c is an exact algebraic identity in the number field ℚ(ρ), where ρ = 1/d. The asymptotic form itself is also justified.
 
 A-numbers: A200029, A200030, A200755, A216447, A218250, A023433, A101786, A122446, A198888, A198951, A198953, A199874, A200028, A200074, A200075, A200725, A216490, A216617, A218251, A101785.
 
@@ -70,9 +70,9 @@ As a numerical cross-check, a(n)/(c·dⁿ n^(−3/2)) is 0.97–0.997 at n = 150
 
 In each entry, replace "Conjecture: in the asymptotic formula above, c = … (agrees with N digits)" with "In the asymptotic formula above, c = …", and cite this proof. At ρ = 1/d, the constant c² equals ρ·P_x/(2π·P_yy) at the double root of P(ρ, y); this is an exact identity in ℚ(d).
 
-## Six further cases (added in the same run)
+## Seven further cases (added in the same run)
 
-The same type of conjecture (Le Duy Phuc, Nov 2026) is also proved for six more entries.
+The same type of conjecture (Le Duy Phuc, Nov 2026) is also proved for seven more entries.
 
 **Two more algebraic generating functions** (`scripts/top1000/run_ldp_batch2.py`, same method as above):
 
@@ -108,6 +108,16 @@ In each case the n-exponent agrees with the entry, φ″(κ₀) < 0, and the con
 
 As a numerical check, a(400)/(c·d⁴⁰⁰/400²) = 0.99900 for A082489.
 
-**Not done.** Two cases of this family remain open here:
-- A246455, a double sum (would need the two-dimensional saddle);
-- A243412, for which no algebraic equation is stated in the entry.
+**A double sum, A246455** (`scripts/top1000/check_a246455.py`).
+
+Here a(n) = Σ_{k,j} M² 2^j with M = (n−k)!/(k!·j!·(n−2k−j)!). Use the two-dimensional Laplace method with κ = k/n, λ = j/n and μ = 1 − 2κ − λ.
+
+- **Saddle equations:** μ² = κ(1−κ) and μ = λ/√2. These have an exact radical solution with 0 < κ < 1/2.
+- **Growth constant:** d = ((1−κ)/μ)², a root of d⁴ − 10d³ + 19d² − 10d + 1.
+- **Constant:** a(n) ~ dⁿ·G/(2πn·√det(−H)), where G = (1−κ)/(κλμ) and H is the Hessian of φ, which is negative definite at the saddle.
+
+The conjecture c = √(d³ − 5d² + d)/(8π) is G²/det(−H) = (d³ − 5d² + d)/16. The minimal polynomial of the difference is z, so the difference is exactly 0.
+
+Checks: a grid search confirms that the saddle is the global maximum. The ratio a(n)/(c·dⁿ/n) is 0.99810 at n = 100 and 0.99904 at n = 200.
+
+**Not done.** One case of this family remains: A243412, for which no algebraic equation is stated in the entry.
