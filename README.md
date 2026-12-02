@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A193437, A193438 | p^⌊n/p⌋ \| a(n) for p ≡ 1 mod 3 / mod 4 (in fact p^{v_p(n!)}) | Proved (roots-of-unity factorization into p-integral binomial series; Dieudonné–Dwork) | [note](notes/dec2026/A193437_A193438.md) |
 | A226838, A226890, A138738, A380056 | a(n) ≡ 1 mod 6 / 30 / 6 / 4 ("why?") | Proved (Hurwitz: exponent = x + M·h ⇒ exp ≡ e^x mod M) | [note](notes/dec2026/egf_exp_batch.md) |
 | A338328 | parity iff power of 2 | Proved (F₂: S²+S=x makes 1+nx−S a monomial times a unit) | [note](notes/dec2026/A338328_parity.md) |
 | A393170, A393173 | parity iff power of 2 (mod-4 conj open; verified to 300) | Proved (F₂ analysis → A ≡ 1/Catalan) | [note](notes/dec2026/A393170_A393173_parity.md) |
