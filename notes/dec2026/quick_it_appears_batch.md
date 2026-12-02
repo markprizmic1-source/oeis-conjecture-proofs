@@ -22,3 +22,7 @@ So the positive values attained are the union over m ≥ 1 of the open intervals
 - a(0) = 1.
 
 So no odd term is divisible by 5. ∎ (Checked for n < 400.)
+
+**A377535 (Kreweras-style count).** a(n) = Σ_k (−1)^{n−k}C(n,k)(k+1)^k is the n-th forward difference of x^{x−1} at x = 1. The claim is that a(n) counts partial functions f on [n] whose domain together with their image covers [n].
+
+**Proof.** By inclusion–exclusion over the set S of uncovered points: the partial functions avoiding S are exactly the partial functions on [n]∖S with values in [n]∖S. There are (m+1)^m of these, where m = n − |S|. So the count is Σ_S (−1)^{|S|}(n−|S|+1)^{n−|S|}, which equals a(n). ∎ (Brute force agrees for n ≤ 5.)
