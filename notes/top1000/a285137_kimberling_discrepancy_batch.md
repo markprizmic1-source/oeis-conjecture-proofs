@@ -1,8 +1,8 @@
-# Kimberling's discrepancy conjectures L < n·r − a(n) < U: 50 proved, 10 disproved
+# Kimberling's discrepancy conjectures L < n·r − a(n) < U: 48 proved, 10 disproved
 
 **Bonus item.** These are mostly unranked companion entries; A285669 was ranked at 4860.
 
-**Status:** 50 conjectures proved and 10 disproved, all rigorous. Of the 50, 35 hold with a margin and 15 are sharp: there the conjectured bound is the exact extreme, and it is shown never to be attained.
+**Status:** 48 conjectures proved and 10 disproved, all rigorous. Of the 48, 35 hold with a margin and 13 are sharp: there the conjectured bound is the exact extreme, and it is shown never to be attained. A287675 and A287726 are also computed below but not counted (see Prior art).
 
 Scripts: `scripts/top1000/kimberling_batch.py` (batch driver) and `scripts/top1000/morphic_discrepancy.py`.
 
@@ -87,7 +87,7 @@ Put D(u) = |u|/r − |u|_t and E(c) = D(δ(c)).
 
 Each violation is visible already in the OEIS data, so a direct check confirms it.
 
-## Proved, sharp (15)
+## Proved, sharp (13 new, plus A287675 and A287726 shown for completeness)
 
 **Script.** `scripts/top1000/kimberling_sharp.py`.
 
@@ -124,5 +124,6 @@ So the strict inequalities hold, and they are best possible.
 
 - **Dekking proofs in the entries:** A285074, A285075, A285077, A287664, A287665, A287770 (via A287769), and A285078 for n ≥ 2.
 - **Fokkink–Joshi (2026), Theorem 19:** A284753.
+- **Dekking (2021):** A287675 and A287726, via generalized Beatty representations from Allouche–Dekking, Lemma 8.
 - **Eldar (2025):** already found that the upper bounds in A284365 and A284366 fail.
 - **Unclear r:** A285126, A285127, A285129 and A285130 give r only as a truncated decimal (e.g. "1.3903…") that disagrees with the true slope. Their base morphism 0→10, 1→0000 is not Pisot (|λ| = 1.56), so n·r* − a(n) is unbounded even for the true slope r*. They are left aside as ill-specified.

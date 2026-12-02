@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **124** (corrected: 5, disproved: 11, proved: 108). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **122** (corrected: 5, disproved: 11, proved: 106). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -136,7 +136,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a284366_discrepancy_counterexample.md](a284366_discrepancy_counterexample.md) | A284366: the upper bound in Kimberling's conjecture fails (−1 < n·s − a(n) < 2, s = (−1+√21)/2) |  |
 | [a284753_discrepancy_bounds.md](a284753_discrepancy_bounds.md) | A284753: −2 < n(1+√3) − a(n) < 3 for all n ≥ 1 (Kimberling's conjecture) |  |
 | [a285078_discrepancy_bounds.md](a285078_discrepancy_bounds.md) | A285078: −1 + √2 < n·r − a(n) < √2 with r = 1 + √2 — true for n ≥ 2, equality at n = 1 |  |
-| [a285137_kimberling_discrepancy_batch.md](a285137_kimberling_discrepancy_batch.md) | Kimberling's discrepancy conjectures L < n·r − a(n) < U: 50 proved, 10 disproved | 50 conjectures proved and 10 disproved, all rigorous. Of the 50, 35 hold with a margin and 15 are sharp: there the conjectured bound is the  |
+| [a285137_kimberling_discrepancy_batch.md](a285137_kimberling_discrepancy_batch.md) | Kimberling's discrepancy conjectures L < n·r − a(n) < U: 48 proved, 10 disproved | 48 conjectures proved and 10 disproved, all rigorous. Of the 48, 35 hold with a margin and 13 are sharp: there the conjectured bound is the  |
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
 | [a285669_discrepancy_bounds.md](a285669_discrepancy_bounds.md) | A285669: −1 < n·r − a(n) < 4 with r = (5+√17)/2 (Kimberling's conjecture) | Proved, with room to spare: n·r − a(n) always lies in [−0.17981, 3.10098]. Dekking had proved the "weak form" (the limit of a(n)/n) in the e |
 | [a287664_discrepancy_bounds.md](a287664_discrepancy_bounds.md) | A287664: −2 < n·r − a(n) < 1 with r = (7+√5)/6 (Kimberling's corrected conjecture) |  |
