@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **57** (corrected: 5, disproved: 1, proved: 51). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **63** (corrected: 5, disproved: 1, proved: 57). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -123,7 +123,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a161800_theta_quadrasection.md](a161800_theta_quadrasection.md) | A161800: the vanishing quadrasections and the theta quotient | **Proved.** |
 | [a173238_shifted_partition_triangles.md](a173238_shifted_partition_triangles.md) | A173238: Adamson's conjectures on the shifted partition triangles | **Proved** (both). |
 | [a187968_complement.md](a187968_complement.md) | A187968: "complement (conjectured) of A098021" holds by the current definitions | **Proved**, trivially. |
-| [a200029_ldp_asymptotic_constants.md](a200029_ldp_asymptotic_constants.md) | Le Duy Phuc's closed forms for the constant c (algebraic generating functions): 20 conjectures proved | Proved, all 20. In each case the conjectured closed form for c is an exact algebraic identity in the number field ℚ(ρ), where ρ = 1/d. The a |
+| [a200029_ldp_asymptotic_constants.md](a200029_ldp_asymptotic_constants.md) | Le Duy Phuc's closed forms for the constant c (algebraic generating functions): 20 conjectures proved | Proved: 20 algebraic cases, plus 6 more (A212383, A200757, A187925, A082489, A229049, A075514) in the section at the end. In each case the c |
 | [a205497_zigzag_columns.md](a205497_zigzag_columns.md) | A205497 family (zig-zag Eulerian numbers): column g.f.s, ratio limits, and two formula typos | A205495 proved; A205496 g.f. corrected (2 coefficients); A205497 Conj. 5.4 corrected (sign of x^14); rest prior art. |
 | [a221834_frozen_compositions.md](a221834_frozen_compositions.md) | A221834: the "frozen single 1" interpretation fails at n = 8 | **Disproved.** The interpretation agrees with the data for n ≤ 7 and fails for every n from 8 to 16. The first counterexample is n = 8, wher |
 | [a232820_gaussian_square_sums.md](a232820_gaussian_square_sums.md) | A232820: Im Σ (a+bi)^{4n} = 0 | Proved below, together with three companion identities. |

@@ -139,18 +139,18 @@ def ps_eval(e, yser, N):
         for _ in range(k): out = ps_mul(out, base, N)
         return out
     raise ValueError(e)
-def coeffs(Phi, N):
-    yser = [1] + [0] * (N - 1)
+def coeffs(Phi, N, y0=1):
+    yser = [y0] + [0] * (N - 1)
     for it in range(N + 1):
         new = ps_eval(Phi, yser, N)
         if new == yser: break
         yser = new
     return yser
 
-def asym_check(Phi, rho, c, norm, Ns=(150, 300)):
+def asym_check(Phi, rho, c, norm, Ns=(150, 300), y0=1):
     N = max(Ns) + 1
-    a = coeffs(sp.expand(Phi) if not Phi.has(sp.Pow) else Phi, N)
-    assert all(v > 0 for v in a[:N]), 'nonpositive coefficient'
+    a = coeffs(sp.expand(Phi) if not Phi.has(sp.Pow) else Phi, N, y0)
+    assert all(v > 0 for v in a[1:N]), 'nonpositive coefficient'
     ratios = []
     for n in Ns:
         pred = c * (1 / rho) ** n / mp.mpf(n) ** 1.5 / (1 if norm == 'plain' else mp.sqrt(mp.pi))

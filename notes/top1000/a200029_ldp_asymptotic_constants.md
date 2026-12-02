@@ -2,7 +2,7 @@
 
 **Bonus item.** Ranks 1002–1370, outside the top 1000.
 
-**Status:** Proved, all 20. In each case the conjectured closed form for c is an exact algebraic identity in the number field ℚ(ρ), where ρ = 1/d. The asymptotic form itself is also justified.
+**Status:** Proved: 20 algebraic cases, plus 6 more (A212383, A200757, A187925, A082489, A229049, A075514) in the section at the end. In each case the conjectured closed form for c is an exact algebraic identity in the number field ℚ(ρ), where ρ = 1/d. The asymptotic form itself is also justified.
 
 A-numbers: A200029, A200030, A200755, A216447, A218250, A023433, A101786, A122446, A198888, A198951, A198953, A199874, A200028, A200074, A200075, A200725, A216490, A216617, A218251, A101785.
 
@@ -69,3 +69,45 @@ As a numerical cross-check, a(n)/(c·dⁿ n^(−3/2)) is 0.97–0.997 at n = 150
 ## Suggested edits
 
 In each entry, replace "Conjecture: in the asymptotic formula above, c = … (agrees with N digits)" with "In the asymptotic formula above, c = …", and cite this proof. At ρ = 1/d, the constant c² equals ρ·P_x/(2π·P_yy) at the double root of P(ρ, y); this is an exact identity in ℚ(d).
+
+## Six further cases (added in the same run)
+
+The same type of conjecture (Le Duy Phuc, Nov 2026) is also proved for six more entries.
+
+**Two more algebraic generating functions** (`scripts/top1000/run_ldp_batch2.py`, same method as above):
+
+| A-number | equation | normalization | deg m(x) | d | identity exact |
+|---|---|---|---|---|---|
+| A212383 | `A = 1 + x*A/(1 - (x*A)^3)` | c·dⁿ/n^(3/2) | 6 | 2.91702044975530 | yes |
+| A200757 | `F = x + (x+F)^2/(1-x-F) - F^2/(1-F)`, F(0) = 0 | c·dⁿ/n^(3/2) | 3 | 8.22469154097786 | yes |
+
+For both, ρ is the unique potential singularity of minimal modulus (next modulus 0.508 and 1.930), and the series branch tends to τ.
+
+**Central coefficients, A187925** (a(n) = [xⁿ](1+x+x²+x³+x⁴)ⁿ ~ c·dⁿ/√n; `scripts/top1000/check_a187925.py`).
+
+- The large-powers saddle point is x₀ > 0 with xF′ = F, i.e. 3x⁴ + 2x³ + x² − 1 = 0, and d = F(x₀)/x₀.
+- Since h″(x₀) = F″/F, we get c² = F(x₀)/(2π·x₀²·F″(x₀)).
+- The conjecture, c² = (3834d³ − 2413d² − 3975d + 66075)/(635800π), holds exactly in ℚ(x₀): the remainder is 0.
+- F has nonnegative coefficients and is aperiodic, so the saddle is the unique dominant one.
+
+**Single binomial sums: A082489, A229049, A075514** (`scripts/top1000/check_ldp_binomial_sums.py`).
+
+Write a(n) = Σ_k T(n,k) with T a product of factorials Γ(αn + βk + γ + 1)^ε, and A = α + βκ. Stirling's formula and Laplace's method at the interior maximum κ₀ give:
+
+- the saddle equation ∏ A^(εβ) = 1;
+- d = ∏ A^(εα);
+- a(n) ~ dⁿ · n^(s+1/2) · g(κ₀) · √(2π/|φ″(κ₀)|), where φ = Σ εA·log A, g = (2π)^(Σε/2) ∏ A^(ε(γ+1/2)), and s = Σ ε(γ + 1/2).
+
+In each case the n-exponent agrees with the entry, φ″(κ₀) < 0, and the conjectured c is exact in ℚ(κ₀):
+
+| A-number | T(n,k) | n-exponent | deg κ₀ | conjecture | exact |
+|---|---|---|---|---|---|
+| A082489 | ∏_{j=0..4} C(n+jk, k) | −2 | 5 | c = √((−72d⁴ + 225344d³ + 49360d² + 561d − 193)/π⁴)/100 | yes |
+| A229049 | ∏_{j=0..5} C(n+jk, k) | −5/2 | 6 | c = r/π^(5/2), with r the positive root of the degree-12 polynomial | yes |
+| A075514 | C(n,k)·C(n+k,k+1)²·C(n+k,k) | −3/2 | 4 | c = √((1288d³ − 90921d² − 64619d − 10453)/(421572π³)) | yes |
+
+As a numerical check, a(400)/(c·d⁴⁰⁰/400²) = 0.99900 for A082489.
+
+**Not done.** Two cases of this family remain open here:
+- A246455, a double sum (would need the two-dimensional saddle);
+- A243412, for which no algebraic equation is stated in the entry.
