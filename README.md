@@ -230,6 +230,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | Sequence(s) | Result | Note |
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
+| A008705 | a(p) ≡ −1−p, a(2p) ≡ p−1 (mod p²) (Bala) | Proved (Frobenius expansion of E(x)^p mod p²) | [note](notes/dec2026/A008705.md) |
 | A281817 | a(2p) ≡ 1 mod p | Proved (Fermat on the Stirling sum) | [note](notes/dec2026/A281817.md) |
 | A111984, A193236, A193237, A202210, A202438 (mod 7) | Bala's a(5n+4)≡0 mod 5 / a(7n+5)≡0 mod 7 for theta cube roots | Proved (support of theta series mod p + Frobenius splitting of the exponent) | [note](notes/dec2026/bala_theta_cuberoots.md) |
 | A000712 | a(n) ≡ 0 mod 5 for n ≡ 2,3,4 mod 5 | Proved (Jacobi triple product, classical-type) | [note](notes/dec2026/A000712_mod5.md) |
