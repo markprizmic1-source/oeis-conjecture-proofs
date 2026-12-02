@@ -231,6 +231,21 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | **Prior art: open-math-agents already has a Lean proof** (independent proof here); Bala: a(n) mod k eventually periodic, period \ | φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A221510 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221511 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221512 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221513 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221514 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221519 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221536 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221537 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221538 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221539 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221540 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221541 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221567 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221677 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
+| A221454 | empirical g.f./recurrence proved (finite automaton, rigorous degree bound) | notes/dec2026/hardin_neighbor_family_transfer.md |
 | A221678 | empirical recurrence/g.f. proved (exact transfer matrix) | notes/dec2026/A221678_A221682_transfer.md |
 | A221679 | empirical recurrence/g.f. proved (exact transfer matrix) | notes/dec2026/A221678_A221682_transfer.md |
 | A221680 | empirical recurrence/g.f. proved (exact transfer matrix) | notes/dec2026/A221678_A221682_transfer.md |
