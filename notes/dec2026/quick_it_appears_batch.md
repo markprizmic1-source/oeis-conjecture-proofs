@@ -26,3 +26,17 @@ So no odd term is divisible by 5. ∎ (Checked for n < 400.)
 **A377535 (Kreweras-style count).** a(n) = Σ_k (−1)^{n−k}C(n,k)(k+1)^k is the n-th forward difference of x^{x−1} at x = 1. The claim is that a(n) counts partial functions f on [n] whose domain together with their image covers [n].
 
 **Proof.** By inclusion–exclusion over the set S of uncovered points: the partial functions avoiding S are exactly the partial functions on [n]∖S with values in [n]∖S. There are (m+1)^m of these, where m = n − |S|. So the count is Σ_S (−1)^{|S|}(n−|S|+1)^{n−|S|}, which equals a(n). ∎ (Brute force agrees for n ≤ 5.)
+
+**A057682 vs A000748 (Layman).** The claim is |A057682(n)| = ⌊|A000748(n)|/3⌋. Let g(n) = [xⁿ] 1/(1 − 3x + 3x²) = (−1)ⁿ·A000748(n).
+- Since A057682 has g.f. (x − x²)/(1 − 3x + 3x²), we get A057682(n) = g(n−1) − g(n−2).
+- The recurrence g(n) = 3g(n−1) − 3g(n−2) gives g(n−1) − g(n−2) = g(n)/3.
+
+So A057682(n) = (−1)ⁿ A000748(n)/3 exactly for n ≥ 1, and the floor matters only at n = 0. ∎
+
+**A056182 (permutations with maximal ascent jump 2).** The claim is that a(n) = 2(3ⁿ − 2ⁿ) counts the permutations p of [n+2] with max_i (p(i+1) − p(i)) = 2.
+
+*Lemma.* For k ≥ 1 and m ≥ k, the number of permutations of [m] with every p(i+1) − p(i) ≤ k is k!·(k+1)^{m−k}.
+
+*Proof.* For m ≤ k every permutation qualifies. For m > k, deleting m from a valid permutation leaves a valid one, because its predecessor a satisfies a ≥ m − k, so the new jump a → b is < k. Conversely, m can be inserted into a valid permutation of [m−1] in exactly k + 1 ways: at the front, or directly after one of m−k, …, m−1. Hence count(m) = (k+1)·count(m−1). ∎
+
+So a(n) = 2·3ⁿ − 2^{n+1}, the k = 2 count minus the k = 1 count for m = n + 2. (Brute force confirms the lemma for k = 2, 3 with m ≤ 8.)
