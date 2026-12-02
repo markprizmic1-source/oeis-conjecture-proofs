@@ -1,0 +1,55 @@
+# Continued fractions, generating functions and recurrences
+
+Conjectured continued fractions, generating functions, recurrences and closed forms from OEIS pages, settled in December 2026. Each note gives the full argument; the checking scripts are in [`scripts/top1000/`](../scripts/top1000/). Disproofs and misprints found here are also listed in [disproved.md](disproved.md) and [errata.md](errata.md).
+
+Entries: 47 write-ups.
+
+| Entry and result | Status | Write-up |
+|---|---|---|
+| [A001250](https://oeis.org/A001250) — S. N. Gladkovskii's conjectural continued fraction (Nov 19 2013) | corrected. | [a001250_gladkovskii_cf.md](../notes/top1000/a001250_gladkovskii_cf.md) |
+| [A001523](https://oeis.org/A001523) (stacks) — C. Reid's conjecture a(n) - a(n-1) = [A342528](https://oeis.org/A342528)(n-1): proved | proved, with a bijective step and the crank partial-fraction identity. | [a001523_stacks_reid.md](../notes/top1000/a001523_stacks_reid.md) |
+| [A003185](https://oeis.org/A003185) (and [A063164](https://oeis.org/A063164)) — R. J. Mathar's conjecture a(n+1) − a(n) = [A063164](https://oeis.org/A063164)(n+2) | proved. | [a003185_a063164_cusp_dimension.md](../notes/top1000/a003185_a063164_cusp_dimension.md) |
+| [A005321](https://oeis.org/A005321), [A289314](https://oeis.org/A289314), [A289315](https://oeis.org/A289315) — Bala's two continued fractions for primitive Fishburn matrices | proved, for every q. | [a005321_a289314_a289315_fishburn_cf.md](../notes/top1000/a005321_a289314_a289315_fishburn_cf.md) |
+| [A005799](https://oeis.org/A005799) — Bala's Bernoulli-number formula for the generalized Euler numbers of type 2ⁿ | proved. | [a005799_bernoulli_formula.md](../notes/top1000/a005799_bernoulli_formula.md) |
+| [A010913](https://oeis.org/A010913) — Janjić's Hessenberg-determinant conjecture: proved | proved. | [a010913_janjic_hessenberg.md](../notes/top1000/a010913_janjic_hessenberg.md) |
+| [A020748](https://oeis.org/A020748) (Pisot T(4,10)) and [A048582](https://oeis.org/A048582) (Pisot L(4,9)): the conjectured g.f. and recurrence are proved | proved, with a computer-assisted argument: | [a020748_a048582_pisot.md](../notes/top1000/a020748_a048582_pisot.md) |
+| [A024283](https://oeis.org/A024283) — Bala's conjectural continued fraction: proved | proved. | [a024283_tangent_cf.md](../notes/top1000/a024283_tangent_cf.md) |
+| [A026010](https://oeis.org/A026010) — Mathar's conjectural recurrence: proved | proved. | [a026010_recurrence.md](../notes/top1000/a026010_recurrence.md) |
+| [A028362](https://oeis.org/A028362) — Bala's S-fraction for the self-dual code counts: proved | proved. | [a028362_heine_sfraction.md](../notes/top1000/a028362_heine_sfraction.md) |
+| [A038505](https://oeis.org/A038505) — Dement's conjectured identity: proved | proved, using roots-of-unity filters. | [a038505_pascal_quarters.md](../notes/top1000/a038505_pascal_quarters.md) |
+| [A054120](https://oeis.org/A054120) — McGarvey's second conjecture: proved (assuming the first, proved by R. J. Hendel in 2015) | proved, given conjecture 1, which R. | [a054120_mcgarvey_conj2.md](../notes/top1000/a054120_mcgarvey_conj2.md) |
+| [A062747](https://oeis.org/A062747) — Bala's conjectural recurrence: proved | proved, by direct algebra on the explicit sum. | [a062747_recurrence.md](../notes/top1000/a062747_recurrence.md) |
+| [A063019](https://oeis.org/A063019) — Scambler's interpretation (Dyck paths whose ascents have length ≡ 0 or 1 mod 4): proved | proved. | [a063019_scambler_dyck.md](../notes/top1000/a063019_scambler_dyck.md) |
+| [A136577](https://oeis.org/A136577) (and [A136576](https://oeis.org/A136576), [A086616](https://oeis.org/A086616)) — the conjectured Hankel transform | proved, but the main identity is prior art. | [a136577_hankel_hfraction.md](../notes/top1000/a136577_hankel_hfraction.md) |
+| [A090238](https://oeis.org/A090238) — Bala's conjectural o.g.f. and continued fraction: proved | proved. | [a090238_lists_of_permutations.md](../notes/top1000/a090238_lists_of_permutations.md) |
+| [A104977](https://oeis.org/A104977) — Somos's continued fraction with coefficients (−1)^{[A090678](https://oeis.org/A090678)(n+1)} | proved (Michael Somos's conjecture, Jan 03 2013). | [a104977_somos_cfraction.md](../notes/top1000/a104977_somos_cfraction.md) |
+| [A094294](https://oeis.org/A094294) — Mathar's homogeneous recurrence: proved | proved, by eliminating the inhomogeneous term. | [a094294_recurrence.md](../notes/top1000/a094294_recurrence.md) |
+| [A097042](https://oeis.org/A097042) — Bala's conjectural g.f. for twice Fine's numbers L(n) | proved (Peter Bala's conjecture of Feb 19 2021). | [a097042_fine_numbers_bala.md](../notes/top1000/a097042_fine_numbers_bala.md) |
+| [A103905](https://oeis.org/A103905) — Bala's formula as a sum of squared Vandermonde determinants | corrected. | [a103905_vandermonde_sum.md](../notes/top1000/a103905_vandermonde_sum.md) |
+| [A120778](https://oeis.org/A120778) and [A141244](https://oeis.org/A141244) — numerators of Σ C(k)/4^k | proved. | [a120778_a141244_catalan_partial_sums.md](../notes/top1000/a120778_a141244_catalan_partial_sums.md) |
+| [A254048](https://oeis.org/A254048) — "a(n) = [A126760](https://oeis.org/A126760)([A139391](https://oeis.org/A139391)(n))": proved | proved. | [a254048_identity.md](../notes/top1000/a254048_identity.md) |
+| [A138155](https://oeis.org/A138155) — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. | [a138155_nondecreasing_peaks.md](../notes/top1000/a138155_nondecreasing_peaks.md) |
+| [A154146](https://oeis.org/A154146) — the conjectured recurrence and g.f.: proved | proved. | [a154146_pell.md](../notes/top1000/a154146_pell.md) |
+| [A163945](https://oeis.org/A163945) — Bala's conjectural g.f. sqrt(1+t)/(1+(1-4x)t)^(3/2): proved | proved. | [a163945_bivariate_gf.md](../notes/top1000/a163945_bivariate_gf.md) |
+| [A171814](https://oeis.org/A171814) — Bala's conjectural bivariate g.f.: proved | proved. | [a171814_bivariate_gf.md](../notes/top1000/a171814_bivariate_gf.md) |
+| [A173102](https://oeis.org/A173102) — Barker's formulas and Hurt's double sum: proved | proved. | [a173102_partitions_sum.md](../notes/top1000/a173102_partitions_sum.md) |
+| [A176848](https://oeis.org/A176848) — Barker's conjectural g.f.: proved | proved, using the standard composition g.f. | [a176848_compositions.md](../notes/top1000/a176848_compositions.md) |
+| [A186433](https://oeis.org/A186433) — Bala's conjectural e.g.f. for the inverse of the "squares" triangle [A186432](https://oeis.org/A186432): proved | proved. | [a186433_inverse_square_triangle.md](../notes/top1000/a186433_inverse_square_triangle.md) |
+| [A203246](https://oeis.org/A203246) — Bala's conjectural o.g.f.: proved | proved. | [a203246_ogf.md](../notes/top1000/a203246_ogf.md) |
+| [A204021](https://oeis.org/A204021) — Bala's three conjectures (o.g.f., explicit coefficients, link with [A211957](https://oeis.org/A211957)): proved | proved, from a determinant recurrence obtained by one row and one column operation. | [a204021_charpoly.md](../notes/top1000/a204021_charpoly.md) |
+| [A204217](https://oeis.org/A204217) — Pol's conjecture (total number of parts in partitions into consecutive parts): proved | proved, by reading off the g.f. | [a204217_consecutive_parts.md](../notes/top1000/a204217_consecutive_parts.md) |
+| [A208730](https://oeis.org/A208730), [A208731](https://oeis.org/A208731), [A208732](https://oeis.org/A208732) — Bala's S-fractions for Hikami's sequences b_n(5), b_n(7), b_n(9) | proved (all three conjectured S-fractions, Peter Bala, Mar 01 2012). | [a208730_a208731_a208732_torus_knot_sfractions.md](../notes/top1000/a208730_a208731_a208732_torus_knot_sfractions.md) |
+| [A215594](https://oeis.org/A215594) — Bala's observations on the continued fractions of A(1/(2m)) | proved, for all four explicit claims (Peter Bala, Jun 10 2025). | [a215594_cf_theta_quotient.md](../notes/top1000/a215594_cf_theta_quotient.md) |
+| [A226513](https://oeis.org/A226513) rows ([A226515](https://oeis.org/A226515), [A226738](https://oeis.org/A226738), [A226739](https://oeis.org/A226739), [A226740](https://oeis.org/A226740)): Bala's S-fractions — proved | proved for every row n >= 0 at once. | [a226513_meixner_sfraction.md](../notes/top1000/a226513_meixner_sfraction.md) |
+| [A259557](https://oeis.org/A259557) — Bala's harmonic-number sum for binomial(4n-1, 2n): proved | proved, by differentiating a generalized Chu–Vandermonde identity. | [a259557_harmonic_binomial_sum.md](../notes/top1000/a259557_harmonic_binomial_sum.md) |
+| [A267090](https://oeis.org/A267090) — the three conjectures: proved (the first one, read in its evident sense) | proved. | [a267090_square_rows.md](../notes/top1000/a267090_square_rows.md) |
+| [A272266](https://oeis.org/A272266), [A272267](https://oeis.org/A272267), [A272398](https://oeis.org/A272398) — unions of figurate numbers: all conjectured formulas proved | proved. | [a272266_a272267_a272398_unions.md](../notes/top1000/a272266_a272267_a272398_unions.md) |
+| [A276469](https://oeis.org/A276469) — cyclotomic values C_m(k) mod m: all conjectures settled (conjecture 2 is false as stated; corrected version proved) | settled in full. | [a276469_cyclotomic_mod_n.md](../notes/top1000/a276469_cyclotomic_mod_n.md) |
+| [A281000](https://oeis.org/A281000) — three conjectures for T(n,k) = C(2n+1,2k+1)·Catalan(n-k): (1) and (3) proved; (2) proved after correcting its indexing | - (1) proved; | [a281000_catalan_triangle.md](../notes/top1000/a281000_catalan_triangle.md) |
+| [A292042](https://oeis.org/A292042) — Bala's conjectural g.f. for Re((ix;x)_inf): proved | proved, using Euler's identity at z = i. | [a292042_euler_real_part.md](../notes/top1000/a292042_euler_real_part.md) |
+| [A298826](https://oeis.org/A298826) (and [A298825](https://oeis.org/A298825)) — the closed form behind the conjectures | settled. | [a298826_twin_prime_dirichlet.md](../notes/top1000/a298826_twin_prime_dirichlet.md) |
+| [A320591](https://oeis.org/A320591) — Bala's conjectural o.g.f. for Prod (1 + x^k/(1+x)^k): proved | proved. | [a320591_euler_identity.md](../notes/top1000/a320591_euler_identity.md) |
+| [A325173](https://oeis.org/A325173) — Barker's formula and Spezia's e.g.f.: proved | proved, by an elementary factorization. | [a325173_squares.md](../notes/top1000/a325173_squares.md) |
+| [A341920](https://oeis.org/A341920) — simple strong triangulations of a pentagon: Bala's closed form | proved (both of Peter Bala's conjectures, Feb 06 2022). | [a341920_simple_strong_triangulations_pentagon.md](../notes/top1000/a341920_simple_strong_triangulations_pentagon.md) |
+| [A376628](https://oeis.org/A376628) — Bala's conjectural g.f. via the mock theta function nu: proved | proved (telescoping plus a first-order q-difference equation). | [a376628_nu_mock_theta.md](../notes/top1000/a376628_nu_mock_theta.md) |
+| [A377979](https://oeis.org/A377979) — both of Bala's conjectures: proved, with a closed form for the series | proved. | [a377979_pentagonal_halves.md](../notes/top1000/a377979_pentagonal_halves.md) |

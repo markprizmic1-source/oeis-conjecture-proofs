@@ -5,7 +5,7 @@ Markdown write-ups. The catalog of everything is [docs/catalog.md](../docs/catal
 | Folder | Contents |
 |---|---|
 | [`dec2026/`](dec2026/) | December 2026 runs (one note per entry or family; see the [catalog](../docs/catalog.md)) |
-| [`top1000/`](top1000/) | Continued-fraction, g.f. and recurrence conjectures, with their own [INDEX.md](top1000/INDEX.md) |
+| [`top1000/`](top1000/) | Continued-fraction, g.f. and recurrence conjectures, with their own [index](../docs/continued-fractions.md) |
 
 ## November 2026 write-ups
 

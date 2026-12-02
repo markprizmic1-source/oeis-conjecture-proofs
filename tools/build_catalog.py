@@ -1,39 +1,41 @@
 """Build docs/catalog.md from docs/catalog_rows.tsv.
 
-catalog_rows.tsv has three tab-separated columns:
-    sequences    result    write-up path (relative to the repo root)
-To add a result, append a row to the TSV and run: python3 tools/build_catalog.py
+catalog_rows.tsv is tab-separated with a header row and five columns:
+    sequences   result   write-up   status   area
+status: new | disproved | errata | independent
+area:   one of the keys of AREAS below
+To add a result, append a row and run:  python3 tools/build_catalog.py
+A disproof should also get an entry in docs/disproved.md, and a misprint one in docs/errata.md.
 """
-import csv, re, os
-from collections import OrderedDict, defaultdict
+import csv, os, re
+from collections import OrderedDict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(ROOT, 'docs', 'catalog_rows.tsv')
 OUT = os.path.join(ROOT, 'docs', 'catalog.md')
 
-PRIOR = re.compile(r'prior art|already (has|proved)|independent proof|(?<!not )in OMA|Lean proof', re.I)
-CORR = re.compile(r'disprov|counterexample|\bfalse\b|correct(ed|ion)|\bfails?\b|refut|swapped|'
-                  r'misprint|typo|wrong|off-by-one|impossible', re.I)
-STRIP = re.compile(r'\*\*Prior art: open-math-agents already has a Lean proof\*\* \(independent proof here\);\s*', re.I)
+AREAS = OrderedDict([
+    ('cong', 'Congruences and parity patterns'),
+    ('supercong', 'Supercongruences'),
+    ('period', 'Periodicity modulo k'),
+    ('integral', 'Integrality and divisibility'),
+    ('gf', 'Formulas, generating functions and identities'),
+    ('nt', 'Number theory and characterizations'),
+    ('automata', "Hardin's empirical recurrences (finite automata)"),
+])
 AID = re.compile(r'A\d{6}')
 
-def status(desc):
-    if PRIOR.search(desc):
-        return 'prior'
-    if CORR.search(desc):
-        return 'corr'
-    return 'new'
 
-def note_path(link):
-    link = link.strip().strip('`')
-    if not link:
-        return ''
-    if '/' not in link:
-        link = 'notes/dec2026/' + link
-    return link
+def slug(h):
+    import unicodedata
+    h = h.strip().lower()
+    h = ''.join(c for c in h if c in ' -_' or unicodedata.category(c)[0] in 'LN')
+    return h.replace(' ', '-')
+
 
 def linkify(text):
     return AID.sub(lambda m: f'[{m.group(0)}](https://oeis.org/{m.group(0)})', text)
+
 
 def compress(ids):
     nums = sorted(set(int(i[1:]) for i in ids))
@@ -45,72 +47,123 @@ def compress(ids):
             prev = n
         else:
             a, b = f'A{start:06d}', f'A{prev:06d}'
-            out.append(f'[{a}](https://oeis.org/{a})' + ('' if a == b else
-                       (', ' if prev == start + 1 else '–') + f'[{b}](https://oeis.org/{b})'))
+            sep = ', ' if prev == start + 1 else '–'
+            out.append(f'[{a}](https://oeis.org/{a})' + ('' if a == b else f'{sep}[{b}](https://oeis.org/{b})'))
             start = prev = n
     return ', '.join(out)
 
-def clean(desc):
-    d = STRIP.sub('', desc).strip()
-    d = d.replace('|', '∣')   # keep table cells intact
-    return d
 
-rows = list(csv.reader(open(TSV, encoding='utf-8'), delimiter='\t'))
-groups = {k: OrderedDict() for k in ('new', 'corr', 'prior')}
-for ids, desc, link in rows:
-    st = status(desc)
-    key = (note_path(link), clean(desc))
-    groups[st].setdefault(key, []).append(ids)
+rows = list(csv.DictReader(open(TSV, encoding='utf-8'), delimiter='\t'))
+for r in rows:
+    r['result'] = r['result'].replace('|', '∣').strip()
 
-def ids_cell(id_cells):
-    if len(id_cells) == 1:
-        return linkify(id_cells[0].replace('|', '∣'))
-    found = [a for c in id_cells for a in AID.findall(c)]
-    return compress(found)
 
-def table(st):
+def grouped(sel):
+    g = OrderedDict()
+    for r in sel:
+        g.setdefault((r['write-up'], r['result']), []).append(r['sequences'])
+    items = sorted(g.items(), key=lambda kv: (kv[0][0], min(AID.findall(' '.join(kv[1])) or ['A999999'])))
+    return items
+
+
+def table(sel):
     lines = ['| Sequences | Result | Write-up |', '|---|---|---|']
-    items = sorted(groups[st].items(), key=lambda kv: (kv[0][0], min(AID.findall(' '.join(kv[1])) or ['A999999'])))
-    for (path, desc), id_cells in items:
+    for (path, desc), cells in grouped(sel):
+        ids = linkify(cells[0].replace('|', '∣')) if len(cells) == 1 else compress([a for c in cells for a in AID.findall(c)])
         w = f'[{os.path.basename(path)}](../{path})' if path else ''
-        lines.append(f'| {ids_cell(id_cells)} | {desc} | {w} |')
+        lines.append(f'| {ids} | {desc} | {w} |')
     return '\n'.join(lines)
 
-def count(st):
-    return len({a for (_, _), cells in groups[st].items() for c in cells for a in AID.findall(c)})
 
-n_new, n_corr, n_prior = count('new'), count('corr'), count('prior')
-doc = f"""# Catalog of results (December 2026 runs)
+def count(sel):
+    return len({a for r in sel for a in AID.findall(r['sequences'])})
 
-Every OEIS entry settled in the December 2026 runs, grouped by status. Entries that share a write-up and a result are merged into one row. Results from November and the longer write-ups are in [highlights.md](highlights.md); the continued-fraction and g.f. results have their own index in [notes/top1000/INDEX.md](../notes/top1000/INDEX.md).
 
-| Status | Entries |
+new = [r for r in rows if r['status'] == 'new']
+dis = [r for r in rows if r['status'] == 'disproved']
+ind = [r for r in rows if r['status'] == 'independent']
+err = [r for r in rows if r['status'] == 'errata']
+
+parts = [f"""# Catalog of results
+
+Every OEIS entry settled in December 2026, sorted by status and then by area. Entries that share a write-up and a result are merged into one row. The longer November results are in [highlights.md](highlights.md); continued-fraction and g.f. results have their own page, [continued-fractions.md](continued-fractions.md).
+
+| | Entries |
 |---|---|
-| [New proofs](#new-proofs) | {n_new} |
-| [Corrections: an OEIS statement is false or misprinted](#corrections) | {n_corr} |
-| [Independent proofs: a proof already existed (mostly Lean, in open-math-agents)](#independent-proofs-of-known-results) | {n_prior} |
+| [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
+| [New proofs](#new-proofs) | {count(new)} |
+| [Independent proofs of known results](#independent-proofs-of-known-results) | {count(ind)} |
+| [Errata: misprints in OEIS formulas](#errata) | {count(err)} |
 
-Partial results, not counted above: A195055 (ζ(2) part), A143062, A002895 (reduced to one 2-adic congruence), A268298.
+*Generated by `tools/build_catalog.py` from [catalog_rows.tsv](catalog_rows.tsv). Edit the TSV, not this file.*
 
-*This file is generated by `tools/build_catalog.py` from [catalog_rows.tsv](catalog_rows.tsv). Edit the TSV, not this file.*
+## Conjectures disproved
+
+Conjectures on OEIS pages that we showed to be false, each with a counterexample and a quick way to check it, are listed in **[disproved.md](disproved.md)**. The December write-ups among them are:
+
+{table(dis)}
 
 ## New proofs
 
 As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchmark and a web search), no proof of these was published before ours.
 
-{table('new')}
+| Area | Entries |
+|---|---|"""]
+for k, name in AREAS.items():
+    sel = [r for r in new if r['area'] == k]
+    if sel:
+        parts.append(f'| [{name}](#{slug(name)}) | {count(sel)} |')
+for k, name in AREAS.items():
+    sel = [r for r in new if r['area'] == k]
+    if sel:
+        parts.append(f'\n### {name}\n\n{table(sel)}')
+parts.append(f"""
+## Errata
 
-## Corrections
+A formula on the OEIS page is misprinted (the intended statement is true once the typo is fixed). See [errata.md](errata.md) for the full list.
 
-The OEIS statement is false, misprinted or mis-indexed as written. Each write-up gives a counterexample and proves a corrected statement. See also [corrections.md](corrections.md).
-
-{table('corr')}
+{table(err)}
 
 ## Independent proofs of known results
 
-A proof already existed when we wrote ours. Most of these have sorry-free Lean proofs in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents); we found them in the audit of 2 Dec 2026 ([audit note](../notes/dec2026/PRIOR_ART_open_math_agents_audit.md)). We make no priority claim for these.
+A proof already existed when we wrote ours. Most of these have sorry-free Lean proofs in [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents), found in the audit of 2 Dec 2026 ([audit note](../notes/dec2026/PRIOR_ART_open_math_agents_audit.md)). We make no priority claim for these.
+""")
+for k, name in AREAS.items():
+    sel = [r for r in ind if r['area'] == k]
+    if sel:
+        parts.append(f'<details>\n<summary><b>{name}</b> ({count(sel)} entries)</summary>\n\n{table(sel)}\n\n</details>\n')
+open(OUT, 'w', encoding='utf-8').write('\n'.join(parts) + '\n')
+print(f'{count(dis)} disproved, {count(new)} new, {count(ind)} independent')
 
-{table('prior')}
-"""
-open(OUT, 'w', encoding='utf-8').write(doc)
-print(f'catalog: {n_new} new, {n_corr} corrections, {n_prior} independent; {sum(len(g) for g in groups.values())} rows')
+
+# ---- Index of the continued-fraction / g.f. notes (notes/top1000/), regenerated from that folder's INDEX.md ----
+IDX = os.path.join(ROOT, 'notes', 'top1000', 'INDEX.md')
+CF_OUT = os.path.join(ROOT, 'docs', 'continued-fractions.md')
+if os.path.exists(IDX):
+    rows_cf = []
+    for line in open(IDX, encoding='utf-8'):
+        if not line.startswith('| ['):
+            continue
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if len(cells) < 3:
+            continue
+        m = re.match(r'\[([^\]]+)\]\(([^)]+)\)', cells[0])
+        if not m:
+            continue
+        entry, status = cells[1], ' | '.join(cells[2:])
+        short = re.split(r'(?<=[.;:])\s', status, maxsplit=1)[0].replace('|', '∣')
+        rows_cf.append((min(AID.findall(entry) or ['A999999']), entry.replace('|', '∣'), short, m.group(2)))
+    rows_cf.sort()
+    body = ['# Continued fractions, generating functions and recurrences',
+            '',
+            'Conjectured continued fractions, generating functions, recurrences and closed forms from OEIS pages, settled in December 2026. '
+            'Each note gives the full argument; the checking scripts are in [`scripts/top1000/`](../scripts/top1000/). '
+            'Disproofs and misprints found here are also listed in [disproved.md](disproved.md) and [errata.md](errata.md).',
+            '',
+            f'Entries: {len(rows_cf)} write-ups.',
+            '',
+            '| Entry and result | Status | Write-up |', '|---|---|---|']
+    for _, entry, short, path in rows_cf:
+        body.append(f'| {linkify(entry)} | {short} | [{path}](../notes/top1000/{path}) |')
+    open(CF_OUT, 'w', encoding='utf-8').write('\n'.join(body) + '\n')
+    print(f'continued-fractions.md: {len(rows_cf)} write-ups')
