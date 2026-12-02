@@ -29,6 +29,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a062747_recurrence.md](a062747_recurrence.md) | A062747 — Bala's conjectural recurrence: proved | proved, by direct algebra on the explicit sum. |
 | [a062870_displacement_values.md](a062870_displacement_values.md) | A062870: the total displacement takes exactly the even values 0, 2, …, 2⌊n²/4⌋ | **Proved.** For n ≥ 1, D takes exactly the values 0, 2, 4, …, 2⌊n²/4⌋ on S_n. So both statements hold. The maximum ⌊n²/2⌋ is the classical b |
 | [a063019_scambler_dyck.md](a063019_scambler_dyck.md) | A063019 — Scambler's interpretation (Dyck paths whose ascents have length ≡ 0 or 1 mod 4): proved | proved. |
+| [a089026_ordowski_gcd.md](a089026_ordowski_gcd.md) | A089026: Ordowski's gcd conjecture, reduced to Wolstenholme-type coincidences | partial, not counted. |
 | [a090238_lists_of_permutations.md](a090238_lists_of_permutations.md) | A090238 — Bala's conjectural o.g.f. and continued fraction: proved | proved. Both of Bala's claims (May 27 2017) follow from the combinatorial definition and Euler's continued fraction. |
 | [a090494_a092143_padic_products.md](a090494_a092143_padic_products.md) | A090494 and A092143 — Bala's conjectured prime factorizations | both proved by elementary counting. The related A092287 (including the rectangle case) and A129454 already have Lean proofs in Open Math Age |
 | [a094294_recurrence.md](a094294_recurrence.md) | A094294 — Mathar's homogeneous recurrence: proved | proved, by eliminating the inhomogeneous term. |
@@ -52,6 +53,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a171814_bivariate_gf.md](a171814_bivariate_gf.md) | A171814 — Bala's conjectural bivariate g.f.: proved | proved. This is a binomial convolution. |
 | [a173102_partitions_sum.md](a173102_partitions_sum.md) | A173102 — Barker's formulas and Hurt's double sum: proved | proved. |
 | [a176848_compositions.md](a176848_compositions.md) | A176848 — Barker's conjectural g.f.: proved | proved, using the standard composition g.f. |
+| [a181905_cubic_theta_eisenstein.md](a181905_cubic_theta_eisenstein.md) | A181905 — Howroyd's multiplicative formula: proved | independent proof; not counted as new. An Open Math Agents Lean proof of this conjecture landed at 10:10 UTC on 2 Dec, during this run but b |
 | [a186433_inverse_square_triangle.md](a186433_inverse_square_triangle.md) | A186433 — Bala's conjectural e.g.f. for the inverse of the "squares" triangle A186432: proved | proved. The e.g.f. is the unique solution of the linear equation that says the matrix product is the identity. |
 | [a188288_lunar_divisors.md](a188288_lunar_divisors.md) | A188288: lunar (base 2) divisors of 2ⁿ − 3, Sloane's generating function | Proved below for all n ≥ 3. The cases n = 1, 2 are conventions and match the series. |
 | [a189628_morphism_table.md](a189628_morphism_table.md) | A189628: the table of fifteen (3,3) morphisms — every identification checked | **Corrected and settled.** |
@@ -60,6 +62,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a203246_ogf.md](a203246_ogf.md) | A203246 — Bala's conjectural o.g.f.: proved | proved. Both sides are quasi-polynomials of period 2 and degree <= 4. |
 | [a204021_charpoly.md](a204021_charpoly.md) | A204021 — Bala's three conjectures (o.g.f., explicit coefficients, link with A211957): proved | proved, from a determinant recurrence obtained by one row and one column operation. |
 | [a204217_consecutive_parts.md](a204217_consecutive_parts.md) | A204217 — Pol's conjecture (total number of parts in partitions into consecutive parts): proved | proved, by reading off the g.f. |
+| [a207569_bala_gf_telescoping.md](a207569_bala_gf_telescoping.md) | A207569: two of Bala's conjectural g.f.s are the same series; all three agree with the g.f. through x⁵⁹ | partial, not counted. |
 | [a208730_a208731_a208732_torus_knot_sfractions.md](a208730_a208731_a208732_torus_knot_sfractions.md) | A208730, A208731, A208732 — Bala's S-fractions for Hikami's sequences b_n(5), b_n(7), b_n(9) | proved (all three conjectured S-fractions, Peter Bala, Mar 01 2012). The case p = 3 is A079144, which Bala proved; the argument below covers |
 | [a209863_fixed_points_even.md](a209863_fixed_points_even.md) | A209863: from a(2) on, the number of fixed points of A209861 per binary block is even | Proved. This is a short corollary of A209860, whose conjecture is proved in Lean in the OMA corpus (Open Math Agents). The A209863 comment ( |
 | [a211898_3adic_valuation.md](a211898_3adic_valuation.md) | A211898 — the conjectured 3-adic valuation | proved. |
@@ -68,6 +71,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a224928_triangular_pairs_powers_of_two.md](a224928_triangular_pairs_powers_of_two.md) | A224928: T(x) + T(y) = 2^n — conjecture 1 proved, conjecture 2 reduced | - **Partial.** Conjecture 1 is proved below. |
 | [a226513_meixner_sfraction.md](a226513_meixner_sfraction.md) | A226513 rows (A226515, A226738, A226739, A226740): Bala's S-fractions — proved | proved for every row n >= 0 at once. The rows are moment sequences of the negative binomial (Meixner) distribution with c = 1/2, and the cla |
 | [a235140_israel_formula.md](a235140_israel_formula.md) | A235140: a(n) = (2n+7)/3 when every prime factor of n is ≡ 1 (mod 3) | Proved below. |
+| [a245621_cube_averages.md](a245621_cube_averages.md) | A245621: the closed form follows from "7k³ − 9k² + 5k − 1 is never a cube" | partial, not counted. |
 | [a249457_a249458_curvature_denominators.md](a249457_a249458_curvature_denominators.md) | A249457, A249458: the curvature denominators are 7·3^n and 3·7^n | Both are proved below. |
 | [a254048_identity.md](a254048_identity.md) | A254048 — "a(n) = A126760(A139391(n))": proved | proved. The entry calls this a conjecture and says the proof "should be easy"; it is. |
 | [a256037_a256038_brauer_idempotents.md](a256037_a256038_brauer_idempotents.md) | A256037 (proved) and A256038 (data corrected) — idempotents in R-classes of the Brauer monoid |  |
@@ -103,7 +107,9 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a348567_symmetric_sandpiles.md](a348567_symmetric_sandpiles.md) | A348567: fully symmetric recurrent sandpiles, a(n)² = b(n)·2^{A030451(n)} | Proved below. The proof also establishes J. Guillochon's product formula for a(n) (Nov 2026). |
 | [a376628_nu_mock_theta.md](a376628_nu_mock_theta.md) | A376628 — Bala's conjectural g.f. via the mock theta function nu: proved | proved (telescoping plus a first-order q-difference equation). |
 | [a377979_pentagonal_halves.md](a377979_pentagonal_halves.md) | A377979 — both of Bala's conjectures: proved, with a closed form for the series | proved. The series is the even part, in p = q^(1/2), of (1+p)(p;p)_inf. So the exponents are the numbers ceil(g/2), where g runs over the ge |
+| [a379725_perfect_number_totient_inverse.md](a379725_perfect_number_totient_inverse.md) | A379725: Ordowski-type formula for A023900(n·A000396(n)) holds whenever the n-th perfect number is even | partial, not counted. |
 | [a382814_fibonachos.md](a382814_fibonachos.md) | A382814 (Fibonachos): both conjectures are true | Proved. |
+| [a397445_krawtchouk_permanent.md](a397445_krawtchouk_permanent.md) | A397445: permanent of the n × n Krawtchouk matrix vanishes for n ≡ 2, 3 (mod 4) | partial, not counted. |
 | [a398189_v2_schenker_sums.md](a398189_v2_schenker_sums.md) | A398189 — the conjectured 2-adic valuations of generalized Schenker sums | proved. This covers all four listed cases. The case n odd, k ≡ 14 (mod 16) is excluded in the entry itself. |
 
 ## Bonus items (rank > 1000)
