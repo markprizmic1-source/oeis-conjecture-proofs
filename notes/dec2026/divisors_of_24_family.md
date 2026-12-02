@@ -23,3 +23,9 @@ which is 0 iff every k < √n divides n. For a square n = m², the remaining k =
 **A237273 and A238288.** Row n has columns k = 1, …, ⌊√n⌋, and T(n,k) ≠ 0 iff k | n. In A238288, column k is nonzero exactly at rows k² + jk, so again iff k | n. So a row has no zeros iff the lemma's condition holds, i.e. iff n | 24. This also proves Omar E. Pol's comment on A018253. ∎
 
 **A236627** (the number of k ≤ √n not dividing n) and **A228812** (rows with zeros exactly where some k < √n does not divide n). In both, the zeros, respectively the zero-free rows, are exactly the n satisfying the lemma, i.e. n | 24. ∎
+
+**A228814.**
+- An odd column k = 2j − 1 starts at row j² and is nonzero exactly at the rows j² + tj. So T(n, k) ≠ 0 iff j | n.
+- An even column k = 2h starts at row h(h+1) and is nonzero exactly at the multiples of h from there on.
+
+Row n contains every column whose starting row is ≤ n. So row n is zero-free iff every j with j² ≤ n divides n; the even-column conditions are then implied. By the lemma this happens iff n | 24. (The reconstruction from these rules matches the OEIS data.) ∎
