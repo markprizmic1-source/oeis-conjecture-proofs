@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
+Entries settled in the main run (top-1000 targets plus companion entries): **100** (corrected: 7, disproved: 3, proved: 90). Partial results (not counted): 9.
 
 Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **33** (corrected: 4, disproved: 1, proved: 28). They are listed separately below.
 
@@ -43,6 +43,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
 | [a163940_divergent_series_triangle.md](a163940_divergent_series_triangle.md) | A163940 — Bala's explicit formula and row recurrence | partial. Bala's conjectural explicit formula (Jul 2013) and his row-polynomial recurrence are proved here. His third observation, that the r |
 | [a163945_bivariate_gf.md](a163945_bivariate_gf.md) | A163945 — Bala's conjectural g.f. sqrt(1+t)/(1+(1-4x)t)^(3/2): proved | proved. This is a signed binomial transform. |
+| [a165686_siegel_non_lifts.md](a165686_siegel_non_lifts.md) | A165686: Barker's generating function for genus-2 Siegel cusp forms that are not Saito–Kurokawa lifts | Proved. C. Barker's conjectured g.f. (2013) follows from three classical results: Igusa's structure theorem, surjectivity of the Siegel Φ-op |
 | [a171814_bivariate_gf.md](a171814_bivariate_gf.md) | A171814 — Bala's conjectural bivariate g.f.: proved | proved. This is a binomial convolution. |
 | [a173102_partitions_sum.md](a173102_partitions_sum.md) | A173102 — Barker's formulas and Hurt's double sum: proved | proved. |
 | [a176848_compositions.md](a176848_compositions.md) | A176848 — Barker's conjectural g.f.: proved | proved, using the standard composition g.f. |
