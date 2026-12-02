@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **97** (corrected: 7, disproved: 2, proved: 88). Partial results (not counted): 8.
+Entries settled in the main run (top-1000 targets plus companion entries): **97** (corrected: 7, disproved: 2, proved: 88). Partial results (not counted): 9.
 
 Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **10** (corrected: 2, disproved: 1, proved: 7). They are listed separately below.
 
@@ -84,6 +84,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a320591_euler_identity.md](a320591_euler_identity.md) | A320591 — Bala's conjectural o.g.f. for Prod (1 + x^k/(1+x)^k): proved | proved. It is Euler's identity, after the substitution y = x/(1+x). |
 | [a325173_squares.md](a325173_squares.md) | A325173 — Barker's formula and Spezia's e.g.f.: proved | proved, by an elementary factorization. |
 | [a325686_strict_compositions.md](a325686_strict_compositions.md) | A325686 — Barker's conjectured g.f. and recurrence | proved. Barker (May 2019) conjectured a g.f. and a recurrence of order 9; Cariboni confirmed them for n ≤ 5000. |
+| [a328078_conant_left_half.md](a328078_conant_left_half.md) | A328078 / A328079: the left half of the Conant gasket is the previous generation | **Partial.** |
 | [a334596_symmetric_xor_triangles.md](a334596_symmetric_xor_triangles.md) | A334596 — rotationally symmetric XOR-triangles | the conjectured formula is proved. It reads a(1) = 2; a(n) = 0 if n = 2^k + 1; otherwise a(n) = 2^{A008611(n−4)}. |
 | [a340883_periodicity_mod_m.md](a340883_periodicity_mod_m.md) | A340883 — periodicity modulo m: conjecture 1 is false as stated, conjecture 2 is true | - **Conjecture 1** says a(n) mod m is eventually periodic, with pre-period 0 or 1 and minimal period dividing φ(m). It is **disproved**: for |
 | [a341920_simple_strong_triangulations_pentagon.md](a341920_simple_strong_triangulations_pentagon.md) | A341920 — simple strong triangulations of a pentagon: Bala's closed form | proved (both of Peter Bala's conjectures, Feb 06 2022). The proof uses Tutte's census of strong triangulations (the formula in A341856 / A34 |
