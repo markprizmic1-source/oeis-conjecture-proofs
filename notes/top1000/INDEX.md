@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **65** (corrected: 5, proved: 60). Partial results (not counted): 7.
+Entries settled so far: **66** (corrected: 5, disproved: 1, proved: 60). Partial results (not counted): 7.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -18,6 +18,7 @@ Entries settled so far: **65** (corrected: 5, proved: 60). Partial results (not 
 | [a028362_heine_sfraction.md](a028362_heine_sfraction.md) | A028362 — Bala's S-fraction for the self-dual code counts: proved | proved. It is the case c = 0, b = 1 of Heine's continued fraction; a self-contained proof is below. |
 | [a038505_pascal_quarters.md](a038505_pascal_quarters.md) | A038505 — Dement's conjectured identity: proved | proved, using roots-of-unity filters. |
 | [a054120_mcgarvey_conj2.md](a054120_mcgarvey_conj2.md) | A054120 — McGarvey's second conjecture: proved (assuming the first, proved by R. J. Hendel in 2015) | proved, given conjecture 1, which R. J. Hendel's comment in the entry proves. |
+| [a055615_abel_sum_disproof.md](a055615_abel_sum_disproof.md) | A055615 — McGarvey's Abel-limit conjectures are false | both are disproved. With x = 1/b and x = b respectively, the two conjectures say the same thing: F(t) := Σ_{n≥1} n μ(n) e^{−nt} → −12 as t → |
 | [a062747_recurrence.md](a062747_recurrence.md) | A062747 — Bala's conjectural recurrence: proved | proved, by direct algebra on the explicit sum. |
 | [a063019_scambler_dyck.md](a063019_scambler_dyck.md) | A063019 — Scambler's interpretation (Dyck paths whose ascents have length ≡ 0 or 1 mod 4): proved | proved. |
 | [a090238_lists_of_permutations.md](a090238_lists_of_permutations.md) | A090238 — Bala's conjectural o.g.f. and continued fraction: proved | proved. Both of Bala's claims (May 27 2017) follow from the combinatorial definition and Euler's continued fraction. |
