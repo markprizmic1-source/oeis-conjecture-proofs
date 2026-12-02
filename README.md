@@ -230,6 +230,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | Sequence(s) | Result | Note |
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
+| A000712 | a(n) ≡ 0 mod 5 for n ≡ 2,3,4 mod 5 | Proved (Jacobi triple product, classical-type) | [note](notes/dec2026/A000712_mod5.md) |
 | A364174–A364184 (11 entries, "only conjecturally integral") | integrality | Proved (same automaton; A364174 new run, others = A2954xx ratios) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | A295437 (n/3) = A364172, A295445 | Bala: thirds-factorial ratios integral | Proved (q-fraction Legendre automaton, uniform over primes) | [note](notes/dec2026/bala_fractional_factorial_ratios_q3.md) |
 | A324478 | (11!/12)·a(n) divisible by ((n+1)(n+2)(n+3))² (Bala); optimal constant 11!/24 | Proved (Landau digit automaton for p ≤ 13, direct for p ≥ 13) | [note](notes/dec2026/A324478.md) |
