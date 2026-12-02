@@ -33,3 +33,5 @@ Row n contains every column whose starting row is ≤ n. So row n is zero-free i
 **A228813.** This has the same column structure as A228814, but with entries 1. So the same argument applies: zero-free rows occur exactly at n | 24. ∎
 
 **A212119.** T(n, k) is the number of divisors d of n with min(d, n/d) = k, for k ≤ ⌊√n⌋. This is nonzero iff k | n. By the lemma, the zero-free rows are exactly n | 24. ∎
+
+**A228813, second comment (rows nonincreasing ⇔ n ∈ A066522).** Read in column order, row n is the sequence [t | n] for t = 1, 2, … with t² ≤ n, each value repeated once or twice. Such a 0/1 sequence is nonincreasing iff the t ≤ √n dividing n form an initial segment {1, …, k}. That is exactly the definition of A066522. ∎ (Checked against the A066522 data.)
