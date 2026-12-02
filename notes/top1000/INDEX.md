@@ -2,9 +2,9 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **88** (corrected: 5, disproved: 2, proved: 81). Partial results (not counted): 6.
+Entries settled in the main run (top-1000 targets plus companion entries): **88** (corrected: 5, disproved: 2, proved: 81). Partial results (not counted): 7.
 
-Bonus entries ranked above 1000, settled after the top-1000 list was worked through: **8** (corrected: 1, proved: 7). They are listed separately below.
+Bonus entries ranked above 1000, settled after the top-1000 list was worked through: **9** (corrected: 1, disproved: 1, proved: 7). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -91,6 +91,8 @@ Bonus entries ranked above 1000, settled after the top-1000 list was worked thro
 |---|---|---|
 | [a059970_nim_factorials.md](a059970_nim_factorials.md) | A059970: nim-factorials at 2^n − 1 and 2^n + 2^(n−1) − 1 | Both are proved below for all n ≥ 1. |
 | [a098411_hankel_determinants.md](a098411_hankel_determinants.md) | A098411: Hankel determinants of 1/√(1 − 16x + 48x²) | As written, the comment is **false for every n ≥ 9**. The correct evaluation is |
+| [a221834_frozen_compositions.md](a221834_frozen_compositions.md) | A221834: the "frozen single 1" interpretation fails at n = 8 | **Disproved.** The interpretation agrees with the data for n ≤ 7 and fails for every n from 8 to 16. The first counterexample is n = 8, wher |
 | [a232820_gaussian_square_sums.md](a232820_gaussian_square_sums.md) | A232820: Im Σ (a+bi)^{4n} = 0 | Proved below, together with three companion identities. |
 | [a260481_tower_discriminants.md](a260481_tower_discriminants.md) | A260481: a(n)² divides a(n+1) | Proved below, for every n ≥ 0. As a by-product, every a(n) is odd, because 2 is inert in each field. |
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
+| [a350520_compositional_squares.md](a350520_compositional_squares.md) | A350520: compositional squares over F₂ — the odd case | - **Odd case proved** for every n ≥ 1. |
