@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A395833 (mod 3), A303563 | a(n)≡0 mod 3 (n≥2); parity iff n=2^k−1 | Proved (unique mod-p solution; candidate 1+x resp. Catalan; C(3j,j)≡0 mod 3, C(k²,k) even) | [note](notes/dec2026/A395833_A303563.md) |
 | A246056, A246423 | mod-3 pattern (2·A005836); mod-4 pattern (powers of 2) | Proved (Legendre g.f. of Σ C(n,k)²t^k under x/(1+x)² substitution; 3-adic/2-adic binomials) | [note](notes/dec2026/A246056_A246423.md) |
 | A226839, A382318, A382319, A217280 | ≡1 mod 3 ("why?"); mod-3 transfer between the pair; mod 5 digit pattern | Proved (Hurwitz exp; Frobenius + uniqueness; Lucas) | [note](notes/dec2026/batch_A226839_A382318_A217280.md) |
 | A396846 | a(n) ≡ [1,7,5,7] mod 8 | Proved (2-adic expansion of the log; induction) | [note](notes/dec2026/A396846_mod8.md) |
