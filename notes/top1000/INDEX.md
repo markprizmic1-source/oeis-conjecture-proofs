@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **67** (corrected: 5, disproved: 2, proved: 60). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **68** (corrected: 5, disproved: 2, proved: 61). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -136,6 +136,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a284753_discrepancy_bounds.md](a284753_discrepancy_bounds.md) | A284753: −2 < n(1+√3) − a(n) < 3 for all n ≥ 1 (Kimberling's conjecture) | Proved. The lower bound −2 is sharp: it is the exact infimum and is never attained. The supremum is about 2.732 (numerically 1 + √3), so the |
 | [a285160_a285164_morphism_frequencies.md](a285160_a285164_morphism_frequencies.md) | A285160, A285161, A285163, A285164: a(n)/n → 2 | Proved below for all four. |
 | [a285669_discrepancy_bounds.md](a285669_discrepancy_bounds.md) | A285669: −1 < n·r − a(n) < 4 with r = (5+√17)/2 (Kimberling's conjecture) | Proved, with room to spare: n·r − a(n) always lies in [−0.17981, 3.10098]. Dekking had proved the "weak form" (the limit of a(n)/n) in the e |
+| [a287664_discrepancy_bounds.md](a287664_discrepancy_bounds.md) | A287664: −2 < n·r − a(n) < 1 with r = (7+√5)/6 (Kimberling's corrected conjecture) | Proved. The upper bound 1 is sharp: it is the supremum and is never attained. The infimum is −1.0786893…, so the lower bound −2 has room to  |
 | [a298300_typeD_motzkin.md](a298300_typeD_motzkin.md) | A298300: the algebraic equation for type-D Motzkin numbers | **Proved.** |
 | [a330445_log_product_egf.md](a330445_log_product_egf.md) | A330445: a(n) ~ (n−1)!/log(2)^{n−1} | The conjecture is proved, with relative error O(n^{−1/6}·log n). Convergence is slow: the ratio still fluctuates by about 6% at n ≈ 100–400. |
 | [a333603_hamiltonian_walks_7rows.md](a333603_hamiltonian_walks_7rows.md) | A333603: Mathar's order-18 recurrence for Hamiltonian walks in the 7 × (2n+1) grid | Proved. R. J. Mathar's conjectured recurrence (2023) is exactly the minimal linear recurrence of the sequence, so it holds for all n ≥ 18. |
