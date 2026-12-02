@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **92** (corrected: 6, disproved: 2, proved: 84). Partial results (not counted): 8.
+Entries settled in the main run (top-1000 targets plus companion entries): **93** (corrected: 7, disproved: 2, proved: 84). Partial results (not counted): 8.
 
 Bonus entries ranked above 1000, settled after the top-1000 list was worked through: **10** (corrected: 2, disproved: 1, proved: 7). They are listed separately below.
 
@@ -14,6 +14,7 @@ Bonus entries ranked above 1000, settled after the top-1000 list was worked thro
 | [a005321_a289314_a289315_fishburn_cf.md](a005321_a289314_a289315_fishburn_cf.md) | A005321, A289314, A289315 — Bala's two continued fractions for primitive Fishburn matrices | proved, for every q. Peter Bala conjectured (Jul 2017) two continued fractions for the o.g.f.s of A005321 (q = 2), A289314 (q = 3) and A2893 |
 | [a005799_bernoulli_formula.md](a005799_bernoulli_formula.md) | A005799 — Bala's Bernoulli-number formula for the generalized Euler numbers of type 2ⁿ | proved. Peter Bala's "Conjectures" block (Dec 21 2019) contains two statements. The continued fraction for the e.g.f. was later proved by Fu |
 | [a010913_janjic_hessenberg.md](a010913_janjic_hessenberg.md) | A010913 — Janjić's Hessenberg-determinant conjecture: proved | proved. It follows from the recurrence a(n) = 6a(n-1) - 2a(n-2), which Sloane proved with PtoRv, together with the standard composition expa |
+| [a019952_valianatos_product.md](a019952_valianatos_product.md) | A019952: Valianatos's product equals tan(π/5), not tan(3π/10) | **False as stated**, and corrected below. With a_n + b_n = 10n + 5 (n ≥ 0) the product equals **tan(π/5) = 1/A019952 ≈ 0.72654**. Equivalent |
 | [a020748_a048582_pisot.md](a020748_a048582_pisot.md) | A020748 (Pisot T(4,10)) and A048582 (Pisot L(4,9)): the conjectured g.f. and recurrence are proved | proved, with a computer-assisted argument: an exact check over a finite range plus an explicit tail bound. The entries warn that conjectured |
 | [a024283_tangent_cf.md](a024283_tangent_cf.md) | A024283 — Bala's conjectural continued fraction: proved | proved. Contracting Bala's fraction gives a J-fraction, and the same J-fraction comes from the classical Stieltjes–Rogers S-fraction for the |
 | [a025358_four_positive_squares.md](a025358_four_positive_squares.md) | A025358: even numbers that are a sum of 4 positive squares in exactly 2 ways | Proved below (computer-assisted). OMA has a statement (oeis-a025358.lean) but no proof. |
