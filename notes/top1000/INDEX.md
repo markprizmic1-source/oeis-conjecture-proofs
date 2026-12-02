@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **37** (corrected: 5, disproved: 1, proved: 31). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **57** (corrected: 5, disproved: 1, proved: 51). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
