@@ -231,6 +231,12 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | Bala: a(n) mod k eventually periodic, period \| φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A363104 | A ≡ θ₃(x) mod 4 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A363184 | A ≡ θ₃(x²) mod 4 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A379202 | a(n) even for n>1 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A379204 | even; ≡2 mod 4 iff n=m²+1 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A356508 | a(n)≡2 mod 4 iff n=2k, p(k) odd (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
+| A292180 | a((2n-1)²)/4 odd; a(n)≡4d(n) mod 8 (proved) | notes/dec2026/hanna_bilateral_mod4_batch.md |
 | A380060 | a(n)≡2 mod 4 iff n square (proved) | notes/dec2026/A380060_A379764.md |
 | A379764 | odd iff square; ≡(-1)^(n-1) mod 4 (proved) | notes/dec2026/A380060_A379764.md |
 | A380680 | mod 4: a(n)≡2 iff n=2m² (OEIS wording 'n square' is false; corrected + proved) | notes/dec2026/A380680.md |
