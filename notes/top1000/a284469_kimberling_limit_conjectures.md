@@ -1,8 +1,8 @@
-# Kimberling's limit conjectures a(n)/n → θ for letter positions in morphic words: 42 proved, 7 disproved
+# Kimberling's limit conjectures a(n)/n → θ for letter positions in morphic words: 41 proved, 7 disproved
 
 **Bonus item.** These are unranked companion entries.
 
-**Status:** 42 proved and 7 disproved. In the 7 disproved entries the conjectured closed form for the limit is wrong; the true limit is given.
+**Status:** 41 proved and 7 disproved. In the 7 disproved entries the conjectured closed form for the limit is wrong; the true limit is given.
 
 Script: `scripts/top1000/kimberling_limits.py`. It uses the base-word builder in `kimberling_batch.py`.
 
@@ -20,7 +20,7 @@ The script regenerates w and the positions and matches both against the OEIS dat
 
 **The limit.** It follows that a(n)/n → 1/f_t. The script computes 1/f_t exactly in ℚ(√d) and compares it with the conjectured θ.
 
-## Proved (42)
+## Proved (41)
 
 | A-number | base word | θ = lim a(n)/n |
 |---|---|---|
@@ -42,7 +42,6 @@ The script regenerates w and the positions and matches both against the OEIS dat
 | A284590 | pos. of 1 in A284588 | sqrt(3) |
 | A284681 | pos. of 0 in A284680 | sqrt(13)/6 + 7/6 |
 | A284682 | pos. of 1 in A284680 | 1/2 + sqrt(13)/2 |
-| A284746 | pos. of 0 in A284745 | sqrt(13)/6 + 5/6 |
 | A284955 | pos. of 0 in A284954 | sqrt(13)/6 + 5/6 |
 | A284956 | pos. of 1 in A284954 | 3/2 + sqrt(13)/2 |
 | A284958 | pos. of 0 in A284957 | sqrt(13)/6 + 5/6 |
@@ -83,5 +82,5 @@ In each case the claimed θ and the true limit 1/f_t lie in different quadratic 
 
 For A285428 and A285429 the claimed values ((61−√3)/26 = 2.27954… and (82+√3)/47 = 1.78153…) are numerically close to the true limits (5+√17)/4 = 2.28078… and (3+√17)/4 = 1.78078…, so they look like closed forms fitted to the numbers. For A285413 and the A2844xx entries the claimed value seems to be copied from a sibling entry.
 
-**Prior art, excluded.** Dekking has already noted that the conjectures in A285401, A285402 and A285412 are false. Limit conjectures with a proof in the entry (Dekking) were skipped.
+**Prior art, excluded.** Dekking has already noted that the conjectures in A285401, A285402 and A285412 are false, and a 2017 comment by Zabolotskii in A284746 already shows that conjecture true. Limit conjectures with a proof in the entry (Dekking) were skipped.
 
