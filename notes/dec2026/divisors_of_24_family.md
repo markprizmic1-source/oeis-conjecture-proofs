@@ -21,3 +21,5 @@ Divisors pair up across √n, so d(n) = 2·#{k < √n : k | n} + [n is a square]
 which is 0 iff every k < √n divides n. For a square n = m², the remaining k = m divides n automatically. So this is exactly the lemma's condition, and a(n) = 0 iff n | 24. ∎ (The formula was checked against the data, and the zeros were checked up to 10⁵.)
 
 **A237273 and A238288.** Row n has columns k = 1, …, ⌊√n⌋, and T(n,k) ≠ 0 iff k | n. In A238288, column k is nonzero exactly at rows k² + jk, so again iff k | n. So a row has no zeros iff the lemma's condition holds, i.e. iff n | 24. This also proves Omar E. Pol's comment on A018253. ∎
+
+**A236627** (the number of k ≤ √n not dividing n) and **A228812** (rows with zeros exactly where some k < √n does not divide n). In both, the zeros, respectively the zero-free rows, are exactly the n satisfying the lemma, i.e. n | 24. ∎
