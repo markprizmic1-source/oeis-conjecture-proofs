@@ -231,6 +231,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | Bala: a(n) mod k eventually periodic, period \| φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A337949, A337951, A337950 | mod-3/mod-5 patterns | Proved (b ≡ −1 parity; Jacobi triple product + divisor sums) | [note](notes/dec2026/A337949_A337950_A337951.md) |
 | A396793, A396794, A396795 | a(n) ≡ 0 mod 3/4/5 for n > 1 | Proved (rescale A = x + cB; divided recursion has unit leading coefficient) | [note](notes/dec2026/A396793_A396794_A396795.md) |
 | A246538 | a(n) ≡ 1 mod 3 iff n ∈ 4·A005836, else 0 | Proved (Lucas + Frobenius digit-product factorization) | [note](notes/dec2026/A246538.md) |
 | A000364 | secant numbers: a(2n) ≡ 5, a(2n+1) ≡ 1 (mod 60) | Proved (recurrence + periodic closed-form check mod 60) | [note](notes/dec2026/A000364_mod60.md) |
