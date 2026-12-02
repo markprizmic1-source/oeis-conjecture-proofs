@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **105** (corrected: 7, disproved: 3, proved: 95). Partial results (not counted): 11.
+Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
 
 Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **36** (corrected: 4, disproved: 1, proved: 31). They are listed separately below.
 
@@ -101,6 +101,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a348567_symmetric_sandpiles.md](a348567_symmetric_sandpiles.md) | A348567: fully symmetric recurrent sandpiles, a(n)² = b(n)·2^{A030451(n)} | Proved below. The proof also establishes J. Guillochon's product formula for a(n) (Nov 2026). |
 | [a376628_nu_mock_theta.md](a376628_nu_mock_theta.md) | A376628 — Bala's conjectural g.f. via the mock theta function nu: proved | proved (telescoping plus a first-order q-difference equation). |
 | [a377979_pentagonal_halves.md](a377979_pentagonal_halves.md) | A377979 — both of Bala's conjectures: proved, with a closed form for the series | proved. The series is the even part, in p = q^(1/2), of (1+p)(p;p)_inf. So the exponents are the numbers ceil(g/2), where g runs over the ge |
+| [a382814_fibonachos.md](a382814_fibonachos.md) | A382814 (Fibonachos): both conjectures are true | Proved. |
 | [a398189_v2_schenker_sums.md](a398189_v2_schenker_sums.md) | A398189 — the conjectured 2-adic valuations of generalized Schenker sums | proved. This covers all four listed cases. The case n odd, k ≡ 14 (mod 16) is excluded in the entry itself. |
 
 ## Bonus items (rank > 1000)
