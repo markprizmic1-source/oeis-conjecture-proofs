@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **99** (corrected: 7, disproved: 3, proved: 89). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **27** (corrected: 4, disproved: 1, proved: 22). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **28** (corrected: 4, disproved: 1, proved: 23). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -121,3 +121,4 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a336244_two_row_subdivisions.md](a336244_two_row_subdivisions.md) | A336244: the coefficient conjectures for subdivisions of a two-row grid | **Proved** (all four). |
 | [a342645_major_index_diagonals.md](a342645_major_index_diagonals.md) | A342645: the diagonals of the stable major-index triangle | **Proved** (all of them). |
 | [a350520_compositional_squares.md](a350520_compositional_squares.md) | A350520: compositional squares over F₂ — the odd case | - **Odd case proved** for every n ≥ 1. |
+| [a361190_wedge_excursions.md](a361190_wedge_excursions.md) | A361190: the excursion exponent is 1 + π/arctan(√2) | Kotesovec's conjecture is proved. The proof applies Denisov and Wachtel's local limit theorem for random walks in cones. As a corollary, the |
