@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **104** (corrected: 7, disproved: 3, proved: 94). Partial results (not counted): 11.
+Entries settled in the main run (top-1000 targets plus companion entries): **105** (corrected: 7, disproved: 3, proved: 95). Partial results (not counted): 11.
 
 Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **36** (corrected: 4, disproved: 1, proved: 31). They are listed separately below.
 
@@ -90,6 +90,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a307107_primorial_quotients.md](a307107_primorial_quotients.md) | A307107: both conjectures are true | Proved, both of them. |
 | [a319687_stern_multiplicative_even.md](a319687_stern_multiplicative_even.md) | A319687: all terms are even | Proved, as a two-line corollary of the parity rule for Stern's sequence. That rule is in A261179 (Karttunen, 2025) and in OMA's Lean proof ` |
 | [a320591_euler_identity.md](a320591_euler_identity.md) | A320591 — Bala's conjectural o.g.f. for Prod (1 + x^k/(1+x)^k): proved | proved. It is Euler's identity, after the substitution y = x/(1+x). |
+| [a323844_same_game_columns.md](a323844_same_game_columns.md) | A323844 ("same game"): the column polynomials | Proved. |
 | [a325173_squares.md](a325173_squares.md) | A325173 — Barker's formula and Spezia's e.g.f.: proved | proved, by an elementary factorization. |
 | [a325686_strict_compositions.md](a325686_strict_compositions.md) | A325686 — Barker's conjectured g.f. and recurrence | proved. Barker (May 2019) conjectured a g.f. and a recurrence of order 9; Cariboni confirmed them for n ≤ 5000. |
 | [a328078_conant_left_half.md](a328078_conant_left_half.md) | A328078 / A328079: the left half of the Conant gasket is the previous generation | **Partial.** |
