@@ -1,6 +1,6 @@
-# Top-1000 OEIS conjecture run (2–3 Dec 2026)
+# Continued fractions, generating functions and recurrences (December 2026)
 
-Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
+Open conjectures on OEIS pages that were not already proved in open-math-agents or the OEIS Open benchmark. Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
 Entries settled so far: **56** (corrected: 4, proved: 52). Partial results (not counted): 4.
 

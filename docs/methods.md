@@ -35,4 +35,4 @@ Split the sum by whether p divides the index. The p | k part matches termwise by
 ## Continued fractions, Hankel determinants and orthogonal polynomials
 Conjectured S- and J-fractions are proved by contraction to a known classical fraction (Heine, Stieltjes–Rogers, Meixner) or by a production-matrix argument. Hankel transforms follow from Heilermann's formula.
 - Representative: [bala_sfraction.md](../notes/dec2026/bala_sfraction.md), [a188475_hankel.md](../notes/a188475_hankel.md)
-- The Top-1000 run uses this heavily; see [notes/top1000/INDEX.md](../notes/top1000/INDEX.md).
+- Many more examples are in [notes/top1000/INDEX.md](../notes/top1000/INDEX.md).

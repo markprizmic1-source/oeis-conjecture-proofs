@@ -11,7 +11,7 @@ Proofs, disproofs and corrections of open conjectures recorded in the [On-Line E
 | New proofs (no earlier proof found) | 187 | [catalog → New proofs](docs/catalog.md#new-proofs) |
 | Corrections: the OEIS statement is false or misprinted | 21 | [docs/corrections.md](docs/corrections.md) |
 | Independent proofs of results already proved elsewhere | 207 | [catalog → Independent proofs](docs/catalog.md#independent-proofs-of-known-results) |
-| Top-1000 run (in progress) | 56 | [notes/top1000/INDEX.md](notes/top1000/INDEX.md) |
+| Continued fractions, g.f. and recurrence conjectures (in progress) | 56 | [notes/top1000/INDEX.md](notes/top1000/INDEX.md) |
 | Longer results with papers (November 2026) | about 100 | [docs/highlights.md](docs/highlights.md) |
 
 The first three rows count the December 2026 runs only.
@@ -33,7 +33,7 @@ The first three rows count the December 2026 runs only.
 |---|---|
 | [`docs/`](docs/) | Start here: the [catalog](docs/catalog.md), [corrections](docs/corrections.md), [highlights](docs/highlights.md), [papers](docs/papers.md) and [methods](docs/methods.md) |
 | [`paper/`](paper/) | Typeset papers (PDF and LaTeX) |
-| [`notes/`](notes/) | Markdown write-ups: November results at the top level, [`dec2026/`](notes/dec2026/) for the December runs, [`top1000/`](notes/top1000/) for the Top-1000 run |
+| [`notes/`](notes/) | Markdown write-ups: November results at the top level, [`dec2026/`](notes/dec2026/) for the December runs, [`top1000/`](notes/top1000/) for the continued-fraction and g.f. results |
 | [`scripts/`](scripts/) | Verification scripts, laid out the same way as `notes/` |
 | [`tools/`](tools/) | Maintenance scripts (catalog generator) |
 

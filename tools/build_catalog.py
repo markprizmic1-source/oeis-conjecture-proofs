@@ -82,7 +82,7 @@ def count(st):
 n_new, n_corr, n_prior = count('new'), count('corr'), count('prior')
 doc = f"""# Catalog of results (December 2026 runs)
 
-Every OEIS entry settled in the December 2026 runs, grouped by status. Entries that share a write-up and a result are merged into one row. Results from November and the longer write-ups are in [highlights.md](highlights.md); the Top-1000 run keeps its own index in [notes/top1000/INDEX.md](../notes/top1000/INDEX.md).
+Every OEIS entry settled in the December 2026 runs, grouped by status. Entries that share a write-up and a result are merged into one row. Results from November and the longer write-ups are in [highlights.md](highlights.md); the continued-fraction and g.f. results have their own index in [notes/top1000/INDEX.md](../notes/top1000/INDEX.md).
 
 | Status | Entries |
 |---|---|
