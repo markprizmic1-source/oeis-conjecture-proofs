@@ -253,6 +253,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 | A326584 | Luschny's three conjectures (Bernoulli gcd = n iff prime/Carmichael; odd a(n)=1 iff A121707; Korselt fixed points) via von Staudt–Clausen and Faulhaber | `a326584.md` |
 | A363574, A363568 | Hanna's two conjectures: n[xⁿ]log A ≡ 2σ(n) mod 4 (mod-4 reduction + Jacobi's (q;q)³ + theta identities) | `a363574.md` |
 | A268298 (partial) | a(3^k) = 1 proved via a pairing cancellation; converse proved for N = 3^k·p and verified to 6000 | `a268298.md` |
+| A248107 = A352561 | affine Mendelsohn triple systems ↔ ℤ[ω]-modules (Sloane's conjecture): f²−f+1=0 and isomorphisms are module isomorphisms | `a248107.md` |
 | A357509, A357568, A357569 | Bala's level-r conjectures mod p^(3r+3) (incl. general-k Conjecture 2 of A357568/A357569) via a scaled Jacobsthal lemma for balanced binomial products; p ≥ 7 (r ≥ 2), p = 5 (r ≥ 3). A357569 Conj 1 was already proved in OEIS Open | `balanced_binomials.md` |
 | A357565, A357566, A357671, A357672, A357673, A357674 | Bala's level-1 conjectures a(p) ≡ a(1) mod p⁵ (Conj 1, and Conj 3 for all m at level 1), p ≥ 7, via weights −2m², m(m+2) for sums of squares/cubes of C(n+k−1,k) and the harmonic identity 2pH(1,2) ≡ 3H⁽²⁾ mod p³. (A357565 Conj 2, A357674 Conj 1 were already proved in OEIS Open) | `bala_sums_r1.md` |
 
