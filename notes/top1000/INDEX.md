@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **58** (corrected: 4, proved: 54). Partial results (not counted): 6.
+Entries settled so far: **59** (corrected: 4, proved: 55). Partial results (not counted): 6.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -43,6 +43,7 @@ Entries settled so far: **58** (corrected: 4, proved: 54). Partial results (not 
 | [a254048_identity.md](a254048_identity.md) | A254048 — "a(n) = A126760(A139391(n))": proved | proved. The entry calls this a conjecture and says the proof "should be easy"; it is. |
 | [a259557_harmonic_binomial_sum.md](a259557_harmonic_binomial_sum.md) | A259557 — Bala's harmonic-number sum for binomial(4n-1, 2n): proved | proved, by differentiating a generalized Chu–Vandermonde identity. |
 | [a267090_square_rows.md](a267090_square_rows.md) | A267090 — the three conjectures: proved (the first one, read in its evident sense) | proved. These are direct binary computations. |
+| [a267482_gaussian_chebyshev.md](a267482_gaussian_chebyshev.md) | A267482 — the general Gaussian-polynomial conjecture | proved. The general-m conjecture stated in the entry is a direct consequence of the q-binomial theorem. Baruchel's conjecture was already pr |
 | [a272266_a272267_a272398_unions.md](a272266_a272267_a272398_unions.md) | A272266, A272267, A272398 — unions of figurate numbers: all conjectured formulas proved | proved. In each case the union is an exact quasi-polynomial in n, so the conjectured g.f.s, recurrences and closed forms all hold. |
 | [a276469_cyclotomic_mod_n.md](a276469_cyclotomic_mod_n.md) | A276469 — cyclotomic values C_m(k) mod m: all conjectures settled (conjecture 2 is false as stated; corrected version proved) | settled in full. |
 | [a281000_catalan_triangle.md](a281000_catalan_triangle.md) | A281000 — three conjectures for T(n,k) = C(2n+1,2k+1)·Catalan(n-k): (1) and (3) proved; (2) proved after correcting its indexing | - (1) proved; |
