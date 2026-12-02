@@ -4,7 +4,7 @@ Targets: the 1,000 highest-ranked open OEIS conjectures that were not already pr
 
 Entries settled in the main run (top-1000 targets plus companion entries): **100** (corrected: 7, disproved: 3, proved: 90). Partial results (not counted): 9.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **34** (corrected: 4, disproved: 1, proved: 29). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **35** (corrected: 4, disproved: 1, proved: 30). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -117,6 +117,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a205497_zigzag_columns.md](a205497_zigzag_columns.md) | A205497 family (zig-zag Eulerian numbers): column g.f.s, ratio limits, and two formula typos | A205495 proved; A205496 g.f. corrected (2 coefficients); A205497 Conj. 5.4 corrected (sign of x^14); rest prior art. |
 | [a221834_frozen_compositions.md](a221834_frozen_compositions.md) | A221834: the "frozen single 1" interpretation fails at n = 8 | **Disproved.** The interpretation agrees with the data for n ≤ 7 and fails for every n from 8 to 16. The first counterexample is n = 8, wher |
 | [a232820_gaussian_square_sums.md](a232820_gaussian_square_sums.md) | A232820: Im Σ (a+bi)^{4n} = 0 | Proved below, together with three companion identities. |
+| [a242249_colored_trees_growth.md](a242249_colored_trees_growth.md) | A242249: growth constants of rooted trees with k-colored non-root nodes satisfy d(k) ~ k·e | Kotesovec's conjecture (2014) is proved, with explicit bounds: |
 | [a258900_a258924_generalized_sine.md](a258900_a258924_generalized_sine.md) | A258900 and A258924: Kotesovec's constants for the generalized sines | Both conjectured constants are proved by singularity analysis. The script confirms each to 40 digits. |
 | [a260481_tower_discriminants.md](a260481_tower_discriminants.md) | A260481: a(n)² divides a(n+1) | Proved below, for every n ≥ 0. As a by-product, every a(n) is odd, because 2 is inert in each field. |
 | [a276472_modified_pascal.md](a276472_modified_pascal.md) | A276472: the 35 conjectured relations of the modified Pascal triangle | - **34 of the 35 relations are proved.** **Relation 8 is false as printed.** It should read T(2n,n+1) − T(2n,n) = A026671(**n−2**) for n ≥ 2 |
