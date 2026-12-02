@@ -1,5 +1,7 @@
 # Proofs of conjectures from the OEIS
 
+**Top-1000 run (2–3 Dec 2026):** see [notes/top1000/INDEX.md](notes/top1000/INDEX.md).
+
 Short, self-contained proofs of conjectured generating functions recorded in the [OEIS](https://oeis.org). Each comes with a script that checks it against the data.
 
 Paper: [`paper/five_oeis_conjectures.pdf`](paper/five_oeis_conjectures.pdf)
