@@ -231,6 +231,9 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | Bala: a(n) mod k eventually periodic, period \| φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A355350 | columns 1,2 = A000716, A023005 (proved) | notes/dec2026/A355350_A355360_A355870.md |
+| A355360 | columns 1,2 = A000716, 2*A023005 (proved) | notes/dec2026/A355350_A355360_A355870.md |
+| A355870 | T(n,1)=A000716(n) (proved) | notes/dec2026/A355350_A355360_A355870.md |
 | A380681 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
 | A380682 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
 | A380683 | F integral iff p prime (general conjecture; proved) | notes/dec2026/A380681_A380686_prime_integrality.md |
