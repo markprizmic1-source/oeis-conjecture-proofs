@@ -2,7 +2,10 @@
 
 **Bonus item.** These are unranked companion entries.
 
-**Status:** 41 proved and 7 disproved. In the 7 disproved entries the conjectured closed form for the limit is wrong; the true limit is given.
+**Status:** independent re-derivation; not counted as new. All 48 items here (A284469, A284470, A284472, A284473, A284488, A284489, A284491, A284492, A284509, A284510, A284513, A284514, A284525, A284526, A284528, A284529, A284534, A284535, A284589, A284590, A284681, A284682, A284955, A284956, A284958, A284959, A285413, A285428, A285429, A285502, A285503, A285505, A285506, A285566, A285567, A285569, A285597, A285598, A285600, A285601, A285622, A285623, A285626, A285627, A285658, A285659, A285662, A285663) already have complete Lean proofs or disproofs in the Open Math Agents repository.
+
+**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this run started) contains complete Lean proofs or disproofs for A284469, A284470, A284472, A284473, A284488, A284489, A284491, A284492, A284509, A284510, A284513, A284514, A284525, A284526, A284528, A284529, A284534, A284535, A284589, A284590, A284681, A284682, A284955, A284956, A284958, A284959, A285413, A285428, A285429, A285502, A285503, A285505, A285506, A285566, A285567, A285569, A285597, A285598, A285600, A285601, A285622, A285623, A285626, A285627, A285658, A285659, A285662, A285663, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this run. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
+
 
 Script: `scripts/top1000/kimberling_limits.py`. It uses the base-word builder in `kimberling_batch.py`.
 

@@ -2,7 +2,10 @@
 
 **Bonus item.** These are unranked companion entries.
 
-**Status:**
+**Status:** independent re-derivation; not counted as new. All 6 items here (A283963, A283966, A284368, A284369, A284386, A284505) already have complete Lean proofs or disproofs in the Open Math Agents repository.
+
+**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this run started) contains complete Lean proofs or disproofs for A283963, A283966, A284368, A284369, A284386, A284505, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this run. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
+
 
 - A284368, A284369, A284505, A283966, A283963: proved.
 - A284386: corrected. The stated r = (5+√3)/2 should be (5+√13)/2.

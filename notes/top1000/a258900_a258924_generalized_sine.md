@@ -2,7 +2,10 @@
 
 **Bonus item.** A258900 is ranked 2206, outside the top 1000. Its sibling A258924 (the p = 5 case) is unranked and carries the same kind of conjecture.
 
-**Status:** Both conjectured constants are proved by singularity analysis. The script confirms each to 40 digits.
+**Status:** 1 of the items here already have complete Lean proofs or disproofs in the Open Math Agents repository, and are not counted as new results: A258924. Still new here: A258900.
+
+**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this run started) contains complete Lean proofs or disproofs for A258924, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this run. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
+
 
 Script: `scripts/top1000/check_a258900_a258924.py`.
 

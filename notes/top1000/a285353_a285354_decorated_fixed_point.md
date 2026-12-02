@@ -2,7 +2,10 @@
 
 **Bonus item.** These are unranked companion entries.
 
-**Status:**
+**Status:** independent re-derivation; not counted as new. All 2 items here (A285353, A285354) already have complete Lean proofs or disproofs in the Open Math Agents repository.
+
+**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this run started) contains complete Lean proofs or disproofs for A285353, A285354, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this run. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
+
 
 - **A285353: proved.** The conjecture is 3n − 2 − a(n) ∈ {0,1}.
 - **A285354: corrected.** The conjecture as stated, 3n/2 + 1/2 − a(n) ∈ {0, 1/2, 1}, is false already at n = 2. With +1 in place of +1/2 it is true.

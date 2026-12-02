@@ -1,6 +1,6 @@
 # A277410 — Hanna's column-g.f. conjecture
 
-**Status:** proved, including the degree claim. Hanna's remark that the top coefficient of P(k,x) is A059332(k+1) holds up to the sign (−1)^k. Open Math Agents has a Lean *statement* of this conjecture (`statements/oeis-a277410.lean`) but no proof.
+**Status:** overlap with prior art; not counted as new. Open Math Agents lists a proof file, `proofs/oeis-a277410.lean`, in its proof index fetched on 2 Dec at 11:04 UTC. That predates this write-up (11:50 UTC). An earlier check, against an older snapshot, had found only the Lean statement. This note additionally proves the degree claim, and shows that Hanna's top-coefficient remark holds up to the sign (−1)^k.
 
 ## Setting
 

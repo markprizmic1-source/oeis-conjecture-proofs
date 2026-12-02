@@ -2,7 +2,10 @@
 
 **Bonus item.** A000071 is ranked 3424, outside the top 1000. A349948 is not ranked; it carries the same conjecture by the same author and is proved by the same argument.
 
-**Status:** Both conjectures proved. They follow from the classical fact that the orbit of 0 under an integer polynomial is a strong divisibility sequence.
+**Status:** 1 of the items here already have complete Lean proofs or disproofs in the Open Math Agents repository, and are not counted as new results: A349948. Still new here: A000071.
+
+**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this run started) contains complete Lean proofs or disproofs for A349948, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this run. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
+
 
 Script: `scripts/top1000/check_a000071_a349948.py`.
 

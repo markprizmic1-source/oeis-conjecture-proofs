@@ -2,7 +2,10 @@
 
 **Bonus item.** These are unranked companion entries.
 
-**Status:** proved, for both entries.
+**Status:** independent re-derivation; not counted as new. All 2 items here (A286050, A286051) already have complete Lean proofs or disproofs in the Open Math Agents repository.
+
+**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this run started) contains complete Lean proofs or disproofs for A286050, A286051, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this run. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
+
 
 **Credit.** Dekking proved the {011→1} analogue (A286047, A286048) in 2022. He used the reformulation used here: the transformed word is a concatenation of the 2-blocks 01 and 10. Here that property follows from a short direct argument.
 

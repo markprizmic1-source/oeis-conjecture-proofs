@@ -2,7 +2,10 @@
 
 **Bonus item.** These are unranked companion entries.
 
-**Status:** 20 proved, 1 corrected (A285374) and 4 disproved (A285126, A285127, A285129, A285130).
+**Status:** independent re-derivation; not counted as new. All 25 items here (A283965, A284371, A284507, A284655, A284658, A284931, A284936, A284937, A284941, A285126, A285127, A285129, A285130, A285276, A285343, A285346, A285360, A285374, A285375, A285531, A285532, A285534, A285535, A285618, A285619) already have complete Lean proofs or disproofs in the Open Math Agents repository.
+
+**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this run started) contains complete Lean proofs or disproofs for A283965, A284371, A284507, A284655, A284658, A284931, A284936, A284937, A284941, A285126, A285127, A285129, A285130, A285276, A285343, A285346, A285360, A285374, A285375, A285531, A285532, A285534, A285535, A285618, A285619, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this run. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
+
 
 Script: `scripts/top1000/kimberling_batch2.py`. It reuses the discrepancy machinery of `kimberling_batch.py` and the sharp-case prover `kimberling_sharp.py` from the earlier Kimberling batches. Results are in `kimb_batch2.json`.
 
