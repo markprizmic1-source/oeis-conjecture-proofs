@@ -2,9 +2,9 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 11.
+Entries settled in the main run (top-1000 targets plus companion entries): **106** (corrected: 7, disproved: 3, proved: 96). Partial results (not counted): 13.
 
-Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **241** (corrected: 8, disproved: 22, proved: 211). They are listed separately below.
+Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **249** (corrected: 9, disproved: 22, proved: 218). They are listed separately below.
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -135,6 +135,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a283965_kimberling_sqrt_bounds_batch.md](a283965_kimberling_sqrt_bounds_batch.md) | Kimberling's bounds for letter positions in binary morphic words: 20 proved, 1 corrected, 4 disproved | 20 proved, 1 corrected (A285374) and 4 disproved (A285126, A285127, A285129, A285130). |
 | [a284365_discrepancy_counterexample.md](a284365_discrepancy_counterexample.md) | A284365: the upper bound in Kimberling's conjecture fails (−2 < n·r − a(n) < 2, r = (9+√21)/6) |  |
 | [a284366_discrepancy_counterexample.md](a284366_discrepancy_counterexample.md) | A284366: the upper bound in Kimberling's conjecture fails (−1 < n·s − a(n) < 2, s = (−1+√21)/2) |  |
+| [a284368_kimberling_uv_basewords.md](a284368_kimberling_uv_basewords.md) | Kimberling's u/v conjectures in six base-word entries: 5 proved, 1 corrected | - A284368, A284369, A284505, A283966, A283963: proved. |
 | [a284469_kimberling_limit_conjectures.md](a284469_kimberling_limit_conjectures.md) | Kimberling's limit conjectures a(n)/n → θ for letter positions in morphic words: 41 proved, 7 disproved | 41 proved and 7 disproved. In the 7 disproved entries the conjectured closed form for the limit is wrong; the true limit is given. |
 | [a284684_thue_morse_transform_limits.md](a284684_thue_morse_transform_limits.md) | Kimberling's limit conjectures for letter positions in {u→v}-transforms of the Thue–Morse word: 32 proved, 1 corrected | 32 proved. One is corrected: A285964 states the limit as 4/5 where it should be 5/4. |
 | [a284753_discrepancy_bounds.md](a284753_discrepancy_bounds.md) | A284753: −2 < n(1+√3) − a(n) < 3 for all n ≥ 1 (Kimberling's conjecture) |  |
@@ -146,6 +147,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a285516_run_halving_transform_limits.md](a285516_run_halving_transform_limits.md) | Kimberling's limit conjectures for the {00→0, 11→1}-transforms of three limiting words: 6 proved | 6 proved: A285516, A285517, A285590, A285591, A285593, A285594. |
 | [a285669_discrepancy_bounds.md](a285669_discrepancy_bounds.md) | A285669: −1 < n·r − a(n) < 4 with r = (5+√17)/2 (Kimberling's conjecture) | Proved, with room to spare: n·r − a(n) always lies in [−0.17981, 3.10098]. Dekking had proved the "weak form" (the limit of a(n)/n) in the e |
 | [a285678_fibonacci_transform_gaps.md](a285678_fibonacci_transform_gaps.md) | A285678, A285681, A285682: gap conjectures for {u→2}-transforms of the Fibonacci word | all three proved. |
+| [a285972_a308187_short_proofs.md](a285972_a308187_short_proofs.md) | Short proofs: A285972 (Mathar's conjecture) and A308187 (Irvine's conjecture); partial results for A284388 and A284391 | - A285972: proved. |
 | [a286050_thue_morse_110_transform.md](a286050_thue_morse_110_transform.md) | A286050 and A286051: 2n − a(n) ∈ {0,1} for the {110→1}-transform of Thue–Morse | proved, for both entries. |
 | [a287664_discrepancy_bounds.md](a287664_discrepancy_bounds.md) | A287664: −2 < n·r − a(n) < 1 with r = (7+√5)/6 (Kimberling's corrected conjecture) |  |
 | [a298300_typeD_motzkin.md](a298300_typeD_motzkin.md) | A298300: the algebraic equation for type-D Motzkin numbers | **Proved.** |
