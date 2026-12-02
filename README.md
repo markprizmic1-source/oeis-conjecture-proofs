@@ -229,6 +229,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 
 | Sequence(s) | Result | Note |
 |---|---|---|
+| A184894 | a(m) ≡ 0 mod 3 except at m = (3^n+1)/2 | Proved (Frobenius-additive iteration; exact residue C(n,j)); converse false at m=365 | [note](notes/dec2026/A184894.md) |
 | A233319 | infinite family a(n) ≡ 0 mod 3^k for n ≥ 3k−2 (all k) | Proved (rescaling by π³=3 + invariant set) | [note](notes/dec2026/A233319_3adic.md) |
 | A232686 | ALL conjectures incl. the infinite family 2^k for n≥2k−1 and a(2n) ≡ 2^n mod 2^{n+1} | Proved (ramified rescaling A(x/√2) + invariant set under Picard map) | [note](notes/dec2026/A232686.md) |
 | A276231 | a(n) ≡ 0 mod 3 iff n ≡ 5 mod 6, else ≡ 1 | Proved (explicit Lagrange/Abel sum + Lucas) | [note](notes/dec2026/A276231.md) |
