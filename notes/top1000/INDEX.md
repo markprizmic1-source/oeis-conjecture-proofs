@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled in the main run (top-1000 targets plus companion entries): **104** (corrected: 7, disproved: 3, proved: 94). Partial results (not counted): 9.
+Entries settled in the main run (top-1000 targets plus companion entries): **104** (corrected: 7, disproved: 3, proved: 94). Partial results (not counted): 11.
 
 Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same run: **36** (corrected: 4, disproved: 1, proved: 31). They are listed separately below.
 
@@ -17,6 +17,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a019952_valianatos_product.md](a019952_valianatos_product.md) | A019952: Valianatos's product equals tan(π/5), not tan(3π/10) | **False as stated**, and corrected below. With a_n + b_n = 10n + 5 (n ≥ 0) the product equals **tan(π/5) = 1/A019952 ≈ 0.72654**. Equivalent |
 | [a020748_a048582_pisot.md](a020748_a048582_pisot.md) | A020748 (Pisot T(4,10)) and A048582 (Pisot L(4,9)): the conjectured g.f. and recurrence are proved | proved, with a computer-assisted argument: an exact check over a finite range plus an explicit tail bound. The entries warn that conjectured |
 | [a024283_tangent_cf.md](a024283_tangent_cf.md) | A024283 — Bala's conjectural continued fraction: proved | proved. Contracting Bala's fraction gives a J-fraction, and the same J-fraction comes from the classical Stieltjes–Rogers S-fraction for the |
+| [a025064_idoneal_positions.md](a025064_idoneal_positions.md) | A025064: the conditional formula a(n) = 3n² + 18n − 38 (n ≥ 22) | Partial. |
 | [a025358_four_positive_squares.md](a025358_four_positive_squares.md) | A025358: even numbers that are a sum of 4 positive squares in exactly 2 ways | Proved below (computer-assisted). OMA has a statement (oeis-a025358.lean) but no proof. |
 | [a026010_recurrence.md](a026010_recurrence.md) | A026010 — Mathar's conjectural recurrence: proved | proved. Reflection gives a three-binomial formula, so the sequence is hypergeometric on each parity class, and the recurrence reduces to one |
 | [a028362_heine_sfraction.md](a028362_heine_sfraction.md) | A028362 — Bala's S-fraction for the self-dual code counts: proved | proved. It is the case c = 0, b = 1 of Heine's continued fraction; a self-contained proof is below. |
@@ -40,6 +41,7 @@ Bonus entries ranked above 1000 (outside the top-1000 list), settled in the same
 | [a136577_hankel_hfraction.md](a136577_hankel_hfraction.md) | A136577 (and A136576, A086616) — the conjectured Hankel transform | proved, but the main identity is prior art. The A136576/A136577 Hankel identity also has a formal Lean proof in open-math-agents (`proofs/oe |
 | [a138155_nondecreasing_peaks.md](a138155_nondecreasing_peaks.md) | A138155 — Bala's conjectural g.f.: proved | proved, by a direct decomposition of paths with nondecreasing peaks. |
 | [a139544_same_primes.md](a139544_same_primes.md) | A139544: forms x² + nxy + y² and x² + my² representing the same primes | Proved below. |
+| [a141229_cyclotomic_cosets_three.md](a141229_cyclotomic_cosets_three.md) | A141229: every term is a prime or a prime cube; the p³-criterion is equivalent to a Wieferich-prime statement | Partial. |
 | [a145027_a000382_tribonacci_differences.md](a145027_a000382_tribonacci_differences.md) | A145027: the conditional statement about A000382 (and a definition/data clash in A000382) | Proved, as a conditional statement. The note also finds that A000382's data and its comment disagree from a(8) on. Under the comment's defin |
 | [a154146_pell.md](a154146_pell.md) | A154146 — the conjectured recurrence and g.f.: proved | proved. The generalized Pell equation has exactly two solution classes (by Nagell's bound), and they interleave. |
 | [a163940_divergent_series_triangle.md](a163940_divergent_series_triangle.md) | A163940 — Bala's explicit formula and row recurrence | partial. Bala's conjectural explicit formula (Jul 2013) and his row-polynomial recurrence are proved here. His third observation, that the r |

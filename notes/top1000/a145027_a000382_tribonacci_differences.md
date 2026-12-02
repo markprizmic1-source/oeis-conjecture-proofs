@@ -30,6 +30,8 @@ A000382 says only "Restricted permutations" (from Mendelsohn, 1961). Its comment
 
 The fourth column of A008305 is c(n) = per(I + P + P² + P³) for the n × n cyclic shift P (this column is A004306). It equals 24, 44, 80, 144, 264, 484, 888, 1632, … for n ≥ 4. The values were checked by brute force for n ≤ 16.
 
+(The mismatch at n = 8 is also noted in the comment of OMA's Lean statement `statements/oeis-a000382.lean`. This note adds the proof of the corrected recurrence and the consequence for A145027.)
+
 So the comment's definition gives c(n)/4 = 6, 11, 20, 36, **66, 121, 222, 408**, 750, …, whereas A000382 stores 6, 11, 20, 36, **65, 119, 218, 400**, 735, …. The two first differ at n = 8.
 
 **Proved formula for the column.** Use the 8-state transfer matrix T, whose states are the subsets of the three targets after the current source that are already taken. For n ≥ 4, c(n) = tr(Tⁿ).
