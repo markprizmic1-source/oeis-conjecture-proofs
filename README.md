@@ -231,6 +231,7 @@ Notes in [`notes/dec2026/`](notes/dec2026/), scripts in [`scripts/dec2026/`](scr
 |---|---|---|
 | 18 entries: A295433/A347856, A061164, A295437, A295456, A295458, A295460, A295470, A295471, A295475, A295477, A295479, A295481, A295454, A295464, A295465, A295468, A276100, A364173 | Bala: half-integer factorial ratios a(n/2) are integers | Proved (parity split + Legendre automaton, uniform over all primes via residue classes) | [note](notes/dec2026/bala_halfinteger_factorial_ratios.md) |
 | 22 entries: A000670, A004123, A002050, A080253, A162314, A259533, A167137, A305550, A306082, A316142, A316143, A316144, A006531, A064618, A052895, A354242, A354253, A320352, A355409, A301921, A215066, A179929 | Bala: a(n) mod k eventually periodic, period \| φ(k) | Proved (Stirling-transform lemma; period \| λ(k)) | [note](notes/dec2026/stirling_transform_periodicity.md) |
+| A380680 | mod 4: a(n)≡2 iff n=2m² (OEIS wording 'n square' is false; corrected + proved) | notes/dec2026/A380680.md |
 | A397347 | a(n) ≡ [1,3,3,3] mod 4 | Proved (2-adic log expansion) | [note](notes/dec2026/A397347_mod4.md) |
 | A337949, A337951, A337950, A337948 (with index-typo note) | mod-3/mod-5 patterns | Proved (b ≡ −1 parity; Jacobi triple product + divisor sums) | [note](notes/dec2026/A337949_A337950_A337951.md) |
 | A396793, A396794, A396795 | a(n) ≡ 0 mod 3/4/5 for n > 1 | Proved (rescale A = x + cB; divided recursion has unit leading coefficient) | [note](notes/dec2026/A396793_A396794_A396795.md) |
