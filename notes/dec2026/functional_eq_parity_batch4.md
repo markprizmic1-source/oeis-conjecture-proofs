@@ -23,3 +23,13 @@ As in batches 2 and 3, each exact equation is a triangular recursion with a unit
 **Proof.** Take A = x/(1−x). Its k-th iterate is x/(1−kx), so x + x·A^{∘5} = x(1 − 4x)/(1 − 5x) ≡ x/(1−x) (mod 4), since 5 ≡ 1 and 4 ≡ 0 (mod 4). So x/(1−x) solves the equation mod 4. The diagonal coefficient is 1: a(n) enters A^{∘5} at x^n with coefficient 5, and the right side then multiplies by x. So the mod-4 solution is unique, and A ≡ x/(1−x) (mod 4). ∎
 
 The same argument shows A ≡ x/(1−x) (mod m) whenever k ≡ 1 (mod m), for the "shifts left under k-th self-composition" family.
+
+### A378576: A = x + x·A^{∘6}
+**Conjecture.** a(n) ≡ 1 (mod 5).
+
+**Proof.** This is the k ≡ 1 (mod m) case above with k = 6 and m = 5. The iterate formula gives x + x·A^{∘6} = x(1 − 5x)/(1 − 6x) ≡ x/(1−x) (mod 5). ∎
+
+### A378578: A = 1 + x·A³ with all factors of 3 removed from each coefficient
+**Conjecture.** a(n) ≡ C(3n, n)/(2n+1) (mod 2).
+
+**Proof.** Removing factors of 3 does not change parity, so mod 2 the recursion is A = 1 + xA³. Its solution is the ternary-tree series, whose coefficients are C(3n, n)/(2n+1). ∎
