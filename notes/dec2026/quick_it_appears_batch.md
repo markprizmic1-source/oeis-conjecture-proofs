@@ -66,3 +66,13 @@ Hence the minimum is Σ_{k≤n} k² − Σ_{i≤⌊n/2⌋} (n+1−2i)² = C(n+2,
 **A095718.** The claim is that a(n) = (2^{n+1} − 2)/(n+1) when p = n + 1 is prime.
 
 **Proof.** C(n, k)/(k+1) = C(p, k+1)/p. For 1 ≤ k+1 ≤ p − 1 this is an integer, because p | C(p, k+1). For k = n it is 1/p, whose floor is 0. So a(n) = Σ_{j=1}^{p−1} C(p, j)/p = (2^p − 2)/p. ∎
+
+**A182713 (Pol).** The claim is that p(n) = a(n+1) + a(n+2) + a(n+3), where a(n) is the number of 3's in all partitions of n with no part 1. More generally, for any k ≥ 2, let a_k(n) be the number of k's in the partitions of n with no 1's. Then
+
+  p(n) = Σ_{i=1}^{k} a_k(n+i).
+
+**Proof.** Adding a part 1 is a bijection from partitions of n − 1 to partitions of n that contain a 1, and it preserves the number of k's. The total number of k's in all partitions of m is Σ_{j≥1} p(m − kj). So
+
+  a_k(m) = Σ_{j≥1} [p(m − kj) − p(m − 1 − kj)].
+
+Summing over m = n+1, …, n+k telescopes, first in m and then in j, to Σ_{j≥1} [p(n + k − kj) − p(n − kj)] = p(n). ∎ (The formula for a₃ matches the data.)
