@@ -1,7 +1,5 @@
 # A330445: a(n) ~ (n−1)!/log(2)^{n−1}
 
-**Bonus item.** Rank 2610, outside the top 1000.
-
 **Status:** The conjecture is proved, with relative error O(n^{−1/6}·log n). Convergence is slow: the ratio still fluctuates by about 6% at n ≈ 100–400.
 
 Script: `scripts/top1000/check_a330445.py`.

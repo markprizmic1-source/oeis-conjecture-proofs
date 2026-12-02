@@ -1,7 +1,5 @@
 # A109143: the growth constant of the cube root of the E6 theta series
 
-**Bonus item.** Rank 1029, outside the top 1000.
-
 **Status:** Le Duy Phuc's conjecture for d is proved. The proof gives the constant c as well.
 
 Script: `scripts/top1000/check_a109143.py`.

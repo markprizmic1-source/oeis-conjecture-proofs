@@ -1,4 +1,4 @@
-"""A260876 (rank 870): for m >= 1, A(m,n) = number of set partitions of [mn] whose block sizes
+"""A260876: for m >= 1, A(m,n) = number of set partitions of [mn] whose block sizes
 are multiples of m.  Checks (a) brute force for mn <= 10, (b) Hadjicostas's recurrence
 A(m,n) = sum_{k<n} binomial(mn-1, mk) A(m,k), (c) the closed formula
 A(m,n) = sum over (a_1..a_n), sum j a_j = n, of (mn)!/prod_j ((mj)!^a_j a_j!),

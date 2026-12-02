@@ -1,7 +1,7 @@
 # A120078 and A027451: the denominators A(n) = (lcm(1..n)/n)²
 
 **Sequences.**
-- A120078 (rank 97 in the December 2026 ranking) is the coefficient triangle of the numerator polynomials in the column o.g.f.s of the hydrogen-spectrum rationals 1/n² − 1/m² (A120072/A120073).
+- A120078 is the coefficient triangle of the numerator polynomials in the column o.g.f.s of the hydrogen-spectrum rationals 1/n² − 1/m² (A120072/A120073).
 - A027451 is the diagonal of A027447. A027447 lists the numerators of A³, where A[i, j] = 1/i for j ≤ i, with each row written over its least common denominator.
 
 **Conjectures.**

@@ -1,4 +1,4 @@
-"""A161800 (rank 1055): A(q) = exp(Sum A002129(n)*2*A006519(n) q^n/n) = psi(q)^2 * Prod_{k>=1} psi(q^(2^k)) phi(-q^(2^k))^(2^k-1)
+"""A161800: A(q) = exp(Sum A002129(n)*2*A006519(n) q^n/n) = psi(q)^2 * Prod_{k>=1} psi(q^(2^k)) phi(-q^(2^k))^(2^k-1)
 = phi(q) * R(q^4) with R in Z[[q]].  Hence a(n) = 0 for n == 2,3 (mod 4) and Q_1/Q_0 = 2 psi(q^2)/phi(q) = theta_2/(q^(1/4) theta_3).
 All series are computed exactly with integer/rational arithmetic to order N."""
 from fractions import Fraction as Fr

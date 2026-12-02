@@ -1,4 +1,4 @@
-"""A224928 (top-1000, rank 180): pairs x <= y with T(x) + T(y) = 2^n, T(x) = x(x+1)/2.
+"""A224928: pairs x <= y with T(x) + T(y) = 2^n, T(x) = x(x+1)/2.
 (1) a(n) = 0 for odd n > 1: 2^m + 1 (m = n+2 odd >= 5) is not a sum of two squares.  [proved]
 (2) a(n) even for even n > 14: a(n) = d(4^j + 1)/2 with j = n/2 + 1, so (2) <=> 4 | d(4^j+1)
     for j >= 9; a prime Fermat number F_k (k >= 5) would give a(2^k - 2) = 1.  [open]"""

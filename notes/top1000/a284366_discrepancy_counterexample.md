@@ -1,6 +1,6 @@
 # A284366: the upper bound in Kimberling's conjecture fails (−1 < n·s − a(n) < 2, s = (−1+√21)/2)
 
-**Bonus item.** Rank 3621, outside the top 1000. This is the companion of A284365.
+This is the companion of A284365.
 
 **Prior art.** Amiram Eldar (Apr 2025) already notes in the entry that the upper bound 2 is false, with a smaller witness: n = 2977771, a(n) = 5334043. This note adds the exact extremes: sup 2.1165151389…, inf −0.8834848610….
 

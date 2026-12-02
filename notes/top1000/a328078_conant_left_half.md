@@ -2,7 +2,7 @@
 
 **Sequences.**
 - A328078 counts the regions after n generations of Jim Conant's basket-weave dissection of a square ("Conant gasket").
-- A328079 is its first-difference sequence; it is rank 7 in the December 2026 ranking.
+- A328079 is its first-difference sequence.
 
 **Conjectures in the entries.**
 1. A328078, comment: "The left half of the dissection at generation n is essentially the same as the whole of the dissection at generation n−1": rotate it counterclockwise by 90°, reflect it, and compress.

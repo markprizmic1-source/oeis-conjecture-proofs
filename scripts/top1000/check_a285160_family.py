@@ -1,4 +1,4 @@
-"""Bonus (ranks 1258-1270).  Letter-frequency limits a(n)/n -> c.
+"""Letter-frequency limits a(n)/n -> c.
 Main targets: A285160, A285161, A285163, A285164 (limiting words of sigma: 0->10, 1->0011).
 Also re-derived: A285959, A285965, A285971, A285973, A285979, A286054, A286056, A286065, A286338
 ({w->x}-transforms of the Thue-Morse word via StringReplace); their complements already have

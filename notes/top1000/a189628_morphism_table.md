@@ -1,6 +1,6 @@
 # A189628: the table of fifteen (3,3) morphisms — every identification checked
 
-**Sequence.** A189628 is the fixed point of 0 → 001, 1 → 010 (rank 94 in the December 2026 ranking).
+**Sequence.** A189628 is the fixed point of 0 → 001, 1 → 010.
 
 The entry's comment tabulates the 15 morphisms 0 → u, 1 → v with u, v of length 3. For each it lists four sequences: the fixed point (from a(0) = 0), the positions of 0, the positions of 1, and the partial sums. It adds: "Some lower-numbered entries are conjectural."
 

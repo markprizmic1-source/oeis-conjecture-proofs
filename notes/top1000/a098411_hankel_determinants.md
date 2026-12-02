@@ -1,7 +1,5 @@
 # A098411: Hankel determinants of 1/√(1 − 16x + 48x²)
 
-**Bonus item.** Rank 1373 in the December 2026 ranking, so outside the top 1000.
-
 **Sequence.** a(n) = Σ_k 3^k·C(2k,k)·C(2n−2k,n−k), with g.f. 1/√((1−4x)(1−12x)).
 
 **Conjecture (comment in the entry, citing Nguyen–Taggart).** det[a(i+j)]_{i,j=0..n} = b(n)·b(n+1)/2 with b(n) = A139685(n).

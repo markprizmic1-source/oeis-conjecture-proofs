@@ -1,7 +1,5 @@
 # A298300: the algebraic equation for type-D Motzkin numbers
 
-**Bonus item.** Rank 1080, outside the top 1000.
-
 **Sequence.** A298300 lists the "Analog of Motzkin numbers for Coxeter type D" (F. Chapoton), from n = 2. The entry gives a(n) = A002426(n−1) + A290380(n), with A290380(2) = 0. Here:
 - A002426 are the central trinomial coefficients;
 - A290380(n) = Σ_{i=1..n/2} (n−2)/i·C(2i−2, i−1)·C(n−2, 2i−2), from Athanasiadis and Savvidou, Prop. 3.3.

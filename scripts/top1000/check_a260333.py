@@ -1,4 +1,4 @@
-"""A260333 / A260334 (rank 107): k pairwise non-attacking brooks on the n-triboard
+"""A260333 / A260334: k pairwise non-attacking brooks on the n-triboard
 (hexagon x+y+z=0, |x|,|y|,|z|<=n; no two brooks share x, y or z).
 
 Proof scheme (see notes/top1000/a260333_triboard_diagonals.md):

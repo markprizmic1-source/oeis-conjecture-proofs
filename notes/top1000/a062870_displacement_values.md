@@ -1,6 +1,6 @@
 # A062870: the total displacement takes exactly the even values 0, 2, …, 2⌊n²/4⌋
 
-**Sequence.** A062870 counts permutations of [n] with the greatest total displacement D(π) = Σ|π(i) − i|. It is rank 922 in the December 2026 ranking.
+**Sequence.** A062870 counts permutations of [n] with the greatest total displacement D(π) = Σ|π(i) − i|.
 
 **Conjecture (comment in the entry).** The number of possible values of D on S_n is 1, 2, 3, 5, 7, 10, 13, 17, 21, …, conjectured to be A033638(n) = ⌊n²/4⌋ + 1. The maximum of D, divided by 2, is 0, 1, 2, 4, 6, 9, 12, 16, 20, …, which "seems to be" A002620(n) = ⌊n²/4⌋.
 

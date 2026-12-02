@@ -1,4 +1,4 @@
-"""A173238 (rank 2811), Adamson's conjectures.  T(k) = lower triangular matrix with entries p(i - k j)
+"""A173238, Adamson's conjectures.  T(k) = lower triangular matrix with entries p(i - k j)
 (column j is A000041 shifted down k*j), i.e. the Riordan array (P(x), x^k), P = 1/prod(1-x^m).
 (1) row sums: sum_j p(n - k j) = number of parts equal to k in all partitions of n + k  (row n <-> n + k);
 (2) lim_{N->oo} T(k)^N first column = prod_{i>=0} P(x^(k^i)) = Euler transform of the k-th ruler function v_k(n)+1."""

@@ -1,4 +1,4 @@
-"""A007106 (rank 1565): labeled odd-degree trees on 2n nodes.
+"""A007106: labeled odd-degree trees on 2n nodes.
 E(x) = sum a(n) x^(2n-1)/(2n-1)! = sinh(R), R = x cosh(R)  (planted trees with even numbers of children).
 (i) E is the series reversion of arcsinh(x)/sqrt(1+x^2);  (ii) sinh(x cosh(x cosh(... x))) -> E x-adically.
 Exact rational power-series arithmetic modulo x^N."""

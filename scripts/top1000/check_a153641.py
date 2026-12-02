@@ -1,4 +1,4 @@
-"""A153641 (rank 1130): Bala's conjectural o.g.f. for the Swiss-Knife polynomials,
+"""A153641: Bala's conjectural o.g.f. for the Swiss-Knife polynomials,
 Sum_n W_n(x) t^n = Sum_k a_k Sum_j (-1)^j C(k,j)/(1-(j+x)t), a_k = 2^(-(k-1)/2) cos((k+1)Pi/4).
 Proof: the e.g.f. of the right side is e^(xt) G(1-e^t) with G(u) = sum a_k u^k = (1-u)/(1-u+u^2/2), and
 G(1-e^t) = 2e^t/(1+e^(2t)) = sech t; Luschny's definition gives e.g.f. e^((x+1)t) H(1-e^t) = e^(xt) sech t."""

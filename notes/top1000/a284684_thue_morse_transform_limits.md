@@ -1,10 +1,8 @@
 # Kimberling's limit conjectures for letter positions in {u→v}-transforms of the Thue–Morse word: 32 proved, 1 corrected
 
-**Bonus item.** These are unranked companion entries.
-
 **Status:** independent re-derivation; not counted as new. All 33 items here (A284684, A284685, A284790, A284791, A284933, A284934, A285091, A285092, A285958, A285964, A285970, A285974, A285976, A285980, A286045, A286053, A286057, A286066, A286337, A286340, A286341, A286401, A286402, A286420, A286421, A286485, A286486, A286488, A286489, A286491, A286492, A286494, A286495) already have complete Lean proofs or disproofs in the Open Math Agents repository.
 
-**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this run started) contains complete Lean proofs or disproofs for A284684, A284685, A284790, A284791, A284933, A284934, A285091, A285092, A285958, A285964, A285970, A285974, A285976, A285980, A286045, A286053, A286057, A286066, A286337, A286340, A286341, A286401, A286402, A286420, A286421, A286485, A286486, A286488, A286489, A286491, A286492, A286494, A286495, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this run. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
+**Prior art (Open Math Agents).** The Open Math Agents repository (github.com/open-math-agents; snapshot of 2 Dec 2026, 08:48 UTC, before this work started) contains complete Lean proofs or disproofs for A284684, A284685, A284790, A284791, A284933, A284934, A285091, A285092, A285958, A285964, A285970, A285974, A285976, A285980, A286045, A286053, A286057, A286066, A286337, A286340, A286341, A286401, A286402, A286420, A286421, A286485, A286486, A286488, A286489, A286491, A286492, A286494, A286495, in `proofs/oeis-aNNNNNN.lean` (`OMA.solution` or `OMA.disproof`). Those proofs predate this work. I missed them in my first prior-art check, which searched the proof filenames case-sensitively. The arguments and computations below are independent and agree with them.
 
 
 **Method credit.** The argument is Michel Dekking's. He proved A284626 this way in 2017 (see the comment there), and noted in A285977 that the same works for that entry.

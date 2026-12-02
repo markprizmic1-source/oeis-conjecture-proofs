@@ -1,4 +1,4 @@
-"""A005411 (rank 1313): the conjectured continued fraction
+"""A005411: the conjectured continued fraction
 A(x) = 1 + x/(1 - 4x - 3^2 x^2/(1 - 8x - 5^2 x^2/(1 - 12x - 7^2 x^2/(1 - ...)))) is the odd contraction of the
 S-fraction 1/(1 - c1 x/(1 - c2 x/...)), c = 1,3,3,5,5,7,7,..., which follows from the Riccati equation
 2x^2 A' = -1 + A - x A^2 by the substitution B = 1/(1 - (p+q) x C): (p,q) -> (2-p, p+q).  Exact check to order N."""

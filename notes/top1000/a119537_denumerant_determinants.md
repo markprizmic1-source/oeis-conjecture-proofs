@@ -1,7 +1,5 @@
 # A119537: the denumerant determinants vanish for every n ≥ 8
 
-**Bonus item.** Rank 1677, outside the top 1000.
-
 **Sequence.** a(n) is the determinant of the n × n matrix filled row by row with the first n² terms of A000115. A000115 lists the denumerants, with g.f. 1/((1−x)(1−x²)(1−x⁵)).
 
 **Conjecture (R. G. Wilson v, 2006).** a(n) = 0 for n > 7.

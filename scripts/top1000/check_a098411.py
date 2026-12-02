@@ -1,4 +1,4 @@
-"""A098411 (bonus, rank 1373): Hankel determinants of 1/sqrt(1-16x+48x^2).
+"""A098411: Hankel determinants of 1/sqrt(1-16x+48x^2).
 det[a(i+j)]_{i,j=0..n} = 2^(n(n+2)) (J-fraction b_k = 8, lambda_1 = 8, lambda_k = 4 for k >= 2).
 The OEIS comment writes this as b(n)b(n+1)/2 with b = A139685; that holds only for n <= 8."""
 from sympy import Matrix, binomial

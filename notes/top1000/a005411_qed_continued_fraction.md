@@ -1,7 +1,5 @@
 # A005411: the conjectured continued fraction is the odd part of the Stieltjes fraction
 
-**Bonus item.** Rank 1313, outside the top 1000.
-
 **Sequence.** A005411 counts the non-vanishing Feynman diagrams of order 2n for the electron or photon propagator in QED. By Cvitanović et al. (eq. 3.53), F(x) = A(x²) satisfies F = 1 + x³F′ + x²F², where A is the o.g.f.; this is equivalent to Somos's recurrence in the entry. Equivalently,
 
 2x²A′ = −1 + A − xA².

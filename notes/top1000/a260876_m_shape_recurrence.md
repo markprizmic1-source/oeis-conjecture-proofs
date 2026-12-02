@@ -1,6 +1,6 @@
 # A260876: Hadjicostas's recurrence and closed formula for m-shape set partitions
 
-**Sequence.** A260876 is the square array A(m, n) of m-shape set partitions (rank 870 in the December 2026 ranking). For m ≥ 1, A(m, n) counts set partitions of an mn-set whose block sizes are m times the parts of a partition of n, i.e. all block sizes are multiples of m. This matches the entry's definition and its SageMath program.
+**Sequence.** A260876 is the square array A(m, n) of m-shape set partitions. For m ≥ 1, A(m, n) counts set partitions of an mn-set whose block sizes are m times the parts of a partition of n, i.e. all block sizes are multiples of m. This matches the entry's definition and its SageMath program.
 
 **Conjectures (P. Hadjicostas, 2019, in the entry).**
 1. A(m, n) = Σ over (a_1, …, a_n) with Σ j·a_j = n of multinomial(nm; m·[1^{a_1}, 2^{a_2}, …, n^{a_n}]) / (a_1!·a_2!⋯a_n!). (Our local copy of the entry truncates this line after the description of the list; the terms are as stated, and the conjecture is that A(m, n) is their sum.)

@@ -1,4 +1,4 @@
-"""A189628 (rank 94): the table of 15 morphisms of type (3,3) and the identifications with
+"""A189628: the table of 15 morphisms of type (3,3) and the identifications with
 lower-numbered entries ("Some lower-numbered entries are conjectural").
 New here: characterization of A026166 (left open in Dekking 2020), hence A026226, A026227,
 A026231, A026232; the conjugacy A189673 = 0.A137893; table typo A026323 -> A026232."""

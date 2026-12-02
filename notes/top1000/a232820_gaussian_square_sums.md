@@ -1,7 +1,5 @@
 # A232820: Im Σ (a+bi)^{4n} = 0
 
-**Bonus item.** Rank 1223 in the December 2026 ranking, so outside the top 1000.
-
 **Sequence.** a(n) = Im S(n), where S(n) = Σ_{1≤a,b≤n} (a + b·i)^n. The real parts are A232819. The square {1..n}² is confirmed by the data: the script reproduces every listed term of both sequences with this square.
 
 **Conjecture (in the entry, M. Marcus).** a(4n) = 0.

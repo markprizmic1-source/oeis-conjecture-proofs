@@ -1,4 +1,4 @@
-"""A260481 (bonus, rank > 1000).  a(n) = discriminant of K_n = Q(z_n), where z_0 = 1 and
+"""A260481.  a(n) = discriminant of K_n = Q(z_n), where z_0 = 1 and
 z_n = f(z_{n-1}), f(x) = [x; x, x, ...] = (x + sqrt(x^2 + 4))/2.
 Checks: P_n (monic, deg 2^n, P_n(x) = x^(2^(n-1)) P_{n-1}(x - 1/x)) has z_n as a root, is
 irreducible mod 2 (so irreducible over Q), is totally real; nfdisc(P_n) reproduces the OEIS

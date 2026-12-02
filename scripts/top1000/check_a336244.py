@@ -1,4 +1,4 @@
-"""A336244 (rank 1352): coefficients T(n,k) of Q_n(m), where A(m,n) = 2^(m-2)/(n-1)! * Q_n(m) counts
+"""A336244: coefficients T(n,k) of Q_n(m), where A(m,n) = 2^(m-2)/(n-1)! * Q_n(m) counts
 subdivisions of the 2-row grid, A(m,n) = U(m-1,n-1), U = A059576 (summatory Pascal triangle).
 1. sum U(a,b) x^a y^b = (1-x)(1-y)/(1-2x-2y+2xy): checked against the parallelogram definition and data.
 2. Hence Q_n(m) = 2^(n-1) sum_j C(n-1,j) (-1/2)^j prod_{u=-j}^{n-2-j} (m+u)   (n >= 1, m >= 1, (m,n) != (1,1)).

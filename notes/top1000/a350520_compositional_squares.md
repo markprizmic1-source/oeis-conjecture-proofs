@@ -1,6 +1,6 @@
 # A350520: compositional squares over F₂ — the odd case
 
-**Bonus item.** Rank 1908 in the December 2026 ranking, so outside the top 1000. This is a **partial** result.
+This is a **partial** result.
 
 **Sequence.** a(m) is the number of distinct polynomials f(f(x)), where f runs over the 2^m monic polynomials of degree m in F₂[x]. The terms are 1, 1, 3, 8, 14, 32, 60, 128, 248, …
 

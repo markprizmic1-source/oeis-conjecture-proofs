@@ -1,6 +1,6 @@
 # A249457, A249458: the curvature denominators are 7·3^n and 3·7^n
 
-**Sequences.** A249457 and A249458 list the numerators of the curvatures of the chains of touching circles inscribed in the larger and smaller segments of a unit circle, cut by a chord of length √84/5. They rank 146 and 147 in the December 2026 ranking.
+**Sequences.** A249457 and A249458 list the numerators of the curvatures of the chains of touching circles inscribed in the larger and smaller segments of a unit circle, cut by a chord of length √84/5.
 
 **Conjectures (in the entries).**
 - The denominators of A249457 are A005032(n) = 7·3^n.

@@ -1,4 +1,4 @@
-"""A232820 (bonus, rank 1223): Im of S(n) = Sum_{1<=a,b<=n} (a+bi)^n.  Conjecture a(4n)=0.
+"""A232820: Im of S(n) = Sum_{1<=a,b<=n} (a+bi)^n.  Conjecture a(4n)=0.
 The square is invariant under z -> i*conj(z), so S(n) = i^n * conj(S(n)); this gives
 Im S(n)=0 for 4|n, Re S(n)=0 for n==2 (mod 4) (A232819), Im = Re for n==1 and Im = -Re for n==3 (mod 4)."""
 def S(n):

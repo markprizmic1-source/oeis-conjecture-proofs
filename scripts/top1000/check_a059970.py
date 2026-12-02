@@ -1,4 +1,4 @@
-"""A059970 (bonus, rank 1317): nim-factorials.
+"""A059970: nim-factorials.
 Checks the two conjectures directly and the lemmas used in the proof
 (notes/top1000/a059970_nim_factorials.md)."""
 from functools import lru_cache

@@ -1,7 +1,5 @@
 # A027615: when the negabinary 1-count differs from the base-4 digit sum
 
-**Bonus item.** Rank 3193, outside the top 1000.
-
 **Status:** Corrected and proved.
 
 - The conjecture as printed is false. It is never satisfiable, and n = 14 is a counterexample.

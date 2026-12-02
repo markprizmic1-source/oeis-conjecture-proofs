@@ -1,7 +1,5 @@
 # A361190: the excursion exponent is 1 + π/arctan(√2)
 
-**Bonus item.** Rank 2421, outside the top 1000.
-
 **Status:** Kotesovec's conjecture is proved. The proof applies Denisov and Wachtel's local limit theorem for random walks in cones. As a corollary, the generating function is not D-finite.
 
 Script: `scripts/top1000/check_a361190.py`.

@@ -1,7 +1,5 @@
 # A187968: "complement (conjectured) of A098021" holds by the current definitions
 
-**Bonus item.** Rank 1066, outside the top 1000.
-
 **Sequences.**
 - A187967(n) = ⌊(n+2)r⌋ − ⌊nr⌋ − ⌊2r⌋ with r = √2, n ≥ 1.
 - A187968 lists the positions of 1 in A187967. Its name says "complement (conjectured) of A098021".

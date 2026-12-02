@@ -1,7 +1,5 @@
 # A161800: the vanishing quadrasections and the theta quotient
 
-**Bonus item.** Rank 1055, outside the top 1000.
-
 **Sequence.** A161800 has g.f. A(q) = exp(Σ_{n≥1} A002129(n)·2·A006519(n)·qⁿ/n). Here:
 - Σ A002129(n)qⁿ/n = log ψ(q), with ψ(q) = Σ q^{n(n+1)/2};
 - 2·A006519(n) = 2^{v₂(n)+1}.

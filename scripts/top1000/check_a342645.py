@@ -1,4 +1,4 @@
-"""A342645 (rank 2407): T(n,k) = n! [x^k] P_n(x), P_n(x) = number of permutations of x letters with major index n
+"""A342645: T(n,k) = n! [x^k] P_n(x), P_n(x) = number of permutations of x letters with major index n
 (x >= n).  By MacMahon and Euler's pentagonal theorem, for x >= n
    P_n(x) = sum_j eps_j C(x-1+n-g_j, n-g_j)   (g_j generalized pentagonal, eps_j = +-1),
 so T(n,k) = sum_j eps_j n^(g_j falling) c(n-g_j, k)  (c = unsigned Stirling numbers of the first kind),

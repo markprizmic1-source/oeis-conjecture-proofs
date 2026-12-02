@@ -1,4 +1,4 @@
-"""A122249 (rank 1053): numerator of h_n = det[1/(2(i+j)+1)]_{0<=i,j<=n} is 4^A122247(n),
+"""A122249: numerator of h_n = det[1/(2(i+j)+1)]_{0<=i,j<=n} is 4^A122247(n),
 A122247(n) = sum_{k=1..n} sum_{j>=0} floor(k/2^j) = sum_{k<=n} (2k - s_2(k)).
 Proof: Cauchy determinant h_n = prod_{i<j} 4(j-i)^2 / prod_{i,j} (2(i+j)+1); the odd part of
 prod_{i<j}(j-i)^2 = sf(n)^2 divides the (odd) denominator by a tent-function comparison."""

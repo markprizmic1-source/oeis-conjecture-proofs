@@ -1,7 +1,5 @@
 # A285078: −1 + √2 < n·r − a(n) < √2 with r = 1 + √2 — true for n ≥ 2, equality at n = 1
 
-**Bonus item.** Rank 4548, outside the top 1000.
-
 **Prior art.** Dekking (Sep 2017) already notes in the entry that the conjecture can be proved for n ≥ 2, via A285073 and A285075. This note independently confirms that, including the equality at n = 1.
 
 **Status (independent re-derivation; not counted as new):** Corrected and proved.

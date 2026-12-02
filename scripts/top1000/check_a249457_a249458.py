@@ -1,4 +1,4 @@
-"""A249457 / A249458 (ranks 146/147): the curvatures C_n = 5(X(n)+3^n)/(7*3^n) (larger segment) and
+"""A249457 / A249458: the curvatures C_n = 5(X(n)+3^n)/(7*3^n) (larger segment) and
 5(X'(n)+7^n)/(3*7^n) (smaller segment) are already in lowest terms, so the denominators are
 A005032 = 7*3^n and A169634 = 3*7^n.  X = A249862 (34,-9 recurrence), X' = A249864 (26,-49 recurrence);
 Lang's derivation (in A249862/A249864) gives the curvature formulas."""

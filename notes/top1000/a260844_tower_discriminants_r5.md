@@ -1,6 +1,6 @@
 # A260844: a(n)² divides a(n+1) (start r = 5)
 
-**Sequence.** a(n) is the field discriminant of z_n = f(f(⋯f(5)⋯)) (n applications), where f(x) = [x; x, x, …] = (x + √(x² + 4))/2. The terms are 1, 29, 4205, 59075645525, … (rank 120 in the December 2026 ranking).
+**Sequence.** a(n) is the field discriminant of z_n = f(f(⋯f(5)⋯)) (n applications), where f(x) = [x; x, x, …] = (x + √(x² + 4))/2. The terms are 1, 29, 4205, 59075645525, ….
 
 **Conjecture (in the entry).** a(n)² divides a(n+1) for n ≥ 1.
 

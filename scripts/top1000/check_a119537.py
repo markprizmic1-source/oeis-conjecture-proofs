@@ -1,4 +1,4 @@
-"""A119537 (rank 1677): det of the n X n matrix filled row by row with the first n^2 terms of A000115
+"""A119537: det of the n X n matrix filled row by row with the first n^2 terms of A000115
 (denumerants, g.f. 1/((1-x)(1-x^2)(1-x^5))).  The terms satisfy a linear recurrence of order 8, so all
 windows of length n lie in an (at most) 8-dimensional space: the matrix has rank <= 8 and a(n) = 0 for n >= 9.
 a(8) = 0 by direct computation."""

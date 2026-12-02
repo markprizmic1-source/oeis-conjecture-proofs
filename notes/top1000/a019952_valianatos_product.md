@@ -1,6 +1,6 @@
 # A019952: Valianatos's product equals tan(π/5), not tan(3π/10)
 
-**Sequence.** A019952 is the decimal expansion of tan(54°) = tan(3π/10) = √(25 + 10√5)/5 = 1.37638… (rank 247 in the December 2026 ranking).
+**Sequence.** A019952 is the decimal expansion of tan(54°) = tan(3π/10) = √(25 + 10√5)/5 = 1.37638….
 
 **Conjecture (D. Valianatos, 2020, in the entry).** (2/3)·(8/7)·(12/13)·(18/17)·(22/23)·(32/33)·⋯ = tan(3π/10). Here a_n/b_n has a_n even, |a_n − b_n| = 1 and a_n + b_n = 5, 15, 25, 35, …
 

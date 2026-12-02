@@ -1,7 +1,5 @@
 # A333603: Mathar's order-18 recurrence for Hamiltonian walks in the 7 × (2n+1) grid
 
-**Bonus item.** Rank 2253, outside the top 1000.
-
 **Status:** Proved. R. J. Mathar's conjectured recurrence (2023) is exactly the minimal linear recurrence of the sequence, so it holds for all n ≥ 18.
 
 Script: `scripts/top1000/check_a333603.py`.

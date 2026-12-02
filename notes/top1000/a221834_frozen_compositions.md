@@ -1,7 +1,5 @@
 # A221834: the "frozen single 1" interpretation fails at n = 8
 
-**Bonus item.** Rank 1843 in the December 2026 ranking, so outside the top 1000.
-
 **Sequence.** 1, 1, 2, 3, 7, 13, 27, 54, 111, 225, 456, … (offset 0). The g.f. is Σ_{k≥1} x^k (1 − x^k)^{k−1}/(1 − x)^{k−1}. The data list a(n) = [x^{n+1}] of this sum.
 
 **Conjecture (G. L. Simay, in the entry).** a(n) is the number of compositions of n when every single instance of the part 1 is frozen, written [1]. The entry's worked example lists the 13 classes for n = 5: 5; 4,[1]; 3,2; 2,3; 3,1,1; 1,3,1; 1,1,3; 2,2,[1]; 2,1,1,1; 1,2,1,1; 1,1,2,1; 1,1,1,2; 1,1,1,1,1.

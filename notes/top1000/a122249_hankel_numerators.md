@@ -1,7 +1,5 @@
 # A122249: numerators of the Hankel transform of 1/(2n+1) are 4^A122247(n)
 
-**Bonus item.** Rank 1053, outside the top 1000.
-
 **Sequence.** A122249 lists the numerators of h_n = det[1/(2(i+j)+1)]_{0≤i,j≤n}.
 
 **Conjecture (P. Barry, in the entry: "Conjecture - requires proof").** a(n) = 4^{A122247(n)}, where A122247(n) = Σ_{k=1..n} Σ_{j≥0} ⌊k/2^j⌋ = Σ_{k≤n} (2k − s₂(k)).

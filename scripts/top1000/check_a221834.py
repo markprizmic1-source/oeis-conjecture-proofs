@@ -1,4 +1,4 @@
-"""A221834 (bonus, rank > 1000): Simay's conjecture that a(n) counts compositions of n in which a
+"""A221834: Simay's conjecture that a(n) counts compositions of n in which a
 single occurrence of the part 1 is 'frozen' (its position ignored) is FALSE from n = 8 on.
 Uses the convention of the entry's worked example (13 representatives for n = 5), which is also the
 convention of the open-math-agents formal statement oeis-a221834.lean (a(n+1) = frozenCount n)."""

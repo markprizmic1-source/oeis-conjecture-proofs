@@ -1,7 +1,5 @@
 # A153641: Bala's conjectural o.g.f. for the Swiss-Knife polynomials
 
-**Bonus item.** Rank 1130, outside the top 1000.
-
 **Sequence.** A153641 lists the nonzero coefficients of Luschny's Swiss-Knife polynomials W_n(x). They are defined by the entry's Maple procedure; equivalently, Σ W_n(x)tⁿ/n! = e^{xt}·sech t. (The entry's Maple code uses this e.g.f., and so does Bala's Bernoulli-polynomial formula.)
 
 **Conjecture (P. Bala, "checked up to O(t^13)").**

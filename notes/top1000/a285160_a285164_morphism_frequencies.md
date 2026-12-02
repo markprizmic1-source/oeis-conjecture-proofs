@@ -1,7 +1,5 @@
 # A285160, A285161, A285163, A285164: a(n)/n → 2
 
-**Bonus items.** Ranks 1258–1261 in the December 2026 ranking, so outside the top 1000.
-
 **Sequences.** Let σ be the morphism 0 → 10, 1 → 0011. Its two limiting words are A285159 (the 0-word) and A285162 (the 1-word).
 - A285160 and A285161 list the positions of 0 and of 1 in A285159.
 - A285163 and A285164 list the positions of 0 and of 1 in A285162.

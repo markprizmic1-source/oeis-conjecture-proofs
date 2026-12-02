@@ -1,7 +1,5 @@
 # A205497 family (zig-zag Eulerian numbers): column g.f.s, ratio limits, and two formula typos
 
-**Bonus item.** These entries rank 1439–2806 in the open-problem list, so they sit outside the top 1000. They were settled in the same run.
-
 **Status:** A205495 proved; A205496 g.f. corrected (2 coefficients); A205497 Conj. 5.4 corrected (sign of x^14); rest prior art.
 
 | Entry | Rank | Status |

@@ -1,7 +1,5 @@
 # A059970: nim-factorials at 2^n − 1 and 2^n + 2^(n−1) − 1
 
-**Bonus item.** Rank 1317 in the December 2026 ranking, so outside the top 1000.
-
 **Sequence.** a(1) = 1 and a(n) = n ⊗ a(n−1), where ⊗ is nim-multiplication.
 
 **Conjectures (in the entry).**

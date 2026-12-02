@@ -1,7 +1,5 @@
 # A285669: −1 < n·r − a(n) < 4 with r = (5+√17)/2 (Kimberling's conjecture)
 
-**Bonus item.** Rank 4860, outside the top 1000.
-
 **Status:** Proved, with room to spare: n·r − a(n) always lies in [−0.17981, 3.10098]. Dekking had proved the "weak form" (the limit of a(n)/n) in the entry.
 
 Script: `scripts/top1000/morphic_discrepancy.py`.

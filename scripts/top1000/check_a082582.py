@@ -1,4 +1,4 @@
-"""A082582 (rank 2834): Wiseman's conjecture.  Maximal simple graphs on {1..n} with no two weakly nesting
+"""A082582: Wiseman's conjecture.  Maximal simple graphs on {1..n} with no two weakly nesting
 edges  <->  maximal antichains of intervals [a,b] (a<b) under containment  <->  chains (a_1,b_1),...,(a_k,b_k),
 increasing in both coordinates, a_1 = 1, b_k = n, each step with Delta a = 1 or Delta b = 1  <->  lattice paths
 (0,0)->(n,n) with steps (1,k),(k,1), k>=1, staying weakly on one side of the diagonal.  The kernel method gives

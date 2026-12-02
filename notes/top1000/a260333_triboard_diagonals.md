@@ -1,7 +1,7 @@
 # A260333 / A260334: the 4th and 5th diagonals of the brook triangle
 
 **Sequences.**
-- A260333 (rank 107 in the December 2026 ranking) is the triangle T(n, k): the number of ways to place k brooks on the n-triboard so that no two lie on a common line. The n-triboard is the hexagonal grid with n + 1 points per side. In cube coordinates its points are (x, y, z) with x + y + z = 0 and |x|, |y|, |z| ≤ n, and its lines are x = c, y = c and z = c. So a placement is a set of k points with pairwise distinct x, distinct y and distinct z.
+- A260333 is the triangle T(n, k): the number of ways to place k brooks on the n-triboard so that no two lie on a common line. The n-triboard is the hexagonal grid with n + 1 points per side. In cube coordinates its points are (x, y, z) with x + y + z = 0 and |x|, |y|, |z| ≤ n, and its lines are x = c, y = c and z = c. So a placement is a set of k points with pairwise distinct x, distinct y and distinct z.
 - A260334 is (36n⁶ − 60n⁵ + 30n⁴ + 4n³ + 8n² − 4n + 1 − (−1)ⁿ)/8.
 
 **Conjectures.**
@@ -16,7 +16,7 @@
 
   with g.f. x²(30 + 2722x + 33413x² + 145447x³ + 302689x⁴ + 336275x⁵ + 201223x⁶ + 59917x⁷ + 6773x⁸ + 151x⁹)/((1 − x)⁹(1 + x)³).
 
-  The values are 0, 0, 30, 2902, 50465, 413473, 2184561, 8660169, 28032534, …, matching the triangle's data. We could not consult the Bennett–Potts paper during this run, so their k = 4 expression should be compared with the formula above.
+  The values are 0, 0, 30, 2902, 50465, 413473, 2184561, 8660169, 28032534, …, matching the triangle's data. We could not consult the Bennett–Potts paper, so their k = 4 expression should be compared with the formula above.
 
 ## Proof
 

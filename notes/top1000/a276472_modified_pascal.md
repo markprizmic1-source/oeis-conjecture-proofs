@@ -1,7 +1,5 @@
 # A276472: the 35 conjectured relations of the modified Pascal triangle
 
-**Bonus item.** Rank 1419 in the December 2026 ranking, so outside the top 1000.
-
 **Triangle.** T(1,1) = T(2,1) = 1, and for n ≥ 2:
 - T(n,k) = T(n−1,k) + T(n−1,k−1) for 1 < k < n,
 - T(n,1) = T(n−1,1) + T(n,2) for n > 2,

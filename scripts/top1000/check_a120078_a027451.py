@@ -1,4 +1,4 @@
-"""A120078 (rank 97) and A027451.
+"""A120078 and A027451.
 (1) A027451(n) = T(n,n) of A027447 = L_n/n^3, where L_n = least common denominator of row n of A^3
     (A[i,j] = 1/i for j<=i).  We check L_n = n*lcm(1..n)^2, i.e. A027451(n) = (lcm(1..n)/n)^2 (Meijer).
 (2) A120078: rows = lcm(1..n)^2 * (1, f(2), ..., f(n)), f(k) = 1/k^2 - 1/(k-1)^2; the o.g.f. of column n of

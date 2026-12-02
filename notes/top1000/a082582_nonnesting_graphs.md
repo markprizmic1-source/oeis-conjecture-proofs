@@ -1,7 +1,5 @@
 # A082582: maximal graphs without weakly nesting edges
 
-**Bonus item.** Rank 2834, outside the top 1000.
-
 **Sequence.** A082582 has g.f. (1 + x² − √(1 − 4x + 2x² + x⁴))/(2x): Dyck paths with no UUDD, bargraphs, and so on.
 
 **Conjecture (G. Wiseman, 2019).** a(n) is also the number of maximal simple graphs on {1..n} with no two weakly nesting edges. Edges {a<b} and {c<d} are weakly nesting if a ≤ c < d ≤ b or c ≤ a < b ≤ d.

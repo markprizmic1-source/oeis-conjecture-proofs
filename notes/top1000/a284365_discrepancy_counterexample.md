@@ -1,7 +1,5 @@
 # A284365: the upper bound in Kimberling's conjecture fails (−2 < n·r − a(n) < 2, r = (9+√21)/6)
 
-**Bonus item.** Rank 3620, outside the top 1000.
-
 **Prior art.** Amiram Eldar (Apr 2025) already notes in the entry that the upper bound 2 is false, with a smaller witness: n = 8933313, a(n) = 20222898. This note adds the exact extremes of n·r − a(n): sup 2.1165151389…, inf −1.4110100926….
 
 **Status (known; extremes added here, not counted as new):** Disproved (the upper bound). There is a certified counterexample at n = 16229874, where n·r − a(n) = 2.0207659531… > 2. The exact supremum is 2.1165151389898… The lower bound −2 is true: the infimum is −1.4110100926…

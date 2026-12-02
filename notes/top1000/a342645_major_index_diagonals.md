@@ -1,6 +1,6 @@
 # A342645: the diagonals of the stable major-index triangle
 
-**Bonus item.** Rank 2407, outside the top 1000. Open Math Agents has a Lean statement of the general conjecture (`oeis-a342645.lean`), but no proof.
+Open Math Agents has a Lean statement of the general conjecture (`oeis-a342645.lean`), but no proof.
 
 **Sequence.** P_n(x) is the number of permutations of x letters with major index n. For x ≥ n this is a polynomial in x, and T(n, k) = n!·[x^k] P_n(x).
 

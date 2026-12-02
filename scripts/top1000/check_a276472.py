@@ -1,4 +1,4 @@
-"""A276472 (bonus, rank 1419): modified Pascal triangle; proofs of the 35 conjectured relations.
+"""A276472: modified Pascal triangle; proofs of the 35 conjectured relations.
 T(n,k) = T(n-1,k) + T(n-1,k-1) (1<k<n); T(n,1) = T(n-1,1) + T(n,2) (n>2); T(n,n) = T(n,n-1) + T(n-1,n-1) (n>1);
 T(1,1) = T(2,1) = 1.  Write U(i,j) = T(i+j+1, i+1).
 Proved boundary formulas (induction on the coupled 2x2 recurrences, see note):

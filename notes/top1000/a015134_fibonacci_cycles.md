@@ -1,7 +1,5 @@
 # A015134: Bartell's formulas for the number of Fibonacci cycles mod N
 
-**Bonus item.** Rank 1966, outside the top 1000.
-
 **Status:** All 18 explicit formulas of S. Bartell (2023 and 2024) are proved. His two general prime-power formulas hold for every prime that is not a Wall–Sun–Sun prime, and are equivalent to that condition. E. Nutt's bound a(N) ≥ (N+1)/2 remains open (checked for N ≤ 400).
 
 Script: `scripts/top1000/check_a015134.py`.

@@ -1,7 +1,5 @@
 # A277506: maximal chains in the Hochschild lattices (Chapoton's conjecture)
 
-**Bonus item.** Rank 1712, outside the top 1000.
-
 **Status:** Chapoton's conjecture (Aug 2026) is proved. Along the way, the variant of the triword poset without the condition u₁ ≠ 2 is shown to have exactly k^k maximal chains.
 
 Script: `scripts/top1000/check_a277506.py`.

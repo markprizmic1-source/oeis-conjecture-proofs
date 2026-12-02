@@ -1,7 +1,5 @@
 # A173238: Adamson's conjectures on the shifted partition triangles
 
-**Bonus item.** Rank 2811, outside the top 1000.
-
 **Sequence.** A173238 is the lower triangular array T(2) whose column j is A000041 shifted down 2j places. More generally, let T(k) have entries p(i − kj). In other words, T(k) is the Riordan array (P(x), x^k), where P(x) = Π_m 1/(1 − x^m).
 
 **Conjectures (G. W. Adamson, in the entry).**

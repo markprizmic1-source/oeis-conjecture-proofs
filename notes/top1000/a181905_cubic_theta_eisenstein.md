@@ -1,6 +1,6 @@
 # A181905 — Howroyd's multiplicative formula: proved
 
-**Status:** independent proof; not counted as new. An Open Math Agents Lean proof of this conjecture landed at 10:10 UTC on 2 Dec, during this run but before this note was finished, so the entry is ledgered as prior art. The argument here is different: the cubic theta function b(q)³ is an Eisenstein series, shown with Sturm's bound in a two-dimensional space of modular forms, and the formula then follows immediately.
+**Status:** independent proof; not counted as new. An Open Math Agents Lean proof of this conjecture landed at 10:10 UTC on 2 Dec, before this note was finished, so the entry is listed as prior art. The argument here is different: the cubic theta function b(q)³ is an Eisenstein series, shown with Sturm's bound in a two-dimensional space of modular forms, and the formula then follows immediately.
 **Check:** `scripts/top1000/check_a181905.py` (all three statements through q^399).
 
 ## Claim (A. Howroyd, Aug 05 2018)

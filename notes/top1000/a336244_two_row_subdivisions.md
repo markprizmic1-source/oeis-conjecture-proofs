@@ -1,7 +1,5 @@
 # A336244: the coefficient conjectures for subdivisions of a two-row grid
 
-**Bonus item.** Rank 1352, outside the top 1000.
-
 **Sequence.** A(m, n) counts the subdivisions of the grid with m points in the top row and n in the bottom row (Robeva and Sun, 2020). For (m, n) ≠ (1, 1),
 
 A(m, n) = 2^{m−2}/(n−1)!·Q_n(m),

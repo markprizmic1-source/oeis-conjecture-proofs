@@ -1,7 +1,5 @@
 # A285352 and A285303: the stated limits 0.55… and 0.78… are impossible
 
-**Bonus item.** These are unranked companion entries.
-
 **Status:** typo report only. This is not counted as a settled conjecture.
 
 Both entries list positions of a letter in A284932, the fixed point of Kimberling's mapping 00→001, 1→10. Their conjectures state lim a(n)/n = 0.55… (A285352) and lim a(n)/n = 0.78… (A285303). These values are impossible: a(n) ≥ n, so a(n)/n ≥ 1. The second clause, −1 < a(n)/n − m < 1, then fails as well.

@@ -1,4 +1,4 @@
-"""A350520 (bonus, rank 1908): number of distinct f(f(x)) over monic degree-m f in F_2[x].
+"""A350520: number of distinct f(f(x)) over monic degree-m f in F_2[x].
 Proved: a(m) = 2^m for odd m >= 3 (f o f determines f), and a(2n) <= 4^n - 2^(n-1) for n >= 1
 (the 2^n polynomials with f(x+1) = f(x) + 1 collide in pairs {f, f+1}).
 Checked here: for m <= 12 these pairs are the only collisions, so a(2n) = 4^n - 2^(n-1) for 2n <= 12."""

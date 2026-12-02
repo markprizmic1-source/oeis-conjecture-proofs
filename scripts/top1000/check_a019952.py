@@ -1,4 +1,4 @@
-"""A019952 (rank 247): Valianatos's product.  With a_n + b_n = 10n+5, |a_n - b_n| = 1, a_n even:
+"""A019952: Valianatos's product.  With a_n + b_n = 10n+5, |a_n - b_n| = 1, a_n even:
 prod a_n/b_n = Gamma(3/10)Gamma(7/10)/(Gamma(1/5)Gamma(4/5)) = sin(pi/5)/sin(3pi/10) = tan(pi/5) = 1/A019952,
 not tan(3pi/10) = A019952 as conjectured (every partial product after the first pair is < 1)."""
 from mpmath import mp, mpf, tan, pi, gamma, nprod, inf

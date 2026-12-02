@@ -1,7 +1,5 @@
 # A242249: growth constants of rooted trees with k-colored non-root nodes satisfy d(k) ~ k·e
 
-**Bonus item.** Rank 2712, outside the top 1000.
-
 **Status:** Kotesovec's conjecture (2014) is proved, with explicit bounds:
 
 k·e ≤ d(k) ≤ k·e·exp(1/(2(k·e − 1))).

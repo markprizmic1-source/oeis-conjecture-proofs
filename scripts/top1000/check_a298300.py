@@ -1,4 +1,4 @@
-"""A298300 (rank 1080): f(t) = Sum_{n>=2} a(n) t^(n-2), a(n) = A002426(n-1) + A290380(n), satisfies
+"""A298300: f(t) = Sum_{n>=2} a(n) t^(n-2), a(n) = A002426(n-1) + A290380(n), satisfies
 3t + 2 + (3t^2+5t-2) f + (3t^3-t^2) f^2 = 0.
 A290380(n) = Sum_i (n-2)/i C(2i-2,i-1) C(n-2,2i-2) = (n-2) Motzkin(n-2); so
 f = 1/(t S) - 1/t + t M'(t), S = sqrt(1-2t-3t^2), M = (1-t-S)/(2t^2)."""

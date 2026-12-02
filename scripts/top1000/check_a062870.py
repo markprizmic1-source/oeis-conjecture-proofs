@@ -1,4 +1,4 @@
-"""A062870 (rank 922): the total displacement D(p) = sum |p(i) - i| of a permutation of [n]
+"""A062870: the total displacement D(p) = sum |p(i) - i| of a permutation of [n]
 takes exactly the values 0, 2, ..., 2*floor(n^2/4).  So the number of values is
 A033638(n) = floor(n^2/4) + 1 and max D / 2 = A002620(n) = floor(n^2/4).
 Brute force for n <= 9, plus a check of the explicit permutations used in the proof for n <= 200."""

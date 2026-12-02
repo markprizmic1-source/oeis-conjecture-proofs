@@ -1,6 +1,6 @@
 # A224928: T(x) + T(y) = 2^n — conjecture 1 proved, conjecture 2 reduced
 
-**Sequence.** a(n) = #{(x, y) : 0 ≤ x ≤ y, T(x) + T(y) = 2^n}, where T(x) = x(x+1)/2. The terms are 1, 1, 1, 0, 2, 0, 1, 0, 3, 0, 2, 0, 4, 0, 1, 0, 8, … (rank 180 in the December 2026 ranking).
+**Sequence.** a(n) = #{(x, y) : 0 ≤ x ≤ y, T(x) + T(y) = 2^n}, where T(x) = x(x+1)/2. The terms are 1, 1, 1, 0, 2, 0, 1, 0, 3, 0, 2, 0, 4, 0, 1, 0, 8, ….
 
 **Conjectures (in the entry).**
 1. a(n) = 0 for odd n > 1.

@@ -1,7 +1,5 @@
 # A007106: the e.g.f. of odd-degree trees, as a series reversion and as an x-adic limit
 
-**Bonus item.** Rank 1565, outside the top 1000.
-
 **Sequence.** a(n) is the number of labeled trees on 2n nodes in which every node has odd degree.
 
 **Conjectures (in the entry).**
