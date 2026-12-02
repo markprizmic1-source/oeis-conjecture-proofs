@@ -2,7 +2,7 @@
 
 Targets: the 1,000 highest-ranked open OEIS conjectures that were not already proved in open-math-agents or the OEIS Open benchmark (ranking sheet built 2 Dec 2026). Each note below contains the full argument; scripts are in `scripts/top1000/`.
 
-Entries settled so far: **41** (corrected: 2, partial: 1, proved: 38).
+Entries settled so far: **43** (corrected: 2, partial: 2, proved: 39).
 
 | Note | Entry / result | Status |
 |---|---|---|
@@ -24,6 +24,7 @@ Entries settled so far: **41** (corrected: 2, partial: 1, proved: 38).
 | [a171814_bivariate_gf.md](a171814_bivariate_gf.md) | A171814 — Bala's conjectural bivariate g.f.: proved | proved. This is a binomial convolution. |
 | [a173102_partitions_sum.md](a173102_partitions_sum.md) | A173102 — Barker's formulas and Hurt's double sum: proved | proved. |
 | [a176848_compositions.md](a176848_compositions.md) | A176848 — Barker's conjectural g.f.: proved | proved, using the standard composition g.f. |
+| [a186433_inverse_square_triangle.md](a186433_inverse_square_triangle.md) | A186433 — Bala's conjectural e.g.f. for the inverse of the "squares" triangle A186432: proved | proved. The e.g.f. is the unique solution of the linear equation that says the matrix product is the identity. |
 | [a203246_ogf.md](a203246_ogf.md) | A203246 — Bala's conjectural o.g.f.: proved | proved. Both sides are quasi-polynomials of period 2 and degree <= 4. |
 | [a204021_charpoly.md](a204021_charpoly.md) | A204021 — Bala's three conjectures (o.g.f., explicit coefficients, link with A211957): proved | proved, from a determinant recurrence obtained by one row and one column operation. |
 | [a204217_consecutive_parts.md](a204217_consecutive_parts.md) | A204217 — Pol's conjecture (total number of parts in partitions into consecutive parts): proved | proved, by reading off the g.f. |
