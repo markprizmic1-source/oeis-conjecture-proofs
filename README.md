@@ -6,11 +6,11 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 11 | [docs/disproved.md](docs/disproved.md) |
+| **Conjectures disproved** | 16 | [docs/disproved.md](docs/disproved.md) |
 | **New proofs** (no earlier proof found) | 188 | [docs/catalog.md](docs/catalog.md#new-proofs) |
-| Continued fractions, generating functions and recurrences | 58 | [docs/continued-fractions.md](docs/continued-fractions.md) |
+| Continued fractions, generating functions and recurrences | 150 | [docs/continued-fractions.md](docs/continued-fractions.md) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
-| Misprints found in OEIS formulas | 9 | [docs/errata.md](docs/errata.md) |
+| Misprints found in OEIS formulas | 15 | [docs/errata.md](docs/errata.md) |
 | Independent proofs of results already proved elsewhere | 207 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
@@ -30,6 +30,11 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A276469](https://oeis.org/A276469) | conjecture 2, cyclotomic values mod 2^e | m = 4 |
 | [A298826](https://oeis.org/A298826) | Granvik's formula for c(n) | n = 4 |
 | [A184894](https://oeis.org/A184894) | a(m) ≡ 0 (mod 3) except when m = (3^j+1)/2 | m = 365 |
+| [A027451](https://oeis.org/A027451) | Detlefs: a(n) = denominator of n²·Σ_{k≤n} 1/k² | n = 11 |
+| [A055615](https://oeis.org/A055615) | McGarvey: the Abel limit of Σ n μ(n) b^(−n) is −12 | no limit exists (zeros of ζ) |
+| [A340883](https://oeis.org/A340883) | pre-period 0 or 1 modulo every m | m = 64 (pre-period 2) |
+| [A221834](https://oeis.org/A221834) | Simay: compositions with a single frozen 1 | n = 8 (110 classes, a(8) = 111) |
+| [A019952](https://oeis.org/A019952) | Valianatos: a product equals tan(3π/10) | it equals tan(π/5) |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
@@ -38,7 +43,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | Area | Entries |
 |---|---|
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 94 |
-| [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 58 |
+| [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 150 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 39 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 26 |
 | [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 19 |
