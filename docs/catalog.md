@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 189 |
+| [New proofs](#new-proofs) | 191 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 207 |
 | [Errata: misprints in OEIS formulas](#errata) | 1 |
 
@@ -36,7 +36,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 3 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 3 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 39 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 20 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 22 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 94 |
 
 ### Congruences and parity patterns
@@ -124,6 +124,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | Sequences | Result | Write-up |
 |---|---|---|
 | [A060748](https://oeis.org/A060748) | a(6) = 9902523 and a(7) = 1144421889 (least m with x³+y³=m of rank 6, 7) are minimal without BSD or GRH (Elkies–Rogers proved this conditionally): exact 3-descent bound for all smaller m, then certified 2-descent on the 12 and 226 leftover curves | [a060748_unconditional.md](../notes/a060748_unconditional.md) |
+| [A309028](https://oeis.org/A309028) | a(6) = 2020343 and a(7) = 381105043 (smallest k with y² = x³ + kx of rank 6, 7); a(6) unconditional, a(7) with one curve settled by a Cassels–Tate pairing argument | [a309029_a309028_rank6_rank7.md](../notes/a309029_a309028_rank6_rank7.md) |
+| [A309029](https://oeis.org/A309029) | a(6) = 3129357 and a(7) = 145020166 (smallest k with y² = x³ − kx of rank 6, 7), with unconditional proofs of minimality by 2-isogeny descent and second descent | [a309029_a309028_rank6_rank7.md](../notes/a309029_a309028_rank6_rank7.md) |
 | [A239446](https://oeis.org/A239446) | row all zeros iff n is a power of 2 (proved) | [A178894_A239446.md](../notes/dec2026/A178894_A239446.md) |
 | [A210256](https://oeis.org/A210256) | a(n)=1 iff n>1 and n+1 prime; exact divisor formula (proved) | [A210256.md](../notes/dec2026/A210256.md) |
 | [A307531](https://oeis.org/A307531) | a(n^2)=2n (n even), 2n-1 (n odd) (proved; Gauss three odd squares) | [A307531.md](../notes/dec2026/A307531.md) |

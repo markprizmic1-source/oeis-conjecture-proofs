@@ -1,0 +1,123 @@
+137678 2 uncond 5,5
+142222 2 uncond 5,5
+287246 2 uncond 5,5
+368606 0 <= rank <= 2 NOT-CERTAIN 
+370174 2 uncond 5,5
+383190 2 uncond 5,5
+388841 2 uncond 7,3
+479774 4 uncond 7,5
+503659 2 uncond 5,5
+533134 2 uncond 5,5
+538958 2 uncond 5,5
+547230 4 uncond 7,5
+564094 4 uncond 5,7
+598553 4 uncond 7,5
+618817 2 uncond 5,5
+630209 4 uncond 7,5
+634382 2 uncond 5,5
+646366 2 uncond 5,5
+650310 2 uncond 5,5
+652310 2 uncond 5,5
+654449 4 uncond 7,5
+665758 2 uncond 5,5
+674798 4 uncond 7,5
+679582 2 uncond 5,5
+703358 2 uncond 5,5
+730286 2 uncond 5,5
+760222 2 uncond 5,5
+771374 2 uncond 5,5
+777682 0 <= rank <= 2 NOT-CERTAIN 
+795838 0 <= rank <= 2 NOT-CERTAIN 
+811502 2 uncond 5,5
+820046 2 uncond 5,5
+846814 2 uncond 5,5
+861182 2 uncond 5,5
+863006 2 uncond 5,5
+900158 2 uncond 5,5
+910574 2 uncond 5,5
+922574 4 uncond 5,7
+946526 2 uncond 5,5
+952561 2 uncond 7,3
+959803 2 uncond 5,5
+976094 2 uncond 5,5
+1001913 4 uncond 7,5
+1008457 2 uncond 7,3
+1026526 4 uncond 5,7
+1056529 2 uncond 5,5
+1099294 2 uncond 5,5
+1116553 2 uncond 7,3
+1118798 2 uncond 5,5
+1122155 4 uncond 7,5
+1151393 4 uncond 7,5
+1160702 0 <= rank <= 2 NOT-CERTAIN 
+1163497 2 <= rank <= 4 NOT-CERTAIN 
+1176782 2 uncond 5,5
+1183406 0 <= rank <= 2 NOT-CERTAIN 
+1185374 2 uncond 5,5
+1197106 0 <= rank <= 2 NOT-CERTAIN 
+1200193 4 uncond 7,5
+1213198 2 uncond 5,5
+1216078 2 uncond 5,5
+1225054 2 uncond 5,5
+1228862 0 <= rank <= 2 NOT-CERTAIN 
+1229438 4 uncond 7,5
+1237634 4 uncond 5,7
+1260418 2 uncond 5,5
+1279838 2 uncond 5,5
+1308898 2 uncond 5,5
+1325758 2 uncond 5,5
+1334878 2 uncond 5,5
+1339585 4 uncond 7,5
+1364014 2 uncond 5,5
+1401038 2 uncond 5,5
+1417681 2 uncond 5,5
+1423110 2 uncond 5,5
+1432318 2 uncond 5,5
+1435246 2 uncond 5,5
+1478201 2 uncond 5,5
+1490734 2 uncond 5,5
+1507646 2 uncond 5,5
+1524254 2 uncond 5,5
+1548455 0 <= rank <= 2 NOT-CERTAIN 
+1561246 0 <= rank <= 2 NOT-CERTAIN 
+1561321 2 uncond 7,3
+1568414 2 uncond 5,5
+1596238 2 uncond 5,5
+1616302 0 <= rank <= 2 NOT-CERTAIN 
+1632398 2 uncond 5,5
+1634206 2 uncond 5,5
+1635449 2 uncond 7,3
+1638155 2 uncond 5,5
+1669729 2 <= rank <= 4 NOT-CERTAIN 
+1686281 0 uncond 5,3
+1696071 2 uncond 5,5
+1731982 2 uncond 5,5
+1753006 2 uncond 5,5
+1772369 4 uncond 7,5
+1784014 4 uncond 7,5
+1786078 2 uncond 5,5
+1795110 4 uncond 7,5
+1800542 2 uncond 5,5
+1800903 4 uncond 7,5
+1824814 4 uncond 5,7
+1857833 4 uncond 7,5
+1869694 2 uncond 5,5
+1873886 2 uncond 5,5
+1891777 0 <= rank <= 2 NOT-CERTAIN 
+1891918 2 uncond 5,5
+1901577 2 uncond 5,5
+1905122 0 <= rank <= 2 NOT-CERTAIN 
+1909406 2 uncond 5,5
+1934859 2 uncond 5,5
+1935262 0 <= rank <= 2 NOT-CERTAIN 
+1948574 2 uncond 5,5
+1953793 2 uncond 7,3
+1954798 2 uncond 5,5
+1973326 2 uncond 5,5
+1981294 2 uncond 5,5
+1991294 2 uncond 5,5
+1995902 2 uncond 5,5
+1996633 4 uncond 7,5
+2003826 2 uncond 5,5
+2014636 2 uncond 5,5
+2016914 2 uncond 5,5
