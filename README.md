@@ -7,7 +7,7 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 | | Entries | Details |
 |---|---|---|
 | **Conjectures disproved** | 16 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 191 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **New proofs** (no earlier proof found) | 192 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 15 | [docs/errata.md](docs/errata.md) |
@@ -46,7 +46,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 39 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 26 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 22 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 23 |
 | [Supercongruences](docs/catalog.md#supercongruences) | 4 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 3 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 3 |
@@ -54,6 +54,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 ## Selected results
 
 - **[A309029](https://oeis.org/A309029), [A309028](https://oeis.org/A309028):** four new terms. The smallest k for which y² = x³ − kx has rank 6 and 7 is 3129357 and 145020166; for y² = x³ + kx it is 2020343 and 381105043. Both sequences had stopped at rank 5 since 2019. [Write-up](notes/a309029_a309028_rank6_rank7.md)
+- **[A309068](https://oeis.org/A309068):** a(5) = 293410, the least k for which y² = x³ − k² has rank 5, with an unconditional proof of minimality. [Write-up](notes/a309068_rank5.md)
 - **[A060748](https://oeis.org/A060748):** a(6) = 9902523 and a(7) = 1144421889, the least m for which x³ + y³ = m has rank 6 and 7, are minimal without assuming BSD or GRH (Elkies and Rogers proved this conditionally in 2004). [Write-up](notes/a060748_unconditional.md)
 - **[A333593](https://oeis.org/A333593):** a full proof of Bala's supercongruence a(mp^r) ≡ a(mp^{r−1}) (mod p^{3r}), together with his two-parameter family. [Paper](paper/a333593_supercongruence.pdf)
 - **[A244973](https://oeis.org/A244973):** Sun's (pn)³ supercongruence for all n. The last step uses Coleman integration. [Write-up](notes/a244973_full_proof.md)
