@@ -31,3 +31,6 @@ python3 stage3.py surv_a7.txt out.txt 0 1 1   # optional: full bnfcertify (15 mi
 | `certify.py`, `stage3.py` | PARI `bnfcertify` route |
 | `validate.py`, `validate2.py` | comparison of the bound with `ellrank` for m < 30000 |
 | `logs/` | survivor lists, histograms, per-curve certificates, cross-checks |
+
+## a(8)
+The search below 1683200989470 (GRH) is in [a8/](a8/).

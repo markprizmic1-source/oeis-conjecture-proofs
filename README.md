@@ -55,6 +55,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 
 - **[A309029](https://oeis.org/A309029), [A309028](https://oeis.org/A309028):** four new terms. The smallest k for which y² = x³ − kx has rank 6 and 7 is 3129357 and 145020166; for y² = x³ + kx it is 2020343 and 381105043. Both sequences had stopped at rank 5 since 2019. [Write-up](notes/a309029_a309028_rank6_rank7.md)
 - **[A309068](https://oeis.org/A309068):** a(5) = 293410, the least k for which y² = x³ − k² has rank 5, with an unconditional proof of minimality. [Write-up](notes/a309068_rank5.md)
+- **[A060748](https://oeis.org/A060748):** a(8) = 1683200989470, the least m for which x³ + y³ = m has rank 8, is minimal assuming GRH only (no BSD): none of the 187,660 smaller candidates that pass the 3-descent bound has rank above 6. [Write-up](notes/a060748_unconditional.md#5-the-rank-8-term-assuming-grh)
 - **[A060748](https://oeis.org/A060748):** a(6) = 9902523 and a(7) = 1144421889, the least m for which x³ + y³ = m has rank 6 and 7, are minimal without assuming BSD or GRH (Elkies and Rogers proved this conditionally in 2004). [Write-up](notes/a060748_unconditional.md)
 - **[A333593](https://oeis.org/A333593):** a full proof of Bala's supercongruence a(mp^r) ≡ a(mp^{r−1}) (mod p^{3r}), together with his two-parameter family. [Paper](paper/a333593_supercongruence.pdf)
 - **[A244973](https://oeis.org/A244973):** Sun's (pn)³ supercongruence for all n. The last step uses Coleman integration. [Write-up](notes/a244973_full_proof.md)

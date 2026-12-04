@@ -275,3 +275,4 @@ A060748	a(6) = 9902523 and a(7) = 1144421889 (least m with x³+y³=m of rank 6, 
 A309029	a(6) = 3129357 and a(7) = 145020166 (smallest k with y² = x³ − kx of rank 6, 7), with unconditional proofs of minimality by 2-isogeny descent and second descent	notes/a309029_a309028_rank6_rank7.md	new	nt
 A309028	a(6) = 2020343 and a(7) = 381105043 (smallest k with y² = x³ + kx of rank 6, 7); a(6) unconditional, a(7) with one curve settled by a Cassels–Tate pairing argument	notes/a309029_a309028_rank6_rank7.md	new	nt
 A309068	a(5) = 293410 (least k with y² = x³ − k² of rank 5), proved minimal unconditionally: an elementary 3-isogeny bound, then certified 2-descent on the 17,636 remaining curves	notes/a309068_rank5.md	new	nt
+A060748	a(8) = 1683200989470 (least m with x³+y³=m of rank 8) is minimal assuming GRH only, without BSD: exact 3-descent bound for all smaller m, then 2-descent on the 187,660 leftover curves, all of rank at most 6	notes/a060748_unconditional.md	new	nt

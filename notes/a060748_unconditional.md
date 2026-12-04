@@ -1,10 +1,12 @@
-# A060748: a(6) = 9902523 and a(7) = 1144421889 are minimal, without BSD or GRH
+# A060748: a(6) = 9902523 and a(7) = 1144421889 are minimal, without BSD or GRH; a(8) = 1683200989470 assuming GRH
 
 **Status: new (3 December 2026).** [A060748](https://oeis.org/A060748) lists the least m > 0 such that the elliptic curve E_m : x³ + y³ = m has rank n. Elkies and Rogers (ANTS VI, 2004, [arXiv:math/0403116](https://arxiv.org/abs/math/0403116)) found a(6) and a(7) and proved them minimal assuming the weak Birch–Swinnerton-Dyer conjecture and GRH for the L-functions involved. This note removes both assumptions.
 
 **Theorem.** Every cube-free m with 1 ≤ m < 9902523 has rank E_m(Q) ≤ 5, and every cube-free m with 1 ≤ m < 1144421889 has rank E_m(Q) ≤ 6. The curves E_9902523 and E_1144421889 have rank exactly 6 and 7. Hence a(6) = 9902523 and a(7) = 1144421889.
 
 (If m is not cube-free, E_m is isomorphic to E_{m/c³}, which is covered.)
+
+Section 5 adds the rank-8 term a(8) = 1683200989470, conditional on GRH.
 
 What is and is not claimed is spelled out in [Limits of the claim](#limits-of-the-claim). Code and logs: [scripts/a060748](../scripts/a060748).
 
@@ -73,6 +75,23 @@ For each leftover curve, PARI's `ellrankinit` builds the cubic field L = Q(∛(2
 - m = 9902523 = 3·73·103·439: D = 7, so rank ≤ 6; `ellrank` finds six independent points (height regulator 357096.70). Rank 6.
 - m = 1144421889 = 3·13·19·41·139·271: D = 8, so rank ≤ 7; seven independent points (regulator 6092151.33). In (x, y) with x³ + y³ = m:
   (81524/93, 72349/93), (11259083/9651, −7359122/9651), (1063238/981, −495347/981), (168895040/162837, 49802773/162837), (285942823/314919, 231226544/314919), (13255455065/12664326, −1658531921/12664326), (862971197/884844, 531529987/884844). Rank 7.
+
+## 5. The rank-8 term, assuming GRH
+
+**Status: new (4 December 2026), conditional on GRH.** Elkies and Rogers found m = 1683200989470 = 2·3·5·7·11·13·17·29·41·47·59 with E_m of rank 8; it is the value listed as a(8).
+
+**Theorem (assuming GRH for the Dedekind zeta functions of the cubic fields used in 2-descent).** Every cube-free m with 1 ≤ m < 1683200989470 has rank E_m(Q) ≤ 7. Hence a(8) = 1683200989470. BSD is not assumed.
+
+*Proof by computation.* The filter of section 2 (128-bit version, [`sel8.c`](../scripts/a060748/a8/sel8.c)) was run over all cube-free m < 1683200989470 and kept those with D(m) ≥ 9; all others have rank ≤ D − 1 ≤ 7 unconditionally by section 1. This left 187,660 values of m (187,488 with D = 9 and 172 with D = 10). PARI/GP `ellrank` was run on each of them. Its rank upper bound is at most 6 for every one (0 for 100,649 curves, 1 for 136, 2 for 82,764, 3 for 35, 4 for 4,013, 5 for 1, 6 for 62), with no errors. `ellrank` computes class groups and units of cubic fields assuming GRH and they were not certified here, which is the only place GRH enters. Counts, check sums and key lines: [results.md](../scripts/a060748/a8/results.md).
+
+*The curve itself.* For m = 1683200989470, `ellrank` on y² = x³ − 432m² returns eight independent points (height regulator 2145812661.93), so the rank is at least 8 unconditionally:
+(1079754316, 5909735311264), (2579128204, 126222744727808), (6716689996, 549356275889056), (8746272844, 817216147010528), (12633038716, 1419481965027664), (1214093521, 23783909305031), (1502372041, 46552218884261), (5468797489, 402908772015287). Its rank upper bound is also 8 (under GRH).
+
+**Limits specific to this section.**
+- Conditional on GRH. The unconditional method of section 3 would need the class group certificate on about 188,000 cubic fields with discriminants up to about 10²⁶; this was not attempted.
+- The filter ran once, on three rented machines (44 cores, about 19 hours). The complete lists of kept m and the complete `ellrank` output were not archived; only the summary in `results.md` was. The filter is deterministic and can be re-run.
+- `sel8.c` is the section 2 code with wider integer types. It was compared with that code on test ranges but has no independent second implementation.
+- No rank-7 statement is made for this range: curves with D = 8 were not examined.
 
 ## Limits of the claim
 
