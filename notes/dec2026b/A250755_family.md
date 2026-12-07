@@ -27,7 +27,7 @@ Each table has its own entries for the diagonal, for columns k = 1 or 2 up to 7,
 
 Every row and column entry states an empirical closed form, a recurrence or both. Colin Barker added empirical g.f.s in 2018. In total the 61 entries contain 192 such empirical statements. The four diagonal entries have no formula.
 
-**Prior work.** open-math-agents has individual Lean proofs for 27 of the row and column entries, each for one fixed number of rows or columns: A250756–A250762, A250813–A250819, A250846, A250854–A250859 and A250878–A250883. We found no earlier proof of the four table formulas, of the 34 other entries, or of the statements as a family.
+**Prior work.** 45 of the 61 entries already had proofs, each for one fixed number of rows or columns: Perez Fontelles and Moulinier's OEIS-Settled repository (September 2026) proves the row or column formulas of A250749–A250753, A250756–A250761, A250806–A250810, A250813–A250818, A250847, A250849, A250850, A250854–A250857, A250870–A250874 and A250878–A250881 with a transfer-matrix decision procedure, and open-math-agents has Lean proofs for A250756–A250762, A250813–A250819, A250846, A250854–A250859 and A250878–A250883. We found no earlier proof of the four table formulas (A250755, A250812, A250853, A250877), of the four diagonals (A250748, A250805, A250845, A250869), or of A250754, A250811, A250848, A250851, A250852, A250875, A250876 and A250884.
 
 The binary min family is A250656 (q = 2), proved separately in [A250656.md](A250656.md). The method below includes it as the case q = 2.
 

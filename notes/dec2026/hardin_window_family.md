@@ -1,6 +1,6 @@
 # Hardin window-condition families: A248428–A248432 and A250134–A250139 (empirical recurrences proved)
 
-Prior art: none of these is in open-math-agents (2 Dec 07:52 UTC); OEIS lists all the recurrences as "Empirical".
+Prior art: none of these is in open-math-agents (2 Dec 07:52 UTC); OEIS lists all the recurrences as "Empirical". Later check (8 Dec 2026): Perez Fontelles and Moulinier's OEIS-Settled repository (September 2026) already proves the recurrences of 27 of these entries with a transfer-matrix decision procedure: A248428–A248432, A248456–A248460, A249701–A249706, A250134–A250139 and A250382–A250386. They are listed as independent proofs in the catalog.
 
 **Entries.**
 - A248428–A248432: length n+2 arrays over 0..k (k = 3..7) in which every three consecutive terms contain two whose sum is twice the third. This is a window of length 3.
