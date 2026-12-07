@@ -485,3 +485,13 @@ A268554	Bala: the series F(x) with a(n) = [xⁿ]F(x)^(Kn) has integer coefficien
 A273628	Bala: the series F(x) with a(n) = [xⁿ]F(x)^(Kn) has integer coefficients, where a(n) = Π C(kᵢn, n) and K = Π kᵢ; so does E(x) = exp((1/K) Σ a(n)xⁿ/n), and F(w) = E(x(w)) with w = x·E(x)^K	notes/dec2026b/bala_Fkn_family.md	new	integral
 A273629	Bala: the series F(x) with a(n) = [xⁿ]F(x)^(Kn) has integer coefficients, where a(n) = Π C(kᵢn, n) and K = Π kᵢ; so does E(x) = exp((1/K) Σ a(n)xⁿ/n), and F(w) = E(x(w)) with w = x·E(x)^K	notes/dec2026b/bala_Fkn_family.md	new	integral
 A307618	Bala: the series F(x) with a(n) = [xⁿ]F(x)^(Kn) and E(x) = exp((1/K) Σ a(n)xⁿ/n) have integer coefficients (earlier Lean proofs in open-math-agents: of E for A186420, of F and E for A307618)	notes/dec2026b/bala_Fkn_family.md	independent	integral
+A018914	Pisot sequence T(2,5): a(n) = 3a(n−1) − 2a(n−2) + a(n−3) − a(n−6) for all n	notes/dec2026b/pisot_TLP_family.md	new	gf
+A018920	Pisot sequence T(3,10): a(n) = 3a(n−1) + a(n−2) − a(n−4) − a(n−5) − a(n−6) for all n	notes/dec2026b/pisot_TLP_family.md	new	gf
+A020745	Pisot sequence T(3,5): a(n) = 2a(n−1) − a(n−2) + a(n−3) − a(n−4) for all n, and the empirical g.f.	notes/dec2026b/pisot_TLP_family.md	new	gf
+A020749	Pisot sequence T(5,8): a(n) = 2a(n−1) − a(n−2) + a(n−3) − a(n−4) for all n	notes/dec2026b/pisot_TLP_family.md	new	gf
+A020750	Pisot sequence T(5,9): a(n) = 2a(n−1) − 2a(n−4) + a(n−5) for all n (a Salem-number case)	notes/dec2026b/pisot_TLP_family.md	new	gf
+A020736	Pisot sequence L(5,8): a(n) = 3a(n−1) − 3a(n−2) + 2a(n−3) − a(n−4) for all n	notes/dec2026b/pisot_TLP_family.md	new	gf
+A048580	Pisot sequence L(3,10): a(n) = 4a(n−1) − 2a(n−2) for all n, and the empirical g.f.	notes/dec2026b/pisot_TLP_family.md	new	gf
+A048587	Pisot sequence L(6,10): a(n) = 3a(n−1) − 3a(n−2) + 2a(n−3) − a(n−4) for all n	notes/dec2026b/pisot_TLP_family.md	new	gf
+A048589	Pisot sequence L(7,9): a(n) = 2a(n−1) − a(n−2) + a(n−3) − a(n−4) for all n	notes/dec2026b/pisot_TLP_family.md	new	gf
+A021001	Pisot sequence P(2,9): a(n) = 4a(n−1) + 2a(n−2) for all n	notes/dec2026b/pisot_TLP_family.md	new	gf
