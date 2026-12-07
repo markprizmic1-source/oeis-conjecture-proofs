@@ -6,12 +6,12 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 16 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 192 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **Conjectures disproved** | 20 | [docs/disproved.md](docs/disproved.md) |
+| **New proofs** (no earlier proof found) | 289 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
-| Misprints found in OEIS formulas | 15 | [docs/errata.md](docs/errata.md) |
-| Independent proofs of results already proved elsewhere | 207 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
+| Misprints found in OEIS formulas | 21 | [docs/errata.md](docs/errata.md) |
+| Independent proofs of results already proved elsewhere | 208 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
 
@@ -35,6 +35,10 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A340883](https://oeis.org/A340883) | pre-period 0 or 1 modulo every m | m = 64 (pre-period 2) |
 | [A221834](https://oeis.org/A221834) | Simay: compositions with a single frozen 1 | n = 8 (110 classes, a(8) = 111) |
 | [A019952](https://oeis.org/A019952) | Valianatos: a product equals tan(3π/10) | it equals tan(π/5) |
+| [A008617](https://oeis.org/A008617) | Layman: a(n) counts partitions of 4n into an 8-term AP, and a(n) = ⌊n/2⌋ − ⌊3n/7⌋ | n = 7 (both hold for a(n−2)) |
+| [A202013](https://oeis.org/A202013) | almost all endofunctions have an even number of recurrent elements | the proportion tends to 1/2; n = 3 already fails the stated interpretation |
+| [A152749](https://oeis.org/A152749) | Nye: a(A182991(n)) ≡ 0 (mod n) | n = 5 |
+| [A348183](https://oeis.org/A348183) | rank(M) = n/2 when 4 divides n | n = 48 (rank 22) |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
@@ -44,12 +48,12 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 |---|---|
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 94 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 39 |
-| [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 26 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 23 |
-| [Supercongruences](docs/catalog.md#supercongruences) | 4 |
-| [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 3 |
-| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 3 |
+| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 77 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 39 |
+| [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 37 |
+| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 24 |
+| [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 13 |
+| [Supercongruences](docs/catalog.md#supercongruences) | 5 |
 
 ## Selected results
 
@@ -63,6 +67,9 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 - **[A286885](https://oeis.org/A286885):** Sun's 6n+1 = x²+3y²+54z², proved under GRH and verified unconditionally to 2.1·10¹². [Paper](paper/a286885_ternary_grh.pdf)
 - **[A228143](https://oeis.org/A228143):** positivity of Sun's Hankel determinants for the ζ(2)-Apéry numbers. [Write-up](notes/a228143_apery_hankel.md)
 - **[A232686](https://oeis.org/A232686) and [A233319](https://oeis.org/A233319):** Hanna's infinite families of congruences (2^k and 3^k), for all k. [Write-up](notes/dec2026/A232686.md)
+- **[A356523](https://oeis.org/A356523):** Propp's parity conjecture for tilings of the Aztec diamond by dominoes and straight tetrominoes: a(n) ≡ F(n−1) (mod 2), so a(n) is even exactly when n ≡ 1 (mod 3). [Write-up](notes/dec2026b/A356523.md)
+- **[A185072](https://oeis.org/A185072) and [A229128](https://oeis.org/A229128):** the question "does A229128 consist entirely of integers?" has the answer yes: (n+1) divides [x^n] A(x)² for every n. The name of A185072 also misstates its defining exponent. [Write-up](notes/dec2026b/A185072.md)
+- **[A160523](https://oeis.org/A160523):** n^(n−1) divides the determinant of MATLAB's magic(n) for every n, with an exact formula for odd n. [Write-up](notes/dec2026b/A160523.md)
 
 ## Repository layout
 

@@ -276,3 +276,87 @@ A309029	a(6) = 3129357 and a(7) = 145020166 (smallest k with y² = x³ − kx of
 A309028	a(6) = 2020343 and a(7) = 381105043 (smallest k with y² = x³ + kx of rank 6, 7); a(6) unconditional, a(7) with one curve settled by a Cassels–Tate pairing argument	notes/a309029_a309028_rank6_rank7.md	new	nt
 A309068	a(5) = 293410 (least k with y² = x³ − k² of rank 5), proved minimal unconditionally: an elementary 3-isogeny bound, then certified 2-descent on the 17,636 remaining curves	notes/a309068_rank5.md	new	nt
 A060748	a(8) = 1683200989470 (least m with x³+y³=m of rank 8) is minimal assuming GRH only, without BSD: exact 3-descent bound for all smaller m, then 2-descent on the 187,660 leftover curves, all of rank at most 6	notes/a060748_unconditional.md	new	nt
+A000224	Ordowski's criterion n² ≡ 1 (mod a(n)(a(n)−1)) iff n is an odd prime: the “if” direction, and the “only if” direction for all even n, all odd prime powers and all products pq (partial: open when n has ≥ 2 distinct and ≥ 3 total prime factors)	notes/dec2026b/A000224.md	new	nt
+A000504	van Hoeij's closed form for S2(2n+3, n)	notes/dec2026b/A000504.md	new	gf
+A001790	a(n) = A060818(n)·A001147(n)/n!	notes/dec2026b/A001790.md	new	gf
+A001865	the two incomplete-exponential formulas for a(n)	notes/dec2026b/A001865.md	new	gf
+A004148	Callan's interpretation: a(n) counts permutations of [n] avoiding 123, 132, 24-13 with no small jumps (explicit bijection with noncrossing partitions)	notes/dec2026b/A004148.md	new	gf
+A004780	n has two adjacent 1 bits iff C(3n, n) is even	notes/dec2026b/A004780.md	new	cong
+A006432	(n+1) divides a(n), via the closed form a(n) = (n+1)[4^n + (n³−3n²−10n−12)·Cat(n+1)/12] for tree-rooted maps without isthmuses	notes/dec2026b/A006432.md	new	integral
+A006977	the rational generating function of Rule 230	notes/dec2026b/A006977.md	new	gf
+A007114	the e.g.f. (1−x)^x has a(n) > 0 for every n > 9 (contour-integral bound plus exact check)	notes/dec2026b/A007114.md	new	gf
+A008617	Layman's two observations are off by an index shift; both quantities equal a(n−2)	notes/dec2026b/A008617.md	disproved	gf
+A011791/A011792	Sponaugle's generating functions for half-plane directed animals on L_4 and L_6, with the general law P² = 1 + x + x·P^(k+1) for every even k (heaps of pieces)	notes/dec2026b/A011791_A011792.md	new	gf
+A012003	3 divides a(n) for n ≥ 1, and v₂(a(2m+1)) = A001511(m)	notes/dec2026b/A012003.md	new	cong
+A028361	Moxey's infinite-product formula	notes/dec2026b/A028361.md	new	gf
+A034256	√A(x) has integer coefficients	notes/dec2026b/A034256.md	new	integral
+A038553	a(n) ≤ n(2^((n−1)/2) − 1) for odd n > 1 (Noe/Alekseyev bound)	notes/dec2026b/A038553.md	new	nt
+A047863	Stephan's five divisibility observations, from a periodicity theorem mod every prime	notes/dec2026b/A047863.md	new	period
+A052551	Provvedi's simplification of [x^n] 1/((1−x)(1−mx²))	notes/dec2026b/A052551.md	new	gf
+A055596	Detlefs' recurrence and the basis representation of solutions of A(n) = (n−1)(A(n−1)+A(n−2))	notes/dec2026b/A055596.md	new	gf
+A056096/A056098	the full distribution of the first Prüfer entry of noncrossing trees; its maximum is at k = 2 for all N, which proves van Hoeij's g.f. (g+1)/(1−g)³ for A056096	notes/dec2026b/A056096.md	new	gf
+A060639	a(n) = 2·A001188(n) − 1	notes/dec2026b/A060639.md	new	gf
+A061006	(n−1)! ≡ n!·H_n (mod n)	notes/dec2026b/A061006.md	new	cong
+A063863/A063864	theta series of the A15 packing as exact q-series identities	notes/dec2026b/A063863_A063864.md	new	gf
+A069741	the numerator of det[1/(2^i+2^j)] is a perfect square, with the exact exponent of every odd prime	notes/dec2026b/A069741.md	new	nt
+A073410	zeros at n ≡ 1, 2 (mod 4) and a(4k) = 4k·a(4k−1)	notes/dec2026b/A073410.md	new	gf
+A077025	A077024(n) − a(n) = n	notes/dec2026b/A077025.md	new	gf
+A078595	a(n) = 0 for n ≥ 43	notes/dec2026b/A078595.md	new	nt
+A083420	2·4^n − 1 divides A001676(4n+3) (from Kervaire–Milnor)	notes/dec2026b/A083420.md	new	integral
+A085734	the signed rows are the zeta polynomials of the poset of even subsets	notes/dec2026b/A085734.md	new	gf
+A091528	Σ H(k)·k!·(n−k)! modulo n+1, for all n ≥ 1	notes/dec2026b/A091528.md	new	cong
+A092054	Adams-Watters' formulas follow from Suchenek's published proof	notes/dec2026b/A092054.md	independent	gf
+A098402	a(n) counts unordered pairs of orthogonal ±1 vectors of length 2n	notes/dec2026b/A098402.md	new	gf
+A102539	the square array equals the reflected triangle A073165	notes/dec2026b/A102539.md	new	gf
+A107863	Bala's congruences for b(3p) and b(4p), the first with (81p²−1)/8 as intended	notes/dec2026b/A107863.md	new	supercong
+A113473	a(n) = Σ_{k<n} (1 − (−1)^{C_k})/2	notes/dec2026b/A113473.md	new	gf
+A114220	the exponents (with signs) of Bala's q-series	notes/dec2026b/A114220.md	new	gf
+A119243/A119244	Bala's functional equations for the eigenvectors	notes/dec2026b/A119243_A119244.md	new	gf
+A120566	every term is odd; in fact A(x) ≡ x/(1−x) (mod 2)	notes/dec2026b/A120566.md	new	cong
+A121150	a(n) = n + ⌊√(4n−3)⌋ + 2, from the Harary–Harborth minimum-perimeter theorem	notes/dec2026b/A121150.md	new	nt
+A123591	the last digit is 5 or 9, and the residues mod 5 with period 4	notes/dec2026b/A123591.md	new	period
+A126570	closed form of the rows: det(xI − M_n) = Σ (−1)^k C(2n+1−k, k) x^(n−k)	notes/dec2026b/A126570.md	new	gf
+A127391	Baruchel's identity; Plouffe's formula holds with exp(πn) (offset 0), and its value is √k_16	notes/dec2026b/A127391.md	new	gf
+A133656	1 + x·g'/g is the g.f. of A348474	notes/dec2026b/A133656.md	new	gf
+A134050	the parity of column 0 of A134049, with an explicit F₂ generating function	notes/dec2026b/A134050.md	new	cong
+A135799	o.g.f. = (derangement o.g.f.)·(1+2x)/(1+x)²	notes/dec2026b/A135799.md	new	gf
+A140412	det[lcm(i², j²)] = Π_k J₂(k)·rad(k)²·μ(rad(k))	notes/dec2026b/A140412.md	new	nt
+A143242	the coefficients a(3k+2) vanish	notes/dec2026b/A143242.md	new	gf
+A145904	the Hilbert transform of the Narayana triangle: both g.f. claims	notes/dec2026b/A145904.md	new	gf
+A152749	the A182991 divisibility observation fails at n = 5; the intended m ∣ a(m) holds for all m ≡ 2 (mod 4)	notes/dec2026b/A152749.md	disproved	integral
+A155201	exp(Σ (m^n + y)^n x^n/n) has integer coefficients in x and y	notes/dec2026b/A155201.md	new	integral
+A156337	exp(Σ m^⌊(n²+1)/2⌋ x^n/n) is integral for every m	notes/dec2026b/A156337.md	new	integral
+A160523	n^(n−1) divides det(magic(n)), with an exact formula for odd n	notes/dec2026b/A160523.md	new	integral
+A182435	A143608(n) divides a(n), and the prime-index divisibilities	notes/dec2026b/A182435.md	new	integral
+A185072/A229128	the terms are integers and (n+1) divides [x^n] A(x)², so A229128 is integral; the defining exponent in the name is misprinted	notes/dec2026b/A185072.md	new	integral
+A186262	Chapoton's table b(m,n) has integer entries	notes/dec2026b/A186262.md	new	integral
+A195052	d(24n−1)/2 has the same parity as spt(n)	notes/dec2026b/A195052.md	new	nt
+A199638	closed forms and the recurrence a(n) = 4a(n−2) + a(n−6) − 4a(n−8)	notes/dec2026b/A199638.md	new	gf
+A202013	“almost all endofunctions have an even number of recurrent elements” is false (the proportion tends to 1/2), and the recurrent-elements interpretation fails at n = 3	notes/dec2026b/A202013.md	disproved	gf
+A204804	Zabolotskii's formula for free tree-like convex polyominoes	notes/dec2026b/A204804.md	new	gf
+A211149	16 divides the number of nonsingular 2×2 matrices with entries in {−n..n}	notes/dec2026b/A211149.md	new	integral
+A212329	the prime-index divisibility observation (partial: the A213005 claim refers to a reassigned entry)	notes/dec2026b/A212329.md	new	integral
+A214313	12 divides a(n), with a(n)/12 = C(n−1, 4)·Q(n)	notes/dec2026b/A214313.md	new	integral
+A215890	no term is divisible by 2 or 3	notes/dec2026b/A215890.md	new	cong
+A254073/A276919	when the number of cube representations of 1 mod n is “generic”	notes/dec2026b/A254073_A276919.md	new	nt
+A255165	a(n) = A089361(n) + n − 1	notes/dec2026b/A255165.md	new	gf
+A257008	Oudra's divisor-sum formula for Zagier-reduced forms of discriminant n² + 4	notes/dec2026b/A257008.md	new	nt
+A258377–A258381	2-adic periodicity of the BINOMIAL(BINOMIAL) family, from one structural theorem	notes/dec2026b/A258377_family.md	new	period
+A272934	every term after the first is ≡ 2 (mod 4)	notes/dec2026b/A272934.md	new	nt
+A281270	Bala's periodicity of closed BCK λ-terms mod 5, 7, 11 and 17	notes/dec2026b/A281270.md	new	period
+A293777/A293778/A340545	no centrally symmetric diagonal Latin squares of order n ≡ 2 (mod 4)	notes/dec2026b/A293777_family.md	new	nt
+A300296	b(n)/a(n) ∈ {1, 2, 4}	notes/dec2026b/A300296.md	new	nt
+A308745	Bala's continued-fraction conjectures	notes/dec2026b/A308745.md	new	gf
+A322366	a(n) = n + 1 − 2g(n) when n has at least two prime factors	notes/dec2026b/A322366.md	new	nt
+A337442	every term after a(2) is even	notes/dec2026b/A337442.md	new	cong
+A348183	det = 0 for 4 ∣ n holds, but rank(M) = n/2 fails at n = 48 (rank 22)	notes/dec2026b/A348183.md	disproved	nt
+A350670	the binomial-sum expression has the right denominator	notes/dec2026b/A350670.md	new	gf
+A356523	Propp's parity conjecture for domino and straight-tetromino tilings of the Aztec diamond: a(n) ≡ F(n−1) (mod 2), so a(n) is even iff n ≡ 1 (mod 3)	notes/dec2026b/A356523.md	new	cong
+A357804/A357805	Bala's divisibility conjectures 12^n ∣ A357804(n) and 6^n ∣ A357805(n)	notes/dec2026b/A357804_A357805.md	new	integral
+A367872	n+1 divides a(n)	notes/dec2026b/A367872.md	new	integral
+A371787	Bala's identity a(n) = Σ_{k=0..n} C(3n+2k−1, k)	notes/dec2026b/A371787.md	new	gf
+A380912	the triangle consists of the even rows of A089942	notes/dec2026b/A380912.md	new	gf
+A386644/A386645	Hanna's mod-6 periodicity observations (already from n = 6)	notes/dec2026b/A386644_A386645.md	new	period
+A392210	a(2n−1) is even for n > 1	notes/dec2026b/A392210.md	new	cong
+A395125	Hasler's observations: 3 ∣ a(n) for n > 0, and a(n) is odd iff n ∈ A145849 ± 1	notes/dec2026b/A395125.md	new	cong
+A188514, A255881–A255884	Bala's Euler-polynomial integrality conjectures for every h, k (positivity holds only for k ≥ 2)	notes/dec2026b/euler_family_A188514_A255881-A255884.md	new	integral
