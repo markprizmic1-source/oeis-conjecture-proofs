@@ -7,10 +7,10 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 | | Entries | Details |
 |---|---|---|
 | **Conjectures disproved** | 22 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 338 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **New proofs** (no earlier proof found) | 718 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
-| Misprints found in OEIS formulas | 24 | [docs/errata.md](docs/errata.md) |
+| Misprints found in OEIS formulas | 28 | [docs/errata.md](docs/errata.md) |
 | Independent proofs of results already proved elsewhere | 289 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
@@ -48,9 +48,9 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 
 | Area | Entries |
 |---|---|
+| [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 473 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 105 |
-| [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 93 |
 | [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 42 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 41 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 38 |
@@ -77,6 +77,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 - **[A160523](https://oeis.org/A160523):** n^(n−1) divides the determinant of MATLAB's magic(n) for every n, with an exact formula for odd n. [Write-up](notes/dec2026b/A160523.md)
 - **[A131454](https://oeis.org/A131454):** Bala's three congruences for 2-up-2-down permutations, a(n) ≡ 1 + 70n + 200n(n−1) (mod 1000), hold for all n, and a(n) mod m is eventually periodic for every m. [Write-up](notes/dec2026b/A131454.md)
 - **R. H. Hardin's array tables [A250656](https://oeis.org/A250656), [A250755](https://oeis.org/A250755), [A250812](https://oeis.org/A250812), [A250853](https://oeis.org/A250853), [A250877](https://oeis.org/A250877):** the empirical closed forms for whole tables hold, which settles 71 entries (tables, rows, columns and diagonals) and every formula stated in them. Fifty-two of the row and column entries already had one-at-a-time proofs (open-math-agents, and Perez Fontelles and Moulinier's OEIS-Settled repository), so those count as independent; the table formulas, the diagonals and 9 other entries are new. After the first row every row is sorted, so the count reduces to walks among sorted words. [Write-up](notes/dec2026b/A250755_family.md)
+- **R. H. Hardin's cross-base relations (380 entries, A124696–A126553 and others):** for words over {0, …, b−1} with adjacent letters differing by at most d (n-digit numbers, circular numbers, n × n arrays), Hardin's 2006 comments relating the counts for bases b and b − 1 all hold. One lemma does it: the difference is the number of shapes (words up to translation) of range at most b − 1. 129 of the comments cite a sequence with an index one too high. [Write-up](notes/dec2026b/hardin_base_family.md)
 - **Bala's series F(x) with a(n) = [xⁿ]F(x)^(Kn), 18 entries ([A002894](https://oeis.org/A002894), [A006480](https://oeis.org/A006480), [A002897](https://oeis.org/A002897), [A008977](https://oeis.org/A008977), [A071549](https://oeis.org/A071549) and 13 more):** for a(n) = Π C(kᵢn, n) and K = Π kᵢ, the series F and E(x) = exp((1/K) Σ a(n)xⁿ/n) have integer coefficients, as conjectured in each entry. The proof combines Lagrange inversion with the Gauss congruences. For two of the entries (A186420, A307618) open-math-agents has earlier Lean proofs. [Write-up](notes/dec2026b/bala_Fkn_family.md)
 
 ## Repository layout
