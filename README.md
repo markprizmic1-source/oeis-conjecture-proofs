@@ -7,7 +7,7 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 | | Entries | Details |
 |---|---|---|
 | **Conjectures disproved** | 20 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 289 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **New proofs** (no earlier proof found) | 291 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 21 | [docs/errata.md](docs/errata.md) |
@@ -51,8 +51,8 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 77 |
 | [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 39 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 37 |
-| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 24 |
-| [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 13 |
+| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 25 |
+| [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
 | [Supercongruences](docs/catalog.md#supercongruences) | 5 |
 
 ## Selected results
@@ -67,7 +67,10 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 - **[A286885](https://oeis.org/A286885):** Sun's 6n+1 = x²+3y²+54z², proved under GRH and verified unconditionally to 2.1·10¹². [Paper](paper/a286885_ternary_grh.pdf)
 - **[A228143](https://oeis.org/A228143):** positivity of Sun's Hankel determinants for the ζ(2)-Apéry numbers. [Write-up](notes/a228143_apery_hankel.md)
 - **[A232686](https://oeis.org/A232686) and [A233319](https://oeis.org/A233319):** Hanna's infinite families of congruences (2^k and 3^k), for all k. [Write-up](notes/dec2026/A232686.md)
-- **[A356523](https://oeis.org/A356523):** Propp's parity conjecture for tilings of the Aztec diamond by dominoes and straight tetrominoes: a(n) ≡ F(n−1) (mod 2), so a(n) is even exactly when n ≡ 1 (mod 3). [Write-up](notes/dec2026b/A356523.md)
+- **Propp's 2-adic conjectures for Aztec diamonds (Integers 2023):**
+  - [A356523](https://oeis.org/A356523): tilings by dominoes and straight tetrominoes satisfy a(n) ≡ F(n−1) (mod 2), so a(n) is even exactly when n ≡ 1 (mod 3). [Write-up](notes/dec2026b/A356523.md)
+  - [A356514](https://oeis.org/A356514): 2^⌊n/2⌋ divides the number of skew, straight and square tetromino tilings. [Write-up](notes/dec2026b/A356514.md)
+  - [A356512](https://oeis.org/A356512): for domino and square tilings, M(n) ≡ 2⌈n/2⌉ + 1 (mod 16), which proves Conjecture 1 for k ≤ 4. [Write-up](notes/dec2026b/A356512.md)
 - **[A185072](https://oeis.org/A185072) and [A229128](https://oeis.org/A229128):** the question "does A229128 consist entirely of integers?" has the answer yes: (n+1) divides [x^n] A(x)² for every n. The name of A185072 also misstates its defining exponent. [Write-up](notes/dec2026b/A185072.md)
 - **[A160523](https://oeis.org/A160523):** n^(n−1) divides the determinant of MATLAB's magic(n) for every n, with an exact formula for odd n. [Write-up](notes/dec2026b/A160523.md)
 

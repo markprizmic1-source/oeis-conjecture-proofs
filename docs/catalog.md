@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 284 |
+| [New proofs](#new-proofs) | 286 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 208 |
 | [Errata: misprints in OEIS formulas](#errata) | 1 |
 
@@ -37,8 +37,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 |---|---|
 | [Congruences and parity patterns](#congruences-and-parity-patterns) | 37 |
 | [Supercongruences](#supercongruences) | 5 |
-| [Periodicity modulo k](#periodicity-modulo-k) | 10 |
-| [Integrality and divisibility](#integrality-and-divisibility) | 22 |
+| [Periodicity modulo k](#periodicity-modulo-k) | 11 |
+| [Integrality and divisibility](#integrality-and-divisibility) | 23 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 77 |
 | [Number theory and characterizations](#number-theory-and-characterizations) | 39 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 94 |
@@ -98,6 +98,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A123591](https://oeis.org/A123591) | the last digit is 5 or 9, and the residues mod 5 with period 4 | [A123591.md](../notes/dec2026b/A123591.md) |
 | [A258377](https://oeis.org/A258377)–[A258381](https://oeis.org/A258381) | 2-adic periodicity of the BINOMIAL(BINOMIAL) family, from one structural theorem | [A258377_family.md](../notes/dec2026b/A258377_family.md) |
 | [A281270](https://oeis.org/A281270) | Bala's periodicity of closed BCK λ-terms mod 5, 7, 11 and 17 | [A281270.md](../notes/dec2026b/A281270.md) |
+| [A356512](https://oeis.org/A356512) | Propp's Conjecture 1 (mod 2^k periodicity) for k ≤ 4: M(n) ≡ 2⌈n/2⌉ + 1 (mod 16), via M(n) = Σ 2^#A over the antichains A of the poset of the domino-tiling lattice (partial: k ≥ 5 open) | [A356512.md](../notes/dec2026b/A356512.md) |
 | [A386644](https://oeis.org/A386644)/[A386645](https://oeis.org/A386645) | Hanna's mod-6 periodicity observations (already from n = 6) | [A386644_A386645.md](../notes/dec2026b/A386644_A386645.md) |
 
 ### Integrality and divisibility
@@ -119,6 +120,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A211149](https://oeis.org/A211149) | 16 divides the number of nonsingular 2×2 matrices with entries in {−n..n} | [A211149.md](../notes/dec2026b/A211149.md) |
 | [A212329](https://oeis.org/A212329) | the prime-index divisibility observation (partial: the A213005 claim refers to a reassigned entry) | [A212329.md](../notes/dec2026b/A212329.md) |
 | [A214313](https://oeis.org/A214313) | 12 divides a(n), with a(n)/12 = C(n−1, 4)·Q(n) | [A214313.md](../notes/dec2026b/A214313.md) |
+| [A356514](https://oeis.org/A356514) | Propp's observation that 2^⌊n/2⌋ divides a(n): the tilings are perfect matchings of a planar graph with 2⌊n/2⌋ explicit independent channels, so Barkley–Liu's Kasteleyn argument applies | [A356514.md](../notes/dec2026b/A356514.md) |
 | [A357804](https://oeis.org/A357804)/[A357805](https://oeis.org/A357805) | Bala's divisibility conjectures 12^n ∣ A357804(n) and 6^n ∣ A357805(n) | [A357804_A357805.md](../notes/dec2026b/A357804_A357805.md) |
 | [A367872](https://oeis.org/A367872) | n+1 divides a(n) | [A367872.md](../notes/dec2026b/A367872.md) |
 | [A188514](https://oeis.org/A188514), [A255881](https://oeis.org/A255881)–[A255884](https://oeis.org/A255884) | Bala's Euler-polynomial integrality conjectures for every h, k (positivity holds only for k ≥ 2) | [euler_family_A188514_A255881-A255884.md](../notes/dec2026b/euler_family_A188514_A255881-A255884.md) |

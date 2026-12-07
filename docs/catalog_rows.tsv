@@ -360,3 +360,5 @@ A386644/A386645	Hanna's mod-6 periodicity observations (already from n = 6)	note
 A392210	a(2n−1) is even for n > 1	notes/dec2026b/A392210.md	new	cong
 A395125	Hasler's observations: 3 ∣ a(n) for n > 0, and a(n) is odd iff n ∈ A145849 ± 1	notes/dec2026b/A395125.md	new	cong
 A188514, A255881–A255884	Bala's Euler-polynomial integrality conjectures for every h, k (positivity holds only for k ≥ 2)	notes/dec2026b/euler_family_A188514_A255881-A255884.md	new	integral
+A356514	Propp's observation that 2^⌊n/2⌋ divides a(n): the tilings are perfect matchings of a planar graph with 2⌊n/2⌋ explicit independent channels, so Barkley–Liu's Kasteleyn argument applies	notes/dec2026b/A356514.md	new	integral
+A356512	Propp's Conjecture 1 (mod 2^k periodicity) for k ≤ 4: M(n) ≡ 2⌈n/2⌉ + 1 (mod 16), via M(n) = Σ 2^#A over the antichains A of the poset of the domino-tiling lattice (partial: k ≥ 5 open)	notes/dec2026b/A356512.md	new	period
