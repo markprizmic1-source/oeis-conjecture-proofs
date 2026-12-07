@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 764 |
+| [New proofs](#new-proofs) | 765 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 289 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -43,7 +43,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 5 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 40 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 150 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 151 |
 | [Number theory and characterizations](#number-theory-and-characterizations) | 45 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
@@ -209,6 +209,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A199638](https://oeis.org/A199638) | closed forms and the recurrence a(n) = 4a(n−2) + a(n−6) − 4a(n−8) | [A199638.md](../notes/dec2026b/A199638.md) |
 | [A204804](https://oeis.org/A204804) | Zabolotskii's formula for free tree-like convex polyominoes | [A204804.md](../notes/dec2026b/A204804.md) |
 | [A207864](https://oeis.org/A207864) | Bala’s Dobinski-type formula a(n+1) = (1/e)·Σ_k (1 + k + k²)ⁿ/k! for stable partitions of the ladder | [A207864.md](../notes/dec2026b/A207864.md) |
+| [A209083](https://oeis.org/A209083) | Noe: for n > 6 the maximum of C(n,x)+C(n,y)+C(n,z), x+y+z = n, is at {n mod 2, ⌊n/2⌋, ⌊n/2⌋} (unique for n ≥ 8; n = 7 also has {2,2,3}), so a(n) = 2C(n,⌊n/2⌋) + C(n, n mod 2) | [A209083.md](../notes/dec2026b/A209083.md) |
 | [A211788](https://oeis.org/A211788) | Bala’s observation: the row-reversed triangle is the Riordan array (g.f. of A003168, g.f. of A003169), with A- and Z-sequence 1, 3, 5, … | [A211788.md](../notes/dec2026b/A211788.md) |
 | [A255165](https://oeis.org/A255165) | a(n) = A089361(n) + n − 1 | [A255165.md](../notes/dec2026b/A255165.md) |
 | [A258936](https://oeis.org/A258936) | Bala: a(p) = 1 − 2^(p+1) for primes p ≥ 3, from an explicit divisor-sum formula for every a(m) | [A258936.md](../notes/dec2026b/A258936.md) |

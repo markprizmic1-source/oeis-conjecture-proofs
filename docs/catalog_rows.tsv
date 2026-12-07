@@ -1058,3 +1058,4 @@ A225294	Hanna: all terms a(n), n > 1, are even, since A(x) ≡ 1 + x (mod 2) sol
 A320917	σ₃(p^k) is divisible by p + 1 for odd k (the “stronger result” in the entry)	notes/dec2026b/short_results_dec8b.md	new	integral
 A237604	every term D² + 4d is ≡ 5 (mod 8)	notes/dec2026b/short_results_dec8b.md	new	cong
 A195040	the first differences of column k (k ≥ 3) are the numbers ≡ ±1 (mod k), in order	notes/dec2026b/short_results_dec8b.md	new	gf
+A209083	Noe: for n > 6 the maximum of C(n,x)+C(n,y)+C(n,z), x+y+z = n, is at {n mod 2, ⌊n/2⌋, ⌊n/2⌋} (unique for n ≥ 8; n = 7 also has {2,2,3}), so a(n) = 2C(n,⌊n/2⌋) + C(n, n mod 2)	notes/dec2026b/A209083.md	new	gf
