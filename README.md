@@ -6,12 +6,12 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 24 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 777 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **Conjectures disproved** | 25 | [docs/disproved.md](docs/disproved.md) |
+| **New proofs** (no earlier proof found) | 792 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 28 | [docs/errata.md](docs/errata.md) |
-| Independent proofs of results already proved elsewhere | 293 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
+| Independent proofs of results already proved elsewhere | 298 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
 
@@ -43,6 +43,7 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A094999](https://oeis.org/A094999) | Shusterman: ⌊(12/11)ⁿ⌋ = ⌊2^(n/8)⌋ | n = 35 (21 vs 20), and every n ≥ 45 |
 | [A073870](https://oeis.org/A073870) | for n > 3, a(n) = n if n is odd composite, else 2n | n = 9 (a(9) = 18) and n = 30 (a(30) = 30) |
 | [A144020](https://oeis.org/A144020) | numbers ≡ 1 (mod 16) are missing | 49 = 1 + 4² + 4² + 4² |
+| [A391105](https://oeis.org/A391105) | C((k+1)n, n) − C(kn, n) ≡ 1 (mod n^k) for every prime n | k = 4, n = 3 (235 ≡ 73 mod 81) |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
@@ -52,12 +53,12 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 |---|---|
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 473 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 151 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 48 |
-| [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 44 |
-| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 42 |
+| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 152 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 52 |
+| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 48 |
+| [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 47 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
-| [Supercongruences](docs/catalog.md#supercongruences) | 5 |
+| [Supercongruences](docs/catalog.md#supercongruences) | 6 |
 
 ## Selected results
 

@@ -1070,3 +1070,22 @@ A267009	all terms are ≡ 3 (mod 4): for p ≡ 1 (mod 4) the primitive roots are
 A266990	the primes indexed are all ≡ 3 (mod 4) (as for A267009)	notes/dec2026b/short_results_dec8c.md	new	nt
 A087000	a(n) is the least k with A028416(n) ∣ 10^k + 1	notes/dec2026b/short_results_dec8c.md	new	nt
 A090818	no term is ≡ 2 (mod 4), by von Staudt–Clausen at p = 5	notes/dec2026b/short_results_dec8c.md	new	cong
+A338482	a(n) = 3 for n ≡ 0 (mod 3), a(n) ∈ {1, 4} for n ≡ 1 and {2, 5} for n ≡ 2, with the exact rule (Gauss's Eureka theorem)	notes/dec2026b/short_results_dec8d.md	new	nt
+A341827	all records are even: they occur only at primes, at the lesser primes of the maximal prime gaps, with the maximal gaps as values	notes/dec2026b/short_results_dec8d.md	new	nt
+A336839	a(p^e) = 1 for every odd prime p iff e + 1 = 2^i·3^j with i ≥ 1 (covers e = 5, 11, 17, 23); exact criterion for each p	notes/dec2026b/short_results_dec8d.md	new	nt
+A342681	no term has an even number of digits: then 11 divides p + reverse(p)	notes/dec2026b/short_results_dec8d.md	new	nt
+A302922	the raw moments are integers, even for n ≥ 1	notes/dec2026b/short_results_dec8d.md	new	integral
+A302923	the raw half-moments are integers	notes/dec2026b/short_results_dec8d.md	new	integral
+A302924	the central moments are integers, even for n ≥ 1	notes/dec2026b/short_results_dec8d.md	new	integral
+A302925	the central half-moments are integers	notes/dec2026b/short_results_dec8d.md	new	integral
+A302926	the cumulants are integers and all even	notes/dec2026b/short_results_dec8d.md	new	integral
+A302927	the half-cumulants are integers	notes/dec2026b/short_results_dec8d.md	new	integral
+A295220	a(n) = 2⌊n/2⌋ + d(n) − 1 for n ≥ 2, so the fixed points are exactly the odd primes	notes/dec2026b/short_results_dec8d.md	new	gf
+A387922	p² divides a(p − 1) for primes p ≥ 3 (Babbage), exactly p² for p ≥ 5	notes/dec2026b/short_results_dec8d.md	new	supercong
+A387914	p divides a(p − 1) for primes p ≥ 5 (Lucas)	notes/dec2026b/short_results_dec8d.md	new	cong
+A391105	“C((k+1)n, n) − C(kn, n) ≡ 1 (mod n^k) for prime n” fails at k = 4, n = 3 (235 ≡ 73 mod 81); a(p) ≡ 1 (mod p³) for odd primes p holds (Jacobsthal–Ljunggren), the converse stays open	notes/dec2026b/short_results_dec8d.md	disproved	cong
+A393868	all runs have even length: a(2k) ≡ a(2k+1) (mod 2) in A393866	notes/dec2026b/hanna_prime_powers_iterates.md	new	cong
+A395842	all terms after the first are even (A177775 is Σ x^(2^k) mod 2)	notes/dec2026b/hanna_prime_powers_iterates.md	new	cong
+A381353, A381355	prime(n) divides [x^(n−1)] A'/A for n > 1 (earlier Lean proof in open-math-agents)	notes/dec2026b/hanna_prime_powers_iterates.md	independent	cong
+A393866, A393867	prime(n) divides A393867(n) for n > 1, and all its terms are odd (earlier Lean proofs in open-math-agents, which also note the index slip in A393866's formula (2))	notes/dec2026b/hanna_prime_powers_iterates.md	independent	cong
+A177775	a(n) is odd iff n is a power of 2 (earlier Lean proof in open-math-agents)	notes/dec2026b/hanna_prime_powers_iterates.md	independent	cong
