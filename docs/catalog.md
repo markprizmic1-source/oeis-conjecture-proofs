@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 756 |
+| [New proofs](#new-proofs) | 760 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 289 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -30,6 +30,8 @@ Conjectures on OEIS pages that we showed to be false, each with a counterexample
 | [A152749](https://oeis.org/A152749) | the A182991 divisibility observation fails at n = 5; the intended m ∣ a(m) holds for all m ≡ 2 (mod 4) | [A152749.md](../notes/dec2026b/A152749.md) |
 | [A202013](https://oeis.org/A202013) | “almost all endofunctions have an even number of recurrent elements” is false (the proportion tends to 1/2), and the recurrent-elements interpretation fails at n = 3 | [A202013.md](../notes/dec2026b/A202013.md) |
 | [A348183](https://oeis.org/A348183) | det = 0 for 4 ∣ n holds, but rank(M) = n/2 fails at n = 48 (rank 22) | [A348183.md](../notes/dec2026b/A348183.md) |
+| [A073870](https://oeis.org/A073870) | “For n > 3, a(n) = n if n is odd composite, else 2n” fails at n = 9 and n = 30; true rule: a(n) = n iff the odd part of n is composite and not 9 | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
+| [A144020](https://oeis.org/A144020) | “Numbers ≡ 1 (mod 16) are missing” fails at 49 = 1 + 3·4²; true: 1 + 16k is a term iff 1 + k is | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 
 ## New proofs
 
@@ -41,8 +43,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 5 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 39 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 147 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 43 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 149 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 45 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -224,6 +226,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A048580](https://oeis.org/A048580) | Pisot sequence L(3,10): a(n) = 4a(n−1) − 2a(n−2) for all n, and the empirical g.f. | [pisot_TLP_family.md](../notes/dec2026b/pisot_TLP_family.md) |
 | [A048587](https://oeis.org/A048587) | Pisot sequence L(6,10): a(n) = 3a(n−1) − 3a(n−2) + 2a(n−3) − a(n−4) for all n | [pisot_TLP_family.md](../notes/dec2026b/pisot_TLP_family.md) |
 | [A048589](https://oeis.org/A048589) | Pisot sequence L(7,9): a(n) = 2a(n−1) − a(n−2) + a(n−3) − a(n−4) for all n | [pisot_TLP_family.md](../notes/dec2026b/pisot_TLP_family.md) |
+| [A156302](https://oeis.org/A156302) | Arndt: A(x) = Π E(x^n)^(−ψ(n)), from Ramanujan’s Dirichlet series for σ(n)² (also Jovovic’s Euler-transform formula) | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
+| [A210433](https://oeis.org/A210433) | the terms are the cubes and the numbers m(m+1)², so a(n) = n³/8 (n even), (n−1)(n+1)²/8 (n odd), and Barker’s g.f. | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 
 ### Number theory and characterizations
 
@@ -263,6 +267,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A293777](https://oeis.org/A293777)/[A293778](https://oeis.org/A293778)/[A340545](https://oeis.org/A340545) | no centrally symmetric diagonal Latin squares of order n ≡ 2 (mod 4) | [A293777_family.md](../notes/dec2026b/A293777_family.md) |
 | [A300296](https://oeis.org/A300296) | b(n)/a(n) ∈ {1, 2, 4} | [A300296.md](../notes/dec2026b/A300296.md) |
 | [A322366](https://oeis.org/A322366) | a(n) = n + 1 − 2g(n) when n has at least two prime factors | [A322366.md](../notes/dec2026b/A322366.md) |
+| [A270392](https://oeis.org/A270392) | nonzero terms are divisible by 3 unless 9 ∣ n (by 9 when 3 ∤ n), by lifting the exponent | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
+| [A360128](https://oeis.org/A360128) | zero terms occur only at even n | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 
 ### Hardin's empirical recurrences (finite automata)
 

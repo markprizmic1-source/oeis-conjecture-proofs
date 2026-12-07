@@ -1048,3 +1048,9 @@ A140942	Hardin’s empirical product formula for nondecreasing R × C matrices o
 A140943	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
 A072987	Sloane’s g.f. (1+x)(1+xG(x)) with G the g.f. of A096534: a(n) = A096534(n−1) + A096534(n−2), since A096534(n) = a(n) mod n	notes/dec2026b/A072987_A395419.md	new	gf
 A395419	Marcus: the even terms are exactly twice the terms of A383268	notes/dec2026b/A072987_A395419.md	new	nt
+A073870	“For n > 3, a(n) = n if n is odd composite, else 2n” fails at n = 9 and n = 30; true rule: a(n) = n iff the odd part of n is composite and not 9	notes/dec2026b/short_results_dec8.md	disproved	nt
+A144020	“Numbers ≡ 1 (mod 16) are missing” fails at 49 = 1 + 3·4²; true: 1 + 16k is a term iff 1 + k is	notes/dec2026b/short_results_dec8.md	disproved	nt
+A270392	nonzero terms are divisible by 3 unless 9 ∣ n (by 9 when 3 ∤ n), by lifting the exponent	notes/dec2026b/short_results_dec8.md	new	nt
+A210433	the terms are the cubes and the numbers m(m+1)², so a(n) = n³/8 (n even), (n−1)(n+1)²/8 (n odd), and Barker’s g.f.	notes/dec2026b/short_results_dec8.md	new	gf
+A360128	zero terms occur only at even n	notes/dec2026b/short_results_dec8.md	new	nt
+A156302	Arndt: A(x) = Π E(x^n)^(−ψ(n)), from Ramanujan’s Dirichlet series for σ(n)² (also Jovovic’s Euler-transform formula)	notes/dec2026b/short_results_dec8.md	new	gf

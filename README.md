@@ -6,8 +6,8 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 22 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 761 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **Conjectures disproved** | 24 | [docs/disproved.md](docs/disproved.md) |
+| **New proofs** (no earlier proof found) | 765 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 28 | [docs/errata.md](docs/errata.md) |
@@ -41,6 +41,8 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A348183](https://oeis.org/A348183) | rank(M) = n/2 when 4 divides n | n = 48 (rank 22) |
 | [A129062](https://oeis.org/A129062) | Skirrow: for even d the diagonal factor P_d is divisible by x + d − 1 | d = 4 (the true factor is x + d/2) |
 | [A094999](https://oeis.org/A094999) | Shusterman: ⌊(12/11)ⁿ⌋ = ⌊2^(n/8)⌋ | n = 35 (21 vs 20), and every n ≥ 45 |
+| [A073870](https://oeis.org/A073870) | for n > 3, a(n) = n if n is odd composite, else 2n | n = 9 (a(9) = 18) and n = 30 (a(30) = 30) |
+| [A144020](https://oeis.org/A144020) | numbers ≡ 1 (mod 16) are missing | 49 = 1 + 4² + 4² + 4² |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
@@ -50,8 +52,8 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 |---|---|
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 473 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 147 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 43 |
+| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 149 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 45 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 41 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 38 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
