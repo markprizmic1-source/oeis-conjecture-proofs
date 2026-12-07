@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Short results: A121706 (power sums), A124405, A130072, A210695, A003499, A051831, A199397.
+"""Short results: A121706 (power sums), A124405 (with A124403, A086787), A130072, A210695, A003499, A051831, A199397.
 Write-up: notes/dec2026b/short_results_dec8e.md."""
 from fractions import Fraction
 from sympy import primerange
@@ -147,3 +147,14 @@ for p in primerange(7, 60):
 qf = lambda b, p: ((pow(b, p - 1, p * p) - 1) // p) % p
 assert [p for p in primerange(7, 2 * 10 ** 6) if (5 * qf(5, p) - 3 * qf(3, p) - 2 * qf(2, p)) % p == 0] == [19]
 print('A130072: p^(k+1) | a(1+(p-1)p^k m); p^(k+2) only for p = 19 below 2*10^6')
+
+
+# A124403: p^k | a(p^k - 2); A086787: p | a(p+1) for p != 3
+def a124403(n, m):
+    return (a124405(n, m) - 2) % m
+
+
+assert [(a124405(n, 10 ** 12) - 2) for n in range(1, 6)] == [0, 7, 55, 493, 5698]
+assert all(a124403(p ** k - 2, p ** k) == 0 for p in primerange(3, 60) for k in (1, 2, 3) if p ** k < 3000)
+assert [p for p in primerange(2, 3000) if (a124405(p + 1, p) - 1) % p != 0] == [3]
+print('A124403: p^k | a(p^k - 2) for p^k < 3000; A086787: p | a(p+1) for all p < 3000 except 3')

@@ -1,4 +1,4 @@
-# Short results: A121706, A124405, A130072, A210695, A003499, A051831, A199397
+# Short results: A121706, A124405 (with A124403, A086787), A130072, A210695, A003499, A051831, A199397
 
 Notation used throughout:
 
@@ -72,6 +72,25 @@ So p² | a(p) if and only if p is a Wilson prime. Likewise p² | a(p−1) if and
 3. *Lemma.* E := Σ_{k=1}^{(p−3)/2} B_{2k} ≡ −3/2 (mod p). Indeed Σ_{k=0}^{p−2} C(p−1, k)·B_k = 0, the standard recurrence. Every B_k with k ≤ p − 2 is p-integral, and C(p−1, k) ≡ (−1)^k. So 0 ≡ B_0 − B_1 + E = 3/2 + E.
 4. Steps 2 and 3 give a(p) ≡ 1 − p + p·B_{p−1} and a(p−1) ≡ 1 − 2p + p·B_{p−1} (mod p²). Glaisher's congruence (p−1)! ≡ p·B_{p−1} − p (mod p²) finishes the proof. ∎
 
+### The companion entries A124403 and A086787
+
+Both entries state the following without proof:
+
+- A124403 (a(n) = −1 + Σ_{i,j≤n} i^j): "p divides a(p-2) for prime p>2. p^k divides a(p^k-2) for prime p>2."
+- A086787 (Σ_{i,j≤n} i^j): "p divides a(p+1) for all prime p except 3."
+
+**Status: PROVED.**
+
+*Lemma.* For p odd and j ≥ 1, S_j(p^k) ≡ −p^(k−1)·[(p−1) | j] (mod p^k). This follows from Faulhaber's formula: the term t = 1 is p^k·B_j, and every term t ≥ 2 has p-adic valuation at least kt − 1 − v_p(t) ≥ k.
+
+*A124403.* Let N = p^k and n = N − 2. Then
+
+Σ_{i,j≤n} i^j = Σ_{j=1}^{N−2} (S_j(N) − (N−1)^j) ≡ Σ_j S_j(N) + 1 (mod N),
+
+because (N−1)^j ≡ (−1)^j and N − 2 is odd. So a(N − 2) ≡ −p^(k−1)·#{j ≤ N − 2 : (p−1) | j} (mod p^k). That count is (p^k − 1)/(p − 1) − 1 = p + … + p^(k−1), which is divisible by p.
+
+*A086787.* We have Σ_{i≤p+1} i^j ≡ S_j(p) + 1 (mod p). The exponents j ≤ p + 1 divisible by p − 1 are only j = p − 1 when p ≥ 5, but j = 2 and 4 when p = 3. Hence a(p+1) ≡ p − 1 + 1 ≡ 0 (mod p) for p ≥ 5, and a(4) ≡ 2 (mod 3). (For p = 2, a(3) = 56.)
+
 ## A130072: 5^n − 3^n − 2^n
 
 **Claim.** "It appears that p^(k+1) divides a(1+(p-1)*p^k*m) for prime p>5 and integer k>=0 with exception for p = 19 where p^(k+2) divides a(1+(p-1)*p^k*m)."
@@ -132,7 +151,7 @@ Hence a(n) mod 4 runs 1, 2, 3, 0, …. That is, a(n) ≡ (−1)^n·(n+1) (mod 4)
 `scripts/dec2026b/short_results_dec8e.py` checks every statement. It covers:
 
 - A121706, claims 1–6: valuations up to p^k = 81, and primes up to 500, 300, 250 and 30000 for the individual claims;
-- the three A124405 congruences for p < 2000;
+- the three A124405 congruences for p < 2000, and the A124403 and A086787 statements for p^k < 3000 and p < 3000;
 - A130072 for p < 2·10⁶ (the exceptional-prime search), plus the divisibility for small k and m;
 - A210695 and A003499 for primes below 30000, with the composite counterexamples below 400;
 - A051831 for p < 700;

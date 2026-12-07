@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 792 |
+| [New proofs](#new-proofs) | 794 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 298 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -42,7 +42,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 
 | Area | Entries |
 |---|---|
-| [Congruences and parity patterns](#congruences-and-parity-patterns) | 49 |
+| [Congruences and parity patterns](#congruences-and-parity-patterns) | 51 |
 | [Supercongruences](#supercongruences) | 8 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
@@ -94,6 +94,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A248877](https://oeis.org/A248877) | 11 ∣ a(n) iff n ≡ 7 (mod 10), 13 iff n ≡ 11 (mod 12), 23 iff n ≡ 1 (mod 11), and every prime factor recurs with period ord_p(2) | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
 | [A268242](https://oeis.org/A268242) | all terms after a(0) are even (complementation pairs off the privileged factors) | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
 | [A387914](https://oeis.org/A387914) | p divides a(p − 1) for primes p ≥ 5 (Lucas) | [short_results_dec8d.md](../notes/dec2026b/short_results_dec8d.md) |
+| [A086787](https://oeis.org/A086787) | p divides a(p + 1) for every prime p except 3 (stated in the entry without proof) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
+| [A124403](https://oeis.org/A124403) | p^k divides a(p^k − 2) for odd primes p (stated in the entry without proof) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 | [A130072](https://oeis.org/A130072) | p^(k+1) divides a(1 + (p−1)p^k m); the higher power p^(k+2) holds iff p ∣ 5q₅ − 3q₃ − 2q₂ (only p = 19 below 2·10⁶) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 | [A210695](https://oeis.org/A210695) | p ∣ a(p − 1) for p ≡ ±1 (mod 8) and p ∣ a(p + 1) for p ≡ ±3 (mod 8) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 

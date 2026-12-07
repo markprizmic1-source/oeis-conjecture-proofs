@@ -1096,3 +1096,5 @@ A210695	p | a(p − 1) for p ≡ ±1 (mod 8) and p | a(p + 1) for p ≡ ±3 (mod
 A199397	the g.f. is a square of an integer series: a(n) ≡ (−1)^n (n+1) (mod 4)	notes/dec2026b/short_results_dec8e.md	new	integral
 A003499	Ramsey’s composite claim (some i < (C−1)/2 has a(i) ≡ −6 mod C) fails at C = 21; his two prime congruences hold	notes/dec2026b/short_results_dec8e.md	disproved	cong
 A051831	“F(kp) ≡ ±F(k) (mod p) whenever p > F(k)” fails at p = 5; true for every p ≠ 5, with sign (5/p)	notes/dec2026b/short_results_dec8e.md	disproved	cong
+A124403	p^k divides a(p^k − 2) for odd primes p (stated in the entry without proof)	notes/dec2026b/short_results_dec8e.md	new	cong
+A086787	p divides a(p + 1) for every prime p except 3 (stated in the entry without proof)	notes/dec2026b/short_results_dec8e.md	new	cong
