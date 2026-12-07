@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 713 |
+| [New proofs](#new-proofs) | 754 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 289 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -41,7 +41,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 5 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 39 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 105 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 146 |
 | [Number theory and characterizations](#number-theory-and-characterizations) | 42 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
@@ -212,6 +212,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A371787](https://oeis.org/A371787) | Bala's identity a(n) = Σ_{k=0..n} C(3n+2k−1, k) | [A371787.md](../notes/dec2026b/A371787.md) |
 | [A380912](https://oeis.org/A380912) | the triangle consists of the even rows of A089942 | [A380912.md](../notes/dec2026b/A380912.md) |
 | [A394139](https://oeis.org/A394139) | Fox’s observation: −1/A(x) = −1/x + Σ A244062(n)xⁿ, i.e. A(x) = x/(1 − x·G(x)); the quartic has a unique root x + O(x²) | [A394139.md](../notes/dec2026b/A394139.md) |
+| [A140902](https://oeis.org/A140902)–[A140933](https://oeis.org/A140933), [A140935](https://oeis.org/A140935)–[A140943](https://oeis.org/A140943) | Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula | [hardin_box_product.md](../notes/dec2026b/hardin_box_product.md) |
 | [A018914](https://oeis.org/A018914) | Pisot sequence T(2,5): a(n) = 3a(n−1) − 2a(n−2) + a(n−3) − a(n−6) for all n | [pisot_TLP_family.md](../notes/dec2026b/pisot_TLP_family.md) |
 | [A018920](https://oeis.org/A018920) | Pisot sequence T(3,10): a(n) = 3a(n−1) + a(n−2) − a(n−4) − a(n−5) − a(n−6) for all n | [pisot_TLP_family.md](../notes/dec2026b/pisot_TLP_family.md) |
 | [A020736](https://oeis.org/A020736) | Pisot sequence L(5,8): a(n) = 3a(n−1) − 3a(n−2) + 2a(n−3) − a(n−4) for all n | [pisot_TLP_family.md](../notes/dec2026b/pisot_TLP_family.md) |

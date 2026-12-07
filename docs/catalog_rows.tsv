@@ -1005,3 +1005,44 @@ A126551	Hardin’s cross-base relation a(base,n) = a(base−1,n) + (2d+1)^(n−1
 A126552	Hardin’s cross-base relation a(base,n) = a(base−1,n) + (2d+1)^(n−1) for base ≥ d(n−1)+1, and a(base,n) = a(base−1,n) + (2d+1)^(n−1) − 2 at base = d(n−1) (shape lemma)	notes/dec2026b/hardin_base_family.md	new	automata
 A126553	Hardin’s cross-base relation a(base,n) = a(base−1,n) + (2d+1)^(n−1) for base ≥ d(n−1)+1, and a(base,n) = a(base−1,n) + (2d+1)^(n−1) − 2 at base = d(n−1) (shape lemma)	notes/dec2026b/hardin_base_family.md	new	automata
 A126404	the offset should be 0: the first term 1 is the count for n = 0	notes/dec2026b/hardin_base_family.md	errata	automata
+A140902	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140903	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140904	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140905	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140906	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140907	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140908	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140909	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140910	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140911	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140912	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140913	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140914	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140915	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140916	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140917	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140918	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140919	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140920	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140921	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140922	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140923	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140924	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140925	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140926	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140927	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140928	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140929	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140930	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140931	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140932	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140933	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140935	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140936	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140937	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140938	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140939	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140940	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140941	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140942	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A140943	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
