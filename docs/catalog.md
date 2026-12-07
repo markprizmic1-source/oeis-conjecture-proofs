@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 765 |
+| [New proofs](#new-proofs) | 766 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 289 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -39,7 +39,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 
 | Area | Entries |
 |---|---|
-| [Congruences and parity patterns](#congruences-and-parity-patterns) | 40 |
+| [Congruences and parity patterns](#congruences-and-parity-patterns) | 41 |
 | [Supercongruences](#supercongruences) | 5 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 40 |
@@ -78,6 +78,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A131454](https://oeis.org/A131454) | Bala’s congruences a(n) ≡ 1 + 70n + 200n(n−1) (mod 1000) for all n; a(n) mod m is eventually periodic for every m; the −4/D e.g.f. formula; 5-adic polynomial structure | [A131454.md](../notes/dec2026b/A131454.md) |
 | [A134050](https://oeis.org/A134050) | the parity of column 0 of A134049, with an explicit F₂ generating function | [A134050.md](../notes/dec2026b/A134050.md) |
 | [A215890](https://oeis.org/A215890) | no term is divisible by 2 or 3 | [A215890.md](../notes/dec2026b/A215890.md) |
+| [A264805](https://oeis.org/A264805) | every term is ≡ 8625 (mod 9000): from (t−s)(t+s) = 5·10^L, s is odd and divisible by 25 | [A264805.md](../notes/dec2026b/A264805.md) |
 | [A337442](https://oeis.org/A337442) | every term after a(2) is even | [A337442.md](../notes/dec2026b/A337442.md) |
 | [A356523](https://oeis.org/A356523) | Propp's parity conjecture for domino and straight-tetromino tilings of the Aztec diamond: a(n) ≡ F(n−1) (mod 2), so a(n) is even iff n ≡ 1 (mod 3) | [A356523.md](../notes/dec2026b/A356523.md) |
 | [A392210](https://oeis.org/A392210) | a(2n−1) is even for n > 1 | [A392210.md](../notes/dec2026b/A392210.md) |
