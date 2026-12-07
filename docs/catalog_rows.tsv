@@ -1060,3 +1060,7 @@ A237604	every term D² + 4d is ≡ 5 (mod 8)	notes/dec2026b/short_results_dec8b.
 A195040	the first differences of column k (k ≥ 3) are the numbers ≡ ±1 (mod k), in order	notes/dec2026b/short_results_dec8b.md	new	gf
 A209083	Noe: for n > 6 the maximum of C(n,x)+C(n,y)+C(n,z), x+y+z = n, is at {n mod 2, ⌊n/2⌋, ⌊n/2⌋} (unique for n ≥ 8; n = 7 also has {2,2,3}), so a(n) = 2C(n,⌊n/2⌋) + C(n, n mod 2)	notes/dec2026b/A209083.md	new	gf
 A264805	every term is ≡ 8625 (mod 9000): from (t−s)(t+s) = 5·10^L, s is odd and divisible by 25	notes/dec2026b/A264805.md	new	cong
+A325498	Kimberling: the gaps of A036668 (2x, 3x) are exactly {1,2,3,4} (earlier Lean proof in open-math-agents)	notes/dec2026b/kimberling_2x3x_3x4x.md	independent	cong
+A325499	Kimberling: the gaps of A325424 are exactly {1,…,7} (earlier Lean proof in open-math-agents)	notes/dec2026b/kimberling_2x3x_3x4x.md	independent	cong
+A325524	Kimberling: the gaps of A325431 (3x, 4x) are exactly {1,2,3} (earlier Lean proof in open-math-agents)	notes/dec2026b/kimberling_2x3x_3x4x.md	independent	cong
+A325525	Kimberling: the gaps of A325432 are exactly {1,…,7,9} (earlier Lean proof in open-math-agents)	notes/dec2026b/kimberling_2x3x_3x4x.md	independent	cong
