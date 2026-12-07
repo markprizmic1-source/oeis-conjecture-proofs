@@ -25,7 +25,9 @@ Each table has its own entries for the diagonal, for columns k = 1 or 2 up to 7,
 - **A250853 family:** diagonal A250845; columns A250846–A250852; rows A250854–A250859.
 - **A250877 family:** diagonal A250869; columns A250870–A250876; rows A250878–A250884.
 
-Every row and column entry states an empirical closed form, a recurrence or both. Colin Barker added empirical g.f.s in 2018. In total the 61 entries contain 192 such empirical statements. The four diagonal entries have no formula. We found no proof in these entries or in open-math-agents.
+Every row and column entry states an empirical closed form, a recurrence or both. Colin Barker added empirical g.f.s in 2018. In total the 61 entries contain 192 such empirical statements. The four diagonal entries have no formula.
+
+**Prior work.** open-math-agents has individual Lean proofs for 27 of the row and column entries, each for one fixed number of rows or columns: A250756–A250762, A250813–A250819, A250846, A250854–A250859 and A250878–A250883. We found no earlier proof of the four table formulas, of the 34 other entries, or of the statements as a family.
 
 The binary min family is A250656 (q = 2), proved separately in [A250656.md](A250656.md). The method below includes it as the case q = 2.
 
