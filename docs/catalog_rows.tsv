@@ -1046,3 +1046,5 @@ A140940	Hardin’s empirical product formula for nondecreasing R × C matrices o
 A140941	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
 A140942	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
 A140943	Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula	notes/dec2026b/hardin_box_product.md	new	gf
+A072987	Sloane’s g.f. (1+x)(1+xG(x)) with G the g.f. of A096534: a(n) = A096534(n−1) + A096534(n−2), since A096534(n) = a(n) mod n	notes/dec2026b/A072987_A395419.md	new	gf
+A395419	Marcus: the even terms are exactly twice the terms of A383268	notes/dec2026b/A072987_A395419.md	new	nt

@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 754 |
+| [New proofs](#new-proofs) | 756 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 289 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -41,8 +41,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 5 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 39 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 146 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 42 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 147 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 43 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -177,6 +177,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A056096](https://oeis.org/A056096)/[A056098](https://oeis.org/A056098) | the full distribution of the first Prüfer entry of noncrossing trees; its maximum is at k = 2 for all N, which proves van Hoeij's g.f. (g+1)/(1−g)³ for A056096 | [A056096.md](../notes/dec2026b/A056096.md) |
 | [A060639](https://oeis.org/A060639) | a(n) = 2·A001188(n) − 1 | [A060639.md](../notes/dec2026b/A060639.md) |
 | [A063863](https://oeis.org/A063863)/[A063864](https://oeis.org/A063864) | theta series of the A15 packing as exact q-series identities | [A063863_A063864.md](../notes/dec2026b/A063863_A063864.md) |
+| [A072987](https://oeis.org/A072987) | Sloane’s g.f. (1+x)(1+xG(x)) with G the g.f. of A096534: a(n) = A096534(n−1) + A096534(n−2), since A096534(n) = a(n) mod n | [A072987_A395419.md](../notes/dec2026b/A072987_A395419.md) |
 | [A073410](https://oeis.org/A073410) | zeros at n ≡ 1, 2 (mod 4) and a(4k) = 4k·a(4k−1) | [A073410.md](../notes/dec2026b/A073410.md) |
 | [A076628](https://oeis.org/A076628) | Bala: a(n) = Π_{k≤n} A100441(k) | [A076628.md](../notes/dec2026b/A076628.md) |
 | [A077025](https://oeis.org/A077025) | A077024(n) − a(n) = n | [A077025.md](../notes/dec2026b/A077025.md) |
@@ -250,6 +251,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A038553](https://oeis.org/A038553) | a(n) ≤ n(2^((n−1)/2) − 1) for odd n > 1 (Noe/Alekseyev bound) | [A038553.md](../notes/dec2026b/A038553.md) |
 | [A061053](https://oeis.org/A061053) | R. Israel’s sign pattern: for n ≥ 64, a(n) < 0 iff n ≡ 0, 1 (mod 4) | [A061053.md](../notes/dec2026b/A061053.md) |
 | [A069741](https://oeis.org/A069741) | the numerator of det[1/(2^i+2^j)] is a perfect square, with the exact exponent of every odd prime | [A069741.md](../notes/dec2026b/A069741.md) |
+| [A395419](https://oeis.org/A395419) | Marcus: the even terms are exactly twice the terms of A383268 | [A072987_A395419.md](../notes/dec2026b/A072987_A395419.md) |
 | [A078595](https://oeis.org/A078595) | a(n) = 0 for n ≥ 43 | [A078595.md](../notes/dec2026b/A078595.md) |
 | [A121150](https://oeis.org/A121150) | a(n) = n + ⌊√(4n−3)⌋ + 2, from the Harary–Harborth minimum-perimeter theorem | [A121150.md](../notes/dec2026b/A121150.md) |
 | [A140412](https://oeis.org/A140412) | det[lcm(i², j²)] = Π_k J₂(k)·rad(k)²·μ(rad(k)) | [A140412.md](../notes/dec2026b/A140412.md) |
