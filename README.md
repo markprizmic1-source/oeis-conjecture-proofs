@@ -7,11 +7,11 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 | | Entries | Details |
 |---|---|---|
 | **Conjectures disproved** | 22 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 391 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **New proofs** (no earlier proof found) | 407 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 24 | [docs/errata.md](docs/errata.md) |
-| Independent proofs of results already proved elsewhere | 208 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
+| Independent proofs of results already proved elsewhere | 210 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
 
@@ -52,8 +52,8 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 95 |
 | [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 42 |
+| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 41 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 38 |
-| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 25 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
 | [Supercongruences](docs/catalog.md#supercongruences) | 5 |
 
@@ -77,6 +77,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 - **[A160523](https://oeis.org/A160523):** n^(n−1) divides the determinant of MATLAB's magic(n) for every n, with an exact formula for odd n. [Write-up](notes/dec2026b/A160523.md)
 - **[A131454](https://oeis.org/A131454):** Bala's three congruences for 2-up-2-down permutations, a(n) ≡ 1 + 70n + 200n(n−1) (mod 1000), hold for all n, and a(n) mod m is eventually periodic for every m. [Write-up](notes/dec2026b/A131454.md)
 - **R. H. Hardin's array tables [A250656](https://oeis.org/A250656), [A250755](https://oeis.org/A250755), [A250812](https://oeis.org/A250812), [A250853](https://oeis.org/A250853), [A250877](https://oeis.org/A250877):** the empirical closed forms for whole tables hold, which settles 71 entries (tables, rows, columns and diagonals) and every formula stated in them. After the first row every row is sorted, so the count reduces to walks among sorted words. [Write-up](notes/dec2026b/A250755_family.md)
+- **Bala's series F(x) with a(n) = [xⁿ]F(x)^(Kn), 18 entries ([A002894](https://oeis.org/A002894), [A006480](https://oeis.org/A006480), [A002897](https://oeis.org/A002897), [A008977](https://oeis.org/A008977), [A071549](https://oeis.org/A071549) and 13 more):** for a(n) = Π C(kᵢn, n) and K = Π kᵢ, the series F and E(x) = exp((1/K) Σ a(n)xⁿ/n) have integer coefficients, as conjectured in each entry. The proof combines Lagrange inversion with the Gauss congruences. For two of the entries (A186420, A307618) open-math-agents has earlier Lean proofs. [Write-up](notes/dec2026b/bala_Fkn_family.md)
 
 ## Repository layout
 
