@@ -1064,3 +1064,9 @@ A325498	Kimberling: the gaps of A036668 (2x, 3x) are exactly {1,2,3,4} (earlier 
 A325499	Kimberling: the gaps of A325424 are exactly {1,…,7} (earlier Lean proof in open-math-agents)	notes/dec2026b/kimberling_2x3x_3x4x.md	independent	cong
 A325524	Kimberling: the gaps of A325431 (3x, 4x) are exactly {1,2,3} (earlier Lean proof in open-math-agents)	notes/dec2026b/kimberling_2x3x_3x4x.md	independent	cong
 A325525	Kimberling: the gaps of A325432 are exactly {1,…,7,9} (earlier Lean proof in open-math-agents)	notes/dec2026b/kimberling_2x3x_3x4x.md	independent	cong
+A248877	11 ∣ a(n) iff n ≡ 7 (mod 10), 13 iff n ≡ 11 (mod 12), 23 iff n ≡ 1 (mod 11), and every prime factor recurs with period ord_p(2)	notes/dec2026b/short_results_dec8c.md	new	cong
+A268242	all terms after a(0) are even (complementation pairs off the privileged factors)	notes/dec2026b/short_results_dec8c.md	new	cong
+A267009	all terms are ≡ 3 (mod 4): for p ≡ 1 (mod 4) the primitive roots are symmetric about p/2	notes/dec2026b/short_results_dec8c.md	new	nt
+A266990	the primes indexed are all ≡ 3 (mod 4) (as for A267009)	notes/dec2026b/short_results_dec8c.md	new	nt
+A087000	a(n) is the least k with A028416(n) ∣ 10^k + 1	notes/dec2026b/short_results_dec8c.md	new	nt
+A090818	no term is ≡ 2 (mod 4), by von Staudt–Clausen at p = 5	notes/dec2026b/short_results_dec8c.md	new	cong

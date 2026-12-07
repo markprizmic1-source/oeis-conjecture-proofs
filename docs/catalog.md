@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 766 |
+| [New proofs](#new-proofs) | 772 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 293 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -39,12 +39,12 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 
 | Area | Entries |
 |---|---|
-| [Congruences and parity patterns](#congruences-and-parity-patterns) | 41 |
+| [Congruences and parity patterns](#congruences-and-parity-patterns) | 44 |
 | [Supercongruences](#supercongruences) | 5 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 40 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 151 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 45 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 48 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -85,6 +85,9 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A395125](https://oeis.org/A395125) | Hasler's observations: 3 ∣ a(n) for n > 0, and a(n) is odd iff n ∈ A145849 ± 1 | [A395125.md](../notes/dec2026b/A395125.md) |
 | [A225294](https://oeis.org/A225294) | Hanna: all terms a(n), n > 1, are even, since A(x) ≡ 1 + x (mod 2) solves the reduced equation | [short_results_dec8b.md](../notes/dec2026b/short_results_dec8b.md) |
 | [A237604](https://oeis.org/A237604) | every term D² + 4d is ≡ 5 (mod 8) | [short_results_dec8b.md](../notes/dec2026b/short_results_dec8b.md) |
+| [A090818](https://oeis.org/A090818) | no term is ≡ 2 (mod 4), by von Staudt–Clausen at p = 5 | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
+| [A248877](https://oeis.org/A248877) | 11 ∣ a(n) iff n ≡ 7 (mod 10), 13 iff n ≡ 11 (mod 12), 23 iff n ≡ 1 (mod 11), and every prime factor recurs with period ord_p(2) | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
+| [A268242](https://oeis.org/A268242) | all terms after a(0) are even (complementation pairs off the privileged factors) | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
 
 ### Supercongruences
 
@@ -275,6 +278,9 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A322366](https://oeis.org/A322366) | a(n) = n + 1 − 2g(n) when n has at least two prime factors | [A322366.md](../notes/dec2026b/A322366.md) |
 | [A270392](https://oeis.org/A270392) | nonzero terms are divisible by 3 unless 9 ∣ n (by 9 when 3 ∤ n), by lifting the exponent | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 | [A360128](https://oeis.org/A360128) | zero terms occur only at even n | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
+| [A087000](https://oeis.org/A087000) | a(n) is the least k with A028416(n) ∣ 10^k + 1 | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
+| [A266990](https://oeis.org/A266990) | the primes indexed are all ≡ 3 (mod 4) (as for A267009) | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
+| [A267009](https://oeis.org/A267009) | all terms are ≡ 3 (mod 4): for p ≡ 1 (mod 4) the primitive roots are symmetric about p/2 | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
 
 ### Hardin's empirical recurrences (finite automata)
 
