@@ -6,11 +6,11 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 20 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 291 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **Conjectures disproved** | 21 | [docs/disproved.md](docs/disproved.md) |
+| **New proofs** (no earlier proof found) | 376 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
-| Misprints found in OEIS formulas | 21 | [docs/errata.md](docs/errata.md) |
+| Misprints found in OEIS formulas | 24 | [docs/errata.md](docs/errata.md) |
 | Independent proofs of results already proved elsewhere | 208 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
@@ -39,6 +39,7 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A202013](https://oeis.org/A202013) | almost all endofunctions have an even number of recurrent elements | the proportion tends to 1/2; n = 3 already fails the stated interpretation |
 | [A152749](https://oeis.org/A152749) | Nye: a(A182991(n)) ≡ 0 (mod n) | n = 5 |
 | [A348183](https://oeis.org/A348183) | rank(M) = n/2 when 4 divides n | n = 48 (rank 22) |
+| [A129062](https://oeis.org/A129062) | Skirrow: for even d the diagonal factor P_d is divisible by x + d − 1 | d = 4 (the true factor is x + d/2) |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
@@ -46,11 +47,11 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 
 | Area | Entries |
 |---|---|
-| [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 94 |
+| [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 172 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 77 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 39 |
-| [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 37 |
+| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 81 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 41 |
+| [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 38 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 25 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
 | [Supercongruences](docs/catalog.md#supercongruences) | 5 |
@@ -73,6 +74,8 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
   - [A356512](https://oeis.org/A356512): for domino and square tilings, M(n) ≡ 2⌈n/2⌉ + 1 (mod 16), which proves Conjecture 1 for k ≤ 4. [Write-up](notes/dec2026b/A356512.md)
 - **[A185072](https://oeis.org/A185072) and [A229128](https://oeis.org/A229128):** the question "does A229128 consist entirely of integers?" has the answer yes: (n+1) divides [x^n] A(x)² for every n. The name of A185072 also misstates its defining exponent. [Write-up](notes/dec2026b/A185072.md)
 - **[A160523](https://oeis.org/A160523):** n^(n−1) divides the determinant of MATLAB's magic(n) for every n, with an exact formula for odd n. [Write-up](notes/dec2026b/A160523.md)
+- **[A131454](https://oeis.org/A131454):** Bala's three congruences for 2-up-2-down permutations, a(n) ≡ 1 + 70n + 200n(n−1) (mod 1000), hold for all n, and a(n) mod m is eventually periodic for every m. [Write-up](notes/dec2026b/A131454.md)
+- **R. H. Hardin's array tables [A250656](https://oeis.org/A250656), [A250755](https://oeis.org/A250755), [A250812](https://oeis.org/A250812), [A250853](https://oeis.org/A250853), [A250877](https://oeis.org/A250877):** the empirical closed forms for whole tables hold, which settles 71 entries (tables, rows, columns and diagonals) and every formula stated in them. After the first row every row is sorted, so the count reduces to walks among sorted words. [Write-up](notes/dec2026b/A250755_family.md)
 
 ## Repository layout
 
