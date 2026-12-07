@@ -54,8 +54,8 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 151 |
 | [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 48 |
-| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 42 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 44 |
+| [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 42 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
 | [Supercongruences](docs/catalog.md#supercongruences) | 5 |
 
