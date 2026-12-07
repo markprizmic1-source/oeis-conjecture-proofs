@@ -1054,3 +1054,7 @@ A270392	nonzero terms are divisible by 3 unless 9 ∣ n (by 9 when 3 ∤ n), by 
 A210433	the terms are the cubes and the numbers m(m+1)², so a(n) = n³/8 (n even), (n−1)(n+1)²/8 (n odd), and Barker’s g.f.	notes/dec2026b/short_results_dec8.md	new	gf
 A360128	zero terms occur only at even n	notes/dec2026b/short_results_dec8.md	new	nt
 A156302	Arndt: A(x) = Π E(x^n)^(−ψ(n)), from Ramanujan’s Dirichlet series for σ(n)² (also Jovovic’s Euler-transform formula)	notes/dec2026b/short_results_dec8.md	new	gf
+A225294	Hanna: all terms a(n), n > 1, are even, since A(x) ≡ 1 + x (mod 2) solves the reduced equation	notes/dec2026b/short_results_dec8b.md	new	cong
+A320917	σ₃(p^k) is divisible by p + 1 for odd k (the “stronger result” in the entry)	notes/dec2026b/short_results_dec8b.md	new	integral
+A237604	every term D² + 4d is ≡ 5 (mod 8)	notes/dec2026b/short_results_dec8b.md	new	cong
+A195040	the first differences of column k (k ≥ 3) are the numbers ≡ ±1 (mod k), in order	notes/dec2026b/short_results_dec8b.md	new	gf

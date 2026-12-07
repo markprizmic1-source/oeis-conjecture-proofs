@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 760 |
+| [New proofs](#new-proofs) | 764 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 289 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -39,11 +39,11 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 
 | Area | Entries |
 |---|---|
-| [Congruences and parity patterns](#congruences-and-parity-patterns) | 38 |
+| [Congruences and parity patterns](#congruences-and-parity-patterns) | 40 |
 | [Supercongruences](#supercongruences) | 5 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
-| [Integrality and divisibility](#integrality-and-divisibility) | 39 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 149 |
+| [Integrality and divisibility](#integrality-and-divisibility) | 40 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 150 |
 | [Number theory and characterizations](#number-theory-and-characterizations) | 45 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
@@ -82,6 +82,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A356523](https://oeis.org/A356523) | Propp's parity conjecture for domino and straight-tetromino tilings of the Aztec diamond: a(n) ≡ F(n−1) (mod 2), so a(n) is even iff n ≡ 1 (mod 3) | [A356523.md](../notes/dec2026b/A356523.md) |
 | [A392210](https://oeis.org/A392210) | a(2n−1) is even for n > 1 | [A392210.md](../notes/dec2026b/A392210.md) |
 | [A395125](https://oeis.org/A395125) | Hasler's observations: 3 ∣ a(n) for n > 0, and a(n) is odd iff n ∈ A145849 ± 1 | [A395125.md](../notes/dec2026b/A395125.md) |
+| [A225294](https://oeis.org/A225294) | Hanna: all terms a(n), n > 1, are even, since A(x) ≡ 1 + x (mod 2) solves the reduced equation | [short_results_dec8b.md](../notes/dec2026b/short_results_dec8b.md) |
+| [A237604](https://oeis.org/A237604) | every term D² + 4d is ≡ 5 (mod 8) | [short_results_dec8b.md](../notes/dec2026b/short_results_dec8b.md) |
 
 ### Supercongruences
 
@@ -130,6 +132,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A367872](https://oeis.org/A367872) | n+1 divides a(n) | [A367872.md](../notes/dec2026b/A367872.md) |
 | [A000897](https://oeis.org/A000897), [A001421](https://oeis.org/A001421), [A001451](https://oeis.org/A001451), [A001460](https://oeis.org/A001460), [A002894](https://oeis.org/A002894), [A002897](https://oeis.org/A002897), [A006480](https://oeis.org/A006480), [A008977](https://oeis.org/A008977)–[A008979](https://oeis.org/A008979), [A071549](https://oeis.org/A071549), [A184423](https://oeis.org/A184423), [A188662](https://oeis.org/A188662), [A268554](https://oeis.org/A268554), [A273628](https://oeis.org/A273628), [A273629](https://oeis.org/A273629) | Bala: the series F(x) with a(n) = [xⁿ]F(x)^(Kn) has integer coefficients, where a(n) = Π C(kᵢn, n) and K = Π kᵢ; so does E(x) = exp((1/K) Σ a(n)xⁿ/n), and F(w) = E(x(w)) with w = x·E(x)^K | [bala_Fkn_family.md](../notes/dec2026b/bala_Fkn_family.md) |
 | [A188514](https://oeis.org/A188514), [A255881](https://oeis.org/A255881)–[A255884](https://oeis.org/A255884) | Bala's Euler-polynomial integrality conjectures for every h, k (positivity holds only for k ≥ 2) | [euler_family_A188514_A255881-A255884.md](../notes/dec2026b/euler_family_A188514_A255881-A255884.md) |
+| [A320917](https://oeis.org/A320917) | σ₃(p^k) is divisible by p + 1 for odd k (the “stronger result” in the entry) | [short_results_dec8b.md](../notes/dec2026b/short_results_dec8b.md) |
 
 ### Formulas, generating functions and identities
 
@@ -228,6 +231,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A048589](https://oeis.org/A048589) | Pisot sequence L(7,9): a(n) = 2a(n−1) − a(n−2) + a(n−3) − a(n−4) for all n | [pisot_TLP_family.md](../notes/dec2026b/pisot_TLP_family.md) |
 | [A156302](https://oeis.org/A156302) | Arndt: A(x) = Π E(x^n)^(−ψ(n)), from Ramanujan’s Dirichlet series for σ(n)² (also Jovovic’s Euler-transform formula) | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 | [A210433](https://oeis.org/A210433) | the terms are the cubes and the numbers m(m+1)², so a(n) = n³/8 (n even), (n−1)(n+1)²/8 (n odd), and Barker’s g.f. | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
+| [A195040](https://oeis.org/A195040) | the first differences of column k (k ≥ 3) are the numbers ≡ ±1 (mod k), in order | [short_results_dec8b.md](../notes/dec2026b/short_results_dec8b.md) |
 
 ### Number theory and characterizations
 
