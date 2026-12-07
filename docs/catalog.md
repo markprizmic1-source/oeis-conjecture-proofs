@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 787 |
+| [New proofs](#new-proofs) | 792 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 298 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -33,6 +33,8 @@ Conjectures on OEIS pages that we showed to be false, each with a counterexample
 | [A073870](https://oeis.org/A073870) | “For n > 3, a(n) = n if n is odd composite, else 2n” fails at n = 9 and n = 30; true rule: a(n) = n iff the odd part of n is composite and not 9 | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 | [A144020](https://oeis.org/A144020) | “Numbers ≡ 1 (mod 16) are missing” fails at 49 = 1 + 3·4²; true: 1 + 16k is a term iff 1 + k is | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 | [A391105](https://oeis.org/A391105) | “C((k+1)n, n) − C(kn, n) ≡ 1 (mod n^k) for prime n” fails at k = 4, n = 3 (235 ≡ 73 mod 81); a(p) ≡ 1 (mod p³) for odd primes p holds (Jacobsthal–Ljunggren), the converse stays open | [short_results_dec8d.md](../notes/dec2026b/short_results_dec8d.md) |
+| [A003499](https://oeis.org/A003499) | Ramsey’s composite claim (some i < (C−1)/2 has a(i) ≡ −6 mod C) fails at C = 21; his two prime congruences hold | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
+| [A051831](https://oeis.org/A051831) | “F(kp) ≡ ±F(k) (mod p) whenever p > F(k)” fails at p = 5; true for every p ≠ 5, with sign (5/p) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 
 ## New proofs
 
@@ -40,10 +42,10 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 
 | Area | Entries |
 |---|---|
-| [Congruences and parity patterns](#congruences-and-parity-patterns) | 47 |
-| [Supercongruences](#supercongruences) | 6 |
+| [Congruences and parity patterns](#congruences-and-parity-patterns) | 49 |
+| [Supercongruences](#supercongruences) | 8 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
-| [Integrality and divisibility](#integrality-and-divisibility) | 46 |
+| [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 152 |
 | [Number theory and characterizations](#number-theory-and-characterizations) | 52 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
@@ -92,6 +94,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A248877](https://oeis.org/A248877) | 11 ∣ a(n) iff n ≡ 7 (mod 10), 13 iff n ≡ 11 (mod 12), 23 iff n ≡ 1 (mod 11), and every prime factor recurs with period ord_p(2) | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
 | [A268242](https://oeis.org/A268242) | all terms after a(0) are even (complementation pairs off the privileged factors) | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
 | [A387914](https://oeis.org/A387914) | p divides a(p − 1) for primes p ≥ 5 (Lucas) | [short_results_dec8d.md](../notes/dec2026b/short_results_dec8d.md) |
+| [A130072](https://oeis.org/A130072) | p^(k+1) divides a(1 + (p−1)p^k m); the higher power p^(k+2) holds iff p ∣ 5q₅ − 3q₃ − 2q₂ (only p = 19 below 2·10⁶) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
+| [A210695](https://oeis.org/A210695) | p ∣ a(p − 1) for p ≡ ±1 (mod 8) and p ∣ a(p + 1) for p ≡ ±3 (mod 8) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 
 ### Supercongruences
 
@@ -102,6 +106,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A260667](https://oeis.org/A260667) | Bala's a(p−1) ≡ 1 mod p³ (p ≥ 5), given van Hoeij's closed form in terms of Apéry numbers A005258 | [a260667.md](../notes/dec2026/a260667.md) |
 | [A107863](https://oeis.org/A107863) | Bala's congruences for b(3p) and b(4p), the first with (81p²−1)/8 as intended | [A107863.md](../notes/dec2026b/A107863.md) |
 | [A387922](https://oeis.org/A387922) | p² divides a(p − 1) for primes p ≥ 3 (Babbage), exactly p² for p ≥ 5 | [short_results_dec8d.md](../notes/dec2026b/short_results_dec8d.md) |
+| [A121706](https://oeis.org/A121706) | all six divisibility claims for Σ_{k<n} k^n, with v_p(a(p^k)) = 3k − 1 exactly; p² ∣ a((p+1)/2) iff p ≡ 7 (mod 8) among p ≡ 3 (mod 4) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
+| [A124405](https://oeis.org/A124405) | a(p) ≡ (p−1)! + 1 and a(p−1) ≡ (p−1)! + 1 − p (mod p²): p² ∣ a(p) exactly for Wilson primes, p² ∣ a(p−1) exactly for A079853 | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 
 ### Periodicity modulo k
 
@@ -148,6 +154,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A302925](https://oeis.org/A302925) | the central half-moments are integers | [short_results_dec8d.md](../notes/dec2026b/short_results_dec8d.md) |
 | [A302926](https://oeis.org/A302926) | the cumulants are integers and all even | [short_results_dec8d.md](../notes/dec2026b/short_results_dec8d.md) |
 | [A302927](https://oeis.org/A302927) | the half-cumulants are integers | [short_results_dec8d.md](../notes/dec2026b/short_results_dec8d.md) |
+| [A199397](https://oeis.org/A199397) | the g.f. is a square of an integer series: a(n) ≡ (−1)^n (n+1) (mod 4) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 
 ### Formulas, generating functions and identities
 

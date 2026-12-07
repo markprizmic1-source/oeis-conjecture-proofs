@@ -1089,3 +1089,10 @@ A395842	all terms after the first are even (A177775 is Σ x^(2^k) mod 2)	notes/d
 A381353, A381355	prime(n) divides [x^(n−1)] A'/A for n > 1 (earlier Lean proof in open-math-agents)	notes/dec2026b/hanna_prime_powers_iterates.md	independent	cong
 A393866, A393867	prime(n) divides A393867(n) for n > 1, and all its terms are odd (earlier Lean proofs in open-math-agents, which also note the index slip in A393866's formula (2))	notes/dec2026b/hanna_prime_powers_iterates.md	independent	cong
 A177775	a(n) is odd iff n is a power of 2 (earlier Lean proof in open-math-agents)	notes/dec2026b/hanna_prime_powers_iterates.md	independent	cong
+A121706	all six divisibility claims for Σ_{k<n} k^n, with v_p(a(p^k)) = 3k − 1 exactly; p² | a((p+1)/2) iff p ≡ 7 (mod 8) among p ≡ 3 (mod 4)	notes/dec2026b/short_results_dec8e.md	new	supercong
+A124405	a(p) ≡ (p−1)! + 1 and a(p−1) ≡ (p−1)! + 1 − p (mod p²): p² | a(p) exactly for Wilson primes, p² | a(p−1) exactly for A079853	notes/dec2026b/short_results_dec8e.md	new	supercong
+A130072	p^(k+1) divides a(1 + (p−1)p^k m); the higher power p^(k+2) holds iff p | 5q₅ − 3q₃ − 2q₂ (only p = 19 below 2·10⁶)	notes/dec2026b/short_results_dec8e.md	new	cong
+A210695	p | a(p − 1) for p ≡ ±1 (mod 8) and p | a(p + 1) for p ≡ ±3 (mod 8)	notes/dec2026b/short_results_dec8e.md	new	cong
+A199397	the g.f. is a square of an integer series: a(n) ≡ (−1)^n (n+1) (mod 4)	notes/dec2026b/short_results_dec8e.md	new	integral
+A003499	Ramsey’s composite claim (some i < (C−1)/2 has a(i) ≡ −6 mod C) fails at C = 21; his two prime congruences hold	notes/dec2026b/short_results_dec8e.md	disproved	cong
+A051831	“F(kp) ≡ ±F(k) (mod p) whenever p > F(k)” fails at p = 5; true for every p ≠ 5, with sign (5/p)	notes/dec2026b/short_results_dec8e.md	disproved	cong
