@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 371 |
+| [New proofs](#new-proofs) | 386 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 208 |
 | [Errata: misprints in OEIS formulas](#errata) | 4 |
 
@@ -25,6 +25,7 @@ Conjectures on OEIS pages that we showed to be false, each with a counterexample
 | [A344409](https://oeis.org/A344409) | conjecture 1 proved; conjecture 2 **false** (smallest counterexample k = 1332), corrected version proved | [class_number_3.md](../notes/dec2026/class_number_3.md) |
 | [A065126](https://oeis.org/A065126) | Hasler claim false (m=121); exact formula proved | [empirical_residue_batch.md](../notes/dec2026/empirical_residue_batch.md) |
 | [A008617](https://oeis.org/A008617) | Layman's two observations are off by an index shift; both quantities equal a(n−2) | [A008617.md](../notes/dec2026b/A008617.md) |
+| [A094999](https://oeis.org/A094999) | Shusterman: a(n) = ⌊2^(n/8)⌋ fails at n = 35 and for every n ≥ 45 | [A094999.md](../notes/dec2026b/A094999.md) |
 | [A129062](https://oeis.org/A129062) | Skirrow: P_d divisible by x + d − 1 for even d fails at d = 4; the true repeated factor is x + d/2 | [A129062.md](../notes/dec2026b/A129062.md) |
 | [A152749](https://oeis.org/A152749) | the A182991 divisibility observation fails at n = 5; the intended m ∣ a(m) holds for all m ≡ 2 (mod 4) | [A152749.md](../notes/dec2026b/A152749.md) |
 | [A202013](https://oeis.org/A202013) | “almost all endofunctions have an even number of recurrent elements” is false (the proportion tends to 1/2), and the recurrent-elements interpretation fails at n = 3 | [A202013.md](../notes/dec2026b/A202013.md) |
@@ -40,8 +41,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 5 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 23 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 81 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 41 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 95 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 42 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 172 |
 
 ### Congruences and parity patterns
@@ -162,9 +163,13 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A001790](https://oeis.org/A001790) | a(n) = A060818(n)·A001147(n)/n! | [A001790.md](../notes/dec2026b/A001790.md) |
 | [A001865](https://oeis.org/A001865) | the two incomplete-exponential formulas for a(n) | [A001865.md](../notes/dec2026b/A001865.md) |
 | [A004148](https://oeis.org/A004148) | Callan's interpretation: a(n) counts permutations of [n] avoiding 123, 132, 24-13 with no small jumps (explicit bijection with noncrossing partitions) | [A004148.md](../notes/dec2026b/A004148.md) |
+| [A006139](https://oeis.org/A006139) | Bala: π/2 = Σ_{n≥1} (−1)^(n−1)·4ⁿ/(n·a(n−1)·a(n)), via a second solution of the recurrence and its Casoratian | [A006139.md](../notes/dec2026b/A006139.md) |
 | [A006977](https://oeis.org/A006977) | the rational generating function of Rule 230 | [A006977.md](../notes/dec2026b/A006977.md) |
 | [A007114](https://oeis.org/A007114) | the e.g.f. (1−x)^x has a(n) > 0 for every n > 9 (contour-integral bound plus exact check) | [A007114.md](../notes/dec2026b/A007114.md) |
 | [A011791](https://oeis.org/A011791)/[A011792](https://oeis.org/A011792) | Sponaugle's generating functions for half-plane directed animals on L_4 and L_6, with the general law P² = 1 + x + x·P^(k+1) for every even k (heaps of pieces) | [A011791_A011792.md](../notes/dec2026b/A011791_A011792.md) |
+| [A013324](https://oeis.org/A013324) | the series of arccosh(eˣ − tanh x) is Σ cₙxⁿ/(2ⁿn!) with even integers cₙ (Hurwitz-series closure) | [A013324.md](../notes/dec2026b/A013324.md) |
+| [A010920](https://oeis.org/A010920) | Pisot sequence T(3,13): a(n) = 5a(n−1) − 3a(n−2) for all n | [A020727_A010920.md](../notes/dec2026b/A020727_A010920.md) |
+| [A020727](https://oeis.org/A020727) | Pisot sequence P(2,7): a(n) = 4a(n−1) − 2a(n−2) for all n | [A020727_A010920.md](../notes/dec2026b/A020727_A010920.md) |
 | [A028361](https://oeis.org/A028361) | Moxey's infinite-product formula | [A028361.md](../notes/dec2026b/A028361.md) |
 | [A052551](https://oeis.org/A052551) | Provvedi's simplification of [x^n] 1/((1−x)(1−mx²)) | [A052551.md](../notes/dec2026b/A052551.md) |
 | [A055596](https://oeis.org/A055596) | Detlefs' recurrence and the basis representation of solutions of A(n) = (n−1)(A(n−1)+A(n−2)) | [A055596.md](../notes/dec2026b/A055596.md) |
@@ -172,6 +177,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A060639](https://oeis.org/A060639) | a(n) = 2·A001188(n) − 1 | [A060639.md](../notes/dec2026b/A060639.md) |
 | [A063863](https://oeis.org/A063863)/[A063864](https://oeis.org/A063864) | theta series of the A15 packing as exact q-series identities | [A063863_A063864.md](../notes/dec2026b/A063863_A063864.md) |
 | [A073410](https://oeis.org/A073410) | zeros at n ≡ 1, 2 (mod 4) and a(4k) = 4k·a(4k−1) | [A073410.md](../notes/dec2026b/A073410.md) |
+| [A076628](https://oeis.org/A076628) | Bala: a(n) = Π_{k≤n} A100441(k) | [A076628.md](../notes/dec2026b/A076628.md) |
 | [A077025](https://oeis.org/A077025) | A077024(n) − a(n) = n | [A077025.md](../notes/dec2026b/A077025.md) |
 | [A085734](https://oeis.org/A085734) | the signed rows are the zeta polynomials of the poset of even subsets | [A085734.md](../notes/dec2026b/A085734.md) |
 | [A098056](https://oeis.org/A098056) | the row lengths r(n) = 2·round(n/4) − 1 (n/2 − 1 if n ≡ 2 mod 4) | [A098056.md](../notes/dec2026b/A098056.md) |
@@ -180,17 +186,26 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A113473](https://oeis.org/A113473) | a(n) = Σ_{k<n} (1 − (−1)^{C_k})/2 | [A113473.md](../notes/dec2026b/A113473.md) |
 | [A114220](https://oeis.org/A114220) | the exponents (with signs) of Bala's q-series | [A114220.md](../notes/dec2026b/A114220.md) |
 | [A119243](https://oeis.org/A119243)/[A119244](https://oeis.org/A119244) | Bala's functional equations for the eigenvectors | [A119243_A119244.md](../notes/dec2026b/A119243_A119244.md) |
+| [A120485](https://oeis.org/A120485) | Greathouse: a(n) ~ (e/(e+1))·nⁿ, with error at most 3nⁿ⁻¹ | [A120485.md](../notes/dec2026b/A120485.md) |
 | [A126570](https://oeis.org/A126570) | closed form of the rows: det(xI − M_n) = Σ (−1)^k C(2n+1−k, k) x^(n−k) | [A126570.md](../notes/dec2026b/A126570.md) |
 | [A127391](https://oeis.org/A127391) | Baruchel's identity; Plouffe's formula holds with exp(πn) (offset 0), and its value is √k_16 | [A127391.md](../notes/dec2026b/A127391.md) |
 | [A133656](https://oeis.org/A133656) | 1 + x·g'/g is the g.f. of A348474 | [A133656.md](../notes/dec2026b/A133656.md) |
 | [A135799](https://oeis.org/A135799) | o.g.f. = (derangement o.g.f.)·(1+2x)/(1+x)² | [A135799.md](../notes/dec2026b/A135799.md) |
 | [A143242](https://oeis.org/A143242) | the coefficients a(3k+2) vanish | [A143242.md](../notes/dec2026b/A143242.md) |
 | [A145904](https://oeis.org/A145904) | the Hilbert transform of the Narayana triangle: both g.f. claims | [A145904.md](../notes/dec2026b/A145904.md) |
+| [A152060](https://oeis.org/A152060) | Bala: the characteristic polynomial of the Cartan ring matrix is 2T_{2n}(√x/2) + 2(−1)ⁿ | [A152060.md](../notes/dec2026b/A152060.md) |
+| [A153302](https://oeis.org/A153302) | Bala: (D^(2n−1) f)(1) = a(n) for f = √(x⁴ − 1), D = f·d/dx, since cm4² + sm4² solves y″ = 2y³ | [A153302.md](../notes/dec2026b/A153302.md) |
 | [A174059](https://oeis.org/A174059) | R. Israel: ∣a(n) − ((2/3)n^(3/2) + (1/2)n^(1/2))∣ < 1 for all n | [A174059.md](../notes/dec2026b/A174059.md) |
+| [A184632](https://oeis.org/A184632) | Kimberling: a(n) = ⌊n³/2⌋ for n ≥ 2, so the conjectured order-5 recurrence holds | [A184632_A184635_A184636.md](../notes/dec2026b/A184632_A184635_A184636.md) |
+| [A184635](https://oeis.org/A184635) | Kimberling: a(n) = 4n² for n ≥ 2 | [A184632_A184635_A184636.md](../notes/dec2026b/A184632_A184635_A184636.md) |
+| [A184636](https://oeis.org/A184636) | Kimberling: a(n) = 2n² for n ≥ 2 (answers Mathar’s question) | [A184632_A184635_A184636.md](../notes/dec2026b/A184632_A184635_A184636.md) |
 | [A199638](https://oeis.org/A199638) | closed forms and the recurrence a(n) = 4a(n−2) + a(n−6) − 4a(n−8) | [A199638.md](../notes/dec2026b/A199638.md) |
 | [A204804](https://oeis.org/A204804) | Zabolotskii's formula for free tree-like convex polyominoes | [A204804.md](../notes/dec2026b/A204804.md) |
+| [A207864](https://oeis.org/A207864) | Bala’s Dobinski-type formula a(n+1) = (1/e)·Σ_k (1 + k + k²)ⁿ/k! for stable partitions of the ladder | [A207864.md](../notes/dec2026b/A207864.md) |
 | [A211788](https://oeis.org/A211788) | Bala’s observation: the row-reversed triangle is the Riordan array (g.f. of A003168, g.f. of A003169), with A- and Z-sequence 1, 3, 5, … | [A211788.md](../notes/dec2026b/A211788.md) |
 | [A255165](https://oeis.org/A255165) | a(n) = A089361(n) + n − 1 | [A255165.md](../notes/dec2026b/A255165.md) |
+| [A258936](https://oeis.org/A258936) | Bala: a(p) = 1 − 2^(p+1) for primes p ≥ 3, from an explicit divisor-sum formula for every a(m) | [A258936.md](../notes/dec2026b/A258936.md) |
+| [A292178](https://oeis.org/A292178) | Bala: Σ_{n≠0} (x − aⁿ)ⁿ/n = −log(1 − x) for ∣x∣, ∣a∣ < 1 (term-by-term cancellation) | [A292178.md](../notes/dec2026b/A292178.md) |
 | [A308745](https://oeis.org/A308745) | Bala's continued-fraction conjectures | [A308745.md](../notes/dec2026b/A308745.md) |
 | [A350670](https://oeis.org/A350670) | the binomial-sum expression has the right denominator | [A350670.md](../notes/dec2026b/A350670.md) |
 | [A371787](https://oeis.org/A371787) | Bala's identity a(n) = Σ_{k=0..n} C(3n+2k−1, k) | [A371787.md](../notes/dec2026b/A371787.md) |
@@ -219,6 +234,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A212119](https://oeis.org/A212119), [A228812](https://oeis.org/A228812)–[A228814](https://oeis.org/A228814) | zero-free rows exactly at divisors of 24 (proved) | [divisors_of_24_family.md](../notes/dec2026/divisors_of_24_family.md) |
 | [A001006](https://oeis.org/A001006), [A248802](https://oeis.org/A248802) (conj 2–3) | p ∣ M_{p−2} via M_{p−2} ≡ ((−3/p)−1)/2; periodicity of 2^(2^n) mod q | [nt_notes.md](../notes/dec2026/nt_notes.md) |
 | [A000224](https://oeis.org/A000224) | Ordowski's criterion n² ≡ 1 (mod a(n)(a(n)−1)) iff n is an odd prime: the “if” direction, and the “only if” direction for all even n, all odd prime powers and all products pq (partial: open when n has ≥ 2 distinct and ≥ 3 total prime factors) | [A000224.md](../notes/dec2026b/A000224.md) |
+| [A001157](https://oeis.org/A001157) | Yanev: σ₂(n) = σ(n²·rad n)/σ(rad n) | [A001157.md](../notes/dec2026b/A001157.md) |
 | [A038553](https://oeis.org/A038553) | a(n) ≤ n(2^((n−1)/2) − 1) for odd n > 1 (Noe/Alekseyev bound) | [A038553.md](../notes/dec2026b/A038553.md) |
 | [A061053](https://oeis.org/A061053) | R. Israel’s sign pattern: for n ≥ 64, a(n) < 0 iff n ≡ 0, 1 (mod 4) | [A061053.md](../notes/dec2026b/A061053.md) |
 | [A069741](https://oeis.org/A069741) | the numerator of det[1/(2^i+2^j)] is a perfect square, with the exact exponent of every odd prime | [A069741.md](../notes/dec2026b/A069741.md) |

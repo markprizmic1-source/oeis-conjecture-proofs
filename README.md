@@ -6,8 +6,8 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 21 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 376 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **Conjectures disproved** | 22 | [docs/disproved.md](docs/disproved.md) |
+| **New proofs** (no earlier proof found) | 391 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 24 | [docs/errata.md](docs/errata.md) |
@@ -40,6 +40,7 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A152749](https://oeis.org/A152749) | Nye: a(A182991(n)) ≡ 0 (mod n) | n = 5 |
 | [A348183](https://oeis.org/A348183) | rank(M) = n/2 when 4 divides n | n = 48 (rank 22) |
 | [A129062](https://oeis.org/A129062) | Skirrow: for even d the diagonal factor P_d is divisible by x + d − 1 | d = 4 (the true factor is x + d/2) |
+| [A094999](https://oeis.org/A094999) | Shusterman: ⌊(12/11)ⁿ⌋ = ⌊2^(n/8)⌋ | n = 35 (21 vs 20), and every n ≥ 45 |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
@@ -49,8 +50,8 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 |---|---|
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 172 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 81 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 41 |
+| [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 95 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 42 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 38 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 25 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |

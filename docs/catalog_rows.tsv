@@ -451,3 +451,19 @@ A250881	Hardin’s empirical tables for 0..2 and 0..3 arrays (sum and min condit
 A250882	Hardin’s empirical tables for 0..2 and 0..3 arrays (sum and min conditions), with all row, column and diagonal entries: later rows are sorted, and the first row is counted by a column automaton	notes/dec2026b/A250755_family.md	new	automata
 A250883	Hardin’s empirical tables for 0..2 and 0..3 arrays (sum and min conditions), with all row, column and diagonal entries: later rows are sorted, and the first row is counted by a column automaton	notes/dec2026b/A250755_family.md	new	automata
 A250884	Hardin’s empirical tables for 0..2 and 0..3 arrays (sum and min conditions), with all row, column and diagonal entries: later rows are sorted, and the first row is counted by a column automaton	notes/dec2026b/A250755_family.md	new	automata
+A013324	the series of arccosh(eˣ − tanh x) is Σ cₙxⁿ/(2ⁿn!) with even integers cₙ (Hurwitz-series closure)	notes/dec2026b/A013324.md	new	gf
+A120485	Greathouse: a(n) ~ (e/(e+1))·nⁿ, with error at most 3nⁿ⁻¹	notes/dec2026b/A120485.md	new	gf
+A292178	Bala: Σ_{n≠0} (x − aⁿ)ⁿ/n = −log(1 − x) for |x|, |a| < 1 (term-by-term cancellation)	notes/dec2026b/A292178.md	new	gf
+A258936	Bala: a(p) = 1 − 2^(p+1) for primes p ≥ 3, from an explicit divisor-sum formula for every a(m)	notes/dec2026b/A258936.md	new	gf
+A076628	Bala: a(n) = Π_{k≤n} A100441(k)	notes/dec2026b/A076628.md	new	gf
+A001157	Yanev: σ₂(n) = σ(n²·rad n)/σ(rad n)	notes/dec2026b/A001157.md	new	nt
+A006139	Bala: π/2 = Σ_{n≥1} (−1)^(n−1)·4ⁿ/(n·a(n−1)·a(n)), via a second solution of the recurrence and its Casoratian	notes/dec2026b/A006139.md	new	gf
+A153302	Bala: (D^(2n−1) f)(1) = a(n) for f = √(x⁴ − 1), D = f·d/dx, since cm4² + sm4² solves y″ = 2y³	notes/dec2026b/A153302.md	new	gf
+A207864	Bala’s Dobinski-type formula a(n+1) = (1/e)·Σ_k (1 + k + k²)ⁿ/k! for stable partitions of the ladder	notes/dec2026b/A207864.md	new	gf
+A152060	Bala: the characteristic polynomial of the Cartan ring matrix is 2T_{2n}(√x/2) + 2(−1)ⁿ	notes/dec2026b/A152060.md	new	gf
+A094999	Shusterman: a(n) = ⌊2^(n/8)⌋ fails at n = 35 and for every n ≥ 45	notes/dec2026b/A094999.md	disproved	nt
+A020727	Pisot sequence P(2,7): a(n) = 4a(n−1) − 2a(n−2) for all n	notes/dec2026b/A020727_A010920.md	new	gf
+A010920	Pisot sequence T(3,13): a(n) = 5a(n−1) − 3a(n−2) for all n	notes/dec2026b/A020727_A010920.md	new	gf
+A184632	Kimberling: a(n) = ⌊n³/2⌋ for n ≥ 2, so the conjectured order-5 recurrence holds	notes/dec2026b/A184632_A184635_A184636.md	new	gf
+A184635	Kimberling: a(n) = 4n² for n ≥ 2	notes/dec2026b/A184632_A184635_A184636.md	new	gf
+A184636	Kimberling: a(n) = 2n² for n ≥ 2 (answers Mathar’s question)	notes/dec2026b/A184632_A184635_A184636.md	new	gf
