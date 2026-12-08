@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 859 |
+| [New proofs](#new-proofs) | 865 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 298 |
 | [Errata: misprints in OEIS formulas](#errata) | 138 |
 
@@ -46,7 +46,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 8 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 206 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 212 |
 | [Number theory and characterizations](#number-theory-and-characterizations) | 63 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
@@ -244,6 +244,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A380912](https://oeis.org/A380912) | the triangle consists of the even rows of A089942 | [A380912.md](../notes/dec2026b/A380912.md) |
 | [A394139](https://oeis.org/A394139) | Fox’s observation: −1/A(x) = −1/x + Σ A244062(n)xⁿ, i.e. A(x) = x/(1 − x·G(x)); the quartic has a unique root x + O(x²) | [A394139.md](../notes/dec2026b/A394139.md) |
 | [A247321](https://oeis.org/A247321), [A247322](https://oeis.org/A247322), [A247325](https://oeis.org/A247325), [A247352](https://oeis.org/A247352), [A247353](https://oeis.org/A247353), [A247354](https://oeis.org/A247354) | bounded lattice paths: the recurrence r(n) = 3r(n−2) + 2r(n−3) − r(n−4) and the printed g.f.s hold (transfer matrix, Cayley–Hamilton) | [bounded_paths_A247321.md](../notes/dec2026b/bounded_paths_A247321.md) |
+| [A003462](https://oeis.org/A003462), [A052919](https://oeis.org/A052919), [A057198](https://oeis.org/A057198), [A083065](https://oeis.org/A083065), [A152011](https://oeis.org/A152011), [A168607](https://oeis.org/A168607) | Detlefs's first-order rational sequences: each Möbius iteration s(n) equals the stated ratio of terms (diagonalize the map) | [detlefs_moebius.md](../notes/dec2026b/detlefs_moebius.md) |
 | [A140902](https://oeis.org/A140902)–[A140933](https://oeis.org/A140933), [A140935](https://oeis.org/A140935)–[A140943](https://oeis.org/A140943) | Hardin’s empirical product formula for nondecreasing R × C matrices over 0..n, in every order of (n, C, R): it equals MacMahon’s box formula | [hardin_box_product.md](../notes/dec2026b/hardin_box_product.md) |
 | [A192142](https://oeis.org/A192142), [A192143](https://oeis.org/A192143), [A192144](https://oeis.org/A192144), [A192145](https://oeis.org/A192145), [A192146](https://oeis.org/A192146), [A192235](https://oeis.org/A192235), [A192244](https://oeis.org/A192244), [A192246](https://oeis.org/A192246), [A192247](https://oeis.org/A192247), [A192254](https://oeis.org/A192254), [A192256](https://oeis.org/A192256), [A192257](https://oeis.org/A192257), [A192299](https://oeis.org/A192299), [A192309](https://oeis.org/A192309), [A192310](https://oeis.org/A192310), [A192311](https://oeis.org/A192311), [A192312](https://oeis.org/A192312), [A192313](https://oeis.org/A192313), [A192337](https://oeis.org/A192337), [A192339](https://oeis.org/A192339), [A192345](https://oeis.org/A192345), [A192352](https://oeis.org/A192352), [A192353](https://oeis.org/A192353), [A192354](https://oeis.org/A192354), [A192355](https://oeis.org/A192355), [A192356](https://oeis.org/A192356), [A192465](https://oeis.org/A192465), [A192468](https://oeis.org/A192468), [A192469](https://oeis.org/A192469), [A192471](https://oeis.org/A192471), [A192472](https://oeis.org/A192472), [A192474](https://oeis.org/A192474), [A192475](https://oeis.org/A192475) | Kimberling's polynomial reductions by x² → x + v: Barker's empirical g.f.s hold (exact bivariate g.f. evaluated at the two roots) | [kimberling_reductions.md](../notes/dec2026b/kimberling_reductions.md) |
 | [A018914](https://oeis.org/A018914) | Pisot sequence T(2,5): a(n) = 3a(n−1) − 2a(n−2) + a(n−3) − a(n−6) for all n | [pisot_TLP_family.md](../notes/dec2026b/pisot_TLP_family.md) |
