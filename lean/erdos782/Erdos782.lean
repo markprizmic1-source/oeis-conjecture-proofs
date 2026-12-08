@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Erdős Problem #782: the elementary reduction (Cilleruelo–Granville, completed)
 
-We formalize Theorem 2 of the accompanying note: if every curve
+We formalize the bound `|X| ≥ d − 1` of Theorem 6 of the accompanying note: if every curve
 `y² = (x²+a₁)(x²+a₂)(x²+a₁+a₂)` with `0 < a₁ < a₂` has at most `B` integer points with
 `x ≥ 0` (counted by `x`), then every presentation `(a₀; b₁,…,b_d)` with all `bᵢ > 0` of a
 Hilbert cube contained in the squares has `d ≤ max (B+1) 2`.
@@ -121,7 +121,7 @@ lemma main_case (B : ℕ)
     simpa using this
   omega
 
-/-- **Theorem 2 of the note.** Every presentation with positive generators of a Hilbert
+/-- **Theorem 6 of the note (the bound `|X| ≥ d − 1`).** Every presentation with positive generators of a Hilbert
 cube contained in the squares has dimension at most `max (B + 1) 2`. -/
 theorem cube_dim_le (B : ℕ)
     (hB : ∀ a₁ a₂ : ℤ, 0 < a₁ → a₁ < a₂ → ∀ T : Finset ℤ,

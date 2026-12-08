@@ -151,15 +151,19 @@ lemma tower_pos (k x : ℕ) (hx : 0 < x) : 0 < ErdosSzemeredi.AbcStatement.tower
   | zero => simpa [ErdosSzemeredi.AbcStatement.tower]
   | succ k _ => simp [ErdosSzemeredi.AbcStatement.tower]
 
-/-- **The `m`-fold Erdős–Szemerédi conjecture over `ℤ`**, from Alpöge's `ManyTerms`. -/
-theorem many_fold_int (hES : ErdosSzemeredi.Statement) (m : ℕ) (hm : 2 ≤ m) (ε : ℝ) (hε : 0 < ε) :
+/-- **The `m`-fold Erdős–Szemerédi conjecture over `ℤ`**, from the part `ManyTerms` of Alpöge's
+statement alone. Here `sums m A` and `prods m A` are the `m`-fold iterated sum and product sets
+`{a₁ + ⋯ + aₘ}` and `{a₁ ⋯ aₘ}` (not dilates). -/
+theorem many_fold_int_of_manyTerms
+    (hMT : ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.ManyTerms)
+    (m : ℕ) (hm : 2 ≤ m) (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ A : Finset ℤ, A.Nonempty →
       C * (A.card : ℝ) ^ ((m : ℝ) - ε) ≤ max ((sums m A).card : ℝ) ((prods m A).card : ℝ) := by
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
   set c := ErdosSzemeredi.AbcStatement.tower 9 (10 ^ 9 * m ^ 4 * (n + 1) ^ 2 + 1 + 1) with hc
   have hc0 : (0 : ℝ) < c := by exact_mod_cast tower_pos _ _ (by omega)
   refine ⟨1 / c, by positivity, fun A hA => ?_⟩
-  have key := hES.2 m 1 n hm ℚ (by simp) (A.image (Int.castRingHom ℚ)) (hA.image _)
+  have key := hMT m 1 n hm ℚ (by simp) (A.image (Int.castRingHom ℚ)) (hA.image _)
   rw [card_sums_cast, card_prods_cast,
     card_image_of_injective _ (Int.castRingHom ℚ).injective_int] at key
   have hA1 : (1 : ℝ) ≤ A.card := by exact_mod_cast hA.card_pos
@@ -172,11 +176,18 @@ theorem many_fold_int (hES : ErdosSzemeredi.Statement) (m : ℕ) (hm : 2 ≤ m) 
   calc (A.card : ℝ) ^ ((m : ℝ) - ε) ≤ (A.card : ℝ) ^ ((m : ℝ) - 1 / (n + 1)) := hexp
     _ ≤ _ := by rw [mul_comm]; simpa [hc] using key
 
-/-- **Erdős Problem 52**, in the exact form of `Erdos52.erdos_52` (formal-conjectures), from
-Alpöge's `ErdosSzemeredi.Statement`. -/
-theorem erdos_52_of_alpoge (hES : ErdosSzemeredi.Statement) : Erdos52Statement := by
+/-- The `m`-fold conjecture over `ℤ` from Alpöge's full `ErdosSzemeredi.Statement`. -/
+theorem many_fold_int (hES : ErdosSzemeredi.Statement) (m : ℕ) (hm : 2 ≤ m) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ A : Finset ℤ, A.Nonempty →
+      C * (A.card : ℝ) ^ ((m : ℝ) - ε) ≤ max ((sums m A).card : ℝ) ((prods m A).card : ℝ) :=
+  many_fold_int_of_manyTerms hES.2 m hm ε hε
+
+/-- **Erdős Problem 52** from the part `ManyTerms` of Alpöge's statement alone. -/
+theorem erdos_52_of_manyTerms
+    (hMT : ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.ManyTerms) :
+    Erdos52Statement := by
   intro ε hε _
-  obtain ⟨C, hC, hmain⟩ := many_fold_int hES 2 le_rfl ε hε
+  obtain ⟨C, hC, hmain⟩ := many_fold_int_of_manyTerms hMT 2 le_rfl ε hε
   refine ⟨C, hC, fun A => ?_⟩
   rcases A.eq_empty_or_nonempty with rfl | hA
   · simp only [card_empty, Nat.cast_zero]
@@ -185,5 +196,10 @@ theorem erdos_52_of_alpoge (hES : ErdosSzemeredi.Statement) : Erdos52Statement :
     rw [card_sums_two, card_prods_two] at this
     push_cast at this ⊢
     simpa using this
+
+/-- **Erdős Problem 52**, in the exact form of `Erdos52.erdos_52` (formal-conjectures), from
+Alpöge's `ErdosSzemeredi.Statement`. -/
+theorem erdos_52_of_alpoge (hES : ErdosSzemeredi.Statement) : Erdos52Statement :=
+  erdos_52_of_manyTerms hES.2
 
 end Erdos52FromAlpoge

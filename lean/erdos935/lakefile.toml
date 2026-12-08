@@ -26,3 +26,6 @@ name = "Erdos367All"
 
 [[lean_lib]]
 name = "Erdos137"
+
+[[lean_lib]]
+name = "Erdos137Check"

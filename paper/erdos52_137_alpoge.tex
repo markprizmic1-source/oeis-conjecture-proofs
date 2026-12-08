@@ -16,8 +16,8 @@
 \title[Erd\H{o}s \#52 and \#137 from Alp\"oge's statements]{Erd\H{o}s Problems \#52 (sum-product) and \#137 (powerful products of consecutive integers) from Alp\"oge's announced statements, with Lean derivations}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
-\date{8 December 2026}
-\subjclass[2020]{11B30, 11B13, 11D75, 11N25, 03B35}
+\date{8 December 2026 (version 2)}
+\subjclass[2020]{11B30, 11B13, 11N25, 11A51, 03B35}
 \keywords{Erd\H{o}s problems, sum-product, Erd\H{o}s--Szemer\'edi conjecture, powerful numbers, abc conjecture, Lean}
 
 \begin{document}
@@ -33,10 +33,12 @@ stated in the formal-conjectures repository: for every $\varepsilon>0$ and finit
 $\max(|A+A|,|AA|)\gg_\varepsilon|A|^{2-\varepsilon}$. We also derive the $h$-fold version over $\Z$ for every
 $h\ge2$. The mathematics is Alp\"oge's; this note checks the specialization formally.
 
-Second, from his abc statement we derive a partial answer to Erd\H{o}s Problem~\#137: for each $k\ge3$, only finitely
-many $n$ make $(n+1)(n+2)\cdots(n+k)$ powerful.
+Second, from his abc statement we derive in Lean a known partial answer to Erd\H{o}s Problem~\#137: for each
+$k\ge3$, only finitely many $n$ make $(n+1)(n+2)\cdots(n+k)$ powerful. This follows at once from Langevin's
+abc lower bound for the radical of a product of consecutive integers; because Alp\"oge's constants are explicit,
+the exceptions are effectively bounded.
 
-Both results are conditional on Alp\"oge's announced proofs, which are not yet public.
+Both results are conditional on the truth of the released statements, whose proofs are announced but not public.
 \end{abstract}
 
 \maketitle
@@ -52,9 +54,9 @@ nonempty $A\subseteq F$ satisfy
 \[
 |A|^{\,h-\frac1{n+1}}\ \le\ c(h,d,n)\,\max\big(|hA|,\ |A^{h}|\big),
 \]
-where $hA$ and $A^h$ are the $h$-fold sum and product sets and $c(h,d,n)=\mathrm{tower}_9(10^9h^4(n+1)^2+d+1)$.
-\item \texttt{AbcInequalityRationals.lean}. For every $n$, coprime $a,b\ge1$ and $c=a+b$ satisfy
-$c\le K_n\operatorname{rad}(abc)^{1+1/(n+1)}$, with $K_n=\mathrm{tower}_3(12n+90)$.
+where $hA=\{a_1+\dots+a_h\}$ and $A^h=\{a_1\cdots a_h\}$ ($a_i\in A$) are the $h$-fold sum and product sets and $c(h,d,n)=\mathrm{tower}_9(10^9h^4(n+1)^2+d+1)$.
+\item \texttt{AbcInequalityRationals.lean} (sha256 \texttt{3272d992\ldots f1af}). For every $n$, coprime
+$a,b\ge1$ and $c=a+b$ satisfy $c\le K_n\operatorname{rad}(abc)^{1+1/(n+1)}$, with $K_n=\mathrm{tower}_3(12n+90)$.
 \end{itemize}
 
 \section{Erd\H{o}s Problem \#52}
@@ -62,10 +64,11 @@ $c\le K_n\operatorname{rad}(abc)^{1+1/(n+1)}$, with $K_n=\mathrm{tower}_3(12n+90
 Erd\H{o}s Problem \#52 \cite{EP52} asks whether, for every $\varepsilon>0$,
 $\max(|A+A|,|AA|)\gg_\varepsilon|A|^{2-\varepsilon}$ for all finite sets $A$ of integers. Erd\H{o}s and Szemer\'edi
 conjectured more generally that $\max(|hA|,|A^h|)\gg|A|^{h-o(1)}$ for every $h\ge2$ \cite{EP52,ES83}. A prize of
-\$250 is attached. The best unconditional exponent for integers is about $1.3356$, due to Cushman \cite{EP52}.
+\$250 is attached. The best unconditional exponent is about $1.3356$, due to Cushman, as recorded on the problem
+page \cite{EP52}.
 
 \begin{theorem}\label{thm:52}
-Assume Alp\"oge's \texttt{ErdosSzemeredi} statement. Then for every $h\ge2$ and $\varepsilon>0$ there is $C>0$
+Assume the part \texttt{ManyTerms} of Alp\"oge's \texttt{ErdosSzemeredi} statement. Then for every $h\ge2$ and $\varepsilon>0$ there is $C>0$
 such that every finite nonempty $A\subseteq\Z$ satisfies $\max(|hA|,|A^h|)\ge C|A|^{h-\varepsilon}$. In
 particular, Erd\H{o}s Problem \#52 has a positive answer, in exactly the form of \texttt{Erdos52.erdos\_52} in
 formal-conjectures.
@@ -89,9 +92,16 @@ order, that a quick reading could miss.
 
 A positive integer $N$ is \emph{powerful} if $p^2\mid N$ for every prime $p\mid N$. Erd\H{o}s Problem \#137
 \cite{EP137}, posed by Erd\H{o}s and Selfridge, asks whether the product of $k\ge3$ consecutive positive integers
-can ever be powerful. Erd\H{o}s and Selfridge proved that such a product is never a perfect power \cite{ErSe75}.
-Tao \cite{Tao26} calls an interval with powerful product \emph{very bad}, and bounds the number of integers in very
-bad intervals. Neither the problem page nor \cite{Tao26} states the following abc consequence.
+can ever be powerful. Erd\H{o}s and Selfridge proved that such a product is never a perfect power \cite{ErSe75}. For $k=2$ the answer is
+yes infinitely often, since $n(n+1)$ is powerful for infinitely many $n$ \cite{EP137}, so $k\ge3$ is needed. Tao
+\cite{Tao26} calls an interval with powerful product \emph{very bad}, studies how many integers lie in very bad
+intervals, and recalls that abc implies there are only finitely many triples of consecutive powerful numbers.
+
+Under abc, Langevin \cite{Lan93} (see also Granville \cite{Gra98} and \cite[Thm.~8.1(b)]{ST16}) proved that the
+radical $R$ of $n(n+1)\cdots(n+k-1)$ satisfies $R\gg_{k,\varepsilon}n^{k-1-\varepsilon}$. For a powerful product
+$M$ one has $R(M)^2\le M<(n+k)^k$, so $R(M)\le(n+k)^{k/2}$, and $k-1-\varepsilon>k/2$ for $k\ge3$ and
+$\varepsilon<\tfrac12$. So the finiteness statement below is a known consequence of abc; it is not stated on the
+problem page. What we add is a Lean derivation from Alp\"oge's explicit statement.
 
 For a positive integer $M$, let $Q_2(M)$ be its \emph{powerful part}, the product of $p^{v_p(M)}$ over the primes
 with $v_p(M)\ge2$.
@@ -103,7 +113,8 @@ Q_2\big(m(m+1)\cdots(m+\ell)\big)<m^{2+\varepsilon}.
 \]
 \end{theorem}
 
-This is Erd\H{o}s Problem \#935(i), proved in Lean in \cite{Pri26a}.
+Under abc this is a positive answer to Erd\H{o}s Problem \#935(i). It also follows from \cite{Lan93,Gra98}, since
+$Q_2(M)\le(M/R(M))^2$. A Lean derivation from Alp\"oge's statement is in \cite{Pri26a}.
 
 \begin{theorem}\label{thm:137}
 Assume Alp\"oge's abc statement. For every $k\ge3$, only finitely many $n$ make $(n+1)(n+2)\cdots(n+k)$ powerful.
@@ -117,8 +128,10 @@ with $\varepsilon=\tfrac12$ and $\ell=k-1$ gives $Q_2(M)<m^{5/2}$ for all large 
 \begin{remark}
 This answers \#137 only partly. Erd\H{o}s and Selfridge conjectured that no such product is powerful, which
 Theorem~\ref{thm:137} does not give. The finiteness is not uniform in~$k$, so it does not bound the number of
-very bad intervals of length at least~$3$. The argument is elementary given abc and may be known to experts. The
-contribution here is the formal proof, with the product written exactly as in \texttt{Erdos137.erdos\_137}.
+very bad intervals of length at least~$3$. Since Alp\"oge's constants $K_n$ are explicit, the exceptional $n$ for
+each $k$ are bounded by an explicit, if tower-sized, function of~$k$; in principle the finitely many cases could
+be listed. The contribution here is only the formal derivation, with the product written exactly as in
+\texttt{Erdos137.erdos\_137}.
 \end{remark}
 
 \section{Lean}
@@ -127,17 +140,21 @@ Both files build with Lean~4 (\texttt{v4.33.1}) and Mathlib (revision \texttt{0d
 \texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}. Alp\"oge's hypotheses enter as explicit assumptions, copied verbatim.
 \begin{itemize}
-\item \texttt{lean/erdos52/Erdos52.lean} contains Alp\"oge's \texttt{ErdosSzemeredi.lean} with its final
+\item \texttt{lean/erdos52/Erdos52.lean} contains Alp\"oge's \texttt{ErdosSzemeredi.lean} with only its final
 \texttt{sorry} line removed, and then the following theorems:
 \begin{itemize}
 \item \texttt{Erdos52FromAlpoge.erdos\_52\_of\_alpoge}, of type
 \texttt{ErdosSzemeredi.Statement} $\to$ \texttt{Erdos52Statement}, where \texttt{Erdos52Statement} is the
-formal-conjectures statement word for word;
+formal-conjectures statement word for word, and \texttt{erdos\_52\_of\_manyTerms}, which assumes only
+the part \texttt{ManyTerms};
 \item \texttt{Erdos52FromAlpoge.many\_fold\_int}, the $h$-fold version.
 \end{itemize}
 \item \texttt{lean/erdos935/Erdos137.lean} contains \texttt{Erdos137Abc.erdos\_137\_finite\_of\_abc}. It imports
 \texttt{Erdos935All} from \cite{Pri26a}. \texttt{Nat.Full} and \texttt{Nat.Powerful} are copied verbatim from
-formal-conjectures.
+formal-conjectures. The abc hypothesis there is Alp\"oge's definition with its outer namespace removed; the file
+\texttt{lean/erdos935/Erdos137Check.lean} includes Alp\"oge's original file and checks by \texttt{Iff.rfl} that
+\texttt{AbcInequalityRationals.Statement} is the same proposition, giving
+\texttt{erdos\_137\_finite\_of\_alpoge}.
 \end{itemize}
 The repository is \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}.
 
@@ -145,7 +162,7 @@ The repository is \url{https://github.com/markprizmic1-source/oeis-conjecture-pr
 
 If Alp\"oge's proofs are released and verified:
 \begin{itemize}
-\item \#52 is solved, by Alp\"oge and his colleague. This note only records the specialization.
+\item \#52 is solved by Alp\"oge's result. This note only records the specialization.
 \item \#137 remains open in the form Erd\H{o}s and Selfridge conjectured. For each $k\ge3$ there are only finitely
 many exceptions.
 \end{itemize}
@@ -164,14 +181,23 @@ Prepared with the assistance of Claude (Anthropic). Not refereed.
 \emph{Illinois J. Math.} \textbf{19} (1975), 292--301.
 
 \bibitem{ES83} P.~Erd\H{o}s and E.~Szemer\'edi, On sums and products of integers, in \emph{Studies in Pure
-Mathematics}, Birkh\"auser, 1983, 213--218.
+Mathematics (to the memory of Paul Tur\'an)}, Birkh\"auser, Basel, 1983, 213--218.
+
+\bibitem{Gra98} A.~Granville, ABC allows us to count squarefrees, \emph{Internat. Math. Res. Notices} 1998,
+991--1009.
+
+\bibitem{Lan93} M.~Langevin, Partie sans facteur carr\'e de $F(a,b)$ (modulo la conjecture (abc)), S\'eminaire de
+Th\'eorie des Nombres (1993--94), Publ. Math. Univ. Caen.
 
 \bibitem{FC} Google DeepMind, formal-conjectures, \url{https://github.com/google-deepmind/formal-conjectures},
-commit \texttt{ebeedec}.
+commit \texttt{ebeedec} (accessed 8 December 2026).
 
 \bibitem{Pri26a} M.~V.~Prizmic, Erd\H{o}s Problems \#935 and \#367 from Alp\"oge's abc statement (Lean),
 \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos935}; Zenodo,
 doi:10.5281/zenodo.24973749 (2026).
+
+\bibitem{ST16} T.~N.~Shorey and R.~Tijdeman, Arithmetic properties of blocks of consecutive integers,
+arXiv:1612.05438.
 
 \bibitem{Tao26} T.~Tao, Products of consecutive integers with unusual anatomy, arXiv:2603.27990 (2026).
 

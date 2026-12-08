@@ -17,10 +17,10 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 
-\title[Erd\H{o}s \#782 under Lang's conjecture]{Erd\H{o}s Problem \#782 (squares: quasi-progressions and Hilbert cubes) under Lang's conjecture: a complete proof, a Lean check of the reduction, and the status after Alp\"oge's December 2026 announcement}
+\title[Erd\H{o}s \#782: conditional resolution]{Erd\H{o}s Problem \#782 (quasi-progressions and Hilbert cubes in the squares): a conditional resolution, an unconditional rank bound, and a Lean check}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
-\date{8 December 2026 (version 4)}
+\date{8 December 2026 (version 5)}
 \subjclass[2020]{11B30, 11D09, 11G30, 14G05}
 \keywords{Erd\H{o}s problems, Hilbert cubes, squares, quasi-progressions, uniformity of rational points, Lang's conjecture, Vojta's conjecture, Lean}
 
@@ -34,17 +34,18 @@ Erd\H{o}s Problem \#782, from Brown, Erd\H{o}s and Freedman, asks two questions 
 \end{itemize}
 Cilleruelo and Granville sketched why Lang's conjecture, through the uniformity theorem of Caporaso, Harris
 and Mazur, answers (ii) negatively. We give a complete proof. The proof covers every presentation of a cube,
-including the case of repeated generators, where the curve in the sketch degenerates. Counting the rational
+including the case of repeated generators, which lies outside the setting of the sketch. Counting the rational
 points the argument actually produces gives the explicit bound $d\le\max(B(2)/4+1,\,2)$, where $B(2)$ is the
 uniform bound for curves of genus $2$ over~$\Q$. For cubes with $2^d$ distinct elements the bound is
-$d\le\max(\log_2B(2),\,2)$. Since a theorem of Brown--Erd\H{o}s--Freedman gives (i)$\Rightarrow$(ii), both parts of \#782
-are answered \emph{no} under Lang's conjecture. The elementary reduction is checked in Lean~4 with Mathlib.
+$d\le\max(\log_2B(2),\,2)$. A short self-contained argument gives (i)$\Rightarrow$(ii), as Brown, Erd\H{o}s and
+Freedman showed, so both parts of \#782 are answered \emph{no} under Lang's conjecture. The elementary reduction is checked in Lean~4 with Mathlib.
 On 7--8 December 2026, L.~Alp\"oge announced proofs of Vojta's conjecture and related results. Only Lean
-statement files are public so far. One of them, \texttt{UniformMordellCount}, states directly that every curve of
-genus $g\ge2$ over a number field $F$ has at most $G(g+[F:\Q])$ rational points, for an explicit function~$G$.
-That is exactly the input needed. So, if this announced theorem holds, Problem~\#782 is answered no to both
-parts, without appeal to Lang's conjecture, and with the explicit (if astronomically large) bound
-$d\le\max(G(3)/4+1,\,2)$. The problem remains open until the proofs are released and verified. Independently of Lang, we show unconditionally that a cube with two distinct
+statement files are public so far. Two of them, \texttt{UniformMordellCount} and
+\texttt{UniformMordellCountSharp}, state directly that every smooth proper geometrically integral curve of genus
+$g\ge2$ over a number field $F$ has at most $G(g+[F:\Q])$ rational points, for an explicit function~$G$; in the
+sharp form $G(b)=\mathrm{ack}(11,b+5)$. That is exactly the input needed. So, if this announced theorem holds,
+Problem~\#782 is answered no to both parts, without appeal to Lang's conjecture, and with the explicit (if
+astronomically large) bound $d\le\mathrm{ack}(11,8)/4+1$. The problem remains open until the proofs are released and verified. Independently of Lang, we show unconditionally that a cube with two distinct
 generators $b_i<b_j$ has dimension bounded in terms of the Mordell--Weil ranks of two elliptic curves with full
 rational $2$-torsion attached to $(b_i,b_j)$. So \#782 also follows if ranks of such curves are bounded outside a
 finite set, as the Park--Poonen--Voight--Wood heuristic predicts.
@@ -185,14 +186,26 @@ So $|X|\le N/4$. Now $|X|\ge d-1$ gives $d\le N/4+1$. When the elements are dist
 $2^d\le N$.
 \end{proof}
 
-\begin{theorem}[Brown--Erd\H{o}s--Freedman {\cite{BEF90}}; see {\cite{Zbl}}]\label{thm:BEF}
-If a set of integers contains arbitrarily long quasi-progressions of bounded diameter, it contains Hilbert cubes
-of every dimension.
+\begin{theorem}[cf.\ Brown--Erd\H{o}s--Freedman {\cite{BEF90}}]\label{thm:BEF}
+Let $C\ge0$. Put $k_0=1$ and $k_{m+1}=\big((C+1)^{k_m-1}+1\big)k_m$. If a set of integers contains
+$x_1<\dots<x_k$ with all gaps $x_{i+1}-x_i$ in an interval $[d,d+C]$ and $k\ge k_m$, then it contains a Hilbert
+cube of dimension $m$ with positive generators. In particular, arbitrarily long quasi-progressions of diameter $C$
+give Hilbert cubes of every dimension.
 \end{theorem}
 
-In \cite{BEF90} this is the part QP $\Rightarrow$ CP $\Rightarrow$ C of the chain
-AP $\Rightarrow$ QP $\Rightarrow$ CP $\Rightarrow$ C $\Rightarrow$ DW. The site \cite{EP782} records the
-consequence for the squares.
+\begin{proof}
+Induction on $m$; the case $m=0$ is a single point. The gaps take at most $C+1$ values. Split
+$x_1,\dots,x_{k_{m+1}}$ into $(C+1)^{k_m-1}+1$ disjoint windows of $k_m$ consecutive terms. Each window has a word
+of $k_m-1$ gaps, so two windows, starting at $x_s<x_{s'}$, have the same word, and the second is the first
+translated by $t=x_{s'}-x_s>0$. By induction the first window contains a cube $a+\{0,y_1\}+\dots+\{0,y_m\}$, and
+then $a+\{0,y_1\}+\dots+\{0,y_m\}+\{0,t\}$ lies in the set.
+\end{proof}
+
+This is the part QP $\Rightarrow$ C of the chain AP $\Rightarrow$ QP $\Rightarrow$ CP $\Rightarrow$ C
+$\Rightarrow$ DW of \cite{BEF90} (see \cite{Zbl}); the site \cite{EP782} records the consequence for the squares.
+We include the short proof so that the deduction does not depend on the conventions of \cite{BEF90}. Our upper
+bounds hold for every presentation with nonzero generators, so they apply whichever convention for cubes is
+used.
 
 \begin{corollary}\label{cor:main}
 Assume Conjecture~L. Then:
@@ -207,20 +220,24 @@ $\max(B(2)/4+1,\,2)$, and at most $\max(\log_2B(2),\,2)$ if the cube has $2^d$ d
 \begin{proof}
 (1) follows from Theorem~\ref{thm:CHM}, Lemma~\ref{lem:genus} and Proposition~\ref{prop:count} with $N=B(2)$.
 (2) If (i) had a positive answer, Theorem~\ref{thm:BEF} would give a positive answer to (ii), contradicting (1).
+Quantitatively, with $D=\lfloor\max(B(2)/4+1,2)\rfloor$, the squares contain no quasi-progression of
+diameter~$C$ with $k_{D+1}$ terms, where $k_m=k_m(C)$ is as in Theorem~\ref{thm:BEF}.
 \end{proof}
 
 \begin{remark}[What is new relative to \cite{CiGr07}]
-Cilleruelo and Granville give the main idea in a few lines. They assume a cube of \emph{distinct} squares and
-count $2^{d-2}$ values of~$x$. They do not check that $f$ has no repeated roots, which is what uniformity needs.
-This write-up adds:
+Cilleruelo and Granville give the main idea in a few lines. They assume a cube of \emph{distinct} squares, which
+forces $b_1$, $b_2$ and $b_1+b_2$ to be distinct and nonzero, so their curve is automatically of genus~$2$, and they
+count $2^{d-2}$ values of~$x$. This write-up adds:
 \begin{itemize}
 \item the treatment of every presentation, including repeated generators. If all generators are equal, every
 choice of $a_1,a_2$ gives $a_1=a_2$, so $f=(x^2+a)^2(x^2+2a)$ is not squarefree and the curve has genus~$0$.
-That case is closed by Fermat's theorem, and in every other case a pair $a_1\neq a_2$ is chosen.
+That case is closed by Fermat's theorem, and in every other case a pair $a_1\neq a_2$ is chosen. Repeated
+generators do occur: $1+\{0,840\}+\{0,840\}+\{0,528\}=\{1,529,841,1369,1681,2209\}$ consists of squares
+\cite{DiEl12}.
 \item the genus and the rational points at infinity.
 \item the factor $4$ from the symmetries $x\mapsto-x$ and $y\mapsto-y$, giving the explicit bounds of
 Corollary~\ref{cor:main}.
-\item the deduction of part~(i), so that all of \#782 is settled.
+\item the deduction of part~(i), with a self-contained proof of (i)$\Rightarrow$(ii) and an explicit bound for~(i).
 \item a machine check of the elementary reduction (Section~\ref{sec:lean}).
 \end{itemize}
 The bounds of Corollary~\ref{cor:main} are ineffective, but Alp\"oge's announced statement makes them explicit
@@ -228,8 +245,8 @@ The bounds of Corollary~\ref{cor:main} are ineffective, but Alp\"oge's announced
 \end{remark}
 
 \begin{remark}[What does not suffice]
-Lang's conjecture for surfaces, effective Mordell (which bounds heights, not counts) and abc are not enough for
-this route by themselves. It needs Theorem~\ref{thm:CHM}, hence Conjecture~L in all dimensions. Uniformity is
+Lang's conjecture for surfaces, effective Mordell (which bounds heights, not counts) and abc are not known to
+suffice for this route by themselves. It needs Theorem~\ref{thm:CHM}, hence Conjecture~L in all dimensions. Uniformity is
 needed only for the two-parameter family $C_{a_1,a_2}$. Section~\ref{sec:ranks} gives a different route through
 ranks.
 \end{remark}
@@ -270,17 +287,19 @@ hyperelliptic involution.
 \item The quotient by $\sigma\tau$ is $\mathbb{P}^1$.
 \end{itemize}
 By Kani--Rosen \cite[Thm.~B]{KR89} for the group $\{1,\sigma,\tau,\sigma\tau\}$, the Jacobian is isogenous over
-$\Q$ to $E_1\times E_2$. Isogenous abelian varieties have the same rank. We checked the splitting numerically: for
+$\Q$ to $E_1\times E_2$. More directly, $H^0(C,\Omega^1)$ is spanned by $dx/y$ and $x\,dx/y$, and these are the
+pullbacks of $\tfrac12dU/W$ from $E_2$ and $\tfrac12dU/Y$ from $E_1$, so $(\pi_1^*,\pi_2^*)\colon E_1\times
+E_2\to\operatorname{Jac}(C)$ is an isogeny over~$\Q$. Isogenous abelian varieties have the same rank. We checked the splitting numerically: for
 five pairs $(a_1,a_2)$ and every prime $p<400$ of good reduction, $a_p(C)=a_p(E_1)+a_p(E_2)$.
 \end{proof}
 
-\begin{theorem}[Dimitrov--Gao--Habegger \cite{DGH21}, K\"uhne \cite{Kue21}]\label{thm:DGHK}
+\begin{theorem}[Dimitrov--Gao--Habegger {\cite[Thm.~1.1]{DGH21}}]\label{thm:DGHK}
 There is an absolute constant $c\ge1$ such that every smooth projective curve $C$ of genus $2$ over $\Q$ satisfies
 $\#C(\Q)\le c^{\,1+\operatorname{rk}\operatorname{Jac}(C)(\Q)}$.
 \end{theorem}
 
-In \cite{DGH21,Kue21} the bound is stated for $\#(C(\Q)-P_0)$ with $P_0\in C(\Q)$. Our curves have rational points at
-infinity, and enlarging $c$ absorbs the extra point.
+This is \cite[Thm.~1.1]{DGH21} over $\Q$ (number fields of degree $d=1$); K\"uhne \cite{Kue21} later removed
+the dependence on the degree, which is not needed here.
 
 \begin{theorem}[unconditional]\label{thm:ranks}
 Let $(a_0;b_1,\dots,b_d)$ be a presentation, with all $b_i>0$, whose cube lies in the squares, and suppose
@@ -300,8 +319,8 @@ Unconditionally, then, a high-dimensional cube of squares forces large Mordell--
 \emph{every} pair of distinct generators.
 
 \begin{corollary}\label{cor:ranks}
-Suppose there is $R$ such that all but finitely many elliptic curves over $\Q$ with full rational $2$-torsion have
-rank at most $R$. Then $\sup_{0<a_1<a_2}\#C_{a_1,a_2}(\Q)<\infty$, and both parts of \#782 have answer \emph{no}.
+Suppose there is $R$ such that, up to $\Q$-isomorphism, all but finitely many elliptic curves over $\Q$
+with full rational $2$-torsion have rank at most $R$. Then $\sup_{0<a_1<a_2}\#C_{a_1,a_2}(\Q)<\infty$, and both parts of \#782 have answer \emph{no}.
 \end{corollary}
 
 \begin{proof}
@@ -358,13 +377,15 @@ elements;
 \end{itemize}
 Fermat's theorem is not in Mathlib, so it is an explicit hypothesis, used only in the degenerate case.
 
-The file proves Lemma~\ref{lem:subsetsums} by induction and Theorem~\ref{thm:main}. It has no \texttt{sorry},
+The file proves Lemma~\ref{lem:subsetsums} by induction and the bound $|X|\ge d-1$ of Theorem~\ref{thm:main}
+(not the distinct-elements clause), in the form $d\le\max(B+1,2)$. It has no \texttt{sorry},
 and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 The following are not formalized:
 \begin{itemize}
 \item Theorem~\ref{thm:CHM};
-\item the genus computation and the point count of Proposition~\ref{prop:count};
+\item Lemma~\ref{lem:norm}, the genus computation, and the point count of Proposition~\ref{prop:count} (the
+factor~$4$ relating $N$ and $B$);
 \item Theorem~\ref{thm:BEF};
 \item Fermat's theorem.
 \end{itemize}
@@ -382,27 +403,37 @@ states:
 \texttt{UniformPoints G}: for every number field $F$ and every such curve $C$ over $F$ of genus $g\ge2$,
 $\#C(F)\le G(g+[F:\Q])$,
 \end{quote}
-with $G=\texttt{degreeBound}$, an explicit Ackermann-type function. For $F=\Q$ and $g=2$ this is
-Theorem~\ref{thm:CHM} with $B(2)=G(3)$, and with no appeal to Conjecture~L.
+with $G=\texttt{degreeBound}$, an explicit Ackermann-type function. Here \texttt{Point} is the set of sections
+$\operatorname{Spec}F\to C$, that is $C(F)$, and \texttt{genus} is the $F$-dimension of the forms
+$\sum c\,du$ regular at every point, that is $\dim H^0(C,\Omega^1)$. The smooth projective model of
+\eqref{eq:curve} is such a curve. For $F=\Q$ and $g=2$ this is Theorem~\ref{thm:CHM} with $B(2)=G(3)$, with no
+appeal to Conjecture~L. The file \texttt{UniformMordellCountSharp.lean} (sha256 \texttt{1db18119\ldots a19})
+repeats the same definitions verbatim and states, as its part \texttt{Count}, the same bound with
+$G(b)=\mathrm{ack}(11,b+5)$, so $B(2)\le\mathrm{ack}(11,8)$.
 
 \begin{corollary}\label{cor:alpoge}
-Assume Alp\"oge's \texttt{UniformMordellCount} statement. Then every presentation of a Hilbert cube in the squares
-has dimension at most $\max(G(3)/4+1,\,2)$, and at most $\max(\log_2G(3),\,2)$ if its $2^d$ elements are
-distinct. Both parts of \#782 have answer \emph{no}.
+Assume Alp\"oge's statement \texttt{UniformMordellCount}, or the part \texttt{Count} of his
+sharp statement. Then every presentation of a Hilbert cube in the squares has dimension at most
+$\max(G(3)/4+1,\,2)$, and at most $\max(\log_2G(3),\,2)$ if its $2^d$ elements are distinct; with the sharp
+statement, at most $\mathrm{ack}(11,8)/4+1$ and $\log_2\mathrm{ack}(11,8)$. Both parts of \#782 have answer
+\emph{no}.
 \end{corollary}
 
 \begin{proof}
 Lemma~\ref{lem:genus}, Proposition~\ref{prop:count} with $N=G(3)$, and Theorem~\ref{thm:BEF}.
 \end{proof}
 
-If Alp\"oge's Bombieri--Lang or Vojta statements give Conjecture~L in every dimension, Corollary~\ref{cor:main}
-also applies. We have not checked this against those statement files. Corollary~\ref{cor:alpoge} needs only the
-single statement \texttt{UniformMordellCount}.
+We also checked \texttt{BombieriLangConjecture.lean}. Its part \texttt{BombieriLang} quantifies over every
+number field $k$, every number field $F\supseteq k$, every $n>0$, and every projective $k$-variety whose function
+field is of general type of transcendence degree~$n$ (defined birationally, through pluricanonical forms regular
+at every divisorial valuation); its conclusion is that the $F$-points are not Zariski dense. So it gives
+Conjecture~L in every dimension, and Corollary~\ref{cor:main} also follows from it through Theorem~\ref{thm:CHM}.
+Corollary~\ref{cor:alpoge} needs only the single statement \texttt{UniformMordellCount}.
 
 \noindent\textbf{Release-day checklist.}
 \begin{enumerate}
-\item Check that \texttt{UniformMordellCount} is among the proved results, unchanged. Otherwise, check that the
-Bombieri--Lang or Vojta statement gives Conjecture~L in every dimension.
+\item Check that \texttt{UniformMordellCount}, or its sharp form, is among the proved results, unchanged;
+failing that, \texttt{BombieriLang}, which gives Conjecture~L in every dimension.
 \item Check that the proofs are released, and that the Lean development builds without \texttt{sorry} or extra
 axioms.
 \item Then \#782 is answered negatively in both parts. The credit is due to:
@@ -413,21 +444,22 @@ axioms.
 \item Alp\"oge and his colleague, for the uniform bound itself.
 \end{itemize}
 \end{enumerate}
-The same hypothesis settles Erd\H{o}s Problem \#213 negatively for large $n$, by Ascher--Braune--Turchet; see the
-companion note on \#212 \cite{Pri26}.
+Alp\"oge's \texttt{BombieriLang} statement also gives the hypothesis of Ascher--Braune--Turchet for the related
+Erd\H{o}s Problem \#213 (Lang's conjecture in all dimensions); see \cite{Pri26}.
 
 \section{What is claimed}
 
-This is an expository record. We claim only:
+The main idea for (ii) is Cilleruelo and Granville's, and (i)$\Rightarrow$(ii) is Brown, Erd\H{o}s and
+Freedman's. We claim only:
 \begin{itemize}
-\item the complete proof above, for all presentations, including the degenerate case;
-\item the explicit conditional bounds of Corollary~\ref{cor:main};
+\item the complete proof above, for all presentations, including repeated generators;
+\item the explicit conditional bounds of Corollaries~\ref{cor:main} and~\ref{cor:alpoge}, including the factor~$4$
+and the $\log_2$ bound, and the explicit bound for part~(i);
 \item the unconditional rank bound of Theorem~\ref{thm:ranks}, and the second conditional route of
 Corollary~\ref{cor:ranks}, through bounded ranks of elliptic curves with full $2$-torsion;
-\item the observation that \emph{both} parts of \#782 fall;
 \item the Lean check of the reduction;
-\item the identification, on 8 December 2026, that Alp\"oge's announced results would settle \#782, and
-that his \texttt{UniformMordellCount} statement suffices on its own (Corollary~\ref{cor:alpoge}).
+\item the check that Alp\"oge's \texttt{UniformMordellCount} statement suffices on its own
+(Corollary~\ref{cor:alpoge}), and that his \texttt{BombieriLang} statement covers every dimension.
 \end{itemize}
 Prepared with the assistance of Claude (Anthropic). Not refereed.
 

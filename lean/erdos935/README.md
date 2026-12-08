@@ -79,3 +79,7 @@ theorem Erdos935iii.erdos_935_parts_iii_of_abc (h : AbcStatement.AbcInequality) 
 ## Erdős #137 under abc (8 Dec 2026)
 
 `Erdos137.lean`: `Erdos137Abc.erdos_137_finite_of_abc` — from Alpöge's `AbcStatement.AbcInequality`, for every k ≥ 3 the set of n with (n+1)⋯(n+k) powerful is finite. The product is written exactly as in `Erdos137.erdos_137` (formal-conjectures), and `Nat.Full`/`Nat.Powerful` are copied verbatim from formal-conjectures. Proof: a powerful product is its own powerful part B₂, which is ≥ m³, while `erdos_935_parts_i_of_abc` gives B₂ < m^(5/2) for large m. No `sorry`; axioms propext, Classical.choice, Quot.sound.
+
+`Erdos137Check.lean` includes Alpöge's original `AbcInequalityRationals.lean` (final `sorry` removed), checks `AbcInequalityRationals.Statement ↔ AbcStatement.AbcInequality` by `Iff.rfl`, and gives `erdos_137_finite_of_alpoge` with Alpöge's statement as the hypothesis.
+
+**Prior art.** The abc consequences proved here (#935(i), and #137 finiteness) also follow from Langevin's abc bound rad(n(n+1)⋯(n+k−1)) ≫ n^{k−1−ε} (Langevin 1993–94; Granville, IMRN 1998; Shorey–Tijdeman arXiv:1612.05438, Thm 8.1(b)). The contribution here is the formal derivation from Alpöge's explicit statement.
