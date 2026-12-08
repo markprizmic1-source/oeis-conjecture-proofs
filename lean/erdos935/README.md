@@ -75,3 +75,7 @@ theorem Erdos935iii.erdos_935_parts_iii_of_abc (h : AbcStatement.AbcInequality) 
 - No `sorry`. `#print axioms` gives `[propext, Classical.choice, Quot.sound]`.
 - Build: `lake exe cache get && lake build Erdos935iii` (or `lake env lean Erdos935iii.lean` after building `Erdos367Abc`).
 - The informal implication abc ⇒ (iii) is in [Fe26, §4.2] (Feng et al., arXiv:2601.22401). This file is a formal proof of it.
+
+## Erdős #137 under abc (8 Dec 2026)
+
+`Erdos137.lean`: `Erdos137Abc.erdos_137_finite_of_abc` — from Alpöge's `AbcStatement.AbcInequality`, for every k ≥ 3 the set of n with (n+1)⋯(n+k) powerful is finite. The product is written exactly as in `Erdos137.erdos_137` (formal-conjectures), and `Nat.Full`/`Nat.Powerful` are copied verbatim from formal-conjectures. Proof: a powerful product is its own powerful part B₂, which is ≥ m³, while `erdos_935_parts_i_of_abc` gives B₂ < m^(5/2) for large m. No `sorry`; axioms propext, Classical.choice, Quot.sound.
