@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 891 |
+| [New proofs](#new-proofs) | 895 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 298 |
 | [Errata: misprints in OEIS formulas](#errata) | 141 |
 
@@ -52,7 +52,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 212 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 89 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 93 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -324,6 +324,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A069040](https://oeis.org/A069040) | Ferreira's characterization Σ_{j≤2k} j^(2k) ≡ k² (mod 2k) holds: power sums modulo prime powers reduce it to “no prime p ∣ k with (p−1) ∣ 2k” | [short_results_dec8g.md](../notes/dec2026b/short_results_dec8g.md) |
 | [A182103](https://oeis.org/A182103) | ∫₀^∞ e^(−x)Φ_n(x) dx > 0 for every n > 1: the cyclotomic coefficients satisfy ∣c_j∣ ≤ p(min(j, φ(n)−j)), so a(n) ≥ φ(n)! − B(φ(n)) > 0 | [short_results_dec8g.md](../notes/dec2026b/short_results_dec8g.md) |
 | [A115774](https://oeis.org/A115774) | A115774 ⊆ A115772 (the question in both entries): a product of carry automata on binary digits has no reachable bad state | [short_results_dec8h.md](../notes/dec2026b/short_results_dec8h.md) |
+| [A222423](https://oeis.org/A222423), [A048735](https://oeis.org/A048735), [A286098](https://oeis.org/A286098), [A286099](https://oeis.org/A286099) | Bitwise observations hold: Σ_{k<n}(n AND k) = 3·A213673(n) (Mathar); #{k ≤ 4·2ⁿ : k AND ⌊k/2⌋ = 1} = F(n+1) (Burns); row 1 of A286098 and A286099 is A084263 and A162761 shifted by one | [short_results_dec8i.md](../notes/dec2026b/short_results_dec8i.md) |
 
 ### Hardin's empirical recurrences (finite automata)
 
