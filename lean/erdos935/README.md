@@ -1,4 +1,4 @@
-# Erdős #935 (ℓ ≤ 2) and #367 (k ≤ 3), part (i), from Alpöge's abc statement (Lean 4)
+# Erdős #935 (part (i) for ℓ ≤ 2, part (iii) for every ℓ ≥ 2) and #367 (part (i), k ≤ 3) from Alpöge's abc statement (Lean 4)
 
 `Erdos935.lean` proves
 
@@ -32,3 +32,20 @@ theorem Erdos367Abc.erdos_367_parts_i_of_abc_le_three (h : AbcStatement.AbcInequ
 - No `sorry`. Axioms: `[propext, Classical.choice, Quot.sound]`.
 - Build: `lake exe cache get && lake build`.
 - Write-up: `notes/erdos367_abc.md`. The abc deduction for all k is due to S. Hughes (#367 forum thread, 10 June 2026).
+
+## Erdős #935, part (iii), every ℓ ≥ 2
+
+`Erdos935iii.lean` (imports `Erdos367Abc`) proves
+
+```
+theorem Erdos935iii.erdos_935_parts_iii_of_abc (h : AbcStatement.AbcInequality) :
+    ∀ ℓ : ℕ, 2 ≤ ℓ → Tendsto
+      (fun n : ℕ ↦ ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) / (n : ℝ) ^ (ℓ + 1))
+      atTop (nhds 0)
+```
+
+- The conclusion is `Erdos935.erdos_935.parts.iii` from formal-conjectures, word for word, for **every** ℓ ≥ 2 (no restriction on ℓ).
+- Proof: the case ℓ = 2 comes from part (i) for ℓ = 2 with ε = 1/2. The step ℓ → ℓ + 1 uses two elementary facts: Q₂(ab) ≤ Q₂(a)·b·gcd(a, b), checked prime by prime; and gcd(n⋯(n+ℓ), n+ℓ+1) ≤ (ℓ+1)^(ℓ+1). Langevin's theorem is not needed for part (iii).
+- No `sorry`. `#print axioms` gives `[propext, Classical.choice, Quot.sound]`.
+- Build: `lake exe cache get && lake build Erdos935iii` (or `lake env lean Erdos935iii.lean` after building `Erdos367Abc`).
+- The informal implication abc ⇒ (iii) is in [Fe26, §4.2] (Feng et al., arXiv:2601.22401). This file is a formal proof of it.
