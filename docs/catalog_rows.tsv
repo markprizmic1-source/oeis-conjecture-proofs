@@ -1098,3 +1098,4 @@ A003499	Ramsey’s composite claim (some i < (C−1)/2 has a(i) ≡ −6 mod C) 
 A051831	“F(kp) ≡ ±F(k) (mod p) whenever p > F(k)” fails at p = 5; true for every p ≠ 5, with sign (5/p)	notes/dec2026b/short_results_dec8e.md	disproved	cong
 A124403	p^k divides a(p^k − 2) for odd primes p (stated in the entry without proof)	notes/dec2026b/short_results_dec8e.md	new	cong
 A086787	p divides a(p + 1) for every prime p except 3 (stated in the entry without proof)	notes/dec2026b/short_results_dec8e.md	new	cong
+A192142, A192143, A192144, A192145, A192146, A192235, A192244, A192246, A192247, A192254, A192256, A192257, A192299, A192309, A192310, A192311, A192312, A192313, A192337, A192339, A192345, A192352, A192353, A192354, A192355, A192356, A192465, A192468, A192469, A192471, A192472, A192474, A192475	Kimberling's polynomial reductions by x² → x + v: Barker's empirical g.f.s hold (exact bivariate g.f. evaluated at the two roots)	notes/dec2026b/kimberling_reductions.md	new	gf
