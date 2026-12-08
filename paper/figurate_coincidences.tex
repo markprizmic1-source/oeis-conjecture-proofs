@@ -1,0 +1,232 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Solid and plane figurate coincidences]{Coincidences between solid and plane figurate numbers:\\ a census of 460 cases by integral points}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{8 December 2026}
+\subjclass[2020]{11D25, 11G05, 11Y50, 11B83}
+\keywords{figurate numbers, pyramidal numbers, polyhedral numbers, polygonal numbers, elliptic curves, integral points, OEIS}
+
+\begin{document}
+
+\begin{abstract}
+We determine every common value of $23$ families of solid figurate numbers (pyramidal numbers with $3$ to $12$
+sides, the Platonic numbers, cubes, stella octangula, rhombic dodecahedral, centered and truncated polyhedral
+numbers) and $20$ families of plane figurate numbers (polygonal numbers with $3$ to $12$ sides, centered
+polygonal numbers with $3$ to $10$ sides, pronic and star numbers). Each of the $460$ pairs is an equation
+$f(n)=g(m)$ with $f$ cubic and $g$ quadratic. Four are singular. The other $456$ are elliptic curves of rank $0$
+to $5$, and we compute all their integral points from proven Mordell--Weil bases; $217$ pairs have a common value
+larger than $1$. For the OEIS this gives the following. The open lists A307491 (centered triangular and
+tetrahedral) and A307492 (centered square and square pyramidal) are complete. A226499 (triangular numbers of the
+form $m\,T_m$, that is, triangular pentagonal pyramidal numbers) is complete; its solutions are the integral
+points of the curve $43a1$. The only octahedral squares are $0$, $1$ and $1156$, which answers a question recorded
+in A309009. A353064 and A378948, also listed as open, were already settled in the literature (Dujella, Gy\H{o}ry
+and Pint\'er, 2012; Alekseyev, 2008), and our computation confirms both. The computation reproduces the classical
+results of Euler, Meyl, Watson, Ljunggren and Avanesov and the thirteen related OEIS lists already proved complete.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Which numbers are figurate in two ways at once? The oldest cases are classical: $1$ is the only triangular
+number $>0$ that is a cube (Euler), the square tetrahedral numbers are $1$, $4$ and $19600$ (Meyl
+\cite{Meyl}), the only square pyramidal square $>1$ is $4900$ (Lucas' cannonball problem, solved by Watson
+\cite{Watson}), the triangular tetrahedral numbers are $1,10,120,1540,7140$ (Avanesov \cite{Avanesov}), and the
+square stella octangula numbers are $1$ and $9653449$ (Ljunggren \cite{Ljunggren}). When one side is cubic and the
+other quadratic, the equation $f(n)=g(m)$ is a curve of genus $\le1$, and since the work of Stroeker and Tzanakis
+\cite{StroekerTzanakis} and Gebel, Peth\H{o} and Zimmer \cite{GPZ} the integral points of a given elliptic curve
+can be computed routinely once a Mordell--Weil basis is known. Dujella, Gy\H{o}ry and Pint\'er \cite{DGP} used this
+to find all squares among the pyramidal numbers $\mathrm{Pyr}_m$ for $3\le m\le100$, $m\ne5$, and Hajdu, Pint\'er,
+Tengely and Varga \cite{HPTV} and Brindza, Pint\'er and Turj\'anyi \cite{BPT} proved general finiteness results for
+equal values of figurate numbers. In the OEIS, M.~Alekseyev has closed many individual lists of this kind by the
+same method (A152463 in 2008; A216267, A307174, A309009, A344376 in 2024; A344280, A344377 in 2026).
+
+Nevertheless, several OEIS lists of this type remain marked open, and the Platonic, centered and truncated
+families seem not to have been treated systematically. We therefore computed all $460$ pairs at once. We do not
+claim priority for individual pairs except where we say so; the purpose of the census is completeness and
+reproducibility.
+
+\begin{theorem}\label{thm:oeis}
+\begin{enumerate}
+\item[(a)] \textup{(A307491)} The numbers that are both centered triangular and tetrahedral are exactly
+$1,4,10,4960,428536$.
+\item[(b)] \textup{(A307492)} The numbers that are both centered square and square pyramidal are exactly
+$1,5,42925,1026745$.
+\item[(c)] \textup{(A226499)} The triangular numbers of the form $m\,T_m=m^2(m+1)/2$ are exactly $0,1,6,4851$.
+\item[(d)] The octahedral numbers that are squares are exactly $0,1,1156$. The only numbers that are both pentagonal
+and dodecahedral are $0$ and $1$.
+\item[(e)] \textup{(A353064, A378948)} The squares among the heptagonal pyramidal numbers are $0$, $1$, $196$ and $99225$
+\cite{DGP}, and the $12$-gonal cubes are $0$, $1$, $64$ and $150568768$ \textup{(}A152463\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+Parts (a)--(d) are, as far as we could find, not in the literature; the OEIS entries for (a)--(c) were open on
+8~December~2026, and (d) answers a question of K.~Voskuijl (January 2025) and confirms a remark, both recorded
+in A309009. Part (e) was known; we record it because the two OEIS entries were still marked open. The full census
+is Table~\ref{tab:census}.
+
+\section{Families and the reduction to elliptic curves}
+
+The families and their formulas are listed in Table~\ref{tab:families}. Indices start at $0$ (at $1$ for the
+truncated octahedral numbers), so that the centered and star families begin with $1$.
+
+\begin{table}[ht]
+\small
+\caption{The families: solid $f(n)$ above, plane $g(m)$ below.}\label{tab:families}
+\begin{tabular}{@{}llp{5.0cm}@{}}
+\toprule
+family & formula & OEIS\\
+\midrule
+tetrahedral & $n(n+1)(n+2)/6$ & A000292\\
+$k$-gonal pyramidal, $k=4,\dots,12$ & $n(n+1)\bigl((k-2)n-k+5\bigr)/6$ & A000330, A002411--A002414, A007584--A007587\\
+octahedral & $n(2n^2+1)/3$ & A005900\\
+icosahedral & $n(5n^2-5n+2)/2$ & A006564\\
+dodecahedral & $n(3n-1)(3n-2)/2$ & A006566\\
+stella octangula & $n(2n^2-1)$ & A007588\\
+centered cube & $(2n+1)(n^2+n+1)$ & A005898\\
+rhombic dodecahedral & $(2n+1)(2n^2+2n+1)$ & A005917\\
+cube & $n^3$ & A000578\\
+centered tetrahedral & $(2n+1)(n^2+n+3)/3$ & A005894\\
+centered octahedral & $(2n+1)(2n^2+2n+3)/3$ & A001845\\
+centered icosahedral & $(2n+1)(5n^2+5n+3)/3$ & A005902\\
+centered dodecahedral & $(2n+1)(5n^2+5n+1)$ & A005904\\
+truncated tetrahedral & $(n+1)(23n^2+19n+6)/6$ & A005906\\
+truncated octahedral ($n\ge1$) & $16n^3-33n^2+24n-6$ & A005910\\
+\midrule
+triangular $T$ & $m(m+1)/2$ & A000217\\
+square $S$ & $m^2$ & A000290\\
+$k$-gonal $P_k$, $k=5,\dots,12$ & $m\bigl((k-2)m-k+4\bigr)/2$ & A000326, A000384, A000566, A000567, \dots\\
+centered $k$-gonal $C_k$, $k=3,\dots,10$ & $k\,m(m+1)/2+1$ & A005448, A001844, A005891, A003215, \dots\\
+pronic Pr & $m(m+1)$ & A002378\\
+star St & $6m^2+6m+1$ & A003154\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:model}
+Write $g(m)=(a m^2+bm+c)/D_g$ and $f(n)=F(n)/D_f$ with $a,b,c\in\mathbb Z$, $a>0$, $F\in\mathbb Z[n]$, and put
+$W=D_f(2am+b)$. Then $f(n)=g(m)$ if and only if
+\[
+W^2=P(n):=4aD_gD_f\,F(n)+D_f^2\,(b^2-4ac)=A_3n^3+A_2n^2+A_1n+A_0 .
+\]
+The substitution $X=A_3n$, $Y=A_3W$ maps the integer solutions $(n,m)$ injectively to integral points of
+\[
+E:\;Y^2=X^3+A_2X^2+A_1A_3X+A_0A_3^2 ,
+\]
+and an integral point $(X,Y)$ comes from a solution exactly when $A_3\mid X$, $A_3D_f\mid Y$ and
+$Y/(A_3D_f)\equiv b\pmod{2a}$. The curve $E$ is singular if and only if $P$ has a repeated root.
+\end{lemma}
+
+\begin{proof}
+Multiply $D_g\,g(m)=am^2+bm+c$ by $4a$ and complete the square:
+$(2am+b)^2=4aD_g\,g(m)+b^2-4ac$. Substitute $g(m)=F(n)/D_f$ and multiply by $D_f^2$. Multiplying $W^2=P(n)$ by
+$A_3^2$ gives the cubic model, and the rest is immediate.
+\end{proof}
+
+The four singular pairs are pentagonal pyramidal with square and with centered octagonal (odd squares), and cube
+with square and with odd squares. In each, $P$ has a double root, the curve has genus $0$, and there are infinitely
+many solutions (for example A277792, the square pentagonal pyramidal numbers).
+
+\section{Computation and checks}
+
+For each of the $456$ nonsingular pairs we used Sage (passagemath~10.5.49) with eclib to compute the rank and a
+saturated Mordell--Weil basis with \texttt{rank(only\_use\_mwrank=True, proof=True)} and \texttt{gens(proof=True)},
+which raise an error unless the result is proved; and then \texttt{integral\_points}, Sage's implementation of the
+elliptic logarithm method with LLL reduction \cite{StroekerTzanakis,GPZ}, on the model of Lemma~\ref{lem:model}.
+All $456$ computations succeeded, in $230$ seconds in total. The ranks are $0$ (11 curves), $1$ (198), $2$ (153),
+$3$ (81), $4$ (12) and $5$ (one: truncated tetrahedral with $9$-gonal, conductor $334145058345$). The code and the
+full output are in the repository named in the last section.
+
+We checked the results in three independent ways.
+\begin{enumerate}
+\item For five of the six curves of Table~\ref{tab:curves}, the integral points listed in the LMFDB \cite{LMFDB}
+give the same solutions. The LMFDB lists no integral points for 279648.b1; for that curve we recomputed the
+integral points on the minimal model, with its own generators, and obtained the same solutions.
+\item For ten pairs (the six of Table~\ref{tab:curves} and four classical ones), a direct search over
+$0\le n\le2\cdot10^6$ with exact rational arithmetic finds exactly the computed values in that range.
+\item The census reproduces the classical results above: $T\cap$ cubes $=\{0,1\}$; square tetrahedral
+$=\{0,1,4,19600\}$; square pyramidal squares $=\{0,1,4900\}$; triangular tetrahedral
+$=\{0,1,10,120,1540,7140\}$; square stella octangula $=\{0,1,9653449\}$. It also reproduces every related OEIS list
+already proved complete, namely A003556, A027568, A039596, A216267, A224421, A307174, A309009, A344280, A344376, A344377,
+A378361, A378918 and A152463.
+\end{enumerate}
+
+\section{The OEIS lists}
+
+Table~\ref{tab:curves} gives the curves behind Theorem~\ref{thm:oeis}, in minimal form, with their LMFDB labels and
+all solutions $(n,m)$ with $n,m\ge0$.
+
+\begin{table}[ht]
+\small
+\caption{Curves for Theorem~\ref{thm:oeis}. Solutions are the index pairs $(n,m)$ with $n,m\ge0$.}\label{tab:curves}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llllll@{}}
+\toprule
+pair & OEIS & minimal model & LMFDB & rank & solutions $(n,m)$\\
+\midrule
+tetrahedral, $C_3$ & A307491 & $y^2+y=x^3-x-4$ & 6011.a1 & 2 & $(1,0),(2,1),(3,2),(30,57),(136,534)$\\
+square pyr., $C_4$ & A307492 & $y^2=x^3-9x-324$ & 279648.b1 & 2 & $(1,0),(2,1),(50,146),(145,716)$\\
+pentagonal pyr., $T$ & A226499 & $y^2+y=x^3+x^2$ & 43.a1 & 1 & $(0,0),(1,1),(2,3),(21,98)$\\
+octahedral, $S$ & -- & $y^2=x^3+18x$ & 2304.a2 & 1 & $(0,0),(1,1),(12,34)$\\
+heptagonal pyr., $S$ & A353064 & $y^2=x^3-468x+2592$ & 20160.f2 & 2 & $(0,0),(1,1),(6,14),(49,315)$\\
+cube, $P_{12}$ & A378948 & $y^2=x^3+100$ & 900.d2 & 1 & $(0,0),(1,1),(4,4),(532,5488)$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Two of these are worth a word. For (c), the equation $m(m+1)/2=n^2(n+1)/2$ is literally $m^2+m=n^3+n^2$, the
+curve $43a1$, so the solutions are its integral points $(x,y)=(n,m)$. For (d), $n(2n^2+1)/3=m^2$ becomes the
+integral point $(6n,18m)$ on $y^2=x^3+18x$, whose integral points are $(0,0)$, $(3,\pm9)$, $(6,\pm18)$ and
+$(72,\pm612)$; the point $(3,\pm9)$ gives $n=1/2$. The pentagonal--dodecahedral equation of (d) is the curve $37a1$,
+and its only solutions with $n,m\ge0$ are $(0,0)$ and $(1,1)$.
+
+\section{The census}
+
+Table~\ref{tab:census} gives, for each pair, the number of common values larger than $1$. The values themselves,
+with the curves, generators and solutions, are in the file \texttt{figurate\_census.csv}. Some examples:
+$1729$ is both a centered cube number and a $12$-gonal number (the other common values are $6034609$,
+$3391605945$ and $5227631785$); the
+largest common value found is $774611255177760$, octagonal and octagonal pyramidal (A344376); the rank-$5$ curve
+gives the truncated tetrahedral $9$-gonal numbers $1, 72216, 20406750, 71021325$.
+
+\begin{table}[ht]
+\scriptsize
+\caption{Number of common values larger than $1$. Columns: $T$ triangular, $S$ square, $P_k$ $k$-gonal, $C_k$
+centered $k$-gonal, Pr pronic, St star. $\cdot$ means none; $\ast$ means a singular (genus $0$) pair.}\label{tab:census}
+\setlength{\tabcolsep}{3pt}
+\input{figurate_census_matrix.tex}
+\end{table}
+
+\section{Data and code}
+
+The script, the complete output (one record per pair, with model, minimal model, conductor, rank, generators,
+solutions and values) and a CSV summary are in
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/scripts/figurate_census}. The earlier
+note on A353064, A307491 and A307492 is in the same repository.
+
+\begin{thebibliography}{99}
+\bibitem{Avanesov} E.~T.~Avanesov, Solution of a problem on figurate numbers (Russian), \emph{Acta Arith.} 12 (1966/67), 409--420.
+\bibitem{BPT} B.~Brindza, \'A.~Pint\'er and S.~Turj\'anyi, On equal values of pyramidal and polygonal numbers, \emph{Indag. Math. (N.S.)} 9 (1998), 183--185.
+\bibitem{DGP} A.~Dujella, K.~Gy\H{o}ry and \'A.~Pint\'er, On power values of pyramidal numbers, I, \emph{Acta Arith.} 155 (2012), 217--226.
+\bibitem{GPZ} J.~Gebel, A.~Peth\H{o} and H.~G.~Zimmer, Computing integral points on elliptic curves, \emph{Acta Arith.} 68 (1994), 171--192.
+\bibitem{HPTV} L.~Hajdu, \'A.~Pint\'er, Sz.~Tengely and N.~Varga, Equal values of figurate numbers, \emph{J. Number Theory} 137 (2014), 130--141.
+\bibitem{LMFDB} The LMFDB Collaboration, The L-functions and modular forms database, \url{https://www.lmfdb.org}, accessed 8 December 2026.
+\bibitem{Ljunggren} W.~Ljunggren, Zur Theorie der Gleichung $x^2+1=Dy^4$, \emph{Avh. Norske Vid. Akad. Oslo I} 1942, no.~5.
+\bibitem{Meyl} A.-J.-J.~Meyl, Solution de question 1194, \emph{Nouv. Ann. Math. (2)} 17 (1878), 464--467.
+\bibitem{OEIS} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}; entries A003556, A027568, A039596, A152463, A216267, A224421, A226499, A277792, A307174, A307491, A307492, A309009, A344280, A344376, A344377, A353064, A378361, A378918, A378948, accessed 8 December 2026.
+\bibitem{StroekerTzanakis} R.~J.~Stroeker and N.~Tzanakis, Solving elliptic diophantine equations by estimating linear forms in elliptic logarithms, \emph{Acta Arith.} 67 (1994), 177--196.
+\bibitem{Watson} G.~N.~Watson, The problem of the square pyramid, \emph{Messenger of Math.} 48 (1918), 1--22.
+\end{thebibliography}
+
+\end{document}

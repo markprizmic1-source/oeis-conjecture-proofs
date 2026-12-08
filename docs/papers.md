@@ -4,6 +4,8 @@ Typeset write-ups. Each PDF has a LaTeX source next to it in [`paper/`](../paper
 
 | Paper | Sequences | Status |
 |---|---|---|
+| [Coincidences between solid and plane figurate numbers: a census of 460 cases by integral points](../paper/figurate_coincidences.pdf) | A307491, A307492, A226499, A309009, A353064, A378948 | **new** for A307491, A307492, A226499 and the octahedral squares (A309009); A353064 was first proved by Dujella, Győry and Pintér (2012) and A378948 follows from Alekseyev's A152463 (2008) |
+| [Erdős Problems #367 and #935 under the abc conjecture, with Lean formalizations](../paper/erdos935_abc.pdf) | Erdős #935, #367 | the abc deduction was found independently (S. Hughes recorded it for #367 in June 2026); **new**: #935(iii) from a single family of abc triples, and Lean proofs from Alpöge's abc statement of #935(i) for ℓ ≤ 2, #935(iii) for every ℓ ≥ 2 and #367(i) for k ≤ 3 |
 | [Proof of Bala's supercongruence for A333593 and its two-parameter generalization](../paper/a333593_supercongruence.pdf) | A333593 | **new** |
 | [Sun's conjecture 6n+1 = x²+3y²+54z² holds under GRH](../paper/a286885_ternary_grh.pdf) | A286885 | **new** (conditional on GRH; verified unconditionally to 2.1·10¹²) |
 | [The numerators of the Hankel transform of 1/(pn+1)](../paper/a122251_hankel.pdf) | A122251, A122250 | **new** |

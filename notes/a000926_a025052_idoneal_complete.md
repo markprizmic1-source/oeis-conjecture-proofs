@@ -2,6 +2,15 @@
 
 Mark Vladimir Prizmic, 8 Dec 2026
 
+## Priority
+
+We found the following after this note was first written (8 Dec 2026).
+
+- **The completeness of A000926 was first proved by Steven Enamakel, in Lean:** [senamakel/weinberger-grh](https://github.com/senamakel/weinberger-grh). His first commits are dated 24 Nov 2026 (`7e531a0`, "idoneal completeness under GRH"). The theorem `idoneal_completeness` proves the formal-conjectures statement `idoneal_numbers_completeness` with no `sorry`. GRH is supplied by the certified riemann-hypothesis repository, and the range n < 10^8 is checked with `native_decide`. His route replaces Weinberger's L(1, χ) and genus-theory argument with a GRH count of small split primes. The work is part of the [ChatAndBuild/conjectures](https://github.com/ChatAndBuild/conjectures) collection (rebuilt 24–25 Nov 2026).
+- **Our derivation below is independent and is not the first proof.** It follows the classical route: Weinberger's Theorem 1, genus theory and the class number formula for orders. It serves as a cross-check that needs a much smaller computation: 1,980 pairs (d_K, f) instead of all n < 10^8. It is not formalized.
+- **A025052:** Borwein and Choi (2000) proved the list complete under GRH, which is now a theorem. It also follows from the completeness of A000926 by the finite check in step 4 below.
+- A preprint by Bhattacharjee and Bhattacharya (preprints.org 202606.1350, v6, 25 Nov 2026) also claims the completeness of Euler's list, as a consequence of its own claimed proofs of RH and GRH. We have not checked it.
+
 ## Result
 
 **Theorem.** There are exactly 65 idoneal numbers, those listed in [A000926](https://oeis.org/A000926). There are exactly 18 positive integers that are not of the form xy + yz + zx with x, y, z ≥ 1, those listed in [A025052](https://oeis.org/A025052).
@@ -58,7 +67,7 @@ To keep the argument self-contained, step 2 below does not rely on Kani's coroll
 
 ## Draft OEIS comments
 
-- A000926: "The list is complete: Weinberger (1973, Theorem 1) showed this assuming that L(s, (-d|.)) has no real zero in [1 - 1/(4 log d), 1) for d > 2*10^11, which follows from GRH for Dirichlet L-functions, proved by Levent Alpöge (Lean, certified by the Lean FRO and Mathlib Initiative, Nov 2026). The passage from fundamental discriminants to -4n is a finite computation; see the Prizmic link. - _Mark Vladimir Prizmic_, Dec 08 2026"
-- A025052: "The list is complete: every term is idoneal (by Rains' criterion in A000926), and A000926 is complete (see there); the 18 terms are the idoneal numbers not of the form xy+yz+zx with x,y,z >= 1. - _Mark Vladimir Prizmic_, Dec 08 2026"
+- A000926: "The list is complete. Weinberger (1973, Theorem 1) proved this assuming that L(s, (-d|.)) has no real zero in [1 - 1/(4 log d), 1) for large d, and this follows from GRH for Dirichlet L-functions, proved in Lean by Levent Alpöge and certified by the Lean FRO and the Mathlib Initiative on Nov 21 2026. A machine-checked proof of the completeness is in Steven Enamakel's weinberger-grh repository (Nov 2026); an independent derivation by the classical route (class numbers of orders) is in the Prizmic link. - _Mark Vladimir Prizmic_, Dec 08 2026"
+- A025052: "The list is complete. Borwein and Choi (2000) proved this assuming GRH, which has since been proved (see A000926). It also follows from the completeness of A000926: every term is idoneal by Rains's criterion there, and the 18 terms are the idoneal numbers not of the form xy+yz+zx with x, y, z >= 1. - _Mark Vladimir Prizmic_, Dec 08 2026"
 
-Link for both: https://github.com/markprizmic1-source/oeis-conjecture-proofs/blob/main/notes/a000926_a025052_idoneal_complete.md
+Links: https://github.com/senamakel/weinberger-grh and https://github.com/markprizmic1-source/oeis-conjecture-proofs/blob/main/notes/a000926_a025052_idoneal_complete.md

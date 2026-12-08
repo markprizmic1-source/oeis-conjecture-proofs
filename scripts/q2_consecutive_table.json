@@ -1,0 +1,128 @@
+[
+ {
+  "ell": 1,
+  "decade": "[1e1,1e2)",
+  "max_ratio": 1.8271,
+  "argmax": 49,
+  "mean_ratio": 0.5275
+ },
+ {
+  "ell": 1,
+  "decade": "[1e2,1e3)",
+  "max_ratio": 2.0006,
+  "argmax": 288,
+  "mean_ratio": 0.3837
+ },
+ {
+  "ell": 1,
+  "decade": "[1e3,1e4)",
+  "max_ratio": 2.0,
+  "argmax": 9800,
+  "mean_ratio": 0.2904
+ },
+ {
+  "ell": 1,
+  "decade": "[1e4,1e5)",
+  "max_ratio": 2.0,
+  "argmax": 12167,
+  "mean_ratio": 0.2313
+ },
+ {
+  "ell": 1,
+  "decade": "[1e5,1e6)",
+  "max_ratio": 2.0,
+  "argmax": 235224,
+  "mean_ratio": 0.1911
+ },
+ {
+  "ell": 1,
+  "decade": "[1e6,1e7)",
+  "max_ratio": 2.0,
+  "argmax": 1825200,
+  "mean_ratio": 0.1626
+ },
+ {
+  "ell": 2,
+  "decade": "[1e1,1e2)",
+  "max_ratio": 2.7321,
+  "argmax": 48,
+  "mean_ratio": 0.8932
+ },
+ {
+  "ell": 2,
+  "decade": "[1e2,1e3)",
+  "max_ratio": 2.2533,
+  "argmax": 242,
+  "mean_ratio": 0.6326
+ },
+ {
+  "ell": 2,
+  "decade": "[1e3,1e4)",
+  "max_ratio": 2.6336,
+  "argmax": 9800,
+  "mean_ratio": 0.4768
+ },
+ {
+  "ell": 2,
+  "decade": "[1e4,1e5)",
+  "max_ratio": 2.4321,
+  "argmax": 59534,
+  "mean_ratio": 0.3792
+ },
+ {
+  "ell": 2,
+  "decade": "[1e5,1e6)",
+  "max_ratio": 2.4579,
+  "argmax": 332928,
+  "mean_ratio": 0.3132
+ },
+ {
+  "ell": 2,
+  "decade": "[1e6,1e7)",
+  "max_ratio": 2.3604,
+  "argmax": 1294298,
+  "mean_ratio": 0.2664
+ },
+ {
+  "ell": 3,
+  "decade": "[1e1,1e2)",
+  "max_ratio": 3.2997,
+  "argmax": 48,
+  "mean_ratio": 1.3836
+ },
+ {
+  "ell": 3,
+  "decade": "[1e2,1e3)",
+  "max_ratio": 2.9623,
+  "argmax": 242,
+  "mean_ratio": 0.9615
+ },
+ {
+  "ell": 3,
+  "decade": "[1e3,1e4)",
+  "max_ratio": 2.8174,
+  "argmax": 1680,
+  "mean_ratio": 0.7211
+ },
+ {
+  "ell": 3,
+  "decade": "[1e4,1e5)",
+  "max_ratio": 2.6173,
+  "argmax": 57120,
+  "mean_ratio": 0.5726
+ },
+ {
+  "ell": 3,
+  "decade": "[1e5,1e6)",
+  "max_ratio": 2.6426,
+  "argmax": 530450,
+  "mean_ratio": 0.4727
+ },
+ {
+  "ell": 3,
+  "decade": "[1e6,1e7)",
+  "max_ratio": 2.7267,
+  "argmax": 2328480,
+  "mean_ratio": 0.4021
+ }
+]

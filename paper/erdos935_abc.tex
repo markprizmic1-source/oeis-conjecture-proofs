@@ -3,6 +3,7 @@
 \usepackage[margin=1.1in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
+\usepackage{booktabs}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -17,8 +18,8 @@
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
 \date{8 December 2026}
-\subjclass[2020]{11N25, 11D75}
-\keywords{abc conjecture, powerful numbers, $r$-full part, products of consecutive integers, Erd\H{o}s problems, Lean}
+\subjclass[2020]{11N25, 11D75, 03B35}
+\keywords{abc conjecture, powerful numbers, $r$-full part, products of consecutive integers, Belyi maps, Erd\H{o}s problems, Lean}
 
 \begin{document}
 
@@ -26,15 +27,16 @@
 Let $Q_r(m)$ be the $r$-full part of $m$. Erd\H{o}s asked whether
 $Q_2(n(n+1)\cdots(n+\ell)) < n^{2+\epsilon}$ for all large $n$ (Problem \#935), and whether the product of the
 $2$-full parts of $k$ consecutive integers is $\ll n^{2+o(1)}$ (Problem \#367). He wrote that the first
-``seems very difficult to prove''. We give the full picture of what the abc conjecture implies for both
-problems and for their $r$-full variants: abc gives $Q_r(n(n+1)\cdots(n+\ell)) \ll n^{r/(r-1)+\epsilon}$ for all
-$r\ge2$ and $\ell\ge1$. Together with known unconditional results, abc therefore answers every yes/no question in
-both problems. The radical bound used is due to Langevin. We obtained its application to these problems
-independently; we later found that S.~Hughes had recorded the same radical-bound argument for the
-equivalent Problem \#367 (June 2026). Our contributions are the explicit statement for Problem \#935 and for
-the $r$-full variants of both problems, an elementary proof for $\ell\le2$ with an explicit threshold, and
-machine-checked Lean~4 proofs of Problem \#935(i) for $\ell\le2$ and Problem \#367(i) for $k\le3$. Both proofs
-take as hypothesis the exact Lean statement of abc released by L.~Alp\"oge in December 2026.
+``seems very difficult to prove''. We set out what the abc conjecture implies for both problems and for their
+$r$-full variants: abc gives $Q_r(n(n+1)\cdots(n+\ell)) \ll n^{r/(r-1)+\epsilon}$ for all $r\ge2$ and $\ell\ge1$,
+so that, together with known unconditional results, abc answers every yes/no question in both problems. The
+radical bound behind this is Langevin's; we include a self-contained proof sketch through Belyi maps. We
+obtained its application to these problems independently; we later found that S.~Hughes had recorded the same
+radical-bound argument for the equivalent Problem \#367 (June 2026). Our further contributions are: an
+elementary proof of \#935(i) for $\ell\le2$ with an explicit threshold; the observation that abc for the single
+family of triples $n(n+2)+1=(n+1)^2$ already settles \#935(iii) for every $\ell\ge2$; numerical data up to
+$10^7$; and machine-checked Lean~4 proofs, from the exact Lean statement of abc released by L.~Alp\"oge in
+December 2026, of \#935(i) for $\ell\le2$, of \#935(iii) for every $\ell\ge2$, and of \#367(i) for $k\le3$.
 \end{abstract}
 
 \maketitle
@@ -63,7 +65,7 @@ bounds on the analogous product of $B_r$ for $r\ge3$. It notes that \#367 is equ
 \item For $k\ge3$, van Doorn showed that $\prod_{n\le m<n+3}B_2(m)\gg n^2\log n$ infinitely often \cite{vD367}.
 Tao checked the argument and Alexeev formalized it in Lean. This answers the second question of \#367 negatively
 for $k\ge3$; it holds trivially for $k\le2$. It also answers \#935(ii) affirmatively (see also \cite{Fe26}).
-\item Feng et al.\ \cite{Fe26} note that abc implies a positive answer to \#935(iii).
+\item Feng et al.\ \cite{Fe26} remark, without details, that abc implies a positive answer to \#935(iii).
 \item Hughes \cite{Hughes367} recorded on the \#367 page that, under abc,
 $\prod_{n\le m<n+k}B_2(m)\ll_{k,\epsilon}n^{2+\epsilon}$, by the radical bound below applied to $\prod_{i<k}(x+i)$.
 We obtained the argument independently and learned of his note afterwards. He also gave unconditional lower bounds for the $B_r$
@@ -81,17 +83,46 @@ Compare the contribution of each prime $p$, where $p^k\,\|\,M$. If $k<r$, the le
 If $k\ge r$, it gets $p^{1+k(r-1)/r}\le p^{k}$, since $k\ge r$.
 \end{proof}
 
-\begin{lemma}[Langevin \cite{Langevin93,Langevin99}; see also {\cite[Thm.~5]{Granville}}, \cite{Elkies}]\label{lem:lang}
+\begin{lemma}[Langevin \cite{Langevin93,Langevin99}; see also \cite{Elkies}, {\cite[Thm.~5]{Granville}}]\label{lem:lang}
 Assume abc. Let $F\in\mathbb Z[x,y]$ be a binary form of degree $D\ge 3$ without repeated linear factors.
-Then for every $\epsilon>0$ and all coprime integers $m,n$, $\rad(F(m,n))\gg_{F,\epsilon}\max(|m|,|n|)^{D-2-\epsilon}$.
+Then for every $\epsilon>0$ and all coprime integers $m,n$ with $F(m,n)\ne0$,
+$\rad(F(m,n))\gg_{F,\epsilon}\max(|m|,|n|)^{D-2-\epsilon}$.
 \end{lemma}
 
-The proof uses a Belyi map to reduce to abc. Applied to $F(x,y)=y\prod_{i=0}^{\ell}(x+iy)$, which has degree
-$\ell+2$ and distinct linear factors, at $(m,n)=(n,1)$, it gives
+\begin{proof}[Proof sketch, after Elkies and Langevin]
+Let $S\subset\mathbb P^1(\overline{\mathbb Q})$ be the $D$ zeros of $F$; $S$ is stable under
+$\mathrm{Gal}(\overline{\mathbb Q}/\mathbb Q)$. By Belyi's theorem \cite{Belyi} there is a rational function
+$\varphi\in\mathbb Q(t)$ of some degree $N$, unramified outside $\{0,1,\infty\}$, with
+$\varphi(S)\subseteq\{0,1,\infty\}$. Write $\varphi=A/C$ with coprime forms $A,C\in\mathbb Z[x,y]$ of degree $N$, and
+put $B=C-A$. The Riemann--Hurwitz formula $2N-2=\sum_{P}(e_P-1)$, with the sum over
+$\varphi^{-1}(\{0,1,\infty\})$, gives $\#\varphi^{-1}(\{0,1,\infty\})=3N-(2N-2)=N+2$. These $N+2$ points are the
+zeros of $ABC$, so the squarefree part of $ABC$ is, up to a constant, a form $G$ of degree $N+2$. Since
+$S\subseteq\varphi^{-1}(\{0,1,\infty\})$, $G=F\cdot H$ with $\deg H=N+2-D$.
+
+Let $X=\max(|m|,|n|)$ and put $a=A(m,n)$, $b=B(m,n)$, $c=C(m,n)$, so that $a+b=c$. As $A$ and $C$ have no
+common zero, $\gcd(a,b,c)$ divides a fixed nonzero integer (a resultant), and $\max(|a|,|c|)\gg X^N$. Applying
+abc to the coprime triple $(a,b,c)/\gcd(a,b,c)$ gives $X^N\ll_\epsilon\rad(abc)^{1+\epsilon}$. Every prime that
+divides $abc$ divides $G(m,n)$ or one of finitely many fixed integers, so
+$\rad(abc)\ll\rad(F(m,n))\,|H(m,n)|\ll\rad(F(m,n))\,X^{N+2-D}$. Hence
+$X^N\ll\bigl(\rad(F(m,n))\,X^{N+2-D}\bigr)^{1+\epsilon}$, that is,
+$\rad(F(m,n))\gg X^{N/(1+\epsilon)-(N+2-D)}$, and the exponent tends to $D-2$ as $\epsilon\to0$.
+\end{proof}
+
+Apply Lemma~\ref{lem:lang} to $F(x,y)=y\prod_{i=0}^{\ell}(x+iy)$, which has degree $D=\ell+2$ and $D$ distinct
+rational zeros $\infty,0,-1,\dots,-\ell$, at $(m,n)=(n,1)$:
 \begin{equation}\label{eq:radbound}
 \rad\bigl(n(n+1)\cdots(n+\ell)\bigr)\gg_{\ell,\epsilon} n^{\ell-\epsilon}\qquad(\ell\ge1).
 \end{equation}
-Langevin's 1993 note \cite{Langevin93} already addresses the radical of a product of neighbouring integers.
+For rational zeros, Belyi's construction is explicit, so the implied constant is effective once the abc constant
+is. Langevin's 1993 note \cite{Langevin93} already addresses the radical of a product of neighbouring integers.
+
+\begin{remark}\label{rem:belyi}
+For $\ell\le2$ the Belyi map has degree at most $2$, and the argument becomes a single application of abc. For
+$\ell=1$, $S=\{\infty,0,-1\}$ and $\varphi(t)=-t$ give $A=-x$, $C=y$, $B=x+y$, i.e.\ $-n+(n+1)=1$, the triple $(n,1,n+1)$.
+For $\ell=2$, $S=\{\infty,0,-1,-2\}$ and $\varphi(t)=-t(t+2)$, which is ramified only at $t=-1$ (over $1$) and
+$t=\infty$ (over $\infty$), give $A=-x(x+2y)$, $C=y^2$, $B=(x+y)^2$, i.e.\ $-n(n+2)+(n+1)^2=1$, the triple
+$n(n+2)+1=(n+1)^2$. Section~\ref{sec:elem} uses exactly these triples.
+\end{remark}
 
 \begin{theorem}\label{thm:main}
 Assume abc. For all $r\ge2$, $\ell\ge1$ and $\epsilon>0$,
@@ -116,7 +147,8 @@ If this sum is positive, it is at most $v_p(M)$, and $v_p(M)\ge r$, so $p^{v_p(M
 Assume abc.
 \begin{enumerate}
 \item[(a)] \#935(i) has a positive answer: take $r=2$. So does \#935(iii), since $2+\epsilon<\ell+1$ for $\ell\ge2$
-and $\epsilon<1$. With van Doorn's unconditional answer to \#935(ii), abc answers all three questions.
+and $\epsilon<1$ (Proposition~\ref{prop:iii} below needs much less). With van Doorn's unconditional answer to
+\#935(ii), abc answers all three questions.
 \item[(b)] The first question of \#367 has a positive answer, by Lemma~\ref{lem:prod} with $\ell=k-1$
 (the case $k=1$ is trivial).
 The second is answered unconditionally by van Doorn (true for $k\le2$, false for $k\ge3$).
@@ -133,11 +165,11 @@ for any $\ell$. For $r\ge3$ the right exponent is open. For $r=3$ and two consec
 $[\tfrac{40}{27},\tfrac32]$ under abc \cite{Hughes367}.
 \end{remark}
 
-\section{An elementary proof for $\ell\le2$, with an explicit threshold}
+\section{\texorpdfstring{Elementary proofs: \#935(i) for $\ell\le2$, and \#935(iii) for every $\ell\ge2$}{Elementary proofs: 935(i) for l <= 2 and 935(iii) for every l >= 2}}\label{sec:elem}
 
-For $\ell\le 2$ no Belyi map is needed. Let $M=n(n+1)(n+2)$ and $Q=Q_2(M)$. Apply abc with exponent $1+\delta$
-to the coprime triple $n(n+2)+1=(n+1)^2$, whose radical is $\rad(M)$. Use Lemma~\ref{lem:rad} and
-$M\le(n+1)^3$:
+For $\ell\le 2$ no Belyi map beyond Remark~\ref{rem:belyi} is needed. Let $M=n(n+1)(n+2)$ and $Q=Q_2(M)$.
+Apply abc with exponent $1+\delta$ to the coprime triple $n(n+2)+1=(n+1)^2$, whose radical is $\rad(M)$. Use
+Lemma~\ref{lem:rad} and $M\le(n+1)^3$:
 \[
 (n+1)^2\le K_\delta\,\rad(M)^{1+\delta}\le K_\delta\,(M/Q^{1/2})^{1+\delta}\le K_\delta (n+1)^{3(1+\delta)}Q^{-(1+\delta)/2}.
 \]
@@ -153,45 +185,100 @@ $n\ge1$ with $n^{\epsilon/2}>2^{2+6\delta}K_j^2$. This is the bound proved in th
 case is effective as well, since the Belyi maps for rational points are explicit, but we do not compute its constant.
 \end{remark}
 
+Part (iii) needs no Belyi map at all: the case $\ell=2$ propagates to every $\ell$.
+
+\begin{lemma}\label{lem:gcd}
+For positive integers $a,b$, $Q_2(ab)\le Q_2(a)\,b\,\gcd(a,b)$. For $n\ge1$ and $j\ge1$,
+$\gcd\bigl(n(n+1)\cdots(n+j-1),\,n+j\bigr)\le j^{\,j}$.
+\end{lemma}
+\begin{proof}
+For the first claim, compare $p$-parts, with $\alpha=v_p(a)$ and $\beta=v_p(b)$. If $\alpha\ge2$, the left side has
+$p^{\alpha+\beta}$ and the right side at least $p^{\alpha}p^{\beta}$. If $\alpha\le1$ and $\alpha+\beta\ge2$, then
+$\beta\ge\alpha$, and $p^{\alpha+\beta}\le p^{\beta}p^{\min(\alpha,\beta)}$. Otherwise the left side has $1$. For the
+second, $\gcd(\prod_i x_i,c)$ divides $\prod_i\gcd(x_i,c)$, and $\gcd(n+i,n+j)$ divides $j-i\le j$.
+\end{proof}
+
+\begin{proposition}\label{prop:iii}
+Suppose that for some $\delta<1/3$ abc holds with exponent $1+\delta$ for the triples $n(n+2)+1=(n+1)^2$. Then
+\#935\textup{(iii)} holds for every $\ell\ge2$. More precisely,
+$Q_2(n(n+1)\cdots(n+\ell))\ll_{\ell,\delta}n^{\ell+4\delta/(1+\delta)}$.
+\end{proposition}
+\begin{proof}
+By the computation above, $Q_2(n(n+1)(n+2))\ll n^{2+\eta}$ with $\eta=4\delta/(1+\delta)<1$. By
+Lemma~\ref{lem:gcd} and induction on $\ell$,
+\[
+Q_2\bigl(n(n+1)\cdots(n+\ell)\bigr)\le Q_2\bigl(n(n+1)(n+2)\bigr)\prod_{j=3}^{\ell}(n+j)\,j^{\,j}
+\ll_{\ell} n^{2+\eta}\,n^{\ell-2}=n^{\ell+\eta},
+\]
+which is $o(n^{\ell+1})$.
+\end{proof}
+
+\noindent In Alp\"oge's explicit form, $j=3$ (so $\delta=1/4$) suffices for Proposition~\ref{prop:iii}.
+
+\section{Numerical data}
+
+The table gives, for $n$ in each decade up to $10^7$, the maximum of $\log Q_2(n(n+1)\cdots(n+\ell))/\log n$,
+the $n$ attaining it, and the mean. Values were computed with an exact sieve of $p$-adic valuations.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$\ell=1$} & \multicolumn{2}{c}{$\ell=2$} & \multicolumn{2}{c}{$\ell=3$}\\
+decade & max (at $n$) & mean & max (at $n$) & mean & max (at $n$) & mean\\
+\midrule
+$[10,10^2)$ & 1.827 (49) & 0.528 & 2.732 (48) & 0.893 & 3.300 (48) & 1.384\\
+$[10^2,10^3)$ & 2.001 (288) & 0.384 & 2.253 (242) & 0.633 & 2.962 (242) & 0.962\\
+$[10^3,10^4)$ & 2.000 (9800) & 0.290 & 2.634 (9800) & 0.477 & 2.817 (1680) & 0.721\\
+$[10^4,10^5)$ & 2.000 (12167) & 0.231 & 2.432 (59534) & 0.379 & 2.617 (57120) & 0.573\\
+$[10^5,10^6)$ & 2.000 (235224) & 0.191 & 2.458 (332928) & 0.313 & 2.643 (530450) & 0.473\\
+$[10^6,10^7)$ & 2.000 (1825200) & 0.163 & 2.360 (1294298) & 0.266 & 2.727 (2328480) & 0.402\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\ell=1$ the maxima come from consecutive powerful pairs such as $(288,289)$ and $(9800,9801)$, where
+$Q_2=n(n+1)$. For $\ell\ge2$ the excess over $2$ is consistent with Theorem~\ref{thm:main}: $Q_2/n^2$ is unbounded
+(van Doorn), so the ratio of logarithms approaches $2$ only slowly. The data illustrate the problem; they are not
+evidence for abc.
+
 \section{Lean formalization}
 \begin{sloppypar}
 
-The case $\ell\le2$ of \#935(i) has been verified in Lean~4 (v4.33.1, Mathlib \texttt{0df444a}). The theorem
-\begin{center}\texttt{Erdos935Abc.erdos\_935\_parts\_i\_of\_abc\_le\_two}\end{center}
-states that \texttt{AbcStatement.AbcInequality} implies, for every $\epsilon>0$ and $\ell\in\{1,2\}$, the
-conclusion of \texttt{erdos\_935.parts.i}.
+Three theorems have been verified in Lean~4 (v4.33.1, Mathlib \texttt{0df444a}, the pin of
+\texttt{formal-conjectures}). Each takes as its only hypothesis \texttt{AbcStatement.AbcInequality}, copied
+verbatim from Alp\"oge's released file \texttt{AbcInequalityRationals.lean} \cite{Alpoge} apart from the enclosing
+namespace; that file states abc over $\mathbb Q$ with the explicit constant above. Each conclusion is a statement of
+Google DeepMind's \texttt{formal-conjectures} repository, with $Q_2$ given by its definition
+\texttt{Erdos367.B 2}, copied verbatim.
 \begin{itemize}
-\item The hypothesis is copied verbatim from Alp\"oge's released file \texttt{AbcInequalityRationals.lean},
-apart from the enclosing namespace. That file states abc over $\mathbb Q$ with the explicit constant above.
-\item The conclusion is the statement \texttt{erdos\_935.parts.i} of Google DeepMind's
-\texttt{formal-conjectures} repository, restricted to $\ell\le2$. Its definition of $Q_2$
-(\texttt{Erdos367.B 2}) is copied verbatim.
-\item There is no \texttt{sorry}. \texttt{\#print axioms} reports only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}.
+\item \texttt{Erdos935Abc.erdos\_935\_parts\_i\_of\_abc\_le\_two}: the statement \texttt{erdos\_935.parts.i},
+restricted to $\ell\le2$. It formalizes Section~\ref{sec:elem} with the explicit threshold.
+\item \texttt{Erdos935iii.erdos\_935\_parts\_iii\_of\_abc}: the statement \texttt{erdos\_935.parts.iii}, word for
+word, for \emph{every} $\ell\ge2$. It formalizes Proposition~\ref{prop:iii}: the base case $\ell=2$ comes from the
+previous theorem with $\epsilon=1/2$, and the inductive step from Lemma~\ref{lem:gcd}, proved prime by prime.
+\item \texttt{Erdos367Abc.erdos\_367\_parts\_i\_of\_abc\_le\_three}: the statement \texttt{erdos\_367.parts.i}, in
+its stated form with an $o(1)$ error term, for $k\le3$. It formalizes Lemma~\ref{lem:prod} as
+$B_r(a)B_r(b)\le B_r(ab)$ and reduces to the first theorem. The cases $k\le2$ hold unconditionally; $k=3$ is the
+first case that needs abc.
 \end{itemize}
-The second theorem,
-\begin{center}\texttt{Erdos367Abc.erdos\_367\_parts\_i\_of\_abc\_le\_three},\end{center}
-proves \texttt{erdos\_367.parts.i} of \texttt{formal-conjectures} for $k\le3$, in its stated form with an $o(1)$
-error term, from the same hypothesis. It formalizes Lemma~\ref{lem:prod} as $B_r(a)B_r(b)\le B_r(ab)$ and
-reduces to the theorem above. The cases $k\le2$ hold unconditionally; $k=3$ is the first case that needs abc.
-Again there is no \texttt{sorry}, and only the three standard axioms are used.
+None of the files uses \texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} for all three theorems. Source at a fixed commit:
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/82c8b4c2cc1a4bb82ed18e5c9916cf87332f1fc8/lean/erdos935}.
 
-Source for both, at a fixed commit:
-\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/739e530a160464a29801a8972e447d30669cf836/lean/erdos935}.
-The general case needs a formal proof of \eqref{eq:radbound}, that is, of Langevin's argument for the rational
-points $0,-1,\dots,-\ell,\infty$. That would give \#935(i) for every $\ell$, \#935(iii), and \#367(i) for every
-$k$ formally.
+What remains for a complete formalization of the abc consequences is \eqref{eq:radbound} for $\ell\ge3$, that is,
+Langevin's argument for the rational points $\infty,0,-1,\dots,-\ell$. That would give \#935(i) for every $\ell$ and
+\#367(i) for every $k$.
 \end{sloppypar}
 
 \begin{remark}
 Alp\"oge has announced a proof of abc over number fields \cite{Alpoge}. So far only the Lean statements, without
 proofs, have been released. If the proof is released and confirmed, all of the above holds unconditionally, and
-applying the formal theorems to Alp\"oge's theorem gives \#935(i) for $\ell\le2$ and \#367(i) for $k\le3$
-as machine-checked unconditional results.
+applying the formal theorems to Alp\"oge's theorem gives \#935(i) for $\ell\le2$, \#935(iii) for every $\ell\ge2$,
+and \#367(i) for $k\le3$ as machine-checked unconditional results.
 \end{remark}
 
 \begin{thebibliography}{99}
 \bibitem{Alpoge} L.~Alp\"oge, \emph{statements\_only} (Lean statements of abc and related results, proofs omitted), \url{https://alpo.ge/statements_only.tar.gz}, 7 December 2026.
+\bibitem{Belyi} G.~V.~Bely\u{\i}, On Galois extensions of a maximal cyclotomic field, \emph{Izv. Akad. Nauk SSSR Ser. Mat.} 43 (1979), 267--276; English transl.\ \emph{Math. USSR-Izv.} 14 (1980), 247--256.
 \bibitem{Bloom367} T.~F.~Bloom, Erd\H{o}s Problem \#367, \url{https://www.erdosproblems.com/367}, accessed 8 December 2026.
 \bibitem{Bloom935} T.~F.~Bloom, Erd\H{o}s Problem \#935, \url{https://www.erdosproblems.com/935}, accessed 8 December 2026.
 \bibitem{Elkies} N.~D.~Elkies, ABC implies Mordell, \emph{Internat. Math. Res. Notices} (1991), no.~7, 99--109.
