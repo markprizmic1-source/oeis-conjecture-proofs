@@ -35,8 +35,10 @@ obtained its application to these problems independently; we later found that S.
 radical-bound argument for the equivalent Problem \#367 (June 2026). Our further contributions are: an
 elementary proof of \#935(i) for $\ell\le2$ with an explicit threshold; the observation that abc for the single
 family of triples $n(n+2)+1=(n+1)^2$ already settles \#935(iii) for every $\ell\ge2$; numerical data up to
-$10^7$; and machine-checked Lean~4 proofs, from the exact Lean statement of abc released by L.~Alp\"oge in
-December 2026, of \#935(i) for $\ell\le2$, of \#935(iii) for every $\ell\ge2$, and of \#367(i) for $k\le3$.
+$10^7$; an explicit polynomial identity that gives the radical bound for $n(n+1)\cdots(n+\ell)$ with no Belyi
+maps; and machine-checked Lean~4 proofs, from the exact Lean statement of abc released by L.~Alp\"oge in
+December 2026, of \#935(i) and \#935(iii) for \emph{every} $\ell$, and of \#367(i) for $k\le3$. Since \#935(ii) is
+known unconditionally, this gives a complete formal proof that abc settles Problem \#935.
 \end{abstract}
 
 \maketitle
@@ -123,6 +125,27 @@ For $\ell=2$, $S=\{\infty,0,-1,-2\}$ and $\varphi(t)=-t(t+2)$, which is ramified
 $t=\infty$ (over $\infty$), give $A=-x(x+2y)$, $C=y^2$, $B=(x+y)^2$, i.e.\ $-n(n+2)+(n+1)^2=1$, the triple
 $n(n+2)+1=(n+1)^2$. Section~\ref{sec:elem} uses exactly these triples.
 \end{remark}
+
+For the formalization we use an explicit identity in place of a Belyi map. It extends Remark~\ref{rem:belyi} to
+every $\ell$ and may well be known.
+
+\begin{proposition}\label{prop:identity}
+For $\ell\ge1$ let $A_\ell(x)=\prod_{i\ \mathrm{even}}(x+i)^{\binom{\ell}{i}}$ and
+$B_\ell(x)=\prod_{i\ \mathrm{odd}}(x+i)^{\binom{\ell}{i}}$, with $0\le i\le\ell$. Then $\deg A_\ell=\deg B_\ell=2^{\ell-1}$
+and $\deg(A_\ell-B_\ell)\le 2^{\ell-1}-\ell$. Consequently abc implies \eqref{eq:radbound} for every $\ell$.
+\end{proposition}
+
+\begin{proof}
+Pascal's rule gives $A_{\ell+1}(x)=A_\ell(x)B_\ell(x+1)$ and $B_{\ell+1}(x)=B_\ell(x)A_\ell(x+1)$, so with
+$C_\ell=A_\ell-B_\ell$ we have $C_{\ell+1}(x)=C_\ell(x)B_\ell(x+1)-B_\ell(x)C_\ell(x+1)$. For any polynomials $f,g$ the
+two products $f(x)g(x+1)$ and $g(x)f(x+1)$ have the same degree and leading coefficient, so their difference has
+smaller degree. Induction from $C_1=-1$ gives the degree bound. For the consequence, put $a=\min(A_\ell(n),B_\ell(n))$,
+$d=|C_\ell(n)|\ne0$ (true for large $n$, as $C_\ell(0)=-B_\ell(0)\ne0$) and $c=a+d$, and let $g=\gcd(a,d)$. All primes of
+$ac$ divide $P=n(n+1)\cdots(n+\ell)$, so abc for $(a/g,d/g,c/g)$ gives
+$c/g\ll_\epsilon(\rad P\cdot d/g)^{1+\epsilon}$. Since $g\ge1$, it follows that
+$n^{2^{\ell-1}}\le c\ll(\rad P\cdot d)^{1+\epsilon}$, while $d\ll n^{2^{\ell-1}-\ell}$. Hence
+$\rad P\gg n^{\ell-O_\ell(\epsilon)}$.
+\end{proof}
 
 \begin{theorem}\label{thm:main}
 Assume abc. For all $r\ge2$, $\ell\ge1$ and $\epsilon>0$,
@@ -243,15 +266,18 @@ evidence for abc.
 \section{Lean formalization}
 \begin{sloppypar}
 
-Three theorems have been verified in Lean~4 (v4.33.1, Mathlib \texttt{0df444a}, the pin of
+Four theorems have been verified in Lean~4 (v4.33.1, Mathlib \texttt{0df444a}, the pin of
 \texttt{formal-conjectures}). Each takes as its only hypothesis \texttt{AbcStatement.AbcInequality}, copied
 verbatim from Alp\"oge's released file \texttt{AbcInequalityRationals.lean} \cite{Alpoge} apart from the enclosing
 namespace; that file states abc over $\mathbb Q$ with the explicit constant above. Each conclusion is a statement of
 Google DeepMind's \texttt{formal-conjectures} repository, with $Q_2$ given by its definition
 \texttt{Erdos367.B 2}, copied verbatim.
 \begin{itemize}
-\item \texttt{Erdos935Abc.erdos\_935\_parts\_i\_of\_abc\_le\_two}: the statement \texttt{erdos\_935.parts.i},
-restricted to $\ell\le2$. It formalizes Section~\ref{sec:elem} with the explicit threshold.
+\item \texttt{Erdos935All.erdos\_935\_parts\_i\_of\_abc}: the statement \texttt{erdos\_935.parts.i}, word for word,
+for \emph{every} $\ell\ge1$. It formalizes Proposition~\ref{prop:identity}, with $A_\ell,B_\ell$ defined by the
+recursion in its proof.
+\item \texttt{Erdos935Abc.erdos\_935\_parts\_i\_of\_abc\_le\_two}: the same statement restricted to $\ell\le2$, with
+the explicit threshold of Section~\ref{sec:elem}.
 \item \texttt{Erdos935iii.erdos\_935\_parts\_iii\_of\_abc}: the statement \texttt{erdos\_935.parts.iii}, word for
 word, for \emph{every} $\ell\ge2$. It formalizes Proposition~\ref{prop:iii}: the base case $\ell=2$ comes from the
 previous theorem with $\epsilon=1/2$, and the inductive step from Lemma~\ref{lem:gcd}, proved prime by prime.
@@ -260,20 +286,21 @@ its stated form with an $o(1)$ error term, for $k\le3$. It formalizes Lemma~\ref
 $B_r(a)B_r(b)\le B_r(ab)$ and reduces to the first theorem. The cases $k\le2$ hold unconditionally; $k=3$ is the
 first case that needs abc.
 \end{itemize}
-None of the files uses \texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound} for all three theorems. Source at a fixed commit:
-\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/82c8b4c2cc1a4bb82ed18e5c9916cf87332f1fc8/lean/erdos935}.
+The file \texttt{Erdos935Complete.lean} combines the first and third theorems into
+\texttt{erdos\_935\_parts\_i\_and\_iii\_of\_abc}: abc implies both \texttt{erdos\_935.parts.i} and
+\texttt{erdos\_935.parts.iii} for every $\ell$. None of the files uses \texttt{sorry}, and \texttt{\#print axioms}
+reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for every theorem. Source at a fixed
+commit:
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/290fe26794555bb67902777ca309ea193af6e3a9/lean/erdos935}.
 
-What remains for a complete formalization of the abc consequences is \eqref{eq:radbound} for $\ell\ge3$, that is,
-Langevin's argument for the rational points $\infty,0,-1,\dots,-\ell$. That would give \#935(i) for every $\ell$ and
-\#367(i) for every $k$.
+What remains is \#367(i) for $k\ge4$, which Proposition~\ref{prop:identity} should also give.
 \end{sloppypar}
 
 \begin{remark}
 Alp\"oge has announced a proof of abc over number fields \cite{Alpoge}. So far only the Lean statements, without
 proofs, have been released. If the proof is released and confirmed, all of the above holds unconditionally, and
-applying the formal theorems to Alp\"oge's theorem gives \#935(i) for $\ell\le2$, \#935(iii) for every $\ell\ge2$,
-and \#367(i) for $k\le3$ as machine-checked unconditional results.
+applying the formal theorems to Alp\"oge's theorem gives \#935(i) and \#935(iii) for every $\ell$, and \#367(i) for
+$k\le3$, as machine-checked unconditional results.
 \end{remark}
 
 \begin{thebibliography}{99}
