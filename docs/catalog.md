@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 904 |
+| [New proofs](#new-proofs) | 905 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 299 |
 | [Errata: misprints in OEIS formulas](#errata) | 141 |
 
@@ -54,7 +54,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 213 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 101 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 102 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -303,6 +303,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A140412](https://oeis.org/A140412) | det[lcm(i², j²)] = Π_k J₂(k)·rad(k)²·μ(rad(k)) | [A140412.md](../notes/dec2026b/A140412.md) |
 | [A195052](https://oeis.org/A195052) | d(24n−1)/2 has the same parity as spt(n) | [A195052.md](../notes/dec2026b/A195052.md) |
 | [A232245](https://oeis.org/A232245) | s(n) + s(n²) takes every value except 1 and 3 | [A232245.md](../notes/dec2026b/A232245.md) |
+| [A235264](https://oeis.org/A235264) | Tileable numbers are base-2 palindromes (“conjecturally, subset of A006995”): A(x)B(x) = 1/(1−x) puts all roots of A(x) on the unit circle, so A(x) is a product of cyclotomic polynomials Φ_m, m ≥ 2, hence self-reciprocal | [A235264.md](../notes/dec2026b/A235264.md) |
 | [A254073](https://oeis.org/A254073)/[A276919](https://oeis.org/A276919) | when the number of cube representations of 1 mod n is “generic” | [A254073_A276919.md](../notes/dec2026b/A254073_A276919.md) |
 | [A257007](https://oeis.org/A257007), [A264598](https://oeis.org/A264598) | Zagier-reduced forms of discriminant n²−4 are half the SL₂(ℕ) matrices of trace n: A264598 = 2·A257007 (Sloane: “It would be nice to have a proof”), Oudra's a(n) = ½Σ τ(k(n−k)−1), and the first column of A264597 (y → y−x, then f ↦ −f(y,x); J-conjugation) | [A257007_A264598.md](../notes/dec2026b/A257007_A264598.md) |
 | [A257008](https://oeis.org/A257008) | Oudra's divisor-sum formula for Zagier-reduced forms of discriminant n² + 4 | [A257008.md](../notes/dec2026b/A257008.md) |
