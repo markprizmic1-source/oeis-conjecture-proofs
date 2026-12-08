@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 858 |
+| [New proofs](#new-proofs) | 859 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 298 |
 | [Errata: misprints in OEIS formulas](#errata) | 138 |
 
@@ -47,7 +47,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 206 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 62 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 63 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -297,6 +297,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A254073](https://oeis.org/A254073)/[A276919](https://oeis.org/A276919) | when the number of cube representations of 1 mod n is “generic” | [A254073_A276919.md](../notes/dec2026b/A254073_A276919.md) |
 | [A257008](https://oeis.org/A257008) | Oudra's divisor-sum formula for Zagier-reduced forms of discriminant n² + 4 | [A257008.md](../notes/dec2026b/A257008.md) |
 | [A272934](https://oeis.org/A272934) | every term after the first is ≡ 2 (mod 4) | [A272934.md](../notes/dec2026b/A272934.md) |
+| [A288572](https://oeis.org/A288572) | order of n³ mod (n+1)³ in closed form: Israel's mod-16 claim, his recurrence and the empirical g.f. hold (and his “2n²” is 2(n+1)²) | [A288572.md](../notes/dec2026b/A288572.md) |
 | [A293777](https://oeis.org/A293777)/[A293778](https://oeis.org/A293778)/[A340545](https://oeis.org/A340545) | no centrally symmetric diagonal Latin squares of order n ≡ 2 (mod 4) | [A293777_family.md](../notes/dec2026b/A293777_family.md) |
 | [A300296](https://oeis.org/A300296) | b(n)/a(n) ∈ {1, 2, 4} | [A300296.md](../notes/dec2026b/A300296.md) |
 | [A322366](https://oeis.org/A322366) | a(n) = n + 1 − 2g(n) when n has at least two prime factors | [A322366.md](../notes/dec2026b/A322366.md) |

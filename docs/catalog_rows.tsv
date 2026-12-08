@@ -1105,3 +1105,4 @@ A195499, A195503, A195547, A195552, A195555, A195558, A195561, A195563, A195564,
 A195548	Barker's g.f. holds for a(n+1), i.e. it must be multiplied by x for offset 1	notes/dec2026b/pythagorean_approximations.md	errata	gf
 A247321, A247322, A247325, A247352, A247353, A247354	bounded lattice paths: the recurrence r(n) = 3r(n−2) + 2r(n−3) − r(n−4) and the printed g.f.s hold (transfer matrix, Cayley–Hamilton)	notes/dec2026b/bounded_paths_A247321.md	new	gf
 A247323, A247326, A247355	the recurrence holds, but each printed g.f. has a one-coefficient misprint in its numerator (corrected g.f.s proved)	notes/dec2026b/bounded_paths_A247321.md	errata	gf
+A288572	order of n³ mod (n+1)³ in closed form: Israel's mod-16 claim, his recurrence and the empirical g.f. hold (and his “2n²” is 2(n+1)²)	notes/dec2026b/A288572.md	new	nt
