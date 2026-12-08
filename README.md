@@ -6,11 +6,11 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 28 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 870 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **Conjectures disproved** | 30 | [docs/disproved.md](docs/disproved.md) |
+| **New proofs** (no earlier proof found) | 878 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
-| Misprints found in OEIS formulas | 35 | [docs/errata.md](docs/errata.md) |
+| Misprints found in OEIS formulas | 36 | [docs/errata.md](docs/errata.md) |
 | Independent proofs of results already proved elsewhere | 298 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
@@ -47,6 +47,8 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A003499](https://oeis.org/A003499) | Ramsey: every composite C ≡ ±3 (mod 8) has some i < (C−1)/2 with a(i) ≡ −6 (mod C) | C = 21 (never ≡ −6 mod 7) |
 | [A051831](https://oeis.org/A051831) | Detlefs: F(kp) mod p is F(k) or p − F(k) whenever p > F(k) | p = 5, k = 1 (F(5) ≡ 0) |
 | [A007412](https://oeis.org/A007412) | Jasinski: the noncubes are exactly the k for which y² = x³ − k has trivial torsion | k = 432 ((12, 36) has order 3) |
+| [A067793](https://oeis.org/A067793) | Detlefs: the terms are the composite n with Σk² ≡ 0 (mod n) | n = 385 (φ(385) = 240 < 2·385/3) |
+| [A084865](https://oeis.org/A084865) | Detlefs: the primes 2x² + 3y² are those with (p mod 6)(F(p) mod 6) = 25 | p = 2 and p = 3 (true for p > 3) |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
@@ -57,7 +59,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 473 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 212 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 63 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 71 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 51 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 49 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |

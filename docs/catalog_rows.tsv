@@ -1109,3 +1109,7 @@ A288572	order of n³ mod (n+1)³ in closed form: Israel's mod-16 claim, his recu
 A003462, A052919, A057198, A083065, A152011, A168607	Detlefs's first-order rational sequences: each Möbius iteration s(n) equals the stated ratio of terms (diagonalize the map)	notes/dec2026b/detlefs_moebius.md	new	gf
 A007412	Jasinski: “noncubes = k with trivial torsion on y² = x³ − k” fails at k = 432, where (12, 36) has order 3; true: trivial iff k is neither a cube nor 432·m⁶	notes/dec2026b/short_results_dec8f.md	disproved	nt
 A145609	the ratio A145609(n)/A145610(n) is H(2n), not H(2n+2) as printed (twice)	notes/dec2026b/short_results_dec8f.md	errata	gf
+A013929, A036234, A033199, A191059, A191060, A045468, A072502, A171126	Detlefs's “appears to be” characterizations hold (Lucas and Bertrand; genus theory for −24; Euler's criterion; odd divisors and run sums; divisor counts)	notes/dec2026b/detlefs_short.md	new	nt
+A084865	“primes p with (p mod 6)(F(p) mod 6) = 25” fails at the terms 2 and 3; true for p > 3 (genus theory for −24)	notes/dec2026b/detlefs_short.md	disproved	nt
+A067793	both of Detlefs's characterizations (Σk² ≡ 0 mod n; odd composite with 3 ∤ n) fail at n = 385 = 5·7·11, where φ(n) < 2n/3	notes/dec2026b/detlefs_short.md	disproved	nt
+A050229	the name's “x^2 == 2^y” does not match the data (it would admit 4, 7, 8, 17, …); the data are “x == 2^y”, i.e. 2 a primitive root, and Detlefs's period-length claim then holds	notes/dec2026b/detlefs_short.md	errata	nt
