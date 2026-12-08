@@ -1,0 +1,26 @@
+{
+  "upload_type": "software",
+  "title": "OEIS conjecture proofs and Erdős Problems #367 and #935 under the abc conjecture: papers, proofs and Lean formalizations (snapshot of 8 December 2026)",
+  "creators": [
+    {
+      "name": "Prizmic, Mark Vladimir",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>Snapshot, as of 8 December 2026, of the GitHub repository markprizmic1-source/oeis-conjecture-proofs: proofs, counterexamples and corrections for open conjectures recorded in the On-Line Encyclopedia of Integer Sequences (OEIS), each with a written argument and a verification script, together with the two papers below and their code. Produced with the assistance of Claude (Anthropic); not refereed.</p><p><strong>Erdős Problems #367 and #935 under the abc conjecture, with Lean formalizations</strong> (paper/erdos935_abc.pdf; Lean 4 files in lean/erdos935/). Let Q_r(m) be the r-full part of m. Erdős asked whether Q_2(n(n+1)⋯(n+ℓ)) &lt; n^(2+ε) for all large n (Problem #935), and whether the product of the 2-full parts of k consecutive integers is ≪ n^(2+o(1)) (Problem #367). He wrote that the first &quot;seems very difficult to prove&quot;. We set out what the abc conjecture implies for both problems and for their r-full variants: abc gives Q_r(n(n+1)⋯(n+ℓ)) ≪ n^(r/(r−1)+ε) for all r ≥ 2 and ℓ ≥ 1, so that, together with known unconditional results, abc answers every yes/no question in both problems. The radical bound behind this is Langevin&#x27;s; we include a self-contained proof sketch through Belyi maps. We obtained its application to these problems independently; we later found that S. Hughes had recorded the same radical-bound argument for the equivalent Problem #367 (June 2026). Our further contributions are: an elementary proof of #935(i) for ℓ ≤ 2 with an explicit threshold; the observation that abc for the single family of triples n(n+2)+1 = (n+1)² already settles #935(iii) for every ℓ ≥ 2; numerical data up to 10^7; and machine-checked Lean 4 proofs, from the exact Lean statement of abc released by L. Alpöge in December 2026, of #935(i) for ℓ ≤ 2, of #935(iii) for every ℓ ≥ 2, and of #367(i) for k ≤ 3.</p><p><strong>Coincidences between solid and plane figurate numbers: a census of 460 cases by integral points</strong> (paper/figurate_coincidences.pdf; code and data in scripts/figurate_census/). We determine every common value of 23 families of solid figurate numbers (pyramidal numbers with 3 to 12 sides, the Platonic numbers, cubes, stella octangula, rhombic dodecahedral, centered and truncated polyhedral numbers) and 20 families of plane figurate numbers (polygonal numbers with 3 to 12 sides, centered polygonal numbers with 3 to 10 sides, pronic and star numbers). Each of the 460 pairs is an equation f(n) = g(m) with f cubic and g quadratic. Four are singular. The other 456 are elliptic curves of rank 0 to 5, and we compute all their integral points from proven Mordell–Weil bases; 217 pairs have a common value larger than 1. For the OEIS this gives the following. The open lists A307491 (centered triangular and tetrahedral) and A307492 (centered square and square pyramidal) are complete. A226499 (triangular numbers of the form m·T_m, that is, triangular pentagonal pyramidal numbers) is complete; its solutions are the integral points of the curve 43a1. The only octahedral squares are 0, 1 and 1156, which answers a question recorded in A309009. A353064 and A378948, also listed as open, were already settled in the literature (Dujella, Győry and Pintér, 2012; Alekseyev, 2008), and our computation confirms both. The computation reproduces the classical results of Euler, Meyl, Watson, Ljunggren and Avanesov and the thirteen related OEIS lists already proved complete.</p><p>Licences: papers and text CC BY 4.0 (LICENSE-TEXT.md); code MIT (LICENSE).</p>",
+  "keywords": [
+    "OEIS",
+    "integer sequences",
+    "Erdős problems",
+    "abc conjecture",
+    "powerful numbers",
+    "Lean 4",
+    "formal verification",
+    "figurate numbers",
+    "elliptic curves",
+    "number theory"
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "publication_date": "2026-12-08"
+}
