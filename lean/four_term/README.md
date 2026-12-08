@@ -22,7 +22,8 @@
 The definitions `LanderParkinSelfridgeStatement` and `EulerSumOfPowersStatement` repeat word for word the
 statements `LanderParkinSelfridge.lander_parkin_selfridge` and
 `EulerSumOfPowers.eulers_sum_of_powers_conjecture` of google-deepmind/formal-conjectures (commit `ebeedec`),
-and `example … := Iff.rfl` checks that they are the conjunctions of the instances proved here.
+and `example … := Iff.rfl` checks that they are the conjunctions, over all `(k, n, m)` resp. `(n, k)`, of
+`LPSInstance` resp. `EulerInstance`. We prove those instances with `n + m = 4` resp. `n = 3`, for `k · log 2 > ack 13 30`.
 
 `#print axioms` gives `propext, Classical.choice, Quot.sound` for all four main theorems. Lean v4.33.1,
 Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Build: `lake env lean FourTerm.lean`.

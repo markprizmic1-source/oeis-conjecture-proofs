@@ -22,7 +22,7 @@ end FueterPolyaExplicit
 
 set_option linter.unusedVariables false
 
-/-! ## Alpöge's statement file `FueterPolyaConjecture.lean`, verbatim except that `theorem statement : Statement := sorry` is removed. -/
+/-! ## Alpöge's statement file `FueterPolyaConjecture.lean`, verbatim except that `theorem statement : Statement := sorry` is removed (its duplicate `import`/`set_option` header lines are merged into the header above). -/
 
 namespace FueterPolyaConjecture
 
@@ -322,15 +322,22 @@ lemma eval_comp_equiv (f : MvPolynomial (Fin 2) ℚ) :
   funext z
   simp [finTwoArrowEquiv]
 
-/-- **MathOverflow 21003 has a negative answer.** Under Alpöge's `FueterPolyaConjecture` statement
-(its part `NoRatPairing`), no polynomial `f(x, y) ∈ ℚ[x, y]` induces a bijection `ℚ × ℚ → ℚ`; that is,
-the formal-conjectures statement `mathoverflow_21003` is false. -/
-theorem not_mathoverflow_21003_of_alpoge (h : FueterPolyaConjecture.Statement) :
+/-- **MathOverflow 21003 has a negative answer.** Alpöge's proposition `NoRatPairing` (no
+polynomial `f(x, y) ∈ ℚ[x, y]` induces a bijection `ℚ × ℚ → ℚ`) refutes the formal-conjectures
+statement `mathoverflow_21003`, which writes pairs of rationals as functions `Fin 2 → ℚ`. -/
+theorem not_mathoverflow_21003_of_noRatPairing
+    (h : FueterPolyaConjecture.Arithmetic.Deduction.RationalValues.NoRatPairing) :
     ¬ Mathoverflow21003.Statement := by
   rintro ⟨f, hf⟩
-  apply h.2.1 f
+  apply h f
   rw [eval_comp_equiv]
   exact hf.comp (finTwoArrowEquiv ℚ).symm.bijective
+
+/-- The same from Alpöge's full `FueterPolyaConjecture` statement (`NoRatPairing` is one of its
+conjuncts). -/
+theorem not_mathoverflow_21003_of_alpoge (h : FueterPolyaConjecture.Statement) :
+    ¬ Mathoverflow21003.Statement :=
+  not_mathoverflow_21003_of_noRatPairing h.2.1
 
 /-- **Friedman's question has a positive answer.** Under Alpöge's `FueterPolyaExplicit` statement,
 some polynomial `f(x, y) ∈ ℚ[x, y]` (namely `x^n + 3 y^n` for a suitable odd `n`) induces an injection
@@ -359,5 +366,6 @@ theorem zagier_type_injective (h : FueterPolyaExplicit.Statement) (n : ℕ) (hn 
 
 end PolynomialMapsFromAlpoge
 
+#print axioms PolynomialMapsFromAlpoge.not_mathoverflow_21003_of_noRatPairing
 #print axioms PolynomialMapsFromAlpoge.not_mathoverflow_21003_of_alpoge
 #print axioms PolynomialMapsFromAlpoge.friedman_of_alpoge
