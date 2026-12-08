@@ -10,7 +10,7 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 | **New proofs** (no earlier proof found) | 918 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
-| Misprints found in OEIS formulas | 38 | [docs/errata.md](docs/errata.md) |
+| Misprints found in OEIS formulas | 39 | [docs/errata.md](docs/errata.md) |
 | Independent proofs of results already proved elsewhere | 299 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
