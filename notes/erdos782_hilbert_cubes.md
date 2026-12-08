@@ -44,3 +44,4 @@ The site records that (i) yes ⇒ (ii) yes, and that the answer to (ii) is no un
 - Alpöge's `statements_only/UniformMordellCount.lean` (sha256 9bc7b753…1166): every smooth proper geometrically integral curve of genus g ≥ 2 over a number field F has #C(F) ≤ G(g + [F:Q]), G = degreeBound (explicit).
 - New Corollary: under that single statement, d ≤ max(G(3)/4+1, 2), and both parts of #782 are no — no Lang/CHM needed, explicit bound.
 - Zenodo v4: doi:10.5281/zenodo.24978217, published 2026-12-08 14:49:50 UTC; md5 a3282fb83d69e56567cca626b27f096b.
+- Zenodo v5 (after independent review): doi:10.5281/zenodo.24979505, published 2026-12-08 15:33:21 UTC; md5 08e15cf58f80c8b0d42afa00e1665d87.
