@@ -1103,3 +1103,5 @@ A325444, A325496, A325518, A325520, A325522, A325526, A325528, A325530, A325541	
 A325542	the complement of the (2x+1, 3x+2) set has all gaps ≤ 7 (images of the parentless classes mod 36)	notes/dec2026b/kimberling_greedy_gaps.md	new	nt
 A195499, A195503, A195547, A195552, A195555, A195558, A195561, A195563, A195564, A195567, A195568, A195569, A195570, A195573, A195612	Pythagorean approximations: Barker's empirical g.f.s hold (periodic continued fraction, periodic gcd, bounded C-finite comparison)	notes/dec2026b/pythagorean_approximations.md	new	gf
 A195548	Barker's g.f. holds for a(n+1), i.e. it must be multiplied by x for offset 1	notes/dec2026b/pythagorean_approximations.md	errata	gf
+A247321, A247322, A247325, A247352, A247353, A247354	bounded lattice paths: the recurrence r(n) = 3r(n−2) + 2r(n−3) − r(n−4) and the printed g.f.s hold (transfer matrix, Cayley–Hamilton)	notes/dec2026b/bounded_paths_A247321.md	new	gf
+A247323, A247326, A247355	the recurrence holds, but each printed g.f. has a one-coefficient misprint in its numerator (corrected g.f.s proved)	notes/dec2026b/bounded_paths_A247321.md	errata	gf
