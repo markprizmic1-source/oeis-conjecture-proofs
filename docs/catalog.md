@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 910 |
+| [New proofs](#new-proofs) | 911 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 299 |
 | [Errata: misprints in OEIS formulas](#errata) | 142 |
 
@@ -53,7 +53,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 8 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 214 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 215 |
 | [Number theory and characterizations](#number-theory-and-characterizations) | 105 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
@@ -235,6 +235,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A145904](https://oeis.org/A145904) | the Hilbert transform of the Narayana triangle: both g.f. claims | [A145904.md](../notes/dec2026b/A145904.md) |
 | [A152060](https://oeis.org/A152060) | Bala: the characteristic polynomial of the Cartan ring matrix is 2T_{2n}(√x/2) + 2(−1)ⁿ | [A152060.md](../notes/dec2026b/A152060.md) |
 | [A153302](https://oeis.org/A153302) | Bala: (D^(2n−1) f)(1) = a(n) for f = √(x⁴ − 1), D = f·d/dx, since cm4² + sm4² solves y″ = 2y³ | [A153302.md](../notes/dec2026b/A153302.md) |
+| [A168043](https://oeis.org/A168043) | All five empirical formulas hold (Sloane: “It would be nice to have a proof for any one of these formulas”): a(n) = L(n+1) − n, since the least step count f satisfies f(m) = f(⌊m/2⌋) + 1 + (m mod 2) for m ≥ 6 and every count in [f(m), m−1] occurs | [A168043.md](../notes/dec2026b/A168043.md) |
 | [A174059](https://oeis.org/A174059) | R. Israel: ∣a(n) − ((2/3)n^(3/2) + (1/2)n^(1/2))∣ < 1 for all n | [A174059.md](../notes/dec2026b/A174059.md) |
 | [A184632](https://oeis.org/A184632) | Kimberling: a(n) = ⌊n³/2⌋ for n ≥ 2, so the conjectured order-5 recurrence holds | [A184632_A184635_A184636.md](../notes/dec2026b/A184632_A184635_A184636.md) |
 | [A184635](https://oeis.org/A184635) | Kimberling: a(n) = 4n² for n ≥ 2 | [A184632_A184635_A184636.md](../notes/dec2026b/A184632_A184635_A184636.md) |
