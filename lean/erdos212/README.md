@@ -18,4 +18,4 @@ theorem Erdos212.not_erdos_212_of_notZariskiDense (h : NotZariskiDense) : ¬ Erd
 
 **Not formalized:** Bombieri–Lang ⟹ `NotZariskiDense` (Tao's Theorem 4, which says the distance surfaces are of general type). Mathlib cannot yet state "general type".
 
-Paper: [`paper/erdos212_erdos_ulam.pdf`](../../paper/erdos212_erdos_ulam.pdf), Zenodo DOI [10.5281/zenodo.24973961](https://doi.org/10.5281/zenodo.24973961) (v4; all versions [10.5281/zenodo.24972729](https://doi.org/10.5281/zenodo.24972729)).
+Paper: [`paper/erdos212_erdos_ulam.pdf`](../../paper/erdos212_erdos_ulam.pdf), Zenodo DOI [10.5281/zenodo.24974526](https://doi.org/10.5281/zenodo.24974526) (v5; all versions [10.5281/zenodo.24972729](https://doi.org/10.5281/zenodo.24972729)).
