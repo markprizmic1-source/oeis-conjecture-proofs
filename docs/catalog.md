@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 909 |
+| [New proofs](#new-proofs) | 910 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 299 |
 | [Errata: misprints in OEIS formulas](#errata) | 142 |
 
@@ -53,7 +53,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 8 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 213 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 214 |
 | [Number theory and characterizations](#number-theory-and-characterizations) | 105 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
@@ -214,6 +214,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A056096](https://oeis.org/A056096)/[A056098](https://oeis.org/A056098) | the full distribution of the first Prüfer entry of noncrossing trees; its maximum is at k = 2 for all N, which proves van Hoeij's g.f. (g+1)/(1−g)³ for A056096 | [A056096.md](../notes/dec2026b/A056096.md) |
 | [A060639](https://oeis.org/A060639) | a(n) = 2·A001188(n) − 1 | [A060639.md](../notes/dec2026b/A060639.md) |
 | [A063863](https://oeis.org/A063863)/[A063864](https://oeis.org/A063864) | theta series of the A15 packing as exact q-series identities | [A063863_A063864.md](../notes/dec2026b/A063863_A063864.md) |
+| [A072547](https://oeis.org/A072547) | The central coefficients of Bacher's variation of Pascal's triangle (l(i,0) = (−1)^i, l(i,i) = 1) are A072547, answering the entry's “It would be nice to have a proof”: the difference of the two arrays is antisymmetric | [A072547_Bacher.md](../notes/dec2026b/A072547_Bacher.md) |
 | [A072987](https://oeis.org/A072987) | Sloane’s g.f. (1+x)(1+xG(x)) with G the g.f. of A096534: a(n) = A096534(n−1) + A096534(n−2), since A096534(n) = a(n) mod n | [A072987_A395419.md](../notes/dec2026b/A072987_A395419.md) |
 | [A073410](https://oeis.org/A073410) | zeros at n ≡ 1, 2 (mod 4) and a(4k) = 4k·a(4k−1) | [A073410.md](../notes/dec2026b/A073410.md) |
 | [A076628](https://oeis.org/A076628) | Bala: a(n) = Π_{k≤n} A100441(k) | [A076628.md](../notes/dec2026b/A076628.md) |
