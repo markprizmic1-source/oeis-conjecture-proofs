@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 881 |
+| [New proofs](#new-proofs) | 891 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 298 |
 | [Errata: misprints in OEIS formulas](#errata) | 141 |
 
@@ -52,7 +52,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 212 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 79 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 89 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -307,6 +307,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A293777](https://oeis.org/A293777)/[A293778](https://oeis.org/A293778)/[A340545](https://oeis.org/A340545) | no centrally symmetric diagonal Latin squares of order n ≡ 2 (mod 4) | [A293777_family.md](../notes/dec2026b/A293777_family.md) |
 | [A300296](https://oeis.org/A300296) | b(n)/a(n) ∈ {1, 2, 4} | [A300296.md](../notes/dec2026b/A300296.md) |
 | [A322366](https://oeis.org/A322366) | a(n) = n + 1 − 2g(n) when n has at least two prime factors | [A322366.md](../notes/dec2026b/A322366.md) |
+| [A115803](https://oeis.org/A115803), [A115805](https://oeis.org/A115805), [A115807](https://oeis.org/A115807), [A115809](https://oeis.org/A115809), [A115823](https://oeis.org/A115823), [A115874](https://oeis.org/A115874), [A115876](https://oeis.org/A115876), [A391854](https://oeis.org/A391854), [A391856](https://oeis.org/A391856), [A115768](https://oeis.org/A115768) | Karttunen's conjectured inclusions between carryless-multiplication sets hold: A115805 ⊆ A115803 and ⊆ A115823; A115807 ⊆ A048719; A115809 ⊆ A115801; A115876 ⊆ A115874; the conjectured m = 23, 29, 61 subsequences of A391854 and A391856; A115768 = A115767 ∖ A048719 (finite automata on binary digits) | [carryless_automata.md](../notes/dec2026b/carryless_automata.md) |
 | [A013929](https://oeis.org/A013929), [A036234](https://oeis.org/A036234), [A033199](https://oeis.org/A033199), [A191059](https://oeis.org/A191059), [A191060](https://oeis.org/A191060), [A045468](https://oeis.org/A045468), [A072502](https://oeis.org/A072502), [A171126](https://oeis.org/A171126) | Detlefs's “appears to be” characterizations hold (Lucas and Bertrand; genus theory for −24; Euler's criterion; odd divisors and run sums; divisor counts) | [detlefs_short.md](../notes/dec2026b/detlefs_short.md) |
 | [A325444](https://oeis.org/A325444), [A325496](https://oeis.org/A325496), [A325518](https://oeis.org/A325518), [A325520](https://oeis.org/A325520), [A325522](https://oeis.org/A325522), [A325526](https://oeis.org/A325526), [A325528](https://oeis.org/A325528), [A325530](https://oeis.org/A325530), [A325541](https://oeis.org/A325541) | Kimberling's greedy sets for two affine maps: every gap of the set is at most the conjectured bound (parentless numbers form residue classes mod 6) | [kimberling_greedy_gaps.md](../notes/dec2026b/kimberling_greedy_gaps.md) |
 | [A325542](https://oeis.org/A325542) | the complement of the (2x+1, 3x+2) set has all gaps ≤ 7 (images of the parentless classes mod 36) | [kimberling_greedy_gaps.md](../notes/dec2026b/kimberling_greedy_gaps.md) |

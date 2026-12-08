@@ -7,7 +7,7 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 | | Entries | Details |
 |---|---|---|
 | **Conjectures disproved** | 32 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 886 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **New proofs** (no earlier proof found) | 896 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 37 | [docs/errata.md](docs/errata.md) |
@@ -61,7 +61,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 473 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 212 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 79 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 89 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 51 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 49 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
@@ -90,6 +90,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 - **R. H. Hardin's cross-base relations (380 entries, A124696–A126553 and others):** for words over {0, …, b−1} with adjacent letters differing by at most d (n-digit numbers, circular numbers, n × n arrays), Hardin's 2006 comments relating the counts for bases b and b − 1 all hold. One lemma does it: the difference is the number of shapes (words up to translation) of range at most b − 1. 129 of the comments cite a sequence with an index one too high. [Write-up](notes/dec2026b/hardin_base_family.md)
 - **Bala's series F(x) with a(n) = [xⁿ]F(x)^(Kn), 18 entries ([A002894](https://oeis.org/A002894), [A006480](https://oeis.org/A006480), [A002897](https://oeis.org/A002897), [A008977](https://oeis.org/A008977), [A071549](https://oeis.org/A071549) and 13 more):** for a(n) = Π C(kᵢn, n) and K = Π kᵢ, the series F and E(x) = exp((1/K) Σ a(n)xⁿ/n) have integer coefficients, as conjectured in each entry. The proof combines Lagrange inversion with the Gauss congruences. For two of the entries (A186420, A307618) open-math-agents has earlier Lean proofs. [Write-up](notes/dec2026b/bala_Fkn_family.md)
 - **Kimberling's polynomial reductions (33 entries, A192142–A192475):** reducing p(n, x) by x² → x + v leaves a(n) + b(n)x, and p(n, r) = a(n) + b(n)r at both roots r. So the generating functions of a(n) and b(n) are exact symmetric expressions in G(r₁, t) and G(r₂, t), and every one of Barker's empirical g.f.s follows symbolically. The names of A192344 and A192345 point to the wrong polynomials (A161516 for A162516), and A192345 is a coefficient of x, not a constant term. Forty-three other entries of the family were proved earlier in open-math-agents. [Write-up](notes/dec2026b/kimberling_reductions.md)
+- **Karttunen's carryless-multiplication sets (A115767–A115877, A391848–A391857):** the sets {i : k·i = m ⊗ i} and {i : a·i XOR b·i = c·i} are regular in base 2, so every inclusion between them is decidable by a finite automaton. All ten conjectured inclusions recorded in these entries hold. Detlefs's characterization of A115772 as the numbers x OR 4x fails at 325, though every term is of that form. open-math-agents proved the two equalities in A115770 and A115801 the same way. [Write-up](notes/dec2026b/carryless_automata.md)
 
 ## Repository layout
 
