@@ -4,7 +4,7 @@ Mark Vladimir Prizmic, 9 December 2026 (Bangkok; 8 December UTC).
 
 On 7–8 December 2026 L. Alpöge announced proofs of several conjectures in Diophantine geometry and released their statements, without proofs, as Lean files: <https://alpo.ge/statements_only.tar.gz>. Each comment below records what one of those statements implies for one OEIS entry. Where the implication is not a two-line deduction it is checked in Lean in this repository, and where it is classical the comment credits the authors. The comments are conditional on Alpöge's statements, whose proofs had not been released on this date. These are the texts for submission to the OEIS; they are published here first.
 
-Paper: M. V. Prizmic, *Diophantine consequences of Alpöge's announced statements, with Lean derivations*, version 2, Zenodo, [doi:10.5281/zenodo.24983435](https://doi.org/10.5281/zenodo.24983435) (all versions: [10.5281/zenodo.24982465](https://doi.org/10.5281/zenodo.24982465)).
+Paper: M. V. Prizmic, *Consequences of Alpöge's announced statements, with Lean derivations: from Fermat–Catalan and Pillai to Artin's primitive root conjecture and Serre's uniformity question*, version 3, Zenodo, [doi:10.5281/zenodo.24985078](https://doi.org/10.5281/zenodo.24985078) (published 8 December 2026, 19:29 UTC; version 2: [10.5281/zenodo.24983435](https://doi.org/10.5281/zenodo.24983435); all versions: [10.5281/zenodo.24982465](https://doi.org/10.5281/zenodo.24982465)).
 
 Alpöge's statements used (released files, with sha256):
 
@@ -29,21 +29,16 @@ Alpöge's statements used (released files, with sha256):
 | A002583 | a(n)/n → ∞ (Erdős's question for n! + 1, a variant of Erdős #977) | [lean/erdos977](../lean/erdos977) |
 | A001122, A019334, A001913 | Artin's conjecture for 2, 3 and 10: infinite, with density Artin's constant A005596 in the primes (Hooley 1967 under ERH) | [lean/erh_bridge](../lean/erh_bridge) |
 
-LINKS lines (for each entry):
+LINKS lines (for each entry; version 3 of the paper contains every result used below):
 
 ```
 L. Alpöge, <a href="https://alpo.ge/statements_only.tar.gz">Lean statements of announced theorems (proofs not yet released)</a>, Dec 2026.
-Mark Vladimir Prizmic, <a href="https://doi.org/10.5281/zenodo.24983435">Diophantine consequences of Alpöge's announced statements, with Lean derivations</a>, Zenodo, 2026.
+Mark Vladimir Prizmic, <a href="https://doi.org/10.5281/zenodo.24985078">Consequences of Alpöge's announced statements, with Lean derivations</a>, Zenodo, 2026.
 ```
 
 Each comment is signed `- _Mark Vladimir Prizmic_, Dec 09 2026`.
 
-For A002583, A001122, A019334 and A001913 (added 9 December 2026), the second LINKS line points to the Lean folder until version 3 of the paper, which contains them, is on Zenodo:
-
-```
-Mark Vladimir Prizmic, <a href="https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos977">Lean derivation of P(n!+1)/n -> infinity from Alpöge's abc statement</a>, 2026.
-Mark Vladimir Prizmic, <a href="https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erh_bridge">Lean derivation of Hooley's hypothesis from Alpöge's ERH statement</a>, 2026.
-```
+A002583, A001122, A019334 and A001913 were added on 9 December 2026; version 3 of the paper (doi:10.5281/zenodo.24985078) contains them, so they use the same LINKS lines.
 
 ---
 
