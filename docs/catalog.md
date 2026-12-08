@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 899 |
+| [New proofs](#new-proofs) | 902 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 299 |
 | [Errata: misprints in OEIS formulas](#errata) | 141 |
 
@@ -53,8 +53,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Supercongruences](#supercongruences) | 8 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
-| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 212 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 97 |
+| [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 213 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 99 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -269,6 +269,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A210433](https://oeis.org/A210433) | the terms are the cubes and the numbers m(m+1)², so a(n) = n³/8 (n even), (n−1)(n+1)²/8 (n odd), and Barker’s g.f. | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 | [A195040](https://oeis.org/A195040) | the first differences of column k (k ≥ 3) are the numbers ≡ ±1 (mod k), in order | [short_results_dec8b.md](../notes/dec2026b/short_results_dec8b.md) |
 | [A295220](https://oeis.org/A295220) | a(n) = 2⌊n/2⌋ + d(n) − 1 for n ≥ 2, so the fixed points are exactly the odd primes | [short_results_dec8d.md](../notes/dec2026b/short_results_dec8d.md) |
+| [A336014](https://oeis.org/A336014) | Subdiagonal 2 is A206268(n+2), as conjectured: the left part of the triangle has g.f. xy(1+y−xy)/((1−x)²(1−xy−xy²)), and every diagonal's g.f. has denominator (1−t−t²)² | [short_results_dec8k.md](../notes/dec2026b/short_results_dec8k.md) |
 
 ### Number theory and characterizations
 
@@ -329,6 +330,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A115774](https://oeis.org/A115774) | A115774 ⊆ A115772 (the question in both entries): a product of carry automata on binary digits has no reachable bad state | [short_results_dec8h.md](../notes/dec2026b/short_results_dec8h.md) |
 | [A222423](https://oeis.org/A222423), [A048735](https://oeis.org/A048735), [A286098](https://oeis.org/A286098), [A286099](https://oeis.org/A286099) | Bitwise observations hold: Σ_{k<n}(n AND k) = 3·A213673(n) (Mathar); #{k ≤ 4·2ⁿ : k AND ⌊k/2⌋ = 1} = F(n+1) (Burns); row 1 of A286098 and A286099 is A084263 and A162761 shifted by one | [short_results_dec8i.md](../notes/dec2026b/short_results_dec8i.md) |
 | [A249434](https://oeis.org/A249434), [A249428](https://oeis.org/A249428) | The conjectured subsequence A006093 (p − 1) holds in both: (p−1)! divides the product of row p−1 of Pascal's triangle and A249151(2p−1) = p−1 (Kummer's carry count summed over the row); the converse “A249151(k) = k only for k = p − 1” is proved in part and checked to 2·10⁶ | [short_results_dec8j.md](../notes/dec2026b/short_results_dec8j.md) |
+| [A194030](https://oeis.org/A194030), [A345347](https://oeis.org/A345347) | Column 1 of the natural interspersion of the Fibonacci numbers is A345347(n−1), as both entries say (“appears”): the first m with f(m) = n is F(i+1) + n − 1 with F(i) the least Fibonacci number ≥ n | [short_results_dec8k.md](../notes/dec2026b/short_results_dec8k.md) |
 
 ### Hardin's empirical recurrences (finite automata)
 
