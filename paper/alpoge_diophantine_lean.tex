@@ -22,37 +22,44 @@
 \newcommand{\ack}{\operatorname{ack}}
 \newcommand{\rad}{\operatorname{rad}}
 
-\title[Diophantine consequences of Alp\"oge's statements]{Diophantine consequences of Alp\"oge's announced statements, with Lean derivations: Fermat--Catalan, Pillai, weak Hall, Brocard--Ramanujan, non-Wieferich primes, equal sums of like powers, and polynomial maps $\Q\times\Q\to\Q$}
+\title[Consequences of Alp\"oge's statements]{Consequences of Alp\"oge's announced statements, with Lean derivations: from Fermat--Catalan and Pillai to Artin's primitive root conjecture and Serre's uniformity question}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
-\date{9 December 2026 (version 2)}
-\subjclass[2020]{11D41, 11D61, 11D72, 11A41, 11G50, 03B35}
-\keywords{abc conjecture, Fermat--Catalan conjecture, Pillai's conjecture, Hall's conjecture, Brocard's problem, Wieferich primes, equal sums of like powers, Lander--Parkin--Selfridge conjecture, polynomial injections, Lean}
+\date{9 December 2026 (version 3)}
+\subjclass[2020]{11D41, 11D61, 11D72, 11A41, 11A07, 11G05, 11M41, 11R42, 03B35}
+\keywords{abc conjecture, Fermat--Catalan conjecture, Pillai's conjecture, Hall's conjecture, Brocard's problem, Wieferich primes, Erd\H{o}s problems, equal sums of like powers, Lander--Parkin--Selfridge conjecture, polynomial injections, Extended Riemann Hypothesis, Artin's primitive root conjecture, Serre's uniformity question, Lean}
 
 \begin{document}
 
 \begin{abstract}
-On 7--8 December 2026, L.~Alp\"oge announced proofs of several conjectures in Diophantine geometry and released
-their statements, without proofs, as Lean files. We derive seven consequences in Lean~4 with Mathlib, each from his
-statements exactly as released. Where the repository formal-conjectures records the problem, we use its statements
-and definitions word for word.
+On 7--8 December 2026, L.~Alp\"oge announced proofs of several conjectures in Diophantine geometry and number theory
+and released their statements, without proofs, as Lean files. We derive ten consequences in Lean~4 with Mathlib, each
+from his statements exactly as released. Where the repository formal-conjectures records the problem, we use its
+statements and definitions word for word.
 
 From his abc statement: (1) the Fermat--Catalan conjecture, with $c^k\le T^{1764}$, $T=2^{2^{2^{582}}}$, for every
 coprime solution of $a^m+b^n=c^k$ with $\frac1m+\frac1n+\frac1k<1$; (2) Pillai's conjecture: for fixed $a,b,c\ge1$,
 $ax^n-by^m=c$ has finitely many solutions with $x,y,m,n\ge2$, $(m,n)\ne(2,2)$; (3) the weak form of Hall's
 conjecture, $|y^2-x^3|\gg_\varepsilon|x|^{1/2-\varepsilon}$; (4) for every $A\ge1$, $x!+A=y^2$ has finitely many
-solutions, so Brocard's equation $n!+1=m^2$ has finitely many; (5) infinitely many primes are not Wieferich primes.
-Problems (1)--(3) are recorded as open in formal-conjectures, all three in its list \texttt{FC100OpenSet2} of 100
-important open conjectures.
-From his four-term statement: (6) for each $k\ge7$, $k\ne8$, equations such as $a^k+b^k=c^k+d^k$ and
+solutions, so Brocard's equation $n!+1=m^2$ has finitely many; (5) infinitely many primes are not Wieferich primes;
+(6) the largest prime factor of $n!+1$ divided by $n$ tends to infinity (the factorial question in
+Erd\H{o}s Problem~\#977).
+From his four-term statement: (7) for each $k\ge7$, $k\ne8$, equations such as $a^k+b^k=c^k+d^k$ and
 $a^k+b^k+c^k=d^k$ have only finitely many primitive non-trivial solutions, and none once $k\log2>\ack(13,30)$; this
 gives the Lander--Parkin--Selfridge conjecture for four terms and the three-term case of Euler's conjecture for those $k$.
-From his Fueter--P\'olya statements: (7) no polynomial $f\in\Q[x,y]$ induces a bijection $\Q\times\Q\to\Q$
+From his Fueter--P\'olya statements: (8) no polynomial $f\in\Q[x,y]$ induces a bijection $\Q\times\Q\to\Q$
 (MathOverflow~21003), while $x^n+3y^n$ induces an injection for large odd $n$ (Friedman's question).
+From his Extended Riemann Hypothesis statement: (9) the Extended Riemann Hypothesis exactly as formal-conjectures
+states it, hence, through the published theorems of Hooley and of Breuillard--Varj\'u, Artin's primitive root
+conjecture and Green's Problem~93. From his Serre uniformity statement: (10) Serre's uniformity question over $\Q$
+has a positive answer, with bound $2^{2^{161}}$, given the classical classification of rational CM $j$-invariants.
+Problems (1)--(3), the first half of Artin's conjecture in (9), and (10) are in the list \texttt{FC100OpenSet2} of 100
+important open conjectures of formal-conjectures.
 
-The implications from abc are classical, and the others are direct readings of Alp\"oge's statements. What is new is
-the machine-checked passage from his exact statements to the exact open statements, with his constants carried
-through. Everything is conditional on his announced theorems, whose proofs are not yet public.
+The implications from abc, Hooley's and Breuillard--Varj\'u's theorems, and the CM classification are classical; the
+others are direct readings of Alp\"oge's statements. What is new is the machine-checked passage from his exact
+statements to the exact open statements, with his constants carried through. Everything is conditional on his
+announced theorems, whose proofs are not yet public.
 \end{abstract}
 
 \maketitle
@@ -63,7 +70,7 @@ Alp\"oge announced the results on 7--8 December 2026 and released the statements
 \url{https://alpo.ge/statements_only.tar.gz} (retrieved 8 December 2026, sha256 \texttt{8320c39d\ldots 6796})
 contains 41 Lean statement files, each containing the line
 \begin{center}\texttt{theorem statement : Statement := sorry}.\end{center}
-We use four of them, copied verbatim with that line removed. Here $\ack$ is Mathlib's Ackermann function
+We use six of them, copied verbatim with that line removed. Here $\ack$ is Mathlib's Ackermann function
 ($\ack(0,n)=n+1$, $\ack(m+1,0)=\ack(m,1)$, $\ack(m+1,n+1)=\ack(m,\ack(m+1,n))$), $\mathrm{tower}_0(x)=x$ and
 $\mathrm{tower}_{h+1}(x)=2^{\mathrm{tower}_h(x)}$.
 
@@ -89,6 +96,12 @@ $(x,y)\mapsto x^n+3y^n$ is injective on $\Q\times\Q$.
 \texttt{NoRatPairing}, saying that no $f\in\Q[x,y]$ induces a bijection $\Q\times\Q\to\Q$; and
 \texttt{PairingUnique}, saying that a real polynomial which agrees on $\N^2$ with a bijection $\N^2\to\N$ is one of
 the two Cantor polynomials (the Fueter--P\'olya conjecture).
+\item \texttt{ExtendedRiemannHypothesis} (sha256 \texttt{babfb014\ldots c477f}). For every number field $F$ there is an
+entire function $Z_F$ with $Z_F(s)=(s-1)\zeta_F(s)$ for $\operatorname{Re}s>1$ whose zeros with $\operatorname{Re}s>0$ all
+have real part $\frac12$.
+\item \texttt{SerreUniformityQuestion} (sha256 \texttt{3b3654d5\ldots f8cc}). Among its parts: for every elliptic curve
+$E/\Q$ whose period lattice has no multipliers other than integers, and every prime $p>2^{2^{161}}$, every element of
+$\mathrm{GL}_2(\mathbb{F}_p)$ is realised by the Galois action on $E[p]$.
 \end{itemize}
 
 \section{abc without a coprimality hypothesis}
@@ -245,6 +258,26 @@ This is Silverman's theorem~\cite{Sil88}. Graves and Murty~\cite{GM13} extended 
 each $k$, and Chen and Ding, then Ding~\cite{Din19}, improved the count. The Lean file copies the
 formal-conjectures definitions of Wieferich primes word for word.
 
+\section{The largest prime factor of \texorpdfstring{$n!+1$}{n!+1} (Erd\H{o}s Problem~977)}
+
+Write $P(m)$ for the largest prime factor of $m$.
+
+\begin{theorem}\label{thm:977}
+Assume \eqref{eq:abc}. Then $n!<K_1^2\,64^{\,n+P(n!+1)}$ for every $n$, and consequently $P(n!+1)/n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Put $P=P(n!+1)$. Every prime factor of $n!\,(n!+1)$ is at most $n+P$, so $\rad(n!\,(n!+1))\le\mathrm{primorial}(n+P)
+\le4^{n+P}$. The inequality \eqref{eq:abc} with index $1$ for $1+n!=n!+1$ gives $n!+1\le K_1\,8^{\,n+P}$, so
+$(n!+1)^2\le K_1^2\,64^{\,n+P}$. If $P\le Cn$ for a fixed $C$, then $n!<K_1^2\,(64^{C+1})^n$, which fails for large $n$.
+\end{proof}
+
+Erd\H{o}s Problem~977 asks whether $P(2^n-1)/n\to\infty$, which Stewart proved~\cite{Ste13}; Erd\H{o}s also asked
+the same question for $P(n!+1)$. The conclusion of Theorem~\ref{thm:977} is
+\path{Erdos977.erdos_977.variants.factorial} of~\cite{FC}, recorded there as open. Murty and Wong~\cite{MW02}
+proved the stronger bound $P(n!+1)>(1+o(1))\,n\log n$ under the abc conjecture; the point here is only that
+\eqref{eq:abc} with its explicit constant suffices for the formal statement.
+
 \section{Equal sums of like powers}
 
 Throughout this section $c\in\{\pm1\}^4$ and $A_0=\ack(13,30)$.
@@ -357,6 +390,69 @@ the only quadratic polynomials giving a bijection $\N^2\to\N$; Lew and Rosenberg
 and $4$. \texttt{PairingUnique} states the full conjecture. This is Alp\"oge's own claim, recorded here and not
 derived; we have not formalized anything about it.
 
+\section{The Extended Riemann Hypothesis: Artin's conjecture and Green's Problem~93}
+
+formal-conjectures states the Extended Riemann Hypothesis for a number field $K$ as follows: every function $Z$
+holomorphic on $\mathbb{C}\setminus\{1\}$ that agrees with the Dedekind series $\zeta_K(s)$ for $\operatorname{Re}s>1$
+has all its zeros in $0<\operatorname{Re}s<1$ on the line $\operatorname{Re}s=\frac12$
+(\texttt{ERH.extended\_riemann\_hypothesis}, recorded as open).
+
+\begin{theorem}\label{thm:erh}
+Alp\"oge's \texttt{ExtendedRiemannHypothesis} implies the Extended Riemann Hypothesis of~\cite{FC} for every number field
+(in the universe of Alp\"oge's statement, which is the universe of every use of it in~\cite{FC}).
+\end{theorem}
+
+\begin{proof}
+Let $Z_K$ be Alp\"oge's entire function and $Z$ as above. The functions $(s-1)Z(s)$ and $Z_K(s)$ are holomorphic on
+the connected open set $\mathbb{C}\setminus\{1\}$ and agree on $\operatorname{Re}s>1$, so they agree on
+$\mathbb{C}\setminus\{1\}$ by the identity theorem. A zero of $Z$ with $0<\operatorname{Re}s<1$ is then a zero of $Z_K$
+with $\operatorname{Re}s>0$, so its real part is $\frac12$.
+\end{proof}
+
+Hooley~\cite{Hoo67} proved Artin's primitive root conjecture assuming the Riemann hypothesis for the Dedekind zeta
+functions of the Kummer fields $\Q(\zeta_k,a^{1/k})$, $k$ squarefree. Breuillard and Varj\'u~\cite{BV19} proved, assuming
+the Riemann hypothesis for the fields generated by a root of a polynomial with coefficients in $\{0,1\}$, that
+$1+a_1x+\dots+a_{n-1}x^{n-1}+x^n$ with independent uniform $a_i\in\{0,1\}$ is irreducible with probability tending to
+$1$ (a conjecture of Odlyzko and Poonen~\cite{OP93}; Problem~93 in Green's list~\cite{Gre24}). formal-conjectures records both as
+solved conditional results. Theorem~\ref{thm:erh} supplies their hypotheses:
+
+\begin{corollary}\label{cor:artin}
+Assume Alp\"oge's \texttt{ExtendedRiemannHypothesis}. Then for every integer $a$ that is neither a square nor $-1$, the
+primes $p$ for which $a$ is a primitive root modulo $p$ have a positive density, equal to Artin's constant when $a$ is
+not a perfect power and its squarefree part is not $\equiv1\pmod4$ (Artin's conjecture). And Green's Problem~93 has a
+positive answer.
+\end{corollary}
+
+In Lean the theorems of Hooley and of Breuillard--Varj\'u enter as hypotheses stated exactly as in~\cite{FC}; the only
+proof is that of Theorem~\ref{thm:erh}. Alp\"oge's certified proof of November 2026 covers Dirichlet $L$-functions and
+hence only abelian fields; the Kummer fields with $k>2$ and the fields in Problem~93 are in general not abelian, so
+Corollary~\ref{cor:artin} needs the announced statement. (Consequences of the certified proof for OEIS entries are recorded in a separate note in the repository.)
+
+\section{Serre's uniformity question}
+
+Serre~\cite{Ser72} asked whether there is a constant $C$ such that, for every elliptic curve $E/\Q$ without complex
+multiplication and every prime $p>C$, the Galois action on $E[p]$ is all of $\mathrm{GL}_2(\mathbb{F}_p)$.
+formal-conjectures states this as \texttt{SerreUniformity.serre\_uniformity}, excluding CM curves by their
+$j$-invariant (the thirteen rational CM $j$-invariants), and records the conjectured value $C=37$ as a separate open
+variant.
+
+\begin{theorem}\label{thm:serre}
+Assume Alp\"oge's \texttt{SerreUniformityQuestion} and the classical fact that an elliptic curve over $\Q$ whose
+$j$-invariant is not one of the thirteen rational CM $j$-invariants has no complex multiplication. Then Serre's question
+has a positive answer, with $C=2^{2^{161}}$.
+\end{theorem}
+
+\begin{proof}
+Alp\"oge's statement gives an injective $e\colon\mathbb{F}_p^2\to E(\bar\Q)$ onto $E[p]$ such that every
+$g\in\mathrm{GL}_2(\mathbb{F}_p)$ is realised by some $\sigma\in\mathrm{Gal}(\bar\Q/\Q)$, that is, $\sigma(e(v))=e(gv)$.
+An additive automorphism $f$ of $E[p]$ gives the $\mathbb{F}_p$-linear map $e^{-1}fe$, a matrix $g$, and the
+corresponding $\sigma$ acts as $f$ on $E[p]$.
+\end{proof}
+
+The classical fact is the theory of complex multiplication together with the class number one theorem of Heegner, Baker
+and Stark~\cite{Sta67}. It is not in Mathlib, so the Lean statement takes it as an explicit hypothesis. The bound
+$2^{2^{161}}$ is Alp\"oge's; $C=37$ is not obtained.
+
 \section{Lean}
 
 {\raggedright
@@ -378,11 +474,18 @@ together with the proofs. None contains \texttt{sorry}; \texttt{\#print axioms} 
 \item \path{lean/brocard/Brocard.lean}: \path{brocard_dabrowski_of_alpoge}, \path{brocard_finite_of_alpoge}
 (Theorem~\ref{thm:brocard}).
 \item \path{lean/non_wieferich/NonWieferich.lean}: \path{infinite_not_wieferich_of_alpoge} (Theorem~\ref{thm:wief}).
+\item \path{lean/erdos977/Erdos977.lean}: \path{erdos_977_factorial_of_alpoge}, whose conclusion is the statement of
+\path{Erdos977.erdos_977.variants.factorial} word for word (Theorem~\ref{thm:977}).
 \item \path{lean/four_term/FourTerm.lean}: \path{core}, \path{core_primitive}, \path{primitive_solutions_finite},
 \path{no_solution_large} (Theorem~\ref{thm:four}); \path{lps_four_terms_of_alpoge}, \path{euler_three_of_alpoge}
 (Corollary~\ref{cor:lps}(2)).
 \item \path{lean/polynomial_maps/PolyMaps.lean}: \path{not_mathoverflow_21003_of_noRatPairing} (from
 \texttt{NoRatPairing} alone), \path{not_mathoverflow_21003_of_alpoge}, \path{friedman_of_alpoge}.
+\item \path{lean/erh_bridge/ERHBridge.lean}: \path{erh_of_alpoge} (Theorem~\ref{thm:erh}); \path{hooleyHypothesis_of_alpoge},
+\path{artin_primitive_roots_parts_i_of_alpoge}, \path{artin_primitive_roots_parts_ii_of_alpoge},
+\path{zeroOneRootFieldsRH_of_alpoge}, \path{green_93_of_alpoge} (Corollary~\ref{cor:artin}).
+\item \path{lean/serre_uniformity/SerreBridge.lean}: \path{serre_uniformity_of_alpoge}, with the CM classification as the
+hypothesis \path{CMClassification} (Theorem~\ref{thm:serre}).
 \end{itemize}
 In \path{FourTerm.lean}, \path{LanderParkinSelfridgeStatement} and \path{EulerSumOfPowersStatement} repeat the
 formal-conjectures statements word for word, and \texttt{Iff.rfl} checks that they are the conjunctions, over all
@@ -393,14 +496,17 @@ $(x\mapsto2^x)^{[6]}(421)$) are never evaluated; the proofs treat them as opaque
 \section{What is claimed}
 
 Nothing here is unconditional: every result assumes the cited statement of Alp\"oge, whose proof had not been
-released when this note was written. The mathematics of Sections~3--7 and~9 is due to the authors cited there and to
-Alp\"oge. Section~8 is a direct reading of \eqref{eq:offlines}, which Alp\"oge may himself intend as a statement about
-these equations. The contribution here is the Lean derivations from his exact statements to the exact open statements
+released when this note was written. The mathematics of Sections~3--8, 10 and~11 is due to the authors cited there and
+to Alp\"oge. Section~9 is a direct reading of \eqref{eq:offlines}, which Alp\"oge may himself intend as a statement about
+these equations, and Section~12 is a direct reading of his Serre uniformity statement together with the classical
+CM classification. The contribution here is the Lean derivations from his exact statements to the exact open statements
 in~\cite{FC}, the effective bounds that follow from his constants, and the record of what is and is not covered.
 
 \begin{thebibliography}{99}
 \bibitem{Alp26} L.~Alp\"oge, announcement of 7--8 December 2026 and \emph{statements\_only} (Lean statements,
 proofs omitted), \url{https://alpo.ge/statements_only.tar.gz}.
+\bibitem{BV19} E.~Breuillard and P.~P.~Varj\'u, Irreducibility of random polynomials of large degree, \emph{Acta Math.}
+\textbf{223} (2019), 195--249.
 \bibitem{Bre25} G.~Bresciani, A higher dimensional Hilbert irreducibility theorem, \emph{Amer. J. Math.}
 \textbf{147} (2025), no.~3, 779--794; arXiv:2101.01090.
 \bibitem{BB94} J.~Browkin and J.~Brzezi\'nski, Some remarks on the $abc$-conjecture, \emph{Math. Comp.} \textbf{62}
@@ -421,10 +527,13 @@ commit \texttt{ebeedec}.
 Ges. Z\"urich} \textbf{58} (1923), 380--386.
 \bibitem{GM13} H.~Graves and M.~R.~Murty, The $abc$ conjecture and non-Wieferich primes in arithmetic
 progressions, \emph{J. Number Theory} \textbf{133} (2013), 1809--1813.
+\bibitem{Gre24} B.~Green, 100 open problems (2024), Problem~93,
+\url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}.
 \bibitem{GT02} A.~Granville and T.~J.~Tucker, It's as easy as abc, \emph{Notices Amer. Math. Soc.} \textbf{49}
 (2002), 1224--1231.
 \bibitem{Hal71} M.~Hall, Jr., The Diophantine equation $x^3-y^2=k$, in \emph{Computers in Number Theory}
 (A.~O.~L.~Atkin and B.~J.~Birch, eds.), Academic Press, 1971, 173--198.
+\bibitem{Hoo67} C.~Hooley, On Artin's conjecture, \emph{J. reine angew. Math.} \textbf{225} (1967), 209--220.
 \bibitem{Kal19} G.~Kalai, A sort of Polymath on a famous MathOverflow problem, \emph{The polymath blog}, 9 June 2019,
 \url{https://polymathprojects.org/2019/06/09/a-sort-of-polymath-on-a-famous-mathoverflow-problem}.
 \bibitem{LM26} R.~Laniewski and K.~M\"uller, Weak Hall's conjecture, approximation gains, and continued fractions,
@@ -437,13 +546,23 @@ arXiv:2609.35252 (2026).
 Theory} \textbf{10} (1978), 192--214 and 215--243.
 \bibitem{MO21003} Z.H., Polynomial bijection from $\Q\times\Q$ to $\Q$?, MathOverflow question 21003,
 \url{https://mathoverflow.net/questions/21003}.
+\bibitem{MW02} M.~R.~Murty and S.~Wong, The $ABC$ conjecture and prime divisors of the Lucas and Lehmer sequences, in
+\emph{Number Theory for the Millennium III}, A K Peters, 2002, 43--54.
+\bibitem{OP93} A.~M.~Odlyzko and B.~Poonen, Zeros of polynomials with $0,1$ coefficients, \emph{Enseign. Math.}
+\textbf{39} (1993), 317--348.
 \bibitem{Ove93} M.~Overholt, The Diophantine equation $n!+1=m^2$, \emph{Bull. London Math. Soc.} \textbf{25} (1993), 104.
 \bibitem{Pas20} H.~Pasten, Bivariate polynomial injections and elliptic curves, \emph{Selecta Math. (N.S.)}
 \textbf{26} (2020), doi:10.1007/s00029-020-0548-x; arXiv:1811.02416.
 \bibitem{Poo10} B.~Poonen, Multivariable polynomial injections on rational numbers, \emph{Acta Arith.} \textbf{145}
 (2010), 123--127.
+\bibitem{Ser72} J.-P.~Serre, Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques,
+\emph{Invent. Math.} \textbf{15} (1972), 259--331.
 \bibitem{Sil88} J.~H.~Silverman, Wieferich's criterion and the $abc$-conjecture, \emph{J. Number Theory} \textbf{30}
 (1988), 226--237.
+\bibitem{Sta67} H.~M.~Stark, A complete determination of the complex quadratic fields of class-number one,
+\emph{Michigan Math. J.} \textbf{14} (1967), 1--27.
+\bibitem{Ste13} C.~L.~Stewart, On divisors of Lucas and Lehmer numbers, \emph{Acta Math.} \textbf{211} (2013),
+291--314.
 \bibitem{Tao19} T.~Tao, Ruling out polynomial bijections over the rationals via Bombieri--Lang?, \emph{What's new}
 (blog), 8 June 2019, \url{https://terrytao.wordpress.com/2019/06/08/ruling-out-polynomial-bijections-over-the-rationals-via-bombieri-lang/}.
 \bibitem{Wal09} M.~Waldschmidt, Perfect powers: Pillai's works and their developments, arXiv:0908.4031.

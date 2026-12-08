@@ -9,6 +9,7 @@ Paper: M. V. Prizmic, *Diophantine consequences of Alpöge's announced statement
 Alpöge's statements used (released files, with sha256):
 
 - `AbcInequalityRationals` (3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af): for every n ≥ 0 and coprime positive integers a + b = c, c ≤ tower₃(12n+90) · rad(abc)^(1+1/(n+1)), where tower₃(m) = 2^2^2^m. Since 1/(n+1) can be as small as wanted, this implies the abc conjecture.
+- `ExtendedRiemannHypothesis` (babfb014ca22748a77c0146d93eb6f8bcc41b66f978052f0078a31bb8d8c477f): for every number field F there is an entire function Z with Z(s) = (s − 1)·ζ_F(s) for Re s > 1 whose zeros with Re s > 0 all have real part 1/2. (Alpöge's certified proof of 20 November 2026 covers only Dirichlet L-functions, hence only abelian fields; this statement covers all number fields and is among the announced ones.)
 - `FourTermEquation` (d3f2dd28ba65e089b505f5f7b7d706464e4b41dcfa8828cb2b170cd33820ca2e), statement `OffLines`: a height bound for c₁x₁^N + c₂x₂^N + c₃x₃^N + c₄x₄^N = 0 over number fields, N ≥ 7, N ≠ 8, when no two terms cancel. Over ℚ with all cᵢ = ±1 it gives N·log max|xᵢ| ≤ ack(13,30) for primitive integer solutions (paper, Lemma 11 and Theorem 13).
 
 | Entry | What the comment records | Lean |
@@ -25,6 +26,8 @@ Alpöge's statements used (released files, with sha256):
 | A232802 | x! + n = y² has finitely many solutions for every n ≥ 1 | [lean/brocard](../lean/brocard) |
 | A321883 | cofinite (Brocard's equation has finitely many solutions) | [lean/brocard](../lean/brocard) |
 | A305237 | the three Pillai-type equations in its comment have finitely many solutions | [lean/pillai](../lean/pillai) |
+| A002583 | a(n)/n → ∞ (Erdős's question for n! + 1, a variant of Erdős #977) | [lean/erdos977](../lean/erdos977) |
+| A001122, A019334, A001913 | Artin's conjecture for 2, 3 and 10: infinite, with density Artin's constant A005596 in the primes (Hooley 1967 under ERH) | [lean/erh_bridge](../lean/erh_bridge) |
 
 LINKS lines (for each entry):
 
@@ -34,6 +37,13 @@ Mark Vladimir Prizmic, <a href="https://doi.org/10.5281/zenodo.24983435">Diophan
 ```
 
 Each comment is signed `- _Mark Vladimir Prizmic_, Dec 09 2026`.
+
+For A002583, A001122, A019334 and A001913 (added 9 December 2026), the second LINKS line points to the Lean folder until version 3 of the paper, which contains them, is on Zenodo:
+
+```
+Mark Vladimir Prizmic, <a href="https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos977">Lean derivation of P(n!+1)/n -> infinity from Alpöge's abc statement</a>, 2026.
+Mark Vladimir Prizmic, <a href="https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erh_bridge">Lean derivation of Hooley's hypothesis from Alpöge's ERH statement</a>, 2026.
+```
 
 ---
 
@@ -127,6 +137,30 @@ L. Alpöge announced in Dec 2026 a proof of the explicit abc inequality c <= tow
 
 ```
 L. Alpöge announced in Dec 2026 a proof of the explicit abc inequality c <= tower_3(12n+90)*rad(abc)^(1+1/(n+1)) for coprime positive integers a + b = c and every n >= 0, and released its Lean statement. It implies the case of Pillai's conjecture used in the comment above: for fixed A, B, C >= 1, A*u^s - B*v^t = C has only finitely many solutions with u, v, s, t >= 2 and (s,t) != (2,2) (Lean-checked in the Prizmic link). Each of the three equations is of this form with (A,B,C) = (1,1,2), (1,2,1) or (2,1,1) and u, v in {3, p}, and the exponents a = b = 2 give no solution with p an odd prime, so each equation has only finitely many solutions with a, b >= 2.
+```
+
+## A002583
+
+```
+L. Alpöge announced in Dec 2026 a proof of the explicit abc inequality c <= tower_3(12n+90)*rad(abc)^(1+1/(n+1)) for coprime positive integers a + b = c and every n >= 0, where tower_3(m) = 2^2^2^m, and released its Lean statement. It implies that a(n)/n -> infinity, as Erdős asked: every prime factor of n!*(n!+1) is at most n + a(n), so rad(n!*(n!+1)) <= 4^(n+a(n)), and the inequality with index 1 applied to 1 + n! = n!+1 gives n! < K^2*64^(n+a(n)) with K = tower_3(102); if a(n) <= C*n this fails for large n (Lean-checked in the Prizmic link). Murty and Wong (2002) showed that the abc conjecture gives the stronger a(n) > (1+o(1))*n*log(n).
+```
+
+## A001122
+
+```
+L. Alpöge announced in Dec 2026 a proof of the Extended Riemann Hypothesis for the Dedekind zeta function of every number field and released its Lean statement (proof not yet released). This contains the hypothesis of Hooley's theorem (1967), the Riemann hypothesis for the Dedekind zeta functions of the fields Q(zeta_k, 2^(1/k)) with k squarefree, so Artin's conjecture for 2 follows: this sequence is infinite, and the number of its terms <= x is asymptotic to A005596*x/log(x), where A005596 = 0.3739558136... is Artin's constant. The step from Alpöge's statement to Hooley's hypothesis, as stated in the formal-conjectures repository, is checked in Lean in the Prizmic link.
+```
+
+## A019334
+
+```
+L. Alpöge announced in Dec 2026 a proof of the Extended Riemann Hypothesis for the Dedekind zeta function of every number field and released its Lean statement (proof not yet released). This contains the hypothesis of Hooley's theorem (1967), the Riemann hypothesis for the Dedekind zeta functions of the fields Q(zeta_k, 3^(1/k)) with k squarefree, so Artin's conjecture for 3 follows: this sequence is infinite, and the number of its terms <= x is asymptotic to A005596*x/log(x), where A005596 = 0.3739558136... is Artin's constant (3 is not a perfect power and 3 is not == 1 (mod 4)). The step from Alpöge's statement to Hooley's hypothesis, as stated in the formal-conjectures repository, is checked in Lean in the Prizmic link.
+```
+
+## A001913
+
+```
+L. Alpöge announced in Dec 2026 a proof of the Extended Riemann Hypothesis for the Dedekind zeta function of every number field and released its Lean statement (proof not yet released). This contains the hypothesis of Hooley's theorem (1967), the Riemann hypothesis for the Dedekind zeta functions of the fields Q(zeta_k, 10^(1/k)) with k squarefree, so Artin's conjecture for 10 follows: there are infinitely many full reptend primes, and the number of them <= x is asymptotic to A005596*x/log(x), where A005596 = 0.3739558136... is Artin's constant (10 is not a perfect power and 10 is not == 1 (mod 4)). The step from Alpöge's statement to Hooley's hypothesis, as stated in the formal-conjectures repository, is checked in Lean in the Prizmic link.
 ```
 
 ---
