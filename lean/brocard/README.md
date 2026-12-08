@@ -27,6 +27,8 @@ The second set is the left-hand side of `Erdos398.erdos_398` in google-deepmind/
 ## Credit
 
 M. Overholt, *The Diophantine equation n! + 1 = m²*, Bull. London Math. Soc. 25 (1993) 104 (a weak form of Szpiro's
-conjecture implies finitely many solutions), and A. Dabrowski, *On the Diophantine equation x! + A = y²*, Nieuw Arch.
-Wisk. (4) 14 (1996) 321–324 (abc implies finitely many solutions for each `A`). The mathematics is theirs; the Lean
-derivation from Alpöge's exact statement is new. Conditional on Alpöge's announced abc theorem.
+conjecture implies finitely many solutions for `A = 1`), and A. Dąbrowski, *On the Diophantine equation x! + A = y²*,
+Nieuw Arch. Wisk. (4) 14 (1996) 321–324 (finitely many solutions **unconditionally** when `A` is not a perfect square;
+for square `A`, under a weak form of the abc conjecture). So the new content of `brocard_dabrowski_of_alpoge` is the case
+of square `A` (including Brocard's `A = 1`), made unconditional by Alpöge's abc, plus the Lean derivation from his exact
+statement. Conditional on Alpöge's announced abc theorem.

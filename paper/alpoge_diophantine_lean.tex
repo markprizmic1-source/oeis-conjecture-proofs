@@ -1,5 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1.1in]{geometry}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
@@ -18,36 +20,38 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\ack}{\operatorname{ack}}
+\newcommand{\rad}{\operatorname{rad}}
 
-\title[Fermat--Catalan, weak Hall, equal sums of like powers, maps $\Q^2\to\Q$]{Fermat--Catalan, weak Hall, equal sums of like powers, and polynomial maps $\Q\times\Q\to\Q$ from Alp\"oge's announced statements, with Lean derivations}
+\title[Diophantine consequences of Alp\"oge's statements]{Diophantine consequences of Alp\"oge's announced statements, with Lean derivations: Fermat--Catalan, Pillai, weak Hall, Brocard--Ramanujan, non-Wieferich primes, equal sums of like powers, and polynomial maps $\Q\times\Q\to\Q$}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
-\date{9 December 2026}
-\subjclass[2020]{11D41, 11D72, 11G35, 11G50, 03B35}
-\keywords{Fermat--Catalan conjecture, Hall's conjecture, abc conjecture, equal sums of like powers, Lander--Parkin--Selfridge conjecture, Euler's sum of powers conjecture, polynomial injections, Lean}
+\date{9 December 2026 (version 2)}
+\subjclass[2020]{11D41, 11D61, 11D72, 11A41, 11G50, 03B35}
+\keywords{abc conjecture, Fermat--Catalan conjecture, Pillai's conjecture, Hall's conjecture, Brocard's problem, Wieferich primes, equal sums of like powers, Lander--Parkin--Selfridge conjecture, polynomial injections, Lean}
 
 \begin{document}
 
 \begin{abstract}
 On 7--8 December 2026, L.~Alp\"oge announced proofs of several conjectures in Diophantine geometry and released
-their statements, without proofs, as Lean files. We derive four consequences in Lean~4 with Mathlib, each from his
-statements exactly as released. Where the repository formal-conjectures records the problem, the Lean target is
-its statement word for word.
+their statements, without proofs, as Lean files. We derive seven consequences in Lean~4 with Mathlib, each from his
+statements exactly as released. Where the repository formal-conjectures records the problem, we use its statements
+and definitions word for word.
 
-(1) From his abc statement: the Fermat--Catalan conjecture, with the explicit bound $c^k\le T^{1764}$,
-$T=2^{2^{2^{582}}}$, for every coprime solution of $a^m+b^n=c^k$ with $\frac1m+\frac1n+\frac1k<1$.
-(2) From the same statement: the weak form of Hall's conjecture,
-$|y^2-x^3|\gg_\varepsilon|x|^{1/2-\varepsilon}$ for all integers with $y^2\ne x^3$.
-Both are open problems in the list \texttt{FC100OpenSet2} of formal-conjectures.
-(3) From his four-term statement: for each exponent $k\ge7$, $k\ne8$, equations such as $a^k+b^k=c^k+d^k$ and
-$a^k+b^k+c^k=d^k$ have only finitely many primitive solutions in positive integers apart from the trivial ones, and none
-at all once $k\log2>\ack(13,30)$. This gives the Lander--Parkin--Selfridge conjecture for four terms and the
-three-term case of Euler's conjecture, for every $k$ with $k\log2>\ack(13,30)$.
-(4) From his Fueter--P\'olya statements: no polynomial $f\in\Q[x,y]$ induces a bijection $\Q\times\Q\to\Q$
+From his abc statement: (1) the Fermat--Catalan conjecture, with $c^k\le T^{1764}$, $T=2^{2^{2^{582}}}$, for every
+coprime solution of $a^m+b^n=c^k$ with $\frac1m+\frac1n+\frac1k<1$; (2) Pillai's conjecture: for fixed $a,b,c\ge1$,
+$ax^n-by^m=c$ has finitely many solutions with $x,y,m,n\ge2$, $(m,n)\ne(2,2)$; (3) the weak form of Hall's
+conjecture, $|y^2-x^3|\gg_\varepsilon|x|^{1/2-\varepsilon}$; (4) for every $A\ge1$, $x!+A=y^2$ has finitely many
+solutions, so Brocard's equation $n!+1=m^2$ has finitely many; (5) infinitely many primes are not Wieferich primes.
+Problems (1)--(3) are recorded as open in formal-conjectures, all three in its list \texttt{FC100OpenSet2} of 100
+important open conjectures.
+From his four-term statement: (6) for each $k\ge7$, $k\ne8$, equations such as $a^k+b^k=c^k+d^k$ and
+$a^k+b^k+c^k=d^k$ have only finitely many primitive non-trivial solutions, and none once $k\log2>\ack(13,30)$; this
+gives the Lander--Parkin--Selfridge conjecture for four terms and the three-term case of Euler's conjecture for those $k$.
+From his Fueter--P\'olya statements: (7) no polynomial $f\in\Q[x,y]$ induces a bijection $\Q\times\Q\to\Q$
 (MathOverflow~21003), while $x^n+3y^n$ induces an injection for large odd $n$ (Friedman's question).
 
-The implications in (1), (2) and (4) are known as mathematics, and the reasoning in (3) is standard. What is new is
-the machine-checked passage from Alp\"oge's exact statements to the exact open statements, with his constants carried
+The implications from abc are classical, and the others are direct readings of Alp\"oge's statements. What is new is
+the machine-checked passage from his exact statements to the exact open statements, with his constants carried
 through. Everything is conditional on his announced theorems, whose proofs are not yet public.
 \end{abstract}
 
@@ -67,7 +71,7 @@ $\mathrm{tower}_{h+1}(x)=2^{\mathrm{tower}_h(x)}$.
 \item \texttt{AbcInequalityRationals} (sha256 \texttt{3272d992\ldots f1af}). For every $n\ge0$ and coprime
 $a,b\ge1$ with $a+b=c$:
 \begin{equation}\tag{abc}\label{eq:abc}
-c\ \le\ \mathrm{tower}_3(12n+90)\,\operatorname{rad}(abc)^{1+\frac1{n+1}}.
+c\ \le\ K_n\,\rad(abc)^{1+\frac1{n+1}},\qquad K_n=\mathrm{tower}_3(12n+90).
 \end{equation}
 \item \texttt{FourTermEquation} (sha256 \texttt{d3f2dd28\ldots 0ca2e}); its statement is \texttt{OffLines}. Let $F$
 be a number field, $N\ge7$ with $N\ne8$, and $c,x\in F^4$ with all $c_i\neq0$, $\sum_i c_ix_i^N=0$, and
@@ -87,6 +91,25 @@ $(x,y)\mapsto x^n+3y^n$ is injective on $\Q\times\Q$.
 the two Cantor polynomials (the Fueter--P\'olya conjecture).
 \end{itemize}
 
+\section{abc without a coprimality hypothesis}
+
+Several of the arguments below apply \eqref{eq:abc} to equations whose terms need not be coprime. The following
+lemma (\texttt{abc\_gcd} in the Lean files) handles this once and for all.
+
+\begin{lemma}\label{lem:gcd}
+Assume \eqref{eq:abc}, and let $\varepsilon=\frac1{n+1}$. If $A,B\ge1$, $A+B=C$, and $P\ge1$ is divisible by every
+prime factor of $AC$, then $C\le K_n\,(PB)^{1+\varepsilon}$.
+\end{lemma}
+
+\begin{proof}
+Let $g=\gcd(A,C)$; it divides $B$. The triple $(A/g,B/g,C/g)$ is coprime, and every prime factor of its product
+divides $P$ or $B/g$, so its radical is at most $P\cdot B/g$. By \eqref{eq:abc},
+$C/g\le K_n(PB/g)^{1+\varepsilon}$, so $C\le K_n\,g^{-\varepsilon}(PB)^{1+\varepsilon}\le K_n(PB)^{1+\varepsilon}$.
+\end{proof}
+
+The factor $g$ cancels. Bounding the radical of $B/g$ by $B$ instead of $B/g$ would lose it, and in Hall's problem
+below would give only the exponent $\frac14$.
+
 \section{The Fermat--Catalan conjecture}
 
 \begin{lemma}\label{lem:4142}
@@ -102,7 +125,7 @@ $\frac56+\frac17=\frac{41}{42}$. Otherwise $m,n,k\le6$ and the claim is checked 
 
 \begin{theorem}\label{thm:fc}
 Assume \eqref{eq:abc}. Let $a,b,c,m,n,k\ge1$ with $\gcd(a,b)=1$, $a^m+b^n=c^k$ and
-$\frac1m+\frac1n+\frac1k<1$. Then $c^k\le T^{1764}$, where $T=\mathrm{tower}_3(582)=2^{2^{2^{582}}}$.
+$\frac1m+\frac1n+\frac1k<1$. Then $c^k\le T^{1764}$, where $T=K_{41}=\mathrm{tower}_3(582)=2^{2^{2^{582}}}$.
 Consequently:
 \begin{enumerate}
 \item only finitely many triples $(a^m,b^n,c^k)$ arise; this is the Fermat--Catalan conjecture in the form recorded
@@ -113,11 +136,10 @@ in~\cite{FC};
 
 \begin{proof}
 Put $A=a^m$, $B=b^n$, $C=c^k$, so $A+B=C$ and $\gcd(A,B)=1$. Every prime dividing $ABC$ divides $abc$, so
-$\operatorname{rad}(ABC)\le abc$. From $A,B\le C$ we get $a\le C^{1/m}$, $b\le C^{1/n}$, $c=C^{1/k}$, hence by
-Lemma~\ref{lem:4142} $abc\le C^{41/42}$ (note $C\ge1$). Apply \eqref{eq:abc} with $n=41$, i.e.\ exponent
-$1+\frac1{42}=\frac{43}{42}$:
+$\rad(ABC)\le abc$. From $A,B\le C$ we get $a\le C^{1/m}$, $b\le C^{1/n}$, $c=C^{1/k}$, hence by
+Lemma~\ref{lem:4142} $abc\le C^{41/42}$ (note $C\ge1$). Apply \eqref{eq:abc} with $n=41$:
 \[
-C\ \le\ T\,\operatorname{rad}(ABC)^{43/42}\ \le\ T\,C^{\frac{41}{42}\cdot\frac{43}{42}}=T\,C^{1763/1764}.
+C\ \le\ T\,\rad(ABC)^{43/42}\ \le\ T\,C^{\frac{41}{42}\cdot\frac{43}{42}}=T\,C^{1763/1764}.
 \]
 Hence $C^{1/1764}\le T$. For~(1), $A$ and $B$ are at most $C$, so all three entries are at most $T^{1764}$.
 For~(2), if $a\ge2$ then $m<2^m\le a^m\le T^{1764}$ and $a\le T^{1764}$, and likewise for the other coordinates.
@@ -132,6 +154,27 @@ shows that Beal's conjecture has at most finitely many counterexamples $(A,B,C,x
 no base can be $1$), all with $C^z\le T^{1764}$; it does not rule them out.
 \end{remark}
 
+\section{Pillai's conjecture}
+
+\begin{theorem}\label{thm:pillai}
+Assume \eqref{eq:abc}. Let $a,b,c\ge1$. Then $ax^n-by^m=c$ has only finitely many solutions $(x,y,m,n)$ with
+$x,y,m,n\ge2$ and $(m,n)\ne(2,2)$. More precisely, every solution has
+$x,y,m,n\le ax^n\le\exp\!\big(\tfrac{72}{7}\big(\log K_{11}+\tfrac{13}{12}\log(abc)\big)\big)$.
+\end{theorem}
+
+\begin{proof}
+Put $H=ax^n=by^m+c$. Lemma~\ref{lem:gcd} with $(A,B,C)=(by^m,c,H)$, $P=abxy$ and $n=11$ gives
+$H\le K_{11}(abcxy)^{13/12}$. Since $x^n\le H$ and $y^m\le H$, we have $\log x\le\frac1n\log H$ and
+$\log y\le\frac1m\log H$, and $\frac1m+\frac1n\le\frac56$ because $(m,n)\ne(2,2)$. Taking logarithms,
+$\log H\le\log K_{11}+\frac{13}{12}\big(\log(abc)+\frac56\log H\big)$, i.e.\
+$\frac7{72}\log H\le\log K_{11}+\frac{13}{12}\log(abc)$. Finally $x\le x^n\le H$, $y\le y^m\le H$, $n<2^n\le x^n$ and
+$m<2^m\le y^m$.
+\end{proof}
+
+The theorem is \texttt{Catalan.pillais\_conjecture} of~\cite{FC} (stated there with truncated subtraction on $\N$,
+which for $c\ge1$ is the same equation). That abc implies Pillai's conjecture is classical; see Waldschmidt's
+survey~\cite{Wal09} for its history. The excluded case $x^2-y^2=c$ has finitely many solutions by factoring.
+
 \section{The weak Hall conjecture}
 
 Hall~\cite{Hal71} conjectured that $|y^2-x^3|>C\sqrt{|x|}$ whenever $y^2\ne x^3$. The weak form allows a loss of
@@ -144,25 +187,63 @@ $x,y\in\Z$ with $y^2\ne x^3$.
 
 \begin{proof}
 If $x<0$ then $|y^2-x^3|\ge|x|^3\ge|x|^{1/2-\varepsilon}$; if $x=0$ the right-hand side is at most $C$ while
-$|y^2|\ge1$; if $y=0$ then $|y^2-x^3|=x^3$. So let $x\ge1$, $y\ne0$, and put $X=x$, $Y=|y|$, $D=|Y^2-X^3|\ge1$,
-$H=\max(X^3,Y^2)$ and $g=\gcd(X^3,Y^2)$, which divides $D$. Dividing $\min(X^3,Y^2)+D=H$ by $g$ gives a coprime triple
-whose radical is at most $\operatorname{rad}(X)\operatorname{rad}(Y)\cdot D/g\le XYD/g$. By \eqref{eq:abc} with
-$\eta=\frac1{n+1}$ and $K=\mathrm{tower}_3(12n+90)$,
-\[
-\frac Hg\ \le\ K\Big(\frac{XYD}{g}\Big)^{1+\eta},\qquad\text{so}\qquad H\ \le\ K\,g^{-\eta}(XYD)^{1+\eta}\ \le\ K(XYD)^{1+\eta}.
-\]
-Since $X\le H^{1/3}$ and $Y\le H^{1/2}$, taking logarithms gives
-$(1+\eta)\log D\ge\frac{1-5\eta}{6}\log H-\log K\ge\frac{1-5\eta}{2}\log X-\log K$, hence
-$D\ge K^{-1/(1+\eta)}X^{1/2-3\eta}$ (use $\frac{1-5\eta}2\ge(1+\eta)(\frac12-3\eta)$). Choose $n$ with
-$3\eta\le\min(\varepsilon,\frac12)$ and $C=\frac12\min(K^{-1/(1+\eta)},1)$.
+$|y^2|\ge1$; if $y=0$ then $|y^2-x^3|=x^3$. So let $x\ge1$, $y\ne0$, and put $X=x$, $Y=|y|$, $D=|Y^2-X^3|\ge1$ and
+$H=\max(X^3,Y^2)$. Lemma~\ref{lem:gcd}, applied to $\min(X^3,Y^2)+D=H$ with $P=XY$ and $\eta=\frac1{n+1}$, gives
+$H\le K_n(XYD)^{1+\eta}$. Since $X\le H^{1/3}$ and $Y\le H^{1/2}$, taking logarithms gives
+$(1+\eta)\log D\ge\frac{1-5\eta}{6}\log H-\log K_n\ge\frac{1-5\eta}{2}\log X-\log K_n$, hence
+$D\ge K_n^{-1/(1+\eta)}X^{1/2-3\eta}$ (use $\frac{1-5\eta}2\ge(1+\eta)(\frac12-3\eta)$). Choose $n$ with
+$3\eta\le\min(\varepsilon,\frac12)$ and $C=\frac12\min(K_n^{-1/(1+\eta)},1)$.
 \end{proof}
 
 \begin{remark}
-The point of the argument is that the factor $g$ cancels. Bounding $\operatorname{rad}(D/g)$ by $D$ instead of
-$D/g$ would lose a factor $g\le D$ and give only the exponent $\frac14$. That abc implies the weak Hall conjecture
-is classical (see e.g.~\cite{Duj11}); Laniewski and M\"uller~\cite{LM26} also recover it for all solutions, not only
-those with $\gcd(x,y)=1$. The Lean proof covers all integers $x,y$ with $y^2\ne x^3$.
+That abc implies the weak Hall conjecture is classical (see e.g.~\cite{Duj11}); Laniewski and M\"uller~\cite{LM26}
+also recover it for all solutions, not only those with $\gcd(x,y)=1$. The Lean proof covers all integers $x,y$
+with $y^2\ne x^3$.
 \end{remark}
+
+\section{Brocard--Ramanujan and D\k{a}browski}
+
+\begin{theorem}\label{thm:brocard}
+Assume \eqref{eq:abc}. For every $A\ge1$, the equation $x!+A=y^2$ has only finitely many solutions in natural
+numbers. In particular the set $\{n:\ n!+1\text{ is a square}\}$ of Brocard's problem is finite.
+\end{theorem}
+
+\begin{proof}
+Every prime factor of $x!\,y^2$ divides $P=\mathrm{primorial}(x)\cdot y\le4^xy$. Lemma~\ref{lem:gcd}, applied to
+$x!+A=y^2$ with this $P$ and $n=1$, gives $y^2\le K_1(4^xyA)^{3/2}$; squaring, $y\le K_1^2A^364^x$, so
+$x!<y^2\le K_1^4A^64096^x$. This fails for all large $x$, so $x$ is bounded, and then so is $y$.
+\end{proof}
+
+\begin{remark}
+Overholt~\cite{Ove93} showed that a weak form of Szpiro's conjecture gives finiteness for $A=1$. D\k{a}browski~\cite{Dab96}
+proved finiteness unconditionally when $A$ is not a perfect square, and for square $A$ under a weak form of the abc
+conjecture. So what Alp\"oge's statement adds is the case of square $A$, including Brocard's $A=1$. The set
+$\{n:\ n!+1=m^2\}$ is the one in \texttt{Erdos398.erdos\_398} of~\cite{FC} (Erd\H{o}s Problem~\#398), which asks
+whether it equals $\{4,5,7\}$; finiteness does not decide that.
+\end{remark}
+
+\section{Infinitely many non-Wieferich primes}
+
+A prime $p$ is a Wieferich prime if $p^2\mid2^{p-1}-1$; only $1093$ and $3511$ are known. Whether there are infinitely
+many is open (\texttt{WieferichPrime.infinite\_isWieferichPrime} in~\cite{FC}); the complementary question, whether
+infinitely many primes are \emph{not} Wieferich, is also open unconditionally.
+
+\begin{theorem}\label{thm:wief}
+Assume \eqref{eq:abc}. Infinitely many primes are not Wieferich primes.
+\end{theorem}
+
+\begin{proof}
+(a) If a prime $p$ divides $2^k-1$ exactly once, $p$ is not Wieferich: if $2^{p-1}\equiv1\pmod{p^2}$ and $2^k=1+pt$,
+then $1\equiv(2^{p-1})^k=(1+pt)^{p-1}\equiv1+(p-1)pt\pmod{p^2}$, so $p\mid t$ and $p^2\mid2^k-1$. (b) Let $S(m)$ be the
+product of the primes dividing $m$ exactly once; then $\rad(m)^2\le S(m)\,m$. (c) \eqref{eq:abc} with $n=1$ for
+$1+(2^k-1)=2^k$ gives $2^k\le K_1(2\rad(2^k-1))^{3/2}$; squaring twice and using (b),
+$2^k\le64K_1^4S(2^k-1)^3$. (d) If only finitely many primes were non-Wieferich, by (a) every $S(2^k-1)$ would divide
+their product, contradicting (c) for large $k$.
+\end{proof}
+
+This is Silverman's theorem~\cite{Sil88}. Graves and Murty~\cite{GM13} extended it to primes $p\equiv1\pmod k$ for
+each $k$, and Chen and Ding, then Ding~\cite{Din19}, improved the count. The Lean file copies the
+formal-conjectures definitions of Wieferich primes word for word.
 
 \section{Equal sums of like powers}
 
@@ -280,17 +361,23 @@ derived; we have not formalized anything about it.
 
 {\raggedright
 Each file below begins with Alp\"oge's statement file(s) verbatim (minus the \texttt{sorry} line and duplicate
-header lines) and contains the needed statements from~\cite{FC} (commit \texttt{ebeedec}) verbatim, together with the
-proofs. None contains \texttt{sorry}; \texttt{\#print axioms} reports only \texttt{propext},
+header lines) and contains the needed statements and definitions from~\cite{FC} (commit \texttt{ebeedec}) verbatim,
+together with the proofs. None contains \texttt{sorry}; \texttt{\#print axioms} reports only \texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}. Lean~v4.33.1, Mathlib \texttt{0df444a3}. Repository
 \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}.
 \begin{itemize}
-\item \path{lean/fermat_catalan/FermatCatalan.lean}: \path{fermat_catalan_of_alpoge} (the statement
-\path{FermatCatalanConjecture.fermatCatalanConjecture}), \path{fermat_catalan_effective},
+\item \path{lean/fermat_catalan/FermatCatalan.lean}: \path{fermat_catalan_of_alpoge} (its conclusion is the statement of
+\path{FermatCatalanConjecture.fermat_catalan}), \path{fermat_catalan_effective},
 \path{fermat_catalan_tuples_of_alpoge} (Theorem~\ref{thm:fc}).
+\item \path{lean/pillai/Pillai.lean}: \path{pillais_conjecture_of_alpoge}, whose binders and conclusion are those of
+\path{Catalan.pillais_conjecture} word for word (Theorem~\ref{thm:pillai}).
 \item \path{lean/weak_hall/WeakHall.lean}: \path{weak_hall_of_alpoge}, which proves
 \texttt{Hall.HallConjectureExp} $(2^{-1}-\varepsilon)$ for every $\varepsilon>0$, i.e.\ the statement of
-\path{Hall.weak_hall_conjecture} (Theorem~\ref{thm:hall}); the key steps are \path{abc_gcd} and \path{hall_real}.
+\path{Hall.weak_hall_conjecture} (Theorem~\ref{thm:hall}); the key steps are \path{abc_gcd} (Lemma~\ref{lem:gcd}) and
+\path{hall_real}.
+\item \path{lean/brocard/Brocard.lean}: \path{brocard_dabrowski_of_alpoge}, \path{brocard_finite_of_alpoge}
+(Theorem~\ref{thm:brocard}).
+\item \path{lean/non_wieferich/NonWieferich.lean}: \path{infinite_not_wieferich_of_alpoge} (Theorem~\ref{thm:wief}).
 \item \path{lean/four_term/FourTerm.lean}: \path{core}, \path{core_primitive}, \path{primitive_solutions_finite},
 \path{no_solution_large} (Theorem~\ref{thm:four}); \path{lps_four_terms_of_alpoge}, \path{euler_three_of_alpoge}
 (Corollary~\ref{cor:lps}(2)).
@@ -306,11 +393,10 @@ $(x\mapsto2^x)^{[6]}(421)$) are never evaluated; the proofs treat them as opaque
 \section{What is claimed}
 
 Nothing here is unconditional: every result assumes the cited statement of Alp\"oge, whose proof had not been
-released when this note was written. The mathematics of Theorems~\ref{thm:fc} and~\ref{thm:hall} and of
-Section~5 is due to the authors cited there and to Alp\"oge. Section~4 is a direct reading of \eqref{eq:offlines},
-which Alp\"oge may himself intend as a statement about these equations. The contribution here is the Lean
-derivations from his exact statements to the exact open statements in~\cite{FC}, the effective bounds that follow
-from his constants, and the record of what is and is not covered.
+released when this note was written. The mathematics of Sections~3--7 and~9 is due to the authors cited there and to
+Alp\"oge. Section~8 is a direct reading of \eqref{eq:offlines}, which Alp\"oge may himself intend as a statement about
+these equations. The contribution here is the Lean derivations from his exact statements to the exact open statements
+in~\cite{FC}, the effective bounds that follow from his constants, and the record of what is and is not covered.
 
 \begin{thebibliography}{99}
 \bibitem{Alp26} L.~Alp\"oge, announcement of 7--8 December 2026 and \emph{statements\_only} (Lean statements,
@@ -321,14 +407,20 @@ proofs omitted), \url{https://alpo.ge/statements_only.tar.gz}.
 (1994), 931--939.
 \bibitem{Cor99} G.~Cornelissen, Stockage diophantien et hypoth\`ese abc g\'en\'eralis\'ee, \emph{C. R. Acad.
 Sci. Paris S\'er. I Math.} \textbf{328} (1999), no.~1, 3--8.
+\bibitem{Dab96} A.~D\k{a}browski, On the Diophantine equation $x!+A=y^2$, \emph{Nieuw Arch. Wisk. (4)} \textbf{14}
+(1996), 321--324.
 \bibitem{DG95} H.~Darmon and A.~Granville, On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$, \emph{Bull. London
 Math. Soc.} \textbf{27} (1995), 513--543.
+\bibitem{Din19} Y.~Ding, Non-Wieferich primes under the $abc$ conjecture, \emph{C. R. Math. Acad. Sci. Paris}
+\textbf{357} (2019), 483--486.
 \bibitem{Duj11} A.~Dujella, On Hall's conjecture, arXiv:1005.3448.
 \bibitem{Elk88} N.~D.~Elkies, On $A^4+B^4+C^4=D^4$, \emph{Math. Comp.} \textbf{51} (1988), 825--835.
 \bibitem{FC} Google DeepMind, formal-conjectures, \url{https://github.com/google-deepmind/formal-conjectures},
 commit \texttt{ebeedec}.
 \bibitem{FP23} R.~Fueter and G.~P\'olya, Rationale Abz\"ahlung der Gitterpunkte, \emph{Vierteljschr. Naturforsch.
 Ges. Z\"urich} \textbf{58} (1923), 380--386.
+\bibitem{GM13} H.~Graves and M.~R.~Murty, The $abc$ conjecture and non-Wieferich primes in arithmetic
+progressions, \emph{J. Number Theory} \textbf{133} (2013), 1809--1813.
 \bibitem{GT02} A.~Granville and T.~J.~Tucker, It's as easy as abc, \emph{Notices Amer. Math. Soc.} \textbf{49}
 (2002), 1224--1231.
 \bibitem{Hal71} M.~Hall, Jr., The Diophantine equation $x^3-y^2=k$, in \emph{Computers in Number Theory}
@@ -345,12 +437,16 @@ arXiv:2609.35252 (2026).
 Theory} \textbf{10} (1978), 192--214 and 215--243.
 \bibitem{MO21003} Z.H., Polynomial bijection from $\Q\times\Q$ to $\Q$?, MathOverflow question 21003,
 \url{https://mathoverflow.net/questions/21003}.
+\bibitem{Ove93} M.~Overholt, The Diophantine equation $n!+1=m^2$, \emph{Bull. London Math. Soc.} \textbf{25} (1993), 104.
 \bibitem{Pas20} H.~Pasten, Bivariate polynomial injections and elliptic curves, \emph{Selecta Math. (N.S.)}
 \textbf{26} (2020), doi:10.1007/s00029-020-0548-x; arXiv:1811.02416.
 \bibitem{Poo10} B.~Poonen, Multivariable polynomial injections on rational numbers, \emph{Acta Arith.} \textbf{145}
 (2010), 123--127.
+\bibitem{Sil88} J.~H.~Silverman, Wieferich's criterion and the $abc$-conjecture, \emph{J. Number Theory} \textbf{30}
+(1988), 226--237.
 \bibitem{Tao19} T.~Tao, Ruling out polynomial bijections over the rationals via Bombieri--Lang?, \emph{What's new}
 (blog), 8 June 2019, \url{https://terrytao.wordpress.com/2019/06/08/ruling-out-polynomial-bijections-over-the-rationals-via-bombieri-lang/}.
+\bibitem{Wal09} M.~Waldschmidt, Perfect powers: Pillai's works and their developments, arXiv:0908.4031.
 \end{thebibliography}
 
 \end{document}
