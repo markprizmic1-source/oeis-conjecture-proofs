@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 827 |
+| [New proofs](#new-proofs) | 837 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 298 |
 | [Errata: misprints in OEIS formulas](#errata) | 134 |
 
@@ -47,7 +47,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 185 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 52 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 62 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -298,6 +298,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A293777](https://oeis.org/A293777)/[A293778](https://oeis.org/A293778)/[A340545](https://oeis.org/A340545) | no centrally symmetric diagonal Latin squares of order n ≡ 2 (mod 4) | [A293777_family.md](../notes/dec2026b/A293777_family.md) |
 | [A300296](https://oeis.org/A300296) | b(n)/a(n) ∈ {1, 2, 4} | [A300296.md](../notes/dec2026b/A300296.md) |
 | [A322366](https://oeis.org/A322366) | a(n) = n + 1 − 2g(n) when n has at least two prime factors | [A322366.md](../notes/dec2026b/A322366.md) |
+| [A325444](https://oeis.org/A325444), [A325496](https://oeis.org/A325496), [A325518](https://oeis.org/A325518), [A325520](https://oeis.org/A325520), [A325522](https://oeis.org/A325522), [A325526](https://oeis.org/A325526), [A325528](https://oeis.org/A325528), [A325530](https://oeis.org/A325530), [A325541](https://oeis.org/A325541) | Kimberling's greedy sets for two affine maps: every gap of the set is at most the conjectured bound (parentless numbers form residue classes mod 6) | [kimberling_greedy_gaps.md](../notes/dec2026b/kimberling_greedy_gaps.md) |
+| [A325542](https://oeis.org/A325542) | the complement of the (2x+1, 3x+2) set has all gaps ≤ 7 (images of the parentless classes mod 36) | [kimberling_greedy_gaps.md](../notes/dec2026b/kimberling_greedy_gaps.md) |
 | [A270392](https://oeis.org/A270392) | nonzero terms are divisible by 3 unless 9 ∣ n (by 9 when 3 ∤ n), by lifting the exponent | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 | [A360128](https://oeis.org/A360128) | zero terms occur only at even n | [short_results_dec8.md](../notes/dec2026b/short_results_dec8.md) |
 | [A087000](https://oeis.org/A087000) | a(n) is the least k with A028416(n) ∣ 10^k + 1 | [short_results_dec8c.md](../notes/dec2026b/short_results_dec8c.md) |
