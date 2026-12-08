@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 907 |
+| [New proofs](#new-proofs) | 909 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 299 |
 | [Errata: misprints in OEIS formulas](#errata) | 142 |
 
@@ -54,7 +54,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 213 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 103 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 105 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -300,6 +300,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A069741](https://oeis.org/A069741) | the numerator of det[1/(2^i+2^j)] is a perfect square, with the exact exponent of every odd prime | [A069741.md](../notes/dec2026b/A069741.md) |
 | [A395419](https://oeis.org/A395419) | Marcus: the even terms are exactly twice the terms of A383268 | [A072987_A395419.md](../notes/dec2026b/A072987_A395419.md) |
 | [A078595](https://oeis.org/A078595) | a(n) = 0 for n ≥ 43 | [A078595.md](../notes/dec2026b/A078595.md) |
+| [A079151](https://oeis.org/A079151), [A301590](https://oeis.org/A301590) | A079151 ∖ {13} is a subsequence of A301590 (Hasler: “Can it be proved?”): Π_{q∈S}(q−1) = p−1 over an odd set S ≠ {p} needs Ω(p−1) ≥ 4, except p − 1 = 4r with 2r+1 prime, which mod 3 forces p = 13 | [A079151_A301590.md](../notes/dec2026b/A079151_A301590.md) |
 | [A121150](https://oeis.org/A121150) | a(n) = n + ⌊√(4n−3)⌋ + 2, from the Harary–Harborth minimum-perimeter theorem | [A121150.md](../notes/dec2026b/A121150.md) |
 | [A140412](https://oeis.org/A140412) | det[lcm(i², j²)] = Π_k J₂(k)·rad(k)²·μ(rad(k)) | [A140412.md](../notes/dec2026b/A140412.md) |
 | [A195052](https://oeis.org/A195052) | d(24n−1)/2 has the same parity as spt(n) | [A195052.md](../notes/dec2026b/A195052.md) |
