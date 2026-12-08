@@ -20,7 +20,7 @@
 \title[Erd\H{o}s \#782 under Lang's conjecture]{Erd\H{o}s Problem \#782 (squares: quasi-progressions and Hilbert cubes) under Lang's conjecture: a complete proof, a Lean check of the reduction, and the status after Alp\"oge's December 2026 announcement}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
-\date{8 December 2026 (version 2)}
+\date{8 December 2026 (version 3)}
 \subjclass[2020]{11B30, 11D09, 11G30, 14G05}
 \keywords{Erd\H{o}s problems, Hilbert cubes, squares, quasi-progressions, uniformity of rational points, Lang's conjecture, Vojta's conjecture, Lean}
 
@@ -42,7 +42,10 @@ are answered \emph{no} under Lang's conjecture. The elementary reduction is chec
 On 7--8 December 2026, L.~Alp\"oge announced a proof of Vojta's conjecture, including Bombieri--Lang; only
 Lean statement files are public so far. If his theorem gives Lang's conjecture for varieties of general type
 of \emph{every} dimension over~$\Q$, Problem~\#782 is answered: no to both parts. It remains open until those
-proofs are released and verified.
+proofs are released and verified. Independently of Lang, we show unconditionally that a cube with two distinct
+generators $b_i<b_j$ has dimension bounded in terms of the Mordell--Weil ranks of two elliptic curves with full
+rational $2$-torsion attached to $(b_i,b_j)$. So \#782 also follows if ranks of such curves are bounded outside a
+finite set, as the Park--Poonen--Voight--Wood heuristic predicts.
 \end{abstract}
 
 \maketitle
@@ -224,7 +227,8 @@ The bounds are ineffective: no value of $B(2)$ is known, even conditionally.
 \begin{remark}[What does not suffice]
 Lang's conjecture for surfaces, effective Mordell (which bounds heights, not counts) and abc are not enough for
 this route by themselves. It needs Theorem~\ref{thm:CHM}, hence Conjecture~L in all dimensions. Uniformity is
-needed only for the two-parameter family $C_{a_1,a_2}$.
+needed only for the two-parameter family $C_{a_1,a_2}$. Section~\ref{sec:ranks} gives a different route through
+ranks.
 \end{remark}
 
 \begin{remark}[A computation for part (i)]
@@ -234,6 +238,108 @@ roughly $C/2+O(1)$. The extremal examples are runs of consecutive small squares,
 $C=4$. Near-progressions at larger height do occur, such as $49,225,400,576$ (gaps $176,175,176$, so $C=1$), so
 the data are consistent with a negative answer to (i) but prove nothing. Corollary~\ref{cor:main} does not use
 them.
+\end{remark}
+
+
+\section{A route through ranks, without Lang's conjecture}\label{sec:ranks}
+
+The curves $C_{a_1,a_2}$ have extra automorphisms, so their Jacobians split. Combined with the uniform Mordell
+theorem of Dimitrov--Gao--Habegger and K\"uhne, this gives an unconditional bound in terms of ranks.
+
+For $0<a_1<a_2$, let $E_1$ and $E_2$ be the elliptic curves
+\[
+E_1:\ Y^2=(U+a_1)(U+a_2)(U+a_1+a_2),\qquad E_2:\ W^2=U(U+a_1)(U+a_2)(U+a_1+a_2),
+\]
+where $E_2$ is the genus-one quartic, an elliptic curve with origin at the rational point $(0,0)$. Both have all
+their $2$-torsion rational. For $E_1$ this is clear. For $E_2$, the quartic has four rational roots.
+
+\begin{lemma}\label{lem:split}
+$\operatorname{Jac}(C_{a_1,a_2})$ is isogenous over $\Q$ to $E_1\times E_2$. In particular
+$\operatorname{rk}\operatorname{Jac}(C_{a_1,a_2})(\Q)=\operatorname{rk}E_1(\Q)+\operatorname{rk}E_2(\Q)$.
+\end{lemma}
+
+\begin{proof}
+The involutions $\sigma(x,y)=(-x,y)$ and $\tau(x,y)=(-x,-y)$ are defined over $\Q$, commute, and $\sigma\tau$ is the
+hyperelliptic involution.
+\begin{itemize}
+\item The quotient by $\sigma$ is $E_1$, via $U=x^2$, $Y=y$.
+\item The quotient by $\tau$ is $E_2$, via $U=x^2$, $W=xy$, since $W^2=x^2y^2=Uf$.
+\item The quotient by $\sigma\tau$ is $\mathbb{P}^1$.
+\end{itemize}
+By Kani--Rosen \cite[Thm.~B]{KR89} for the group $\{1,\sigma,\tau,\sigma\tau\}$, the Jacobian is isogenous over
+$\Q$ to $E_1\times E_2$. Isogenous abelian varieties have the same rank. We checked the splitting numerically: for
+five pairs $(a_1,a_2)$ and every prime $p<400$ of good reduction, $a_p(C)=a_p(E_1)+a_p(E_2)$.
+\end{proof}
+
+\begin{theorem}[Dimitrov--Gao--Habegger \cite{DGH21}, K\"uhne \cite{Kue21}]\label{thm:DGHK}
+There is an absolute constant $c\ge1$ such that every smooth projective curve $C$ of genus $2$ over $\Q$ satisfies
+$\#C(\Q)\le c^{\,1+\operatorname{rk}\operatorname{Jac}(C)(\Q)}$.
+\end{theorem}
+
+In \cite{DGH21,Kue21} the bound is stated for $\#(C(\Q)-P_0)$ with $P_0\in C(\Q)$. Our curves have rational points at
+infinity, and enlarging $c$ absorbs the extra point.
+
+\begin{theorem}[unconditional]\label{thm:ranks}
+Let $(a_0;b_1,\dots,b_d)$ be a presentation, with all $b_i>0$, whose cube lies in the squares, and suppose
+$b_i<b_j$. Let $\rho=\operatorname{rk}E_1(\Q)+\operatorname{rk}E_2(\Q)$ for $(a_1,a_2)=(b_i,b_j)$. Then
+\[
+d\ \le\ \tfrac14c^{\,1+\rho}+1,\qquad\text{and}\qquad 2^d\le c^{\,1+\rho}\ \text{if the $2^d$ elements of the cube are
+distinct.}
+\]
+\end{theorem}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:count} gives $\#C_{b_i,b_j}(\Q)\ge4|X|$, with $|X|\ge d-1$, and $|X|=2^{d-2}$
+when the elements are distinct. Apply Theorem~\ref{thm:DGHK} and Lemma~\ref{lem:split}.
+\end{proof}
+
+Unconditionally, then, a high-dimensional cube of squares forces large Mordell--Weil rank on $E_1\times E_2$ for
+\emph{every} pair of distinct generators.
+
+\begin{corollary}\label{cor:ranks}
+Suppose there is $R$ such that all but finitely many elliptic curves over $\Q$ with full rational $2$-torsion have
+rank at most $R$. Then $\sup_{0<a_1<a_2}\#C_{a_1,a_2}(\Q)<\infty$, and both parts of \#782 have answer \emph{no}.
+\end{corollary}
+
+\begin{proof}
+Note first that $C_{\mu^2a_1,\mu^2a_2}\cong C_{a_1,a_2}$ over $\Q$, via $x\mapsto\mu x$, $y\mapsto\mu^3y$. The same
+substitution with $U\mapsto\mu^2U$ gives $E_1$, and $E_2$ depends only on $a_2/a_1$. Consider three cases.
+
+\emph{$E_1$ is one of the finitely many exceptional curves.} An isomorphism of $E_1$ with a fixed curve
+$Y^2=(U-r_1)(U-r_2)(U-r_3)$ has the form $U\mapsto\mu^2U+t$. So $\{-a_1,-a_2,-(a_1+a_2)\}=\{\mu^2r_k+t\}$. The relation
+between the three roots fixes $t$ for each of the six orderings. Hence $(a_1,a_2)$ lies in finitely many classes
+up to $\mu^2$-scaling. These give finitely many curves $C$ up to isomorphism, each with finitely many points
+(Faltings).
+
+\emph{$E_1$ is not exceptional but $E_2$ is.} Then $\rho\le R+R'$, where $R'$ is the largest rank among the finitely
+many exceptional curves.
+
+\emph{Neither is exceptional.} Then $\rho\le2R$.
+
+In every case, Theorem~\ref{thm:DGHK} and Lemma~\ref{lem:split} bound $\#C_{a_1,a_2}(\Q)$ uniformly. Then
+Proposition~\ref{prop:count} and Theorem~\ref{thm:BEF} give the conclusion, as in Corollary~\ref{cor:main}.
+\end{proof}
+
+\begin{remark}
+The Park--Poonen--Voight--Wood heuristic \cite{PPVW19} predicts that all but finitely many elliptic curves over
+$\Q$ have rank at most $21$, which would imply the hypothesis of Corollary~\ref{cor:ranks}. The hypothesis is
+not known to imply, or to follow from, Conjecture~L. So Corollary~\ref{cor:ranks} is a second, independent
+conditional resolution. Uniform rank bounds combined with Dimitrov--Gao--Habegger are known in general to give
+uniform Mordell. What is specific here is:
+\begin{itemize}
+\item the reduction, via the splitting, to \emph{elliptic} curves with full $2$-torsion;
+\item the unconditional Theorem~\ref{thm:ranks} for cubes in the squares.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[Weakening Lang's conjecture]
+We do not know how to replace Conjecture~L by Lang's conjecture in a bounded dimension. The family
+$C_{a_1,a_2}$ has a two-dimensional base, and its moduli vary only in the ratio $a_2/a_1$; the other direction
+consists of quadratic twists. The fibered-power argument of \cite{CHM97} therefore does not obviously terminate
+in a fixed dimension. A direct approach would study the variety of $d$-cubes of squares: a complete intersection of
+$2^d-d-1$ quadrics in $\mathbb{P}^{2^d-1}$ of dimension $d$, whose canonical class is $\mathcal{O}(2^d-2d-2)$, so of
+general type for $d\ge4$ wherever its singularities are mild. That approach would need an explicit description
+of the exceptional set predicted by Lang. We leave this open.
 \end{remark}
 
 \section{Lean check of the reduction}\label{sec:lean}
@@ -292,6 +398,8 @@ This is an expository record. We claim only:
 \begin{itemize}
 \item the complete proof above, for all presentations, including the degenerate case;
 \item the explicit conditional bounds of Corollary~\ref{cor:main};
+\item the unconditional rank bound of Theorem~\ref{thm:ranks}, and the second conditional route of
+Corollary~\ref{cor:ranks}, through bounded ranks of elliptic curves with full $2$-torsion;
 \item the observation that \emph{both} parts of \#782 fall;
 \item the Lean check of the reduction;
 \item the identification, on 8 December 2026, that Alp\"oge's announced results would settle \#782.
@@ -327,6 +435,9 @@ Amer. Math. Soc., 2007. arXiv:math/0608109, \S3.
 \bibitem{CMY26} E.~Croot, J.~Mao and C.~H.~Yip, Hilbert cubes in sets with arithmetic properties,
 arXiv:2603.14654 (2026).
 
+\bibitem{DGH21} V.~Dimitrov, Z.~Gao and P.~Habegger, Uniformity in Mordell--Lang for curves, \emph{Ann. of Math.}
+\textbf{194} (2021), 237--298.
+
 \bibitem{DiEl12} R.~Dietmann and C.~Elsholtz, Hilbert cubes in progression-free sets and in the set of squares
 II, arXiv:1207.1461 (2012).
 
@@ -334,6 +445,14 @@ II, arXiv:1207.1461 (2012).
 \textbf{31} (2015), 1477--1498. doi:10.4171/RMI/877.
 
 \bibitem{EP782} T.~F.~Bloom, Erd\H{o}s Problem \#782, \url{https://www.erdosproblems.com/782}.
+
+\bibitem{KR89} E.~Kani and M.~Rosen, Idempotent relations and factors of Jacobians, \emph{Math. Ann.} \textbf{284}
+(1989), 307--327.
+
+\bibitem{Kue21} L.~K\"uhne, Equidistribution in families of abelian varieties and uniformity, arXiv:2101.10272.
+
+\bibitem{PPVW19} J.~Park, B.~Poonen, J.~Voight and M.~M.~Wood, A heuristic for boundedness of ranks of elliptic
+curves, \emph{J. Eur. Math. Soc.} \textbf{21} (2019), 2859--2903.
 
 \bibitem{Pri26} M.~V.~Prizmic, Erd\H{o}s Problem \#212 (Erd\H{o}s--Ulam) under Bombieri--Lang and abc,
 Zenodo, doi:10.5281/zenodo.24972729 (2026).

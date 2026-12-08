@@ -32,3 +32,9 @@ The site records that (i) yes ⇒ (ii) yes, and that the answer to (ii) is no un
 
 ## Published
 - Zenodo v2: doi:10.5281/zenodo.24976397 (concept doi:10.5281/zenodo.24976396), published 2026-12-08 14:09:16 UTC; file md5 d22c94d900c638492ff6b920dcbaeaa3.
+
+## Version 3 (2026-12-08): route through ranks
+- Lemma: Jac(C_{a1,a2}) ~ E1 × E2 over Q (Kani–Rosen; involutions (x,y)↦(−x,±y)), E1: Y²=(U+a1)(U+a2)(U+a1+a2), E2: W²=U(U+a1)(U+a2)(U+a1+a2); checked numerically a_p(C)=a_p(E1)+a_p(E2), p<400.
+- Theorem (unconditional, via Dimitrov–Gao–Habegger + Kühne): d ≤ c^{1+ρ}/4 + 1, ρ = rk E1 + rk E2 for any pair b_i<b_j; 2^d ≤ c^{1+ρ} for distinct elements.
+- Corollary: if all but finitely many elliptic curves over Q with full 2-torsion have rank ≤ R (PPVW heuristic predicts R=21), then #782 is answered no in both parts — independent of Lang.
+- Remark: no reduction of Lang to bounded dimension found (twist direction; variety of d-cubes is a CI of 2^d−d−1 quadrics in P^{2^d−1}, K = O(2^d−2d−2), general type for d ≥ 4 if singularities mild).
