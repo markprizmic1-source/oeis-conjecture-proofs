@@ -6,8 +6,8 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 32 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 902 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **Conjectures disproved** | 33 | [docs/disproved.md](docs/disproved.md) |
+| **New proofs** (no earlier proof found) | 904 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 37 | [docs/errata.md](docs/errata.md) |
@@ -51,6 +51,7 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A084865](https://oeis.org/A084865) | Detlefs: the primes 2x² + 3y² are those with (p mod 6)(F(p) mod 6) = 25 | p = 2 and p = 3 (true for p > 3) |
 | [A296205](https://oeis.org/A296205), [A307370](https://oeis.org/A307370) | Wiseman: the terms are the cubefree numbers with two distinct prime factors | k = 810000 = 30⁴ |
 | [A115772](https://oeis.org/A115772), [A178891](https://oeis.org/A178891) | Detlefs: the terms are the numbers x OR 4x | 325 = 65 OR 260 |
+| [A345992](https://oeis.org/A345992) | a(n) = n/3 iff n ∈ 3·{2^odd, primes ≡ −1 (mod 6)} | n = 375 = 3·5³ (a(375) = 125) |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
@@ -61,7 +62,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 473 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 212 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 95 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 97 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 51 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 49 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
