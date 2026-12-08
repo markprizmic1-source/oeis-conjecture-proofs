@@ -15,4 +15,4 @@ theorem Erdos935Abc.erdos_935_parts_i_of_abc_le_two (h : AbcStatement.AbcInequal
 
 Build: `lake exe cache get && lake env lean Erdos935.lean`
 
-Once Alpöge's proof of `AbcInequalityRationals.statement` is released, applying this theorem to it gives part (i) for ℓ ≤ 2 unconditionally. For all ℓ, see `notes/erdos935_abc_ell2.md`; that case needs Langevin's theorem, which is not yet formalized here.
+The underlying abc deduction was recorded earlier by S. Hughes (Erdős #367 forum thread, 10 June 2026); this file is a formal verification of the ℓ ≤ 2 case. Once Alpöge's proof of `AbcInequalityRationals.statement` is released, applying this theorem to it gives part (i) for ℓ ≤ 2 unconditionally. For all ℓ, see `notes/erdos935_abc_ell2.md`; that case needs Langevin's theorem, which is not yet formalized here.

@@ -1,125 +1,198 @@
 \documentclass[11pt]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1.1in]{geometry}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
 \DeclareMathOperator{\rad}{rad}
 
-\title{The abc conjecture settles Erd\H{o}s Problem \#935}
+\title[Erd\H{o}s Problems \#367 and \#935 under abc]{Erd\H{o}s Problems \#367 and \#935 under the abc conjecture, with a Lean formalization}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
 \date{8 December 2026}
+\subjclass[2020]{11N25, 11D75}
+\keywords{abc conjecture, powerful numbers, $r$-full part, products of consecutive integers, Erd\H{o}s problems, Lean}
 
 \begin{document}
 
 \begin{abstract}
-For an integer $m$ let $Q_2(m)$ denote its powerful part. Erd\H{o}s asked whether
-$Q_2(n(n+1)\cdots(n+\ell)) < n^{2+\epsilon}$ for every fixed $\ell \ge 1$, $\epsilon>0$ and all large $n$,
-and remarked that this ``seems very difficult to prove''. We observe that the abc conjecture implies
-an affirmative answer for every $\ell$, via Langevin's consequence of abc on radicals of polynomial values.
-Together with the known answers to the other two questions of Problem \#935, abc therefore resolves
-the problem completely. The deduction is short. Its content is the observation that Langevin's
-estimate applies to this problem. The cases $\ell\le 2$ follow from abc by a one-line identity; this case is
-formalized in Lean~4 against L.~Alpöge's published Lean statement of the abc inequality.
+Let $Q_r(m)$ be the $r$-full part of $m$. Erd\H{o}s asked whether
+$Q_2(n(n+1)\cdots(n+\ell)) < n^{2+\epsilon}$ for all large $n$ (Problem \#935), and whether the product of the
+$2$-full parts of $k$ consecutive integers is $\ll n^{2+o(1)}$ (Problem \#367). He wrote that the first
+``seems very difficult to prove''. We give the full picture of what the abc conjecture implies for both
+problems and for their $r$-full variants: abc gives $Q_r(n(n+1)\cdots(n+\ell)) \ll n^{r/(r-1)+\epsilon}$ for all
+$r\ge2$ and $\ell\ge1$. Together with known unconditional results, abc therefore answers every yes/no question in
+both problems. The radical bound used is due to Langevin. Its application to Problem \#367 was recorded by
+S.~Hughes in June 2026, so the content here is a careful synthesis, not a new idea. We also give an
+elementary proof for $\ell\le2$, with an explicit threshold, and a machine-checked Lean~4 proof of the
+$\ell\le 2$ case of Problem \#935(i). The proof takes as its hypothesis the exact Lean statement of abc released
+by L.~Alp\"oge in December 2026.
 \end{abstract}
 
 \maketitle
 
-\section{The problem}
+\section{The problems}
 
-For $m=\prod_p p^{k_p}$ let $Q_2(m)=\prod_{k_p\ge 2}p^{k_p}$. Erd\H{o}s~\cite{Er76d} asked
-(Problem \#935 in Bloom's database~\cite{Bloom}):
+For $m=\prod_p p^{k_p}$ and $r\ge2$ let $Q_r(m)=\prod_{k_p\ge r}p^{k_p}$ be the $r$-full part of $m$.
+For a single integer, Erd\H{o}s and Graham write $B_r(m)$ for the same quantity.
+
+\medskip\noindent\textbf{Problem \#935} \cite{Er76d,Bloom935}.
 \begin{enumerate}
 \item[(i)] Is it true that for every $\epsilon>0$ and $\ell\ge1$, $Q_2(n(n+1)\cdots(n+\ell))<n^{2+\epsilon}$ for all large $n$?
 \item[(ii)] If $\ell\ge 2$, is $\limsup_{n} Q_2(n(n+1)\cdots(n+\ell))/n^2=\infty$?
 \item[(iii)] If $\ell\ge 2$, is $\lim_n Q_2(n(n+1)\cdots(n+\ell))/n^{\ell+1}=0$?
 \end{enumerate}
-Question (ii) has an affirmative answer via the Pell equation $x^2-8y^2=1$ (van Doorn; also~\cite{Fe26}).
-Feng et al.~\cite{Fe26} note that abc implies a positive answer to (iii). Question (i), which implies (iii),
-is listed as open, and we found no source that records its answer under abc.
+The problem page adds that all these questions can be asked with $Q_r$, $r>2$, in place of $Q_2$.
 
-The input we use is not new. Langevin~\cite{Langevin} already applied abc to estimate the radical of a
-product of neighbouring integers, and the general form for polynomial values is
-\cite[Thm.~5]{Granville}. The point of this note is that this estimate answers question (i) at once,
-for every $\ell$.
+\medskip\noindent\textbf{Problem \#367} \cite{ErGr80,Bloom367}. Is it true that for every fixed $k\ge1$,
+$\prod_{n\le m<n+k}B_2(m)\ll n^{2+o(1)}$? Or perhaps even $\ll_k n^2$? The page also asks for upper and lower
+bounds on the analogous product of $B_r$ for $r\ge3$. It notes that \#367 is equivalent, up to constants, to
+\#935.
 
-\section{Result}
+\medskip\noindent\textbf{Known results.}
+\begin{itemize}
+\item Mahler's Pell-equation observation gives $Q_2(n(n+1))=n(n+1)$ infinitely often ($n=8y^2$, $n+1=x^2$).
+\item For $k\ge3$, van Doorn showed that $\prod_{n\le m<n+3}B_2(m)\gg n^2\log n$ infinitely often \cite{vD367}.
+Tao checked the argument and Alexeev formalized it in Lean. This answers the second question of \#367 negatively
+for $k\ge3$; it holds trivially for $k\le2$. It also answers \#935(ii) affirmatively (see also \cite{Fe26}).
+\item Feng et al.\ \cite{Fe26} note that abc implies a positive answer to \#935(iii).
+\item Hughes \cite{Hughes367} recorded that, under abc, $\prod_{n\le m<n+k}B_2(m)\ll_{k,\epsilon}n^{2+\epsilon}$,
+by the radical bound below applied to $\prod_{i<k}(x+i)$. He also gave unconditional lower bounds for the $B_r$
+products, and the bounds $\tfrac{40}{27}\le\limsup \log(B_3(n)B_3(n+1))/\log n\le\tfrac32$, the upper bound
+conditional on abc.
+\end{itemize}
 
-\begin{theorem}\label{thm:main}
-Assume the abc conjecture. Then for every $\ell\ge1$ and $\epsilon>0$,
-\[
-Q_2\bigl(n(n+1)\cdots(n+\ell)\bigr) < n^{2+\epsilon}\qquad\text{for all sufficiently large } n.
-\]
-\end{theorem}
-
-By (ii) the exponent $2$ is optimal for every $\ell\ge 2$.
-
-\begin{corollary}
-The abc conjecture implies affirmative answers to all three questions of Erd\H{o}s Problem \#935.
-\end{corollary}
+\section{What abc implies}
 
 \begin{lemma}\label{lem:rad}
-For every positive integer $M$, $\rad(M)^2\,Q_2(M)\le M^2$.
+For every positive integer $M$ and every $r\ge2$, $\rad(M)\,Q_r(M)^{1-1/r}\le M$.
 \end{lemma}
 \begin{proof}
-Compare prime by prime. If $p\,\|\,M$, then $p$ contributes $p^2$ to both sides. If $p^k\,\|\,M$ with
-$k\ge2$, it contributes $p^{2+k}\le p^{2k}$.
+Compare the contribution of each prime $p$, where $p^k\,\|\,M$. If $k<r$, the left side gets $p\le p^k$.
+If $k\ge r$, it gets $p^{1+k(r-1)/r}\le p^{k}$, since $k\ge r$.
 \end{proof}
 
-\begin{lemma}[Langevin~\cite{Langevin}; see also~\cite{Elkies}, {\cite[Thm.~5]{Granville}}]\label{lem:lang}
-Assume abc. If $f\in\mathbb Z[x]$ has degree $d\ge1$ and no repeated roots, then for every $\epsilon>0$,
-$\rad(f(n))\gg_{f,\epsilon}|n|^{d-1-\epsilon}$.
+\begin{lemma}[Langevin \cite{Langevin93,Langevin99}; see also {\cite[Thm.~5]{Granville}}, \cite{Elkies}]\label{lem:lang}
+Assume abc. Let $F\in\mathbb Z[x,y]$ be a binary form of degree $D\ge 3$ without repeated linear factors.
+Then for every $\epsilon>0$ and all coprime integers $m,n$, $\rad(F(m,n))\gg_{F,\epsilon}\max(|m|,|n|)^{D-2-\epsilon}$.
 \end{lemma}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $M=n(n+1)\cdots(n+\ell)$, $f(x)=x(x+1)\cdots(x+\ell)$. Lemma~\ref{lem:lang} with $d=\ell+1$ gives
-$\rad(M)\gg n^{\ell-\epsilon}$. By Lemma~\ref{lem:rad},
-$Q_2(M)\le (M/\rad M)^2\ll (n^{\ell+1}/n^{\ell-\epsilon})^2=n^{2+2\epsilon}$.
-Replacing $\epsilon$ by $\epsilon/3$ absorbs the implied constant for large $n$.
+The proof uses a Belyi map to reduce to abc. Applied to $F(x,y)=y\prod_{i=0}^{\ell}(x+iy)$, which has degree
+$\ell+2$ and distinct linear factors, at $(m,n)=(n,1)$, it gives
+\begin{equation}\label{eq:radbound}
+\rad\bigl(n(n+1)\cdots(n+\ell)\bigr)\gg_{\ell,\epsilon} n^{\ell-\epsilon}\qquad(\ell\ge1).
+\end{equation}
+Langevin's 1993 note \cite{Langevin93} already addresses the radical of a product of neighbouring integers.
+
+\begin{theorem}\label{thm:main}
+Assume abc. For all $r\ge2$, $\ell\ge1$ and $\epsilon>0$,
+\[
+Q_r\bigl(n(n+1)\cdots(n+\ell)\bigr)\ll_{r,\ell,\epsilon} n^{\frac{r}{r-1}+\epsilon}.
+\]
+\end{theorem}
+\begin{proof}
+Let $M=n(n+1)\cdots(n+\ell)\le(2n)^{\ell+1}$ for $n\ge\ell$. By Lemma~\ref{lem:rad} and \eqref{eq:radbound},
+$Q_r(M)^{(r-1)/r}\le M/\rad(M)\ll n^{\ell+1}/n^{\ell-\delta}=n^{1+\delta}$. Now take $\delta$ small.
 \end{proof}
 
-\section{An elementary proof for $\ell\le2$}
+\begin{lemma}\label{lem:prod}
+If $M=m_1\cdots m_k$, then $\prod_i Q_r(m_i)\le Q_r(M)$.
+\end{lemma}
+\begin{proof}
+Fix a prime $p$. Its exponent on the left is the sum of $v_p(m_i)$ over those $i$ with $v_p(m_i)\ge r$.
+If this sum is positive, it is at most $v_p(M)$, and $v_p(M)\ge r$, so $p^{v_p(M)}$ divides $Q_r(M)$.
+\end{proof}
 
-For $\ell\le2$ Belyi's theorem is not needed. Let $M=n(n+1)(n+2)$ and $Q=Q_2(M)$, and apply abc with
-exponent $1+\delta$ to the coprime triple $n(n+2)+1=(n+1)^2$, whose radical is $\rad(M)$:
+\begin{corollary}\label{cor}
+Assume abc.
+\begin{enumerate}
+\item[(a)] \#935(i) has a positive answer: take $r=2$. So does \#935(iii), since $2+\epsilon<\ell+1$ for $\ell\ge2$
+and $\epsilon<1$. With van Doorn's unconditional answer to \#935(ii), abc answers all three questions.
+\item[(b)] The first question of \#367 has a positive answer, by Lemma~\ref{lem:prod} with $\ell=k-1$
+(the case $k=1$ is trivial).
+The second is answered unconditionally by van Doorn (true for $k\le2$, false for $k\ge3$).
+\item[(c)] For the $Q_r$ variants of \#935 with $r\ge3$: question (i) has a positive answer, since
+$r/(r-1)<2$. Question (ii) has a negative answer: $\limsup Q_r(\cdots)/n^2=0$. Question (iii) has a positive answer.
+\item[(d)] For the $B_r$ question of \#367: $\prod_{n\le m<n+k}B_r(m)\ll n^{r/(r-1)+\epsilon}$ for every fixed
+$r\ge2$, $k\ge1$. This is the upper-bound side; Hughes \cite{Hughes367} gives unconditional lower bounds.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Sharpness]
+For $r=2$ the exponent $2$ in Theorem~\ref{thm:main} is attained, by Mahler's example, so it cannot be lowered
+for any $\ell$. For $r\ge3$ the right exponent is open. For $r=3$ and two consecutive integers it lies in
+$[\tfrac{40}{27},\tfrac32]$ under abc \cite{Hughes367}.
+\end{remark}
+
+\section{An elementary proof for $\ell\le2$, with an explicit threshold}
+
+For $\ell\le 2$ no Belyi map is needed. Let $M=n(n+1)(n+2)$ and $Q=Q_2(M)$. Apply abc with exponent $1+\delta$
+to the coprime triple $n(n+2)+1=(n+1)^2$, whose radical is $\rad(M)$. Use Lemma~\ref{lem:rad} and
+$M\le(n+1)^3$:
 \[
 (n+1)^2\le K_\delta\,\rad(M)^{1+\delta}\le K_\delta\,(M/Q^{1/2})^{1+\delta}\le K_\delta (n+1)^{3(1+\delta)}Q^{-(1+\delta)/2}.
 \]
-Hence $Q\le K_\delta'(n+1)^{2(1+3\delta)/(1+\delta)}$, and the exponent tends to $2$ as $\delta\to0$.
-The case $\ell=1$ is identical with the triple $n+1=n+1$.
+Hence $Q\le K_\delta^{2/(1+\delta)}(n+1)^{2(1+3\delta)/(1+\delta)}$, and the exponent tends to $2$ as
+$\delta\to0$. For $\ell=1$, apply abc to $(a,b,c)=(n,1,n+1)$ in the same way; this gives
+$Q_2(n(n+1))\le K_\delta^{2/(1+\delta)}(n+1)^{2(1+2\delta)/(1+\delta)}$.
 
-\begin{remark}[Formalization]
-The statement for $\ell\le 2$ has been verified in Lean~4 (v4.33.1, Mathlib \texttt{0df444a}):
-\[
-\texttt{AbcStatement.AbcInequality}\ \to\ \texttt{erdos\_935.parts.i}\ \text{restricted to } \ell\le2.
-\]
-The hypothesis is copied verbatim from the Lean statement \texttt{AbcInequalityRationals}
-released by L.~Alpöge on 7 December 2026, with explicit constant
-$K=2^{2^{2^{12n+90}}}$ for $\epsilon=1/(n+1)$. The conclusion is the statement of part (i) in
-Google DeepMind's \texttt{formal-conjectures} repository. The proof uses no \texttt{sorry}, and
-\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
-Source code: \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos935}.
+\begin{remark}[Effectivity]
+Alp\"oge's statement \cite{Alpoge} gives an explicit constant: abc with exponent $1+1/(j+1)$ holds with
+$K_j=2^{2^{2^{12j+90}}}$. The argument then gives an explicit threshold. Given $\epsilon>0$, choose $j$ with
+$\delta=1/(j+1)<\epsilon/8$. Then $Q_2(n(n+1))<n^{2+\epsilon}$ and $Q_2(n(n+1)(n+2))<n^{2+\epsilon}$ hold for every
+$n\ge1$ with $n^{\epsilon/2}>2^{2+6\delta}K_j^2$. This is the bound proved in the Lean file. The general
+case is effective as well, since the Belyi maps for rational points are explicit, but we do not compute its constant.
 \end{remark}
+
+\section{Lean formalization}
+\begin{sloppypar}
+
+The case $\ell\le2$ of \#935(i) has been verified in Lean~4 (v4.33.1, Mathlib \texttt{0df444a}). The theorem
+\begin{center}\texttt{Erdos935Abc.erdos\_935\_parts\_i\_of\_abc\_le\_two}\end{center}
+states that \texttt{AbcStatement.AbcInequality} implies, for every $\epsilon>0$ and $\ell\in\{1,2\}$, the
+conclusion of \texttt{erdos\_935.parts.i}.
+\begin{itemize}
+\item The hypothesis is copied verbatim from Alp\"oge's released file \texttt{AbcInequalityRationals.lean},
+apart from the enclosing namespace. That file states abc over $\mathbb Q$ with the explicit constant above.
+\item The conclusion is the statement \texttt{erdos\_935.parts.i} of Google DeepMind's
+\texttt{formal-conjectures} repository, restricted to $\ell\le2$. Its definition of $Q_2$
+(\texttt{Erdos367.B 2}) is copied verbatim.
+\item There is no \texttt{sorry}. \texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{itemize}
+Source, at a fixed commit:
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/4181ed8ce9461a9c65f1066b46d53c9d597464f5/lean/erdos935}.
+The general case needs a formal proof of \eqref{eq:radbound}, that is, of Langevin's argument for the rational
+points $0,-1,\dots,-\ell,\infty$. That would also give \#935(iii) and the first question of \#367 formally.
+\end{sloppypar}
 
 \begin{remark}
-Alpöge has announced a proof of this abc statement~\cite{Alpoge}. If that proof is confirmed, Theorem~\ref{thm:main}
-and the corollary hold unconditionally.
+Alp\"oge has announced a proof of abc over number fields \cite{Alpoge}. So far only the Lean statements, without
+proofs, have been released. If the proof is released and confirmed, all of the above holds unconditionally, and
+applying the formal theorem to Alp\"oge's theorem gives the $\ell\le2$ case of \#935(i) as a machine-checked
+unconditional result.
 \end{remark}
 
-\begin{thebibliography}{9}
-\bibitem{Alpoge} L.~Alpöge, \emph{statements\_only} (Lean statements of abc and related results), \url{https://alpo.ge/statements_only.tar.gz}, 7 December 2026.
-\bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#935, \url{https://www.erdosproblems.com/935}.
+\begin{thebibliography}{99}
+\bibitem{Alpoge} L.~Alp\"oge, \emph{statements\_only} (Lean statements of abc and related results, proofs omitted), \url{https://alpo.ge/statements_only.tar.gz}, 7 December 2026.
+\bibitem{Bloom367} T.~F.~Bloom, Erd\H{o}s Problem \#367, \url{https://www.erdosproblems.com/367}, accessed 8 December 2026.
+\bibitem{Bloom935} T.~F.~Bloom, Erd\H{o}s Problem \#935, \url{https://www.erdosproblems.com/935}, accessed 8 December 2026.
 \bibitem{Elkies} N.~D.~Elkies, ABC implies Mordell, \emph{Internat. Math. Res. Notices} (1991), no.~7, 99--109.
-\bibitem{Er76d} P.~Erd\H{o}s, Problems and results on number theoretic properties of consecutive integers and related questions, \emph{Proc. Fifth Manitoba Conf. Numer. Math.} (1976), 25--44.
-\bibitem{Fe26} T.~Feng et al., Semi-autonomous mathematics discovery with Gemini: a case study on the Erd\H{o}s problems, arXiv:2601.22401 (2026).
+\bibitem{Er76d} P.~Erd\H{o}s, Problems and results on number theoretic properties of consecutive integers and related questions, in: \emph{Proc. Fifth Manitoba Conf. Numer. Math.} (Winnipeg, 1975), Congressus Numerantium XVI, Utilitas Math., 1976, 25--44.
+\bibitem{ErGr80} P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and new problems and results in combinatorial number theory}, Monogr. Enseign. Math. 28, Univ. Gen\`eve, 1980.
+\bibitem{Fe26} T.~Feng et al., Semi-autonomous mathematics discovery with Gemini: a case study on the Erd\H{o}s problems, arXiv:2601.22401 (2026), \S4.2.
 \bibitem{Granville} A.~Granville, ABC allows us to count squarefrees, \emph{Internat. Math. Res. Notices} (1998), no.~19, 991--1009.
-\bibitem{Langevin} M.~Langevin, Cas d'égalité pour le théorème de Mason et applications de la conjecture (abc), \emph{C. R. Acad. Sci. Paris Sér. I Math.} 317 (1993), 441--444.
+\bibitem{Hughes367} S.~Hughes, comment in the discussion of Erd\H{o}s Problem \#367, \url{https://www.erdosproblems.com/forum/thread/367}, 10 June 2026.
+\bibitem{Langevin93} M.~Langevin, Cas d'\'egalit\'e pour le th\'eor\`eme de Mason et applications de la conjecture (abc), \emph{C. R. Acad. Sci. Paris S\'er. I Math.} 317 (1993), 441--444.
+\bibitem{Langevin99} M.~Langevin, Imbrications entre le th\'eor\`eme de Mason, la descente de Belyi et les diff\'erentes formes de la conjecture (abc), \emph{J. Th\'eor. Nombres Bordeaux} 11 (1999), 91--109.
+\bibitem{vD367} W.~van Doorn, comment in the discussion of Erd\H{o}s Problem \#367, \url{https://www.erdosproblems.com/forum/thread/367}, 20 November 2025 (verified by T.~Tao the same day; formalized in Lean by B.~Alexeev, 22 November 2025).
 \end{thebibliography}
 
 \end{document}

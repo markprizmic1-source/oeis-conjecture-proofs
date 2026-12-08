@@ -1,6 +1,8 @@
-# Erdős Problem #935 is settled by abc: part (i) for every ℓ
+# Erdős Problems #935 and #367 under abc (synthesis, with a Lean proof for ℓ ≤ 2)
 
-Mark Vladimir Prizmic, 8 Dec 2026 (revised the same day: the first version covered only ℓ ≤ 2). **Conditional on the abc conjecture.** On 7 Dec 2026 Levent Alpöge announced a proof of abc; the Lean statements are released, the proofs not yet. If that proof is released and checked, this becomes unconditional.
+Mark Vladimir Prizmic, 8 Dec 2026 (revised the same day).
+
+> **Priority correction (8 Dec 2026).** The main deduction is **not new**. On 10 June 2026 S. Hughes recorded in the Erdős #367 forum thread that under abc, ∏_{n≤m<n+k} B₂(m) ≪ n^(2+ε) for every fixed k, via the Granville–Langevin radical bound applied to ∏(x+i). The site states that #367 is equivalent, up to constants, to #935. Earlier versions of this note said no prior record existed; that was wrong. What this repository adds: the synthesis for both problems and their r-full variants, the elementary ℓ ≤ 2 proof with an explicit threshold, and a machine-checked Lean proof of #935(i) for ℓ ≤ 2 from Alpöge's exact abc statement. The paper is [`paper/erdos935_abc.pdf`](../paper/erdos935_abc.pdf). **Conditional on the abc conjecture.** On 7 Dec 2026 Levent Alpöge announced a proof of abc; the Lean statements are released, the proofs not yet. If that proof is released and checked, this becomes unconditional.
 
 ## The problem
 
@@ -38,10 +40,10 @@ For 10 ≤ n < 10⁶, Q₂(n(n+1)(n+2)) exceeds n² for 67 values of n. The larg
 
 ## Prior work checked (8 Dec 2026)
 
-- The erdosproblems.com page (as quoted in search results) mentions abc only for part (iii).
-- formal-conjectures `ErdosProblems/935.lean` does not mention abc. PR #7650 says the abc remark was not formalized.
-- [Fe26] (Feng et al., arXiv:2601.22401, §4.2), read 8 Dec 2026, remarks only that abc implies finitely many n with three powerful numbers among n, …, n+ℓ, and that abc implies a positive answer to the third question. It does not state part (i).
-- The #935 forum thread (a cached copy, read 8 Dec 2026) mentions abc only for the third question.
+- **S. Hughes, #367 forum thread, 10 June 2026:** records the abc bound for ∏ B₂(m) via Granville–Langevin. This is the same argument, so priority belongs there.
+- [Fe26] (arXiv:2601.22401, §4.2): abc implies question (iii).
+- erdosproblems.com/935: mentions abc only for (iii). The page notes that #367 is equivalent to #935 up to constants.
+- van Doorn (#367 thread, 20 Nov 2025, verified by Tao, formalized by Alexeev): the second question of #367 is false for k ≥ 3, which also answers #935(ii).
 
 ## Formalization plan (race)
 
