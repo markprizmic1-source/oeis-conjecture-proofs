@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 912 |
+| [New proofs](#new-proofs) | 915 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 300 |
 | [Errata: misprints in OEIS formulas](#errata) | 143 |
 
@@ -54,7 +54,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 215 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 106 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 109 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -283,6 +283,9 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A309028](https://oeis.org/A309028) | a(6) = 2020343 and a(7) = 381105043 (smallest k with y² = x³ + kx of rank 6, 7); a(6) unconditional, a(7) with one curve settled by a Cassels–Tate pairing argument | [a309029_a309028_rank6_rank7.md](../notes/a309029_a309028_rank6_rank7.md) |
 | [A309029](https://oeis.org/A309029) | a(6) = 3129357 and a(7) = 145020166 (smallest k with y² = x³ − kx of rank 6, 7), with unconditional proofs of minimality by 2-isogeny descent and second descent | [a309029_a309028_rank6_rank7.md](../notes/a309029_a309028_rank6_rank7.md) |
 | [A309068](https://oeis.org/A309068) | a(5) = 293410 (least k with y² = x³ − k² of rank 5), proved minimal unconditionally: an elementary 3-isogeny bound, then certified 2-descent on the 17,636 remaining curves | [a309068_rank5.md](../notes/a309068_rank5.md) |
+| [A307491](https://oeis.org/A307491) | complete, = {1, 4, 10, 4960, 428536} (entry had only a search bound of 10^29): integral points on the rank-2 curve Y² = X³ − 16X − 240 (LMFDB 6011.a1) | [a353064_a307491_a307492.md](../notes/a353064_a307491_a307492.md) |
+| [A307492](https://oeis.org/A307492) | complete, = {1, 5, 42925, 1026745} (entry had only a search bound of 10^29): integral points on the rank-2 curve Y² = X³ + 9X² + 18X − 324 (LMFDB 279648.b1) | [a353064_a307491_a307492.md](../notes/a353064_a307491_a307492.md) |
+| [A353064](https://oeis.org/A353064) | the sequence is finite, = {0, 1, 196, 99225} (answers the entry's question): m² = n(n+1)(5n−2)/6 gives integral points on the rank-2 curve Y² = X³ + 18X² − 360X (LMFDB 20160.f2), all of which were computed | [a353064_a307491_a307492.md](../notes/a353064_a307491_a307492.md) |
 | [A239446](https://oeis.org/A239446) | row all zeros iff n is a power of 2 (proved) | [A178894_A239446.md](../notes/dec2026/A178894_A239446.md) |
 | [A210256](https://oeis.org/A210256) | a(n)=1 iff n>1 and n+1 prime; exact divisor formula (proved) | [A210256.md](../notes/dec2026/A210256.md) |
 | [A307531](https://oeis.org/A307531) | a(n^2)=2n (n even), 2n-1 (n odd) (proved; Gauss three odd squares) | [A307531.md](../notes/dec2026/A307531.md) |

@@ -26,6 +26,7 @@ Markdown write-ups. The catalog of everything is [docs/catalog.md](../docs/catal
 | [a244973_sun_pn3.md](a244973_sun_pn3.md) | Sun's (pn)³ conjecture for A244973 holds whenever p² ∤ n |
 | [a262242_a117547.md](a262242_a117547.md) | A262242 and A117547: proofs of Barker's conjectures via exponential Diophantine equations |
 | [a286885_partial.md](a286885_partial.md) | A286885 (Sun): 6n+1 = x² + 3y² + 54z². Partial results |
+| [a353064_a307491_a307492.md](a353064_a307491_a307492.md) | A353064, A307491, A307492: complete lists via integral points on elliptic curves |
 | [bala_fractional_factorials.md](bala_fractional_factorials.md) | Integrality of Bala's fractional-factorial ratios: a Landau criterion with a pairing condition |
 | [bala_p3r3_hypothesisQ.md](bala_p3r3_hypothesisQ.md) | Hypothesis Q for the Apéry numbers A005258: a proof for p ≥ 7 |
 | [bala_p3r3_hypothesisQ_p5.md](bala_p3r3_hypothesisQ_p5.md) | Hypothesis Q at p = 5: Bala's p^{3r+3} conjectures for A352655, A357506, A357507 at p = 5 |
