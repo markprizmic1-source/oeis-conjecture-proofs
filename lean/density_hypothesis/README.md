@@ -29,3 +29,5 @@ RH ⇒ Density Hypothesis, and N(T) = O(T log T) (Riemann–von Mangoldt), are c
 The file copies `Complex.zeroCountOn` (with three of its lemmas) and `DensityHypothesis.zetaZeroCount` verbatim from formal-conjectures (`FormalConjecturesForMathlib/NumberTheory/RiemannZetaZeros.lean`, `FormalConjectures/Wikipedia/DensityHypothesis.lean`).
 
 Built with Lean v4.33.1 and Mathlib 0df444a3 (`lake build`, or `lake env lean DensityFromRH.lean`). The file has no `sorry`. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for both `zeroCount_half_le` and `density_hypothesis_of_RH`.
+
+A port to Lean v4.36.0 and Mathlib v4.36.0, in the layout of the Palomar registry (Challenge, Solution, comparator and metadata files, `module` headers), is in [../../palomar/density_hypothesis](../../palomar/density_hypothesis).
