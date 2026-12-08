@@ -1,0 +1,235 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{conjectureL}{Conjecture L}
+\newtheorem*{conjectureU}{Uniformity}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[Erd\H{o}s \#782 under Lang's conjecture]{Erd\H{o}s Problem \#782 (squares: quasi-progressions and Hilbert cubes) under Lang's conjecture, and its status after Alp\"oge's December 2026 announcement}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{8 December 2026}
+\subjclass[2020]{11B30, 11D09, 11G30, 14G05}
+\keywords{Erd\H{o}s problems, Hilbert cubes, squares, quasi-progressions, uniformity of rational points, Lang's conjecture, Vojta's conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem \#782 (Brown, Erd\H{o}s and Freedman) has two parts:
+\begin{itemize}
+\item[(i)] do the squares contain arbitrarily long quasi-progressions of bounded diameter?
+\item[(ii)] do the squares contain arbitrarily large Hilbert cubes $a_0+\{0,b_1\}+\dots+\{0,b_d\}$?
+\end{itemize}
+A positive answer to (i) implies a positive answer to (ii). Cilleruelo and Granville observed that the answer
+to (ii) is negative if the Bombieri--Lang conjecture holds, in the uniform form of Caporaso, Harris and Mazur.
+We record a complete proof of that implication, including the degenerate cases, and note that it settles
+\emph{both} parts negatively. On 7--8 December 2026, L.~Alp\"oge announced a proof of Vojta's conjecture,
+including Bombieri--Lang; only Lean statement files are public so far. If his theorem covers Lang's
+conjecture for varieties of general type in all dimensions over~$\Q$, Problem~\#782 is answered: no to both
+parts. Problem~\#782 remains open until those proofs are released and verified.
+\end{abstract}
+
+\maketitle
+
+\section{The problem}
+
+A \emph{Hilbert cube} of dimension $d$ is a set
+\[
+H(a_0;b_1,\dots,b_d)=\Big\{a_0+\sum_{i\in I}b_i : I\subseteq\{1,\dots,d\}\Big\},\qquad a_0\in\Z,\ b_i\in\Z\setminus\{0\}.
+\]
+
+\noindent\textbf{Erd\H{o}s Problem \#782} \cite{EP782}, from Brown, Erd\H{o}s and Freedman \cite{BEF90}.
+\begin{enumerate}
+\item[(i)] Is there a constant $C$ such that, for every $k$, the squares contain $x_1<\dots<x_k$ and some
+$d\ge1$ with $x_i+d\le x_{i+1}\le x_i+d+C$ for all $i<k$?
+\item[(ii)] Do the squares contain Hilbert cubes of every dimension?
+\end{enumerate}
+The problem is listed as open \cite{EP782}. The site records two facts:
+\begin{itemize}
+\item an affirmative answer to (i) implies an affirmative answer to (ii);
+\item Cilleruelo and Granville \cite{CiGr07} observed that the answer to (ii) is negative conditional on
+Bombieri--Lang.
+\end{itemize}
+Solymosi \cite{So07} conjectured that the answer to (ii) is negative.
+
+The best results so far go the other way or are partial:
+\begin{itemize}
+\item Dietmann and Elsholtz \cite{DiEl12} proved, unconditionally, that a Hilbert cube of squares in $[1,N]$ has
+dimension at most $7\log\log N$ for large $N$.
+\item Bremner, Elsholtz and Ulas \cite{BEU26} found infinitely many Hilbert cubes of dimension $3$ in the
+squares.
+\end{itemize}
+
+\section{The hypothesis}
+
+\begin{conjectureL}[Lang; weak Bombieri--Lang in all dimensions]
+For every variety $X$ of general type over $\Q$, the set $X(\Q)$ is not Zariski dense in $X$.
+\end{conjectureL}
+
+\begin{conjectureU}[Caporaso--Harris--Mazur \cite{CHM97}]
+Assume Conjecture~L. Then for every $g\ge2$ there is a constant $B(g)$ such that every smooth projective curve
+of genus $g$ over $\Q$ has at most $B(g)$ rational points.
+\end{conjectureU}
+
+The proof in \cite{CHM97} applies Conjecture~L to fibered powers of families of curves, which have
+arbitrarily large dimension. So it needs Lang's conjecture in all dimensions, not only for surfaces. Vojta's
+conjecture implies Bombieri--Lang in every dimension \cite[Prop.~9.7]{AT20}.
+
+\section{The deduction}
+
+\begin{lemma}\label{lem:norm}
+Every Hilbert cube can be written as $H(a_0';b_1',\dots,b_d')$ with all $b_i'>0$.
+\end{lemma}
+
+\begin{proof}
+If $b_j<0$, replace $a_0$ by $a_0+b_j$ and $b_j$ by $-b_j$. The set is unchanged, since
+$\{0,b_j\}=b_j+\{0,-b_j\}$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Assume that there is a constant $B$ such that, for all integers $0<a_1<a_2$, the equation
+\begin{equation}\label{eq:curve}
+y^2=(x^2+a_1)(x^2+a_2)(x^2+a_1+a_2)
+\end{equation}
+has at most $B$ integer solutions with $x\ge0$. Then every Hilbert cube contained in the set of squares has
+dimension at most $\max(B+1,\,2)$.
+\end{theorem}
+
+\begin{proof}
+Let $H=H(a_0;b_1,\dots,b_d)$ consist of squares, with all $b_i>0$ by Lemma~\ref{lem:norm}.
+
+\emph{The degenerate case.} Suppose all the $b_i$ are equal to some $b$. Then
+$H=\{a_0,a_0+b,\dots,a_0+db\}$ is an arithmetic progression of $d+1$ squares. Four squares are never in
+arithmetic progression (Fermat; Euler), so $d+1\le3$, that is, $d\le2$.
+
+\emph{The main case.} Otherwise, relabel so that $a_1:=b_1<a_2:=b_2$. Let
+\[
+S=a_0+\{0,b_3\}+\dots+\{0,b_d\}\subseteq H.
+\]
+For every $s\in S$, the four numbers $s$, $s+a_1$, $s+a_2$ and $s+a_1+a_2$ lie in $H$, so they are squares.
+Write $s=x^2$ with $x\ge0$. Then $(x^2+a_1)(x^2+a_2)(x^2+a_1+a_2)$ is a product of three squares, hence a
+square $y^2$, so $(x,y)$ is an integer solution of \eqref{eq:curve} with $x\ge0$. Distinct $s$ give distinct
+$x$.
+
+Since all $b_i>0$, the partial sums $a_0<a_0+b_3<a_0+b_3+b_4<\dots<a_0+b_3+\dots+b_d$ are distinct elements of
+$S$. Hence $|S|\ge d-1$, and \eqref{eq:curve} has at least $d-1$ solutions with $x\ge0$. So $d-1\le B$.
+\end{proof}
+
+\begin{lemma}\label{lem:genus}
+For integers $0<a_1<a_2$, the curve \eqref{eq:curve} is a hyperelliptic curve of genus $2$ over $\Q$.
+\end{lemma}
+
+\begin{proof}
+The right side is a sextic in $x$. Its roots are $\pm\sqrt{-a_1}$, $\pm\sqrt{-a_2}$ and $\pm\sqrt{-a_1-a_2}$. These
+six numbers are distinct, because $a_1$, $a_2$ and $a_1+a_2$ are distinct and positive. So the sextic is
+squarefree, and $y^2=f(x)$ with $\deg f=6$ squarefree has genus $2$.
+\end{proof}
+
+\begin{corollary}\label{cor:main}
+Assume Conjecture~L. Then:
+\begin{enumerate}
+\item the squares contain no Hilbert cube of dimension greater than $B(2)+1$, so the answer to \#782(ii) is
+\emph{no};
+\item the answer to \#782(i) is also \emph{no}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) By Conjecture~U and Lemma~\ref{lem:genus}, each curve \eqref{eq:curve} has at most $B(2)$ rational points
+on its smooth projective model. Each integer solution with $x\ge0$ is a distinct affine rational point, so
+there are at most $B(2)$ of them. Theorem~\ref{thm:main} then applies with $B=B(2)$.
+
+(2) The site \cite{EP782} records that an affirmative answer to (i) implies an affirmative answer to (ii),
+following \cite{BEF90}. By (1), the answer to (ii) is negative, so the answer to (i) is negative too.
+\end{proof}
+
+\begin{remark}
+Cilleruelo and Granville \cite{CiGr07} sketch the main case of this argument; see also \cite{So07},
+\cite[Introduction]{BEU26} and \cite{DiEl12}. What is added here:
+\begin{itemize}
+\item the normalization of Lemma~\ref{lem:norm};
+\item the degenerate case of equal generators, which leaves the curve's genus undetermined and is handled by
+Fermat's theorem instead;
+\item the genus computation;
+\item the remark that part (i) falls together with part (ii), so the whole of \#782 is settled.
+\end{itemize}
+The bound $B(2)+1$ is ineffective, unless the uniformity constant is made effective.
+\end{remark}
+
+\section{Status after Alp\"oge's announcement}
+
+On 7--8 December 2026, L.~Alp\"oge announced \cite{Alp26} proofs, with an unnamed colleague, of Vojta's
+conjecture (including Bombieri--Lang) and other results. Only Lean statement files are public; the proofs are
+not. Corollary~\ref{cor:main} needs Conjecture~L over $\Q$ \emph{in all dimensions}, through
+Caporaso--Harris--Mazur.
+
+\noindent\textbf{Release-day checklist.}
+\begin{enumerate}
+\item Check that Alp\"oge's released statement implies Conjecture~L for all varieties of general type over $\Q$,
+not only for surfaces.
+\item Check that the proof is released and verified.
+\item Then \#782 is answered negatively in both parts. The credit is due to Brown--Erd\H{o}s--Freedman for the
+(i)$\Rightarrow$(ii) reduction, to Cilleruelo--Granville for the cube argument, to Caporaso--Harris--Mazur for
+uniformity, and to Alp\"oge and his colleague for the input.
+\end{enumerate}
+The same hypothesis settles Erd\H{o}s Problem \#213 negatively for large $n$, by Ascher--Braune--Turchet; see the
+companion note on \#212 \cite{Pri26}.
+
+\section{What is claimed}
+
+This is an expository record. We claim only:
+\begin{itemize}
+\item the complete write-up, including the degenerate case;
+\item the observation that \emph{both} parts of \#782 fall;
+\item the identification, on 8 December 2026, that Alp\"oge's announced results would settle \#782.
+\end{itemize}
+Prepared with the assistance of Claude (Anthropic). Not refereed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alp26} L.~Alp\"oge, post on X announcing proofs, with an unnamed colleague, of abc over number
+fields, effective Roth, effective Mordell, Vojta's conjecture (including Bombieri--Lang) and related results,
+7--8 December 2026, with a link to statements-only Lean files on \url{https://alpo.ge}.
+
+\bibitem{AT20} K.~Ascher and A.~Turchet, Hyperbolicity of varieties of log general type, in \emph{Arithmetic
+Geometry of Logarithmic Pairs and Hyperbolicity of Moduli Spaces}, CRM Short Courses, Springer, 2020,
+197--247. arXiv:2001.10475 (v2, Prop.~9.7).
+
+\bibitem{BEF90} T.~C.~Brown, P.~Erd\H{o}s and A.~R.~Freedman, Quasi-progressions and descending waves,
+\emph{J. Combin. Theory Ser. A} \textbf{53} (1990), 81--95.
+
+\bibitem{BEU26} A.~Bremner, C.~Elsholtz and M.~Ulas, There are infinitely many Hilbert cubes of dimension~3
+in the set of squares, arXiv:2604.05459 (2026).
+
+\bibitem{CHM97} L.~Caporaso, J.~Harris and B.~Mazur, Uniformity of rational points, \emph{J. Amer. Math.
+Soc.} \textbf{10} (1997), 1--35.
+
+\bibitem{CiGr07} J.~Cilleruelo and A.~Granville, Lattice points on circles, squares in arithmetic
+progressions and sumsets of squares, in \emph{Additive Combinatorics}, CRM Proc. Lecture Notes \textbf{43},
+Amer. Math. Soc., 2007, 241--262. arXiv:math/0608109.
+
+\bibitem{DiEl12} R.~Dietmann and C.~Elsholtz, Hilbert cubes in progression-free sets and in the set of squares
+II, arXiv:1207.1461 (2012).
+
+\bibitem{EP782} T.~F.~Bloom, Erd\H{o}s Problem \#782, \url{https://www.erdosproblems.com/782}.
+
+\bibitem{Pri26} M.~V.~Prizmic, Erd\H{o}s Problem \#212 (Erd\H{o}s--Ulam) under Bombieri--Lang and abc,
+Zenodo, doi:10.5281/zenodo.24972729 (2026).
+
+\bibitem{So07} J.~Solymosi, Elementary additive combinatorics, in \emph{Additive Combinatorics}, CRM Proc.
+Lecture Notes \textbf{43}, Amer. Math. Soc., 2007, 29--38.
+
+\end{thebibliography}
+
+\end{document}
