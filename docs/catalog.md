@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 906 |
+| [New proofs](#new-proofs) | 907 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 299 |
 | [Errata: misprints in OEIS formulas](#errata) | 142 |
 
@@ -49,7 +49,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 
 | Area | Entries |
 |---|---|
-| [Congruences and parity patterns](#congruences-and-parity-patterns) | 51 |
+| [Congruences and parity patterns](#congruences-and-parity-patterns) | 52 |
 | [Supercongruences](#supercongruences) | 8 |
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
@@ -87,6 +87,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A120566](https://oeis.org/A120566) | every term is odd; in fact A(x) ≡ x/(1−x) (mod 2) | [A120566.md](../notes/dec2026b/A120566.md) |
 | [A131454](https://oeis.org/A131454) | Bala’s congruences a(n) ≡ 1 + 70n + 200n(n−1) (mod 1000) for all n; a(n) mod m is eventually periodic for every m; the −4/D e.g.f. formula; 5-adic polynomial structure | [A131454.md](../notes/dec2026b/A131454.md) |
 | [A134050](https://oeis.org/A134050) | the parity of column 0 of A134049, with an explicit F₂ generating function | [A134050.md](../notes/dec2026b/A134050.md) |
+| [A152212](https://oeis.org/A152212) | No term is ≡ 2 (mod 4) (Adams-Watters, Schoenfield: “Can it be proved?”): for k = 2m, v₂(σ₀(k)) = v₂(6mσ₁(m) − 5σ₂(m)) + 1 by lifting the exponent; so runs of terms have length ≤ 3 and runs of 3 start at k ≡ 3 (mod 4) | [A152212.md](../notes/dec2026b/A152212.md) |
 | [A215890](https://oeis.org/A215890) | no term is divisible by 2 or 3 | [A215890.md](../notes/dec2026b/A215890.md) |
 | [A264805](https://oeis.org/A264805) | every term is ≡ 8625 (mod 9000): from (t−s)(t+s) = 5·10^L, s is odd and divisible by 25 | [A264805.md](../notes/dec2026b/A264805.md) |
 | [A337442](https://oeis.org/A337442) | every term after a(2) is even | [A337442.md](../notes/dec2026b/A337442.md) |
