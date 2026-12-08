@@ -29,3 +29,6 @@ The site records that (i) yes ⇒ (ii) yes, and that the answer to (ii) is no un
 - (i)⇒(ii) now cited as a theorem of Brown–Erdős–Freedman (AP ⇒ QP ⇒ CP ⇒ C ⇒ DW; Zbl 0699.10069).
 - Lean: `lean/erdos782/Erdos782.lean`, theorem `Erdos782.cube_dim_le` (no sorry; axioms propext, Classical.choice, Quot.sound). Hypotheses: uniform bound hB, Fermat's four-squares theorem hFermat.
 - Added AABL12, DiEl15, CMY26; quasi-progression computation `scripts/dec2026/erdos782_quasiprog.py` (not used in the proof).
+
+## Published
+- Zenodo v2: doi:10.5281/zenodo.24976397 (concept doi:10.5281/zenodo.24976396), published 2026-12-08 14:09:16 UTC; file md5 d22c94d900c638492ff6b920dcbaeaa3.
