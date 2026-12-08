@@ -17,7 +17,6 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{conjecture}[theorem]{Conjecture}
-\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -26,7 +25,7 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\PP}{\mathbb{P}}
 
-\title[Erd\H{o}s Problem \#212 after Alp\"oge's Bombieri--Lang]{Erd\H{o}s Problem \#212 (Erd\H{o}s--Ulam) and L.~Alp\"oge's announced Bombieri--Lang theorem: the negative answer, its strengthenings, and a Lean formalization}
+\title[The Erd\H{o}s--Ulam problem after Alp\"oge's announcement]{The Erd\H{o}s--Ulam problem (Erd\H{o}s \#212) under Bombieri--Lang and abc: the conditional resolutions, their status after L.~Alp\"oge's December 2026 announcement, and a Lean check of the final step}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
 \date{8 December 2026}
@@ -36,260 +35,303 @@
 \begin{document}
 
 \begin{abstract}
-Erd\H{o}s Problem \#212 (Ulam, 1945) asks whether the plane contains a dense set of points with all pairwise
-distances rational. Tao (2014) and Shaffaf (2018) showed that the Bombieri--Lang conjecture for surfaces of
-general type over $\Q$ implies that no such set exists. Pasten (2017) showed the same from the abc
-conjecture for number fields. On 7--8 December 2026, L.~Alp\"oge announced proofs of Vojta's conjecture
-(including Bombieri--Lang) and of a uniform abc conjecture over number fields. Statement files are public,
-and the proofs are announced to follow. We record that either announced theorem, once released, settles
-Problem \#212 in the negative. We also collect the stronger conclusions it gives:
+Erd\H{o}s Problem \#212 (Ulam, 1945--46) asks whether the plane contains a dense set of points with all
+pairwise distances rational. Two conditional negative answers are known.
 \begin{itemize}
-\item no rational distance set is Zariski dense in $\R^2$;
-\item all but finitely many points of any rational distance set lie on one line or one circle;
-\item the analogue holds over any number field, if Bombieri--Lang is available there.
+\item From the Bombieri--Lang conjecture for surfaces: Tao (2014) uses surfaces over $\Q$, and Shaffaf (2018)
+uses surfaces over a quadratic field.
+\item From the abc conjecture for number fields: Pasten (2017).
 \end{itemize}
-We identify the one explicit family of surfaces that the argument needs. We give a short proof that
-Zariski non-density implies a negative answer to \#212, with no input from Solymosi--de Zeeuw. This
-step is machine-checked in Lean~4 against the formal-conjectures statement of Problem \#212, with no
-\texttt{sorry}. Apart from these observations and the formalization, no new mathematics is claimed. Everything
-depends on Alp\"oge's proofs until they are released and checked.
+On 7--8 December 2026 L.~Alp\"oge announced proofs, with an as yet anonymous colleague, of Vojta's conjecture
+(including Bombieri--Lang) and of a uniform abc conjecture over number fields. Lean statement files are
+public; the proofs are not yet released. This expository note collects, with exact references, what the
+known reductions give once those proofs are released and verified:
+\begin{itemize}
+\item a negative answer to \#212;
+\item no rational distance set is Zariski dense;
+\item every infinite rational distance set lies on one line, apart from at most four points, or on one circle,
+apart from at most three.
+\end{itemize}
+It also gives a release-day checklist of what must be verified in Alp\"oge's statements. Its one original
+component is a Lean~4 formalization, with no \texttt{sorry}, of the elementary final step: if no rational
+distance set is Zariski dense, then every rational distance set is nowhere dense. In particular the
+formal-conjectures statement of \#212 is false. All the depth lies in the unformalized hypothesis.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{The problem and its history}
 
 A \emph{rational distance set} is a set $S\subset\R^2$ with $|P-Q|\in\Q$ for all $P,Q\in S$.
 
 \medskip
-\noindent\textbf{Erd\H{o}s Problem \#212} (\cite{EP212}; Ulam, 1945). \emph{Is there a dense subset of $\R^2$
-such that all pairwise distances are rational?}
+\noindent\textbf{Erd\H{o}s Problem \#212} (\cite{EP212}). \emph{Is there a dense subset of $\R^2$ such that
+all pairwise distances are rational?}
 \medskip
 
-Ulam's question arose from the Anning--Erd\H{o}s theorem \cite{AE45}: an infinite set with all distances
-integral lies on a line. A rational distance set can be infinite without lying on a line. A circle of rational
-radius contains a rational distance set that is dense in the circle. Erd\H{o}s expected the answer to \#212
-to be negative. The problem is listed as open on \cite{EP212}.
+The question is Ulam's. It was prompted by the Anning--Erd\H{o}s theorem \cite{AE45}: an infinite set with
+all distances integral lies on a line. Sources date it to 1945 \cite{Sha18} or 1946 \cite{ABT20}. Infinite
+rational distance sets off a line do exist. A circle of rational radius contains a rational distance set that
+is dense in the circle. Erd\H{o}s expected the answer to be negative. He also recorded a conjecture of
+Besicovitch: the set of limit points of a rational distance set cannot contain arbitrarily large convex
+sets \cite{EP212}. The problem is open \cite{EP212}. It is formalized in google-deepmind/formal-conjectures as
+\begin{lstlisting}
+theorem erdos_212 :
+    ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast
+\end{lstlisting}
+with $\C\cong\R^2$ and the Euclidean distance \cite{FC}. This matches the problem as stated on \cite{EP212}.
 
-\subsection*{Known conditional answers} Solymosi and de Zeeuw \cite{SdZ10} proved unconditionally that a
-rational distance set on an irreducible algebraic curve other than a line or a circle is finite. Tao
-\cite{Tao14} and, independently, Shaffaf \cite{Sha18} proved that the Bombieri--Lang conjecture for surfaces
-implies a negative answer. Kov\'acs \cite{Kov18} gave a short proof of the key geometric step. Pasten
-\cite{Pas17} derived the negative answer from the abc conjecture for number fields. Ascher, Braune and
-Turchet \cite{ABT20} proved, assuming Lang's conjecture, a uniform bound for rational distance sets in
-general position. Unconditionally, Kreisel and Kurz \cite{KK08} found seven points with integral distances,
-no three on a line and no four on a circle, answering a question of Erd\H{o}s.
+\subsection*{Known results}
+\begin{itemize}
+\item \emph{Unconditional.} Solymosi and de Zeeuw \cite{SdZ10} proved that an irreducible algebraic curve
+other than a line or a circle contains only finitely many points of a rational distance set. They also proved
+that if a rational distance set has infinitely many points on a line (resp.\ a circle), then all but at most
+$4$ (resp.\ $3$) of its points lie on that line (resp.\ circle). Kreisel and Kurz \cite{KK08} found seven points
+with integral distances, no three on a line and no four on a circle.
+\item \emph{Conditional on Bombieri--Lang.} Tao \cite{Tao14} and, independently, Shaffaf \cite{Sha18} proved
+that the answer is negative; Kov\'acs \cite{Kov18} gave a short proof of Tao's key geometric step. Ascher,
+Braune and Turchet \cite{ABT20}, assuming Lang's conjecture for all varieties of general type over number
+fields, proved a uniform bound for rational distance sets in general position.
+\item \emph{Conditional on abc.} Pasten \cite{Pas17} proved that abc for number fields implies a negative
+answer.
+\end{itemize}
 
-\subsection*{The new input} On 7--8 December 2026, Alp\"oge announced \cite{Alp26} proofs of, among other
-results:
+\subsection*{Status of the input}
+On 7--8 December 2026 Alp\"oge announced \cite{Alp26} that he and a colleague, unnamed in the announcement,
+have proved, among other results:
 \begin{itemize}
 \item abc over number fields (uniform, optimal to first order);
 \item effective Roth;
 \item effective Mordell;
 \item Vojta's conjecture, including Bombieri--Lang.
 \end{itemize}
-Lean statement files are public, and the proofs are announced to follow. On 20 November 2026 he released a
-Lean proof of the Riemann hypothesis, which the Lean FRO and the Mathlib Initiative certified the next day.
-That proof is not used here. It is mentioned only as the precedent for the December announcement.
+Lean statement files have been released; the proofs have not. Every statement below that depends on
+Bombieri--Lang or on abc is therefore a conditional theorem. It becomes unconditional exactly when the checks of
+Section~\ref{sec:check} succeed.
 
-\subsection*{Results} Throughout, ``(BL$_\Q$)'' denotes Conjecture~\ref{conj:BL} below.
+\section{Statements}
 
-\begin{theoremA}
-Assume \textup{(BL$_\Q$)}, as announced by Alp\"oge. Let $S\subset\R^2$ be a rational distance set. Then:
-\begin{enumerate}
-\item $S$ is not Zariski dense in $\R^2$: some nonzero $f\in\R[x,y]$ vanishes on $S$;
-\item $S$ is not dense in $\R^2$. In particular, the answer to Erd\H{o}s Problem \#212 is \emph{no};
-\item all but finitely many points of $S$ lie on a single line or a single circle.
-\end{enumerate}
-\end{theoremA}
-
-Part~(1) is due to Tao and Shaffaf, and part~(3) to Tao \cite[Remark~5]{Tao14}, via \cite{SdZ10}. For
-part~(2) we give a self-contained proof from (1) alone (Lemma~\ref{lem:zero}). That proof is formalized in Lean.
-
-\begin{theoremB}
-Assume abc for number fields, as announced by Alp\"oge. Then the answer to Erd\H{o}s Problem \#212 is
-\emph{no} \textup{(}Pasten \cite{Pas17}\textup{)}.
-\end{theoremB}
-
-\begin{theoremC}[Lean~4, machine-checked]
-Assume every rational distance set in $\C\cong\R^2$ lies in the zero set of a nonzero real polynomial in two
-variables. Then the formal-conjectures statement of Erd\H{o}s Problem \#212 \cite{FC},
-\[
-\exists\, u\subset\C,\ \ u \text{ dense} \ \wedge\ \forall c_1\neq c_2\in u,\ \operatorname{dist}(c_1,c_2)\in\Q,
-\]
-is false. The proof has no \texttt{sorry}, and its axioms are \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound}.
-\end{theoremC}
-
-\section{Bombieri--Lang and the surfaces Tao uses}
-
-\begin{conjecture}[Bombieri--Lang for surfaces over $\Q$; (BL$_\Q$)]\label{conj:BL}
-For every smooth projective irreducible surface $X$ of general type over $\Q$, the set $X(\Q)$ is not Zariski
+\begin{conjecture}[Bombieri--Lang for surfaces over a number field $K$; (BL$_K$)]\label{conj:BL}
+For every smooth projective irreducible surface $X$ of general type over $K$, the set $X(K)$ is not Zariski
 dense in $X$.
 \end{conjecture}
 
 Vojta's main conjecture implies Bombieri--Lang in every dimension and over every number field
-\cite[Prop.~9.7]{AT20}. So Alp\"oge's announced Vojta theorem gives (BL$_\Q$) if it is stated in that generality.
-In fact the argument needs (BL$_\Q$) only for one explicit family of surfaces, which we now recall from
-\cite{Tao14}.
+\cite[Prop.~9.7]{AT20}.
 
-\subsection*{The distance surfaces} Let $S$ be a rational distance set. Assume $S$ is not contained in a
-line plus finitely many points; otherwise there is nothing to prove.
+\begin{theoremA}[Tao; Shaffaf; Solymosi--de Zeeuw]
+Assume \textup{(BL$_\Q$)}. Let $S\subset\R^2$ be a rational distance set. Then:
+\begin{enumerate}
+\item $S$ is not Zariski dense in $\R^2$: some nonzero $f\in\R[x,y]$ vanishes on $S$;
+\item $S$ is nowhere dense in $\R^2$. In particular the answer to Erd\H{o}s Problem \#212 is \emph{no};
+\item either $S$ is finite, or all but at most $4$ points of $S$ lie on one line, or all but at most $3$ lie on
+one circle.
+\end{enumerate}
+\end{theoremA}
+
+Part~(1) is Tao's theorem \cite{Tao14}. Shaffaf's argument gives (1) from (BL$_{\Q(\sqrt k)}$) instead
+\cite{Sha18}. Part~(2) is the elementary step of Lemma~\ref{lem:zero}. It is implicit in Tao's reduction, and
+we state it separately only because it is what we formalize. Part~(3) follows from (1) and Solymosi--de Zeeuw,
+as Tao notes \cite[Remark~5]{Tao14}.
+
+\begin{theoremB}[Pasten]
+Assume the abc conjecture for number fields. Then no rational distance set is dense in $\R^2$
+\textup{\cite{Pas17}}.
+\end{theoremB}
+
+Theorem~B is logically independent of Bombieri--Lang. It gives only topological non-density, not (1) or (3).
+Note, too, that both routes rest on the same unreleased announcement, so they are not independent evidence.
+
+\begin{theoremC}[Lean~4; elementary step only]
+Assume every rational distance set in $\C\cong\R^2$ lies in the zero set of a nonzero real polynomial in two
+variables, which is Theorem~A\textup{(1)}. Then every rational distance set is nowhere dense, no rational
+distance set is dense in any nonempty open set, and the formal-conjectures statement of \#212 is false.
+\end{theoremC}
+
+The hypothesis of Theorem~C is the whole content of Theorem~A(1), and it is unproved without (BL$_\Q$).
+Theorem~C formalizes only the elementary topological step.
+
+\section{Tao's reduction}\label{sec:tao}
+
+We recall the argument of \cite{Tao14} in the form needed for Section~\ref{sec:check}. Suppose, for
+contradiction, that $S$ is Zariski dense in $\R^2$.
 \begin{itemize}
-\item After a rigid motion and a rational scaling, $S$ contains $(0,0)$ and $(1,0)$.
-\item Rational distances to these two points force every point of $S$ to have the form $(x,y\sqrt b)$ with
-$x,y\in\Q$, for one squarefree $b\in\Q_{>0}$.
-\item Fix four points $P_j=(x_j,y_j\sqrt b)\in S$, $j=1,\dots,4$, in general position. Each further
-$(x,y\sqrt b)\in S$ gives a rational point $(x,y,r_1,\dots,r_4)$ on the affine surface
-\[
-V:\quad (x-x_j)^2+b\,(y-y_j)^2=r_j^2\qquad(j=1,\dots,4).
-\]
-\item Its projective closure $\overline V\subset\PP^6$ is cut out by four quadrics, and has degree $16$. It has
-$32$ ordinary double points and two elliptic singularities at infinity.
-\item Let $X$ be the blow-up of $\overline V$ at its singular points.
+\item After a rigid motion and a rational rescaling, $S$ contains $(0,0)$ and $(1,0)$.
+\item Rational distances to these two points make $x$ and $y^2$ rational for every $(x,y)\in S$.
+\item Using a third point of $S$ off the $x$-axis, the remaining distances (via the dot product $P\cdot Q$) make
+$yy'$ rational for all $(x,y),(x',y')\in S$.
+\item Hence $S\subset\{(x,y\sqrt b): x,y\in\Q\}$ for a single squarefree integer $b\ge1$
+\cite[Lemma~2]{Sha18}, \cite[Lemma~3.1]{ABT20}.
 \end{itemize}
-Tao \cite[Thm.~4]{Tao14} shows that $X$ is of general type, by exhibiting enough global sections of the
-pluricanonical bundles; see also \cite{Kov18}. This step is unconditional. Applying (BL$_\Q$) to $X$ shows that
-$V(\Q)$ is not Zariski dense. Projecting back to the plane, $S$ lies in a proper algebraic subset, which is
-Theorem~A(1).
+Since $S^4$ is Zariski dense in $(\R^2)^4$, we may choose $P_j=(x_j,y_j\sqrt b)\in S$, $j=1,\dots,4$, generic
+in Tao's sense: the octuple avoids a fixed proper hypersurface. Each $(x,y\sqrt b)\in S$ then gives a rational
+point of the affine surface
+\[
+V:\quad (x-x_j)^2+b\,(y-y_j)^2=r_j^2\qquad(j=1,\dots,4)
+\]
+in the coordinates $(x,y,r_1,\dots,r_4)$. The map $V\to\mathbb A^2$, $(x,y,r)\mapsto(x,y)$, is finite. So if
+$S$ is Zariski dense, then so is $V(\Q)$ in $V$.
 
-\begin{remark}[What Alp\"oge's statement must cover]\label{rem:check}
-For Problem \#212, it suffices that Alp\"oge's released theorem implies non-density of rational points on these
-surfaces $X=X_{b,P_1,\dots,P_4}$. They are complete intersections of four quadrics in $\PP^6$, resolved at
-$34$ singular points. Any statement of Bombieri--Lang for smooth projective surfaces of general type over
-$\Q$ covers them.
-\end{remark}
+The projective closure $\overline V\subset\PP^6$ is the complete intersection of four quadrics, of degree
+$16$. Its singularities are $32$ ordinary double points and two elliptic singularities at
+$[\pm\sqrt{b}\,i,1,0,\dots,0]$, conjugate over $\Q(\sqrt{-b})$. Let $X$ be the blow-up of $\overline V$ at these
+$34$ points; $X$ is defined over $\Q$. Tao \cite[Thm.~4]{Tao14} proves, unconditionally, that $X$ is of general
+type. Kov\'acs \cite{Kov18} gives a short proof, starting from $\omega_{\overline V}\cong\mathcal
+O_{\PP^6}(1)$ (since $4\cdot2-7=1$). Applying (BL$_\Q$) to $X$ contradicts the Zariski density of $V(\Q)$,
+which proves Theorem~A(1). Shaffaf \cite{Sha18} instead uses a double cover of $\PP^1\times\PP^1$ defined over
+$\Q(\sqrt k)$, and applies Bombieri--Lang over that field.
 
-\section{From Zariski non-density to the answer}
+\section{The elementary steps}
 
 \begin{lemma}\label{lem:zero}
-Let $f\in\R[x,y]$ be nonzero, and let $Z(f)=\{(x,y)\in\R^2: f(x,y)=0\}$. No dense subset of $\R^2$ is
-contained in $Z(f)$.
+Let $f\in\R[x,y]$ be nonzero, and $Z(f)=\{f=0\}\subset\R^2$. Then $Z(f)$ is closed with empty interior. Hence
+every subset of $Z(f)$ is nowhere dense.
 \end{lemma}
 
 \begin{proof}
-Since $f$ is continuous, $Z(f)$ is closed. If a dense set $S$ satisfies $S\subseteq Z(f)$, then
-$\R^2=\overline S\subseteq Z(f)$, so $f$ vanishes at every point of $\R^2$. A polynomial over an infinite
-field that vanishes at every point is the zero polynomial. This contradicts $f\neq0$.
+$Z(f)$ is closed because $f$ is continuous. Suppose $Z(f)$ contains an open box $I\times J$. Both $I$ and $J$
+are infinite, so a polynomial in two variables vanishing on $I\times J$ is zero. This contradicts $f\neq0$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem A]
-(1) is Tao's and Shaffaf's theorem, as explained above. (2) follows from (1) and Lemma~\ref{lem:zero}.
+\begin{proof}[Proof of Theorem~A\textup{(2)--(3)}]
+(2) follows from (1) and Lemma~\ref{lem:zero}.
 
-For (3), factor $f$ from (1) into irreducible factors. Then $S\subseteq C_1\cup\dots\cup C_k$ for irreducible
-curves $C_i$. By Solymosi--de Zeeuw, $S\cap C_i$ is finite unless $C_i$ is a line or a circle. So
-$S\subseteq L_1\cup\dots\cup L_a\cup\Gamma_1\cup\dots\cup\Gamma_b\cup F$, with lines $L_i$, circles
-$\Gamma_i$ and $F$ finite. Tao \cite[Remark~5]{Tao14} shows further that a single line or circle carries all
-but finitely many points.
+For (3), factor $f$ into irreducible factors, so that $S\subseteq C_1\cup\dots\cup C_k$ with each $C_i$ an
+irreducible curve. By \cite{SdZ10}, $S\cap C_i$ is finite unless $C_i$ is a line or a circle. So if $S$ is
+infinite, some line or circle contains infinitely many points of $S$, and \cite[Thm.~2.2]{SdZ10} gives the
+bounds $4$ and $3$.
 \end{proof}
 
-Part~(2) does not need Solymosi--de Zeeuw. Non-density follows from (1) through Lemma~\ref{lem:zero}
-alone. That is the route formalized in Section~\ref{sec:lean}.
+\begin{remark}[Besicovitch]
+Under (BL$_\Q$), Theorem~A(3) shows that the closure of an infinite rational distance set is contained in a line or
+a circle together with at most four points. So the set of its limit points contains no convex set with nonempty
+interior. Segments of any length on a line can still occur. So the conjecture follows from (BL$_\Q$) if
+``convex sets'' means two-dimensional ones.
+\end{remark}
 
 \begin{remark}[Number fields]
-Tao \cite[Remark~5]{Tao14} notes the following. If Bombieri--Lang holds over a number field $K$, the
-conclusions of Theorem~A hold for sets with all distances in $K$ (with $\R^2$ replaced as appropriate). Alp\"oge
-announces his results over number fields. If his Vojta theorem is stated over every number field, this
-generalization becomes unconditional too.
+Let $K\subset\R$ be a real number field, and consider sets $S$ with all distances in $K$. Tao
+\cite[Remark~5]{Tao14} notes that (BL$_K$) gives the analogues of Theorem~A(1) and~(2) for such sets. The
+analogue of~(3) also needs the extension of \cite{SdZ10} to $K$. Tao calls that extension routine, but it is not
+written down.
 \end{remark}
 
 \begin{remark}[Uniformity]
-Ascher, Braune and Turchet \cite{ABT20} prove the following, assuming Lang's conjecture. Rational distance
-sets in general position (no three on a line, no four on a circle) have size bounded by an absolute
-constant. If Alp\"oge's Vojta theorem includes Lang's conjecture in the form they use, this bound is unconditional
-as well. The constant would then be ineffective unless the release makes it effective. Compare
-\cite{KK08}: seven points in general position with integral distances exist.
+Ascher, Braune and Turchet \cite{ABT20} assume Lang's conjecture for all varieties of general type over
+number fields, and use it through fibered powers (Caporaso--Harris--Mazur, Hassett). Under that assumption they
+bound uniformly the size of rational distance sets in general position in their sense: an $n$-point set with no
+$n-4$ of its points on a line and no $n-3$ on a circle. This notion includes that of Kreisel--Kurz
+\cite{KK08}. Bombieri--Lang for surfaces alone does not give this. It follows from Alp\"oge's announcement only if
+his Vojta theorem covers all dimensions.
 \end{remark}
 
-\section{A second route: abc for number fields}
+\section{Release-day checklist}\label{sec:check}
 
-Pasten \cite{Pas17} proves that the abc conjecture for number fields implies that rational distance sets are not
-dense. This gives Theorem~B. It is independent of Bombieri--Lang, and uses only the announced abc over number
-fields. The currently public statement file \texttt{AbcInequalityRationals} covers abc over $\Q$ only. This
-route therefore waits for the number-field statement.
+The conditional theorems above become unconditional when the following are verified.
+\begin{enumerate}
+\item \textbf{Statement.} Quote Alp\"oge's Vojta / Bombieri--Lang statement verbatim. Check how it encodes ``of
+general type'' (bigness of $K_X$, or a log pair), the ground field, and the dimension.
+\item \textbf{Applicability.} Check that it applies to the smooth projective surface $X$ of
+Section~\ref{sec:tao}, over $\Q$. Equivalently, it may apply to Shaffaf's double cover over $\Q(\sqrt k)$.
+\item \textbf{Proof.} Check that the proof is released and has been verified: by Lean certification of the
+statement used in (1), or by referees.
+\item \textbf{abc route.} For Theorem~B, compare Pasten's hypothesis, abc for number fields in the form of
+\cite[Conj.~1]{Pas17}, with Alp\"oge's number-field abc statement. The public file
+\texttt{AbcInequalityRationals} covers only $\Q$.
+\item \textbf{Uniformity.} For the remark on uniformity, check that Lang's conjecture in all dimensions over
+number fields is covered.
+\item \textbf{Formal closure.} State \texttt{NotZariskiDense} (Section~\ref{sec:lean}) as a consequence of
+Alp\"oge's Lean statement. This needs Tao's Theorem~4 in Lean. That would give a complete formal resolution of
+\texttt{erdos\_212} relative to his theorem.
+\end{enumerate}
 
 \section{The Lean formalization}\label{sec:lean}
 
-The file \texttt{lean/erdos212/Erdos212.lean} is built against Mathlib (Lean v4.33.1, the toolchain used by
-google-deepmind/formal-conjectures). It defines
+The file \texttt{lean/erdos212/Erdos212.lean} uses Lean v4.33.1 and the Mathlib commit pinned by
+formal-conjectures at commit \texttt{599cfdf} (7 December 2026). It contains a verbatim copy of the statement,
+elaborated under \texttt{import Mathlib}:
 \begin{lstlisting}
 def Erdos212Statement : Prop :=
   ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast
 \end{lstlisting}
-which is, word for word, the body of \texttt{Erdos212.erdos\_212} in formal-conjectures. The hypothesis
+An \texttt{example \dots := rfl} checks that this is the same term as
+$\exists u,\ \mathrm{Dense}\,u\wedge\mathrm{IsRationalDistanceSet}\,u$.
+
+The hypothesis is
 \begin{lstlisting}
 def NotZariskiDense : Prop :=
   ∀ u : Set ℂ, IsRationalDistanceSet u →
     ∃ p : MvPolynomial (Fin 2) ℝ, p ≠ 0 ∧ ∀ z ∈ u, MvPolynomial.eval (coords z) p = 0
 \end{lstlisting}
-is Theorem~A(1), where \texttt{coords z} is the point $(\operatorname{Re}z,\operatorname{Im}z)$. The main result is
-\begin{lstlisting}
-theorem not_erdos_212_of_notZariskiDense (h : NotZariskiDense) : ¬ Erdos212Statement
-\end{lstlisting}
-via the unconditional lemma \texttt{not\_dense\_of\_subset\_zeroSet} (Lemma~\ref{lem:zero}). The lemma uses
-Mathlib's \texttt{MvPolynomial.funext} over the infinite field $\R$. \texttt{\#print axioms} reports
-\texttt{[propext, Classical.choice, Quot.sound]}. Build with \texttt{lake exe cache get \&\& lake build}.
+with \texttt{coords z} the point $(\operatorname{Re}z,\operatorname{Im}z)$. A complex polynomial would add
+nothing: its real or imaginary part is a nonzero real polynomial with the same real zeros on $S$.
 
-Not formalized: the implication (BL$_\Q$) $\Rightarrow$ \texttt{NotZariskiDense}, that is, Tao's Theorem~4. Mathlib
-cannot yet express ``surface of general type''. Formalizing it, against Alp\"oge's released Lean statement of
-Bombieri--Lang, is the remaining step to a complete formal proof of \#212.
-
-\section{Status, priority and what is claimed}
-
+Proved results:
 \begin{itemize}
-\item \textbf{Status.} Theorems~A and~B are theorems conditional on (BL$_\Q$) and on abc for number fields
-respectively. Each becomes unconditional once Alp\"oge's corresponding proof is released and checked, and
-covers the surfaces of Remark~\ref{rem:check}. Theorem~C is unconditional as a formal implication.
-\item \textbf{Credit.} The implications from Bombieri--Lang are due to Tao and Shaffaf. The implication from abc
-is due to Pasten. The curve case is due to Solymosi and de Zeeuw. Bombieri--Lang and abc themselves are
-announced by Alp\"oge and a collaborator.
-\item \textbf{Claimed here.} We claim only the following:
-\begin{itemize}
-\item the identification, on 8 December 2026, that Alp\"oge's announced results settle Problem \#212;
-\item the precise account of what his statement must cover (Remark~\ref{rem:check});
-\item the short route to non-density through Lemma~\ref{lem:zero}, which avoids Solymosi--de Zeeuw;
-\item the Lean formalization of that route.
+\item \texttt{interior\_zeroSet\_eq\_empty}, unconditional: Lemma~\ref{lem:zero}, via
+\texttt{MvPolynomial.funext\_set} on an open box.
+\item \texttt{isNowhereDense\_of\_notZariskiDense}.
+\item \texttt{not\_dense\_in\_open\_of\_notZariskiDense}.
+\item \texttt{not\_erdos\_212\_of\_notZariskiDense}, which proves $\neg$\texttt{Erdos212Statement}.
 \end{itemize}
-\item \textbf{Timestamps.} The first public version was committed on 8 December 2026 to
-\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}. It was archived by the Internet Archive at
-11:53:14 UTC (note) and 11:52:52 UTC (paper source) the same day.
-\end{itemize}
+There is no \texttt{sorry}. \texttt{\#print axioms} reports \texttt{[propext, Classical.choice, Quot.sound]}.
+Build with \texttt{lake exe cache get \&\& lake build}.
 
-\subsection*{Acknowledgement} Prepared with the assistance of Claude (Anthropic). Not refereed.
+\section{What is claimed}
+
+This note is an expository record. The mathematics is due to Tao, Shaffaf, Pasten, Solymosi--de Zeeuw,
+Kov\'acs and Ascher--Braune--Turchet. Bombieri--Lang and abc are announced by Alp\"oge and a colleague. Its
+original contributions are:
+\begin{itemize}
+\item the Lean formalization of the elementary step;
+\item the release-day checklist of Section~\ref{sec:check}.
+\end{itemize}
+A first version was made public on 8 December 2026 at
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}, and archived by the Internet Archive the
+same day (11:52--12:03 UTC).
+
+\subsection*{Acknowledgement} Prepared with the assistance of Claude (Anthropic). Three independent
+AI review passes checked the references and the Lean code. One of them contributed the nowhere-density
+strengthening of the Lean file. Not refereed.
 
 \begin{thebibliography}{99}
 
-\bibitem{Alp26} L.~Alp\"oge, announcement on X of proofs of abc over number fields, effective Roth,
-effective Mordell, Vojta's conjecture (including Bombieri--Lang), effective Zilber--Pink and related results,
-7--8 December 2026; statements-only Lean files linked from the announcement (domain \texttt{alpo.ge}).
+\bibitem{Alp26} L.~Alp\"oge, post on X announcing proofs, with an unnamed colleague, of abc over number
+fields, effective Roth, effective Mordell, Vojta's conjecture (including Bombieri--Lang), effective
+Zilber--Pink and related results, 7--8 December 2026, with links to statements-only Lean files (domain
+\texttt{alpo.ge}).
 
 \bibitem{AE45} N.~H.~Anning and P.~Erd\H{o}s, Integral distances, \emph{Bull. Amer. Math. Soc.} \textbf{51}
-(1945), 598--600.
+(1945), no.~8, 598--600.
 
-\bibitem{ABT20} K.~Ascher, L.~Braune and A.~Turchet, The Erd\H{o}s--Ulam problem, Lang's conjecture and
-uniformity, \emph{Bull. London Math. Soc.} \textbf{52} (2020), 1053--1063. arXiv:1901.02616.
+\bibitem{ABT20} K.~Ascher, L.~Braune and A.~Turchet, The Erd\H{o}s--Ulam problem, Lang's conjecture, and
+uniformity, \emph{Bull. London Math. Soc.} \textbf{52} (2020), no.~6, 1053--1063, doi:10.1112/blms.12381.
+arXiv:1901.02616.
 
-\bibitem{AT20} K.~Ascher and A.~Turchet, Hyperbolicity of varieties of log general type, arXiv:2001.10475.
+\bibitem{AT20} K.~Ascher and A.~Turchet, Hyperbolicity of varieties of log general type, in \emph{Arithmetic
+Geometry of Logarithmic Pairs and Hyperbolicity of Moduli Spaces}, CRM Short Courses, Springer, 2020,
+197--247, doi:10.1007/978-3-030-49864-1\_4. arXiv:2001.10475 (v2, Prop.~9.7).
 
 \bibitem{EP212} T.~F.~Bloom, Erd\H{o}s Problem \#212, \url{https://www.erdosproblems.com/212}.
 
-\bibitem{FC} Google DeepMind, formal-conjectures,
-\texttt{FormalConjectures/ErdosProblems/212.lean}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{FC} Google DeepMind, formal-conjectures, \texttt{FormalConjectures/ErdosProblems/212.lean}, commit
+\texttt{599cfdf}, \url{https://github.com/google-deepmind/formal-conjectures}.
 
 \bibitem{Kov18} S.~J.~Kov\'acs, Short proof of Terry Tao's Theorem~4 regarding Bombieri--Lang implies
 Erd\H{o}s--Ulam, 2018, \url{https://terrytao.files.wordpress.com/2018/11/bl-to-eu.pdf}.
 
 \bibitem{KK08} T.~Kreisel and S.~Kurz, There are integral heptagons, no three points on a line, no four on a
-circle, \emph{Discrete Comput. Geom.} \textbf{39} (2008), 786--790.
+circle, \emph{Discrete Comput. Geom.} \textbf{39} (2008), no.~4, 786--790.
 
 \bibitem{Pas17} H.~Pasten, Definability of Frobenius orbits and a result on rational distance sets,
-\emph{Monatsh. Math.} \textbf{182} (2017), no.~1, 99--126.
+\emph{Monatsh. Math.} \textbf{182} (2017), no.~1, 99--126, doi:10.1007/s00605-016-0973-2.
 
 \bibitem{Sha18} J.~Shaffaf, A solution of the Erd\H{o}s--Ulam problem on rational distance sets assuming the
-Bombieri--Lang conjecture, \emph{Discrete Comput. Geom.} \textbf{60} (2018), 283--293. arXiv:1501.00159.
+Bombieri--Lang conjecture, \emph{Discrete Comput. Geom.} \textbf{60} (2018), no.~2, 283--293,
+doi:10.1007/s00454-018-0003-3. arXiv:1501.00159.
 
 \bibitem{SdZ10} J.~Solymosi and F.~de Zeeuw, On a question of Erd\H{o}s and Ulam, \emph{Discrete Comput.
-Geom.} \textbf{43} (2010), 393--401. arXiv:0806.3095.
+Geom.} \textbf{43} (2010), no.~2, 393--401, doi:10.1007/s00454-009-9179-x. arXiv:0806.3095.
 
 \bibitem{Tao14} T.~Tao, The Erd\H{o}s--Ulam problem, varieties of general type, and the Bombieri--Lang
 conjecture, blog post, 20 December 2014,

@@ -1,23 +1,24 @@
 /-
-Erdős Problem #212 (Erdős–Ulam): no dense rational-distance set in the plane,
-from the Zariski non-density of rational-distance sets.
+Erdős Problem #212 (Erdős–Ulam): rational-distance sets are nowhere dense, and in particular none is
+dense, assuming they are not Zariski dense.
 
 Mark Vladimir Prizmic, 8 December 2026.
 
-`Erdos212Statement` is the body of `Erdos212.erdos_212` in google-deepmind/formal-conjectures
-(FormalConjectures/ErdosProblems/212.lean), word for word.
+`Erdos212Statement` is a verbatim copy of the body of `Erdos212.erdos_212` in
+google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/212.lean, checked against commit
+599cfdf of 7 Dec 2026, which uses Lean v4.33.1 and the same Mathlib commit as this project). It is
+elaborated here under `import Mathlib` instead of `FormalConjecturesUtil`.
 
-The single hypothesis `NotZariskiDense` says that every rational-distance set in ℝ² lies in the
-zero set of a nonzero real polynomial in two variables. This is the published consequence of the
-Bombieri–Lang conjecture for surfaces of general type over ℚ:
-  * T. Tao, blog post of 20 Dec 2014, Remark 5;
-  * J. Shaffaf, Discrete Comput. Geom. 60 (2018) 283–293;
-  * K. Ascher, L. Braune, A. Turchet, Bull. LMS 52 (2020) 1053–1063, §1.
-L. Alpöge announced a proof of Vojta's conjecture, including Bombieri–Lang, on 7–8 Dec 2026.
-Mathlib cannot yet state "surface of general type", so the step Bombieri–Lang ⟹ `NotZariskiDense`
-(Tao's Theorem 4, a computation of global differential forms) is not formalized here.
+Hypothesis `NotZariskiDense`: every rational-distance set lies in the zero set of a nonzero real
+polynomial in two variables. This is Theorem A(1) of the accompanying paper, due to T. Tao (blog,
+20 Dec 2014) and J. Shaffaf (Discrete Comput. Geom. 60 (2018)), and it is conditional on the
+Bombieri–Lang conjecture for surfaces. L. Alpöge announced a proof of Bombieri–Lang on 7–8 Dec 2026.
+The hypothesis carries ALL of the depth. What is formalized here is only the elementary step from
+Zariski non-density to (nowhere) density. The step Bombieri–Lang ⟹ `NotZariskiDense` (Tao's
+Theorem 4) is not formalized, because Mathlib cannot yet state "surface of general type".
 
-Everything below that hypothesis is fully formal: no `sorry`; see `#print axioms` at the end.
+No `sorry`. Axioms: propext, Classical.choice, Quot.sound (see `#print axioms` at the end).
+The stronger nowhere-density form is due to an independent review pass of 8 Dec 2026.
 -/
 import Mathlib
 
@@ -25,16 +26,15 @@ open Set
 
 namespace Erdos212
 
-/-- Erdős #212, as stated in formal-conjectures: a dense subset of `ℂ ≅ ℝ²` with all pairwise
-distances rational. -/
 def Erdos212Statement : Prop :=
   ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast
 
-/-- A rational-distance set. -/
 def IsRationalDistanceSet (u : Set ℂ) : Prop :=
   u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range (Rat.cast : ℚ → ℝ)
 
-/-- Coordinates of a point of `ℂ` in `ℝ²`. -/
+-- elaboration check: the two predicates are syntactically the same term
+example : Erdos212Statement = ∃ u : Set ℂ, Dense u ∧ IsRationalDistanceSet u := rfl
+
 def coords (z : ℂ) : Fin 2 → ℝ := ![z.re, z.im]
 
 lemma continuous_coords : Continuous coords := by
@@ -43,43 +43,88 @@ lemma continuous_coords : Continuous coords := by
   · simpa [coords] using Complex.continuous_re
   · simpa [coords] using Complex.continuous_im
 
-/-- **Hypothesis** (Tao 2014, Shaffaf 2018, from Bombieri–Lang for surfaces over ℚ): no
-rational-distance set is Zariski dense in `ℝ²`. -/
 def NotZariskiDense : Prop :=
   ∀ u : Set ℂ, IsRationalDistanceSet u →
     ∃ p : MvPolynomial (Fin 2) ℝ, p ≠ 0 ∧ ∀ z ∈ u, MvPolynomial.eval (coords z) p = 0
 
-/-- The zero set of a real polynomial, viewed in `ℂ`, is closed. -/
-lemma isClosed_zeroSet (p : MvPolynomial (Fin 2) ℝ) :
-    IsClosed {z : ℂ | MvPolynomial.eval (coords z) p = 0} :=
+/-- The real zero set of `p`, as a subset of `ℂ ≅ ℝ²`. -/
+def zeroSet (p : MvPolynomial (Fin 2) ℝ) : Set ℂ := {z | MvPolynomial.eval (coords z) p = 0}
+
+lemma isClosed_zeroSet (p : MvPolynomial (Fin 2) ℝ) : IsClosed (zeroSet p) :=
   isClosed_eq ((MvPolynomial.continuous_eval p).comp continuous_coords) continuous_const
 
-/-- **Unconditional.** A set contained in the zero set of a nonzero real polynomial in two
-variables is not dense in `ℝ²`. -/
-theorem not_dense_of_subset_zeroSet {u : Set ℂ} {p : MvPolynomial (Fin 2) ℝ} (hp : p ≠ 0)
-    (hu : ∀ z ∈ u, MvPolynomial.eval (coords z) p = 0) : ¬ Dense u := by
-  intro hd
-  have huniv : {z : ℂ | MvPolynomial.eval (coords z) p = 0} = univ := by
-    apply eq_univ_of_univ_subset
-    rw [← hd.closure_eq]
-    exact closure_minimal (fun z hz => hu z hz) (isClosed_zeroSet p)
+/-- **Unconditional.** The zero set of a nonzero real polynomial in two variables has empty
+interior (a polynomial vanishing on a nonempty open box is zero). -/
+theorem interior_zeroSet_eq_empty {p : MvPolynomial (Fin 2) ℝ} (hp : p ≠ 0) :
+    interior (zeroSet p) = ∅ := by
+  by_contra hne
+  obtain ⟨z, hz⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 isOpen_interior z hz
   apply hp
-  apply MvPolynomial.funext
-  intro x
-  have hz : (⟨x 0, x 1⟩ : ℂ) ∈ {z : ℂ | MvPolynomial.eval (coords z) p = 0} := by
-    rw [huniv]; exact mem_univ _
-  have hx : coords ⟨x 0, x 1⟩ = x := by
-    funext i
-    fin_cases i <;> rfl
-  simp only [Set.mem_ofPred_eq, hx] at hz
-  simp [hz]
+  refine MvPolynomial.funext_set
+    ![Ioo (z.re - ε / 2) (z.re + ε / 2), Ioo (z.im - ε / 2) (z.im + ε / 2)]
+    (fun i => by fin_cases i <;> exact Set.Ioo_infinite (by linarith)) fun x hx => ?_
+  have h0 := hx 0 (mem_univ _)
+  have h1 := hx 1 (mem_univ _)
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, mem_Ioo] at h0 h1
+  have hmem : (⟨x 0, x 1⟩ : ℂ) ∈ Metric.ball z ε := by
+    rw [Metric.mem_ball, Complex.dist_eq]
+    refine lt_of_le_of_lt (Complex.norm_le_abs_re_add_abs_im _) ?_
+    simp only [Complex.sub_re, Complex.sub_im]
+    have ha : |x 0 - z.re| < ε / 2 := abs_sub_lt_iff.2 ⟨by linarith [h0.2], by linarith [h0.1]⟩
+    have hb : |x 1 - z.im| < ε / 2 := abs_sub_lt_iff.2 ⟨by linarith [h1.2], by linarith [h1.1]⟩
+    linarith
+  have hzs := interior_subset (hball hmem)
+  have hx' : coords ⟨x 0, x 1⟩ = x := by funext i; fin_cases i <;> rfl
+  simp only [zeroSet, mem_ofPred_eq, hx'] at hzs
+  simp [hzs]
 
-/-- **Erdős #212, negative answer**, from the Zariski non-density of rational-distance sets. -/
-theorem not_erdos_212_of_notZariskiDense (h : NotZariskiDense) : ¬ Erdos212Statement := by
-  rintro ⟨u, hd, hu⟩
+/-- **Unconditional.** Any subset of the zero set of a nonzero real polynomial is nowhere dense. -/
+theorem isNowhereDense_of_subset_zeroSet {u : Set ℂ} {p : MvPolynomial (Fin 2) ℝ} (hp : p ≠ 0)
+    (hu : u ⊆ zeroSet p) : IsNowhereDense u := by
+  rw [IsNowhereDense, ← subset_empty_iff, ← interior_zeroSet_eq_empty hp]
+  exact interior_mono (closure_minimal hu (isClosed_zeroSet p))
+
+/-- Under `NotZariskiDense`, every rational-distance set is nowhere dense. -/
+theorem isNowhereDense_of_notZariskiDense (h : NotZariskiDense) {u : Set ℂ}
+    (hu : IsRationalDistanceSet u) : IsNowhereDense u := by
   obtain ⟨p, hp0, hpu⟩ := h u hu
-  exact not_dense_of_subset_zeroSet hp0 hpu hd
+  exact isNowhereDense_of_subset_zeroSet hp0 hpu
+
+/-- Strengthened Erdős #212: no rational-distance set is dense in *any* nonempty open set. -/
+theorem not_dense_in_open_of_notZariskiDense (h : NotZariskiDense) :
+    ¬ ∃ (u : Set ℂ) (U : Set ℂ), IsOpen U ∧ U.Nonempty ∧ U ⊆ closure u ∧
+      u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast := by
+  rintro ⟨u, U, hU, hne, hUu, hr⟩
+  have hnd := isNowhereDense_of_notZariskiDense h hr
+  rw [IsNowhereDense, ← subset_empty_iff] at hnd
+  obtain ⟨z, hz⟩ := hne
+  exact hnd (interior_maximal hUu hU hz)
+
+/-- Original statement, stated with the formal-conjectures body written out in full. -/
+theorem not_erdos_212_of_notZariskiDense (h : NotZariskiDense) :
+    ¬ ∃ u : Set ℂ, Dense u ∧ u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range Rat.cast := by
+  rintro ⟨u, hd, hu⟩
+  exact not_dense_in_open_of_notZariskiDense h
+    ⟨u, univ, isOpen_univ, univ_nonempty, hd.closure_eq ▸ subset_rfl, hu⟩
+
+/-- Sanity: the hypothesis is not contradicted by finite sets / circles. E.g. any subset of
+the unit circle satisfies the conclusion, with `p = X₀² + X₁² - 1 ≠ 0`. -/
+example (u : Set ℂ) (hu : ∀ z ∈ u, ‖z‖ = 1) :
+    ∃ p : MvPolynomial (Fin 2) ℝ, p ≠ 0 ∧ ∀ z ∈ u, MvPolynomial.eval (coords z) p = 0 := by
+  refine ⟨MvPolynomial.X 0 ^ 2 + MvPolynomial.X 1 ^ 2 - 1, ?_, fun z hz => ?_⟩
+  · intro h0
+    have := congrArg (MvPolynomial.eval (fun _ => (0 : ℝ))) h0
+    simp at this
+  · have h := hu z hz
+    rw [Complex.norm_eq_sqrt_sq_add_sq] at h
+    have h2 : z.re ^ 2 + z.im ^ 2 = 1 := by
+      have := Real.sq_sqrt (by positivity : (0:ℝ) ≤ z.re ^ 2 + z.im ^ 2)
+      rw [h] at this; linarith
+    simp [coords, h2]
 
 end Erdos212
 
+#print axioms Erdos212.not_dense_in_open_of_notZariskiDense
+#print axioms Erdos212.interior_zeroSet_eq_empty
 #print axioms Erdos212.not_erdos_212_of_notZariskiDense

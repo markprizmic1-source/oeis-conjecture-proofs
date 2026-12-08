@@ -1,5 +1,5 @@
 {
-  "title": "Erdős Problem #212 (Erdős–Ulam) and L. Alpöge's announced Bombieri–Lang theorem: the negative answer, its strengthenings, and a Lean formalization",
+  "title": "The Erdős–Ulam problem (Erdős #212) under Bombieri–Lang and abc: the conditional resolutions, their status after L. Alpöge's December 2026 announcement, and a Lean check of the final step",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-08",
