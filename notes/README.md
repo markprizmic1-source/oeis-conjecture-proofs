@@ -12,6 +12,7 @@ Markdown write-ups. The catalog of everything is [docs/catalog.md](../docs/catal
 
 | Note | Topic |
 |---|---|
+| [a000926_a025052_idoneal_complete.md](a000926_a025052_idoneal_complete.md) | A000926, A025052: the idoneal list and the xy+yz+zx list are complete |
 | [a002067_callan.md](a002067_callan.md) | A002067: Callan's Hafnian and Dyck-path conjectures |
 | [a007820_central_stirling.md](a007820_central_stirling.md) | A007820: for odd m, m² divides S(2m, m) |
 | [a030063_quintuples.md](a030063_quintuples.md) | A030063: there is no Diophantine quintuple |

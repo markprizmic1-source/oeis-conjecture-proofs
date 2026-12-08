@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 915 |
+| [New proofs](#new-proofs) | 917 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 300 |
 | [Errata: misprints in OEIS formulas](#errata) | 143 |
 
@@ -54,7 +54,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 215 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 109 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 111 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -278,6 +278,8 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 
 | Sequences | Result | Write-up |
 |---|---|---|
+| [A000926](https://oeis.org/A000926) | the 65 idoneal numbers are all of them: Weinberger's 1973 theorem, whose zero-free hypothesis follows from GRH for Dirichlet L-functions (Alpöge, Lean, certified Nov 2026), plus an exact class-number computation from fundamental discriminants to −4n | [a000926_a025052_idoneal_complete.md](../notes/a000926_a025052_idoneal_complete.md) |
+| [A025052](https://oeis.org/A025052) | complete (18 terms): every term is idoneal by Rains' criterion, and the idoneal list is complete | [a000926_a025052_idoneal_complete.md](../notes/a000926_a025052_idoneal_complete.md) |
 | [A060748](https://oeis.org/A060748) | a(6) = 9902523 and a(7) = 1144421889 (least m with x³+y³=m of rank 6, 7) are minimal without BSD or GRH (Elkies–Rogers proved this conditionally): exact 3-descent bound for all smaller m, then certified 2-descent on the 12 and 226 leftover curves | [a060748_unconditional.md](../notes/a060748_unconditional.md) |
 | [A060748](https://oeis.org/A060748) | a(8) = 1683200989470 (least m with x³+y³=m of rank 8) is minimal assuming GRH only, without BSD: exact 3-descent bound for all smaller m, then 2-descent on the 187,660 leftover curves, all of rank at most 6 | [a060748_unconditional.md](../notes/a060748_unconditional.md) |
 | [A309028](https://oeis.org/A309028) | a(6) = 2020343 and a(7) = 381105043 (smallest k with y² = x³ + kx of rank 6, 7); a(6) unconditional, a(7) with one curve settled by a Cassels–Tate pairing argument | [a309029_a309028_rank6_rank7.md](../notes/a309029_a309028_rank6_rank7.md) |

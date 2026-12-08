@@ -7,7 +7,7 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 | | Entries | Details |
 |---|---|---|
 | **Conjectures disproved** | 34 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 920 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **New proofs** (no earlier proof found) | 922 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 39 | [docs/errata.md](docs/errata.md) |
@@ -63,7 +63,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 473 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 215 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 109 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 111 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 52 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 49 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |
@@ -71,6 +71,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 
 ## Selected results
 
+- **[A000926](https://oeis.org/A000926), [A025052](https://oeis.org/A025052):** Euler's 65 idoneal numbers are all of them, and so are the 18 numbers not of the form xy + yz + zx. Weinberger proved this in 1973 assuming that quadratic Dirichlet L-functions have no zeros near s = 1. That hypothesis follows from GRH for Dirichlet L-functions, proved in Lean by Levent Alpöge and certified in November 2026. The step from fundamental discriminants to −4n is redone here by exact computation. [Write-up](notes/a000926_a025052_idoneal_complete.md)
 - **[A353064](https://oeis.org/A353064), [A307491](https://oeis.org/A307491), [A307492](https://oeis.org/A307492):** these three figurate coincidences (square and heptagonal pyramidal; centered triangular and tetrahedral; centered square and square pyramidal) have no terms beyond those listed. Each reduces to integral points on a rank-2 elliptic curve, all of which were computed and checked against LMFDB. This answers A353064's question "Is this sequence finite?"; the other two had only a search bound of 10²⁹. [Write-up](notes/a353064_a307491_a307492.md)
 - **[A309029](https://oeis.org/A309029), [A309028](https://oeis.org/A309028):** four new terms. The smallest k for which y² = x³ − kx has rank 6 and 7 is 3129357 and 145020166; for y² = x³ + kx it is 2020343 and 381105043. Both sequences had stopped at rank 5 since 2019. [Write-up](notes/a309029_a309028_rank6_rank7.md)
 - **[A309068](https://oeis.org/A309068):** a(5) = 293410, the least k for which y² = x³ − k² has rank 5, with an unconditional proof of minimality. [Write-up](notes/a309068_rank5.md)
