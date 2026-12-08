@@ -1,0 +1,125 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rad}{rad}
+
+\title{The abc conjecture settles Erd\H{o}s Problem \#935}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{8 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For an integer $m$ let $Q_2(m)$ denote its powerful part. Erd\H{o}s asked whether
+$Q_2(n(n+1)\cdots(n+\ell)) < n^{2+\epsilon}$ for every fixed $\ell \ge 1$, $\epsilon>0$ and all large $n$,
+and remarked that this ``seems very difficult to prove''. We observe that the abc conjecture implies
+an affirmative answer for every $\ell$, via Langevin's consequence of abc on radicals of polynomial values.
+Together with the known answers to the other two questions of Problem \#935, abc therefore resolves
+the problem completely. The deduction is short. Its content is the observation that Langevin's
+estimate applies to this problem. The cases $\ell\le 2$ follow from abc by a one-line identity; this case is
+formalized in Lean~4 against L.~Alpöge's published Lean statement of the abc inequality.
+\end{abstract}
+
+\maketitle
+
+\section{The problem}
+
+For $m=\prod_p p^{k_p}$ let $Q_2(m)=\prod_{k_p\ge 2}p^{k_p}$. Erd\H{o}s~\cite{Er76d} asked
+(Problem \#935 in Bloom's database~\cite{Bloom}):
+\begin{enumerate}
+\item[(i)] Is it true that for every $\epsilon>0$ and $\ell\ge1$, $Q_2(n(n+1)\cdots(n+\ell))<n^{2+\epsilon}$ for all large $n$?
+\item[(ii)] If $\ell\ge 2$, is $\limsup_{n} Q_2(n(n+1)\cdots(n+\ell))/n^2=\infty$?
+\item[(iii)] If $\ell\ge 2$, is $\lim_n Q_2(n(n+1)\cdots(n+\ell))/n^{\ell+1}=0$?
+\end{enumerate}
+Question (ii) has an affirmative answer via the Pell equation $x^2-8y^2=1$ (van Doorn; also~\cite{Fe26}).
+Feng et al.~\cite{Fe26} note that abc implies a positive answer to (iii). Question (i), which implies (iii),
+is listed as open, and we found no source that records its answer under abc.
+
+The input we use is not new. Langevin~\cite{Langevin} already applied abc to estimate the radical of a
+product of neighbouring integers, and the general form for polynomial values is
+\cite[Thm.~5]{Granville}. The point of this note is that this estimate answers question (i) at once,
+for every $\ell$.
+
+\section{Result}
+
+\begin{theorem}\label{thm:main}
+Assume the abc conjecture. Then for every $\ell\ge1$ and $\epsilon>0$,
+\[
+Q_2\bigl(n(n+1)\cdots(n+\ell)\bigr) < n^{2+\epsilon}\qquad\text{for all sufficiently large } n.
+\]
+\end{theorem}
+
+By (ii) the exponent $2$ is optimal for every $\ell\ge 2$.
+
+\begin{corollary}
+The abc conjecture implies affirmative answers to all three questions of Erd\H{o}s Problem \#935.
+\end{corollary}
+
+\begin{lemma}\label{lem:rad}
+For every positive integer $M$, $\rad(M)^2\,Q_2(M)\le M^2$.
+\end{lemma}
+\begin{proof}
+Compare prime by prime. If $p\,\|\,M$, then $p$ contributes $p^2$ to both sides. If $p^k\,\|\,M$ with
+$k\ge2$, it contributes $p^{2+k}\le p^{2k}$.
+\end{proof}
+
+\begin{lemma}[Langevin~\cite{Langevin}; see also~\cite{Elkies}, {\cite[Thm.~5]{Granville}}]\label{lem:lang}
+Assume abc. If $f\in\mathbb Z[x]$ has degree $d\ge1$ and no repeated roots, then for every $\epsilon>0$,
+$\rad(f(n))\gg_{f,\epsilon}|n|^{d-1-\epsilon}$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $M=n(n+1)\cdots(n+\ell)$, $f(x)=x(x+1)\cdots(x+\ell)$. Lemma~\ref{lem:lang} with $d=\ell+1$ gives
+$\rad(M)\gg n^{\ell-\epsilon}$. By Lemma~\ref{lem:rad},
+$Q_2(M)\le (M/\rad M)^2\ll (n^{\ell+1}/n^{\ell-\epsilon})^2=n^{2+2\epsilon}$.
+Replacing $\epsilon$ by $\epsilon/3$ absorbs the implied constant for large $n$.
+\end{proof}
+
+\section{An elementary proof for $\ell\le2$}
+
+For $\ell\le2$ Belyi's theorem is not needed. Let $M=n(n+1)(n+2)$ and $Q=Q_2(M)$, and apply abc with
+exponent $1+\delta$ to the coprime triple $n(n+2)+1=(n+1)^2$, whose radical is $\rad(M)$:
+\[
+(n+1)^2\le K_\delta\,\rad(M)^{1+\delta}\le K_\delta\,(M/Q^{1/2})^{1+\delta}\le K_\delta (n+1)^{3(1+\delta)}Q^{-(1+\delta)/2}.
+\]
+Hence $Q\le K_\delta'(n+1)^{2(1+3\delta)/(1+\delta)}$, and the exponent tends to $2$ as $\delta\to0$.
+The case $\ell=1$ is identical with the triple $n+1=n+1$.
+
+\begin{remark}[Formalization]
+The statement for $\ell\le 2$ has been verified in Lean~4 (v4.33.1, Mathlib \texttt{0df444a}):
+\[
+\texttt{AbcStatement.AbcInequality}\ \to\ \texttt{erdos\_935.parts.i}\ \text{restricted to } \ell\le2.
+\]
+The hypothesis is copied verbatim from the Lean statement \texttt{AbcInequalityRationals}
+released by L.~Alpöge on 7 December 2026, with explicit constant
+$K=2^{2^{2^{12n+90}}}$ for $\epsilon=1/(n+1)$. The conclusion is the statement of part (i) in
+Google DeepMind's \texttt{formal-conjectures} repository. The proof uses no \texttt{sorry}, and
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+Source code: \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos935}.
+\end{remark}
+
+\begin{remark}
+Alpöge has announced a proof of this abc statement~\cite{Alpoge}. If that proof is confirmed, Theorem~\ref{thm:main}
+and the corollary hold unconditionally.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Alpoge} L.~Alpöge, \emph{statements\_only} (Lean statements of abc and related results), \url{https://alpo.ge/statements_only.tar.gz}, 7 December 2026.
+\bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#935, \url{https://www.erdosproblems.com/935}.
+\bibitem{Elkies} N.~D.~Elkies, ABC implies Mordell, \emph{Internat. Math. Res. Notices} (1991), no.~7, 99--109.
+\bibitem{Er76d} P.~Erd\H{o}s, Problems and results on number theoretic properties of consecutive integers and related questions, \emph{Proc. Fifth Manitoba Conf. Numer. Math.} (1976), 25--44.
+\bibitem{Fe26} T.~Feng et al., Semi-autonomous mathematics discovery with Gemini: a case study on the Erd\H{o}s problems, arXiv:2601.22401 (2026).
+\bibitem{Granville} A.~Granville, ABC allows us to count squarefrees, \emph{Internat. Math. Res. Notices} (1998), no.~19, 991--1009.
+\bibitem{Langevin} M.~Langevin, Cas d'égalité pour le théorème de Mason et applications de la conjecture (abc), \emph{C. R. Acad. Sci. Paris Sér. I Math.} 317 (1993), 441--444.
+\end{thebibliography}
+
+\end{document}
