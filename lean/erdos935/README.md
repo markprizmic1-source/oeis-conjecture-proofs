@@ -20,6 +20,8 @@ Part (i) for every ℓ is in `Erdos935All.lean`. It uses no Belyi maps. The abc 
 
 Credits: Feng et al. (arXiv:2601.22401, §4.2) noted that abc implies (iii). S. Hughes gave the abc argument for #367 (forum, 10 June 2026). The implication via Langevin's radical bound is classical. What is new here is the complete formal proof.
 
+**Also (8 December 2026):** `Erdos367All.lean` proves `Erdos367.erdos_367.parts.i` from formal-conjectures, word for word, for **every** k ≥ 1, from the same abc hypothesis. It deduces this from part (i) of #935, via ∏ B₂(m) ≤ B₂(∏ m). There is no `sorry`, and the axioms are the standard three. Hughes gave the informal abc argument for #367 (forum, 10 June 2026).
+
 ---
 
 # Erdős #935 (part (i) for ℓ ≤ 2, part (iii) for every ℓ ≥ 2) and #367 (part (i), k ≤ 3) from Alpöge's abc statement (Lean 4)
