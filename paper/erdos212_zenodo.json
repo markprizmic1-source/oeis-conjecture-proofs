@@ -1,5 +1,5 @@
 {
-  "title": "The Erdős–Ulam problem (Erdős #212) under Bombieri–Lang and abc: the conditional resolutions, their status after L. Alpöge's December 2026 announcement, and a Lean check of the final step",
+  "title": "Erdős Problem #212 (Erdős–Ulam) under Bombieri–Lang and abc: conditional status after Alpöge's December 2026 announcement, with a Lean check of the final step",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-08",
@@ -28,5 +28,6 @@
       "identifier": "https://www.erdosproblems.com/212",
       "relation": "references"
     }
-  ]
+  ],
+  "version": "v4"
 }

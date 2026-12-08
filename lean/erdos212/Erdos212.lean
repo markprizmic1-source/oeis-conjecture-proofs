@@ -18,7 +18,9 @@ Zariski non-density to (nowhere) density. The step Bombieri–Lang ⟹ `NotZaris
 Theorem 4) is not formalized, because Mathlib cannot yet state "surface of general type".
 
 No `sorry`. Axioms: propext, Classical.choice, Quot.sound (see `#print axioms` at the end).
-The stronger nowhere-density form is due to an independent review pass of 8 Dec 2026.
+The nowhere-density form and the weaker countable / somewhere-dense hypothesis are due to
+independent review passes of 8 Dec 2026. This file is about a COPY of the formal-conjectures
+statement (category `research open` there), not a pull request to formal-conjectures.
 -/
 import Mathlib
 
@@ -123,8 +125,41 @@ example (u : Set ℂ) (hu : ∀ z ∈ u, ‖z‖ = 1) :
       rw [h] at this; linarith
     simp [coords, h2]
 
+/-- A weaker hypothesis: a curve is needed only through *countable* rational-distance sets whose
+closure has nonempty interior. -/
+def NotZariskiDenseWeak : Prop :=
+  ∀ u : Set ℂ, u.Countable → IsRationalDistanceSet u → (interior (closure u)).Nonempty →
+    ∃ p : MvPolynomial (Fin 2) ℝ, p ≠ 0 ∧ ∀ z ∈ u, MvPolynomial.eval (coords z) p = 0
+
+theorem notZariskiDenseWeak_of_notZariskiDense (h : NotZariskiDense) : NotZariskiDenseWeak :=
+  fun u _ hu _ => h u hu
+
+theorem isNowhereDense_of_notZariskiDenseWeak (h : NotZariskiDenseWeak) {u : Set ℂ}
+    (hu : IsRationalDistanceSet u) : IsNowhereDense u := by
+  by_contra hnd
+  have hne : (interior (closure u)).Nonempty := by
+    rw [IsNowhereDense, ← ne_eq, ← nonempty_iff_ne_empty] at hnd; exact hnd
+  obtain ⟨t, htu, htc, hut⟩ :=
+    ((TopologicalSpace.isSeparable_univ_iff.2 inferInstance).mono (subset_univ u)
+      ).exists_countable_dense_subset
+  have hcl : closure t = closure u :=
+    (closure_mono htu).antisymm (closure_minimal hut isClosed_closure)
+  have ht : IsRationalDistanceSet t := Set.Pairwise.mono htu hu
+  obtain ⟨p, hp0, hpt⟩ := h t htc ht (hcl ▸ hne)
+  have := isNowhereDense_of_subset_zeroSet hp0 hpt
+  rw [IsNowhereDense, hcl] at this
+  exact hnd this
+
+theorem not_erdos_212_of_notZariskiDenseWeak (h : NotZariskiDenseWeak) : ¬ Erdos212Statement := by
+  rintro ⟨u, hd, hu⟩
+  have := isNowhereDense_of_notZariskiDenseWeak h hu
+  rw [IsNowhereDense, hd.closure_eq, interior_univ] at this
+  exact univ_nonempty.ne_empty this
+
 end Erdos212
+
 
 #print axioms Erdos212.not_dense_in_open_of_notZariskiDense
 #print axioms Erdos212.interior_zeroSet_eq_empty
 #print axioms Erdos212.not_erdos_212_of_notZariskiDense
+#print axioms Erdos212.not_erdos_212_of_notZariskiDenseWeak

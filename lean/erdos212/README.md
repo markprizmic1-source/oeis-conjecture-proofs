@@ -13,6 +13,9 @@ theorem Erdos212.not_erdos_212_of_notZariskiDense (h : NotZariskiDense) : ¬ Erd
 - No `sorry`. `#print axioms` gives `[propext, Classical.choice, Quot.sound]`.
 - Toolchain: Lean v4.33.1, with the same Mathlib commit as `lean/erdos935`. Build with `lake exe cache get && lake build`.
 
+- **Weaker hypothesis** `NotZariskiDenseWeak` (only countable rational-distance sets whose closure has nonempty interior) also suffices: `not_erdos_212_of_notZariskiDenseWeak`.
+- This is about a *copy* of the formal-conjectures statement (category `research open` there), not a PR.
+
 **Not formalized:** Bombieri–Lang ⟹ `NotZariskiDense` (Tao's Theorem 4, which says the distance surfaces are of general type). Mathlib cannot yet state "general type".
 
 Paper: [`paper/erdos212_erdos_ulam.pdf`](../../paper/erdos212_erdos_ulam.pdf), Zenodo DOI [10.5281/zenodo.24972730](https://doi.org/10.5281/zenodo.24972730).
