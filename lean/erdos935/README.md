@@ -1,3 +1,27 @@
+# Erdős #935, parts (i) and (iii) for every ℓ, from Alpöge's abc statement (Lean 4)
+
+**Headline (8 December 2026):** `Erdos935Complete.lean` proves
+
+```
+theorem erdos_935_parts_i_and_iii_of_abc (h : AbcStatement.AbcInequality) :
+    (∀ ε : ℝ, 0 < ε → ∀ ℓ : ℕ, 1 ≤ ℓ → ∀ᶠ n : ℕ in atTop,
+      ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) < (n : ℝ) ^ (2 + ε)) ∧
+    (∀ ℓ : ℕ, 2 ≤ ℓ → Tendsto
+      (fun n : ℕ ↦ ((Erdos367.B 2 (∏ m ∈ Finset.Icc n (n + ℓ), m) : ℕ) : ℝ) / (n : ℝ) ^ (ℓ + 1))
+      atTop (nhds 0))
+```
+
+- The two conjuncts are `Erdos935.erdos_935.parts.i` and `Erdos935.erdos_935.parts.iii` from google-deepmind/formal-conjectures, word for word, for **every** ℓ.
+- Part (ii) is unconditional (van Doorn). So, given abc, this settles every part of Erdős #935.
+- No `sorry`. `#print axioms` gives `[propext, Classical.choice, Quot.sound]`.
+- Build: `lake exe cache get && lake build Erdos935Complete`.
+
+Part (i) for every ℓ is in `Erdos935All.lean`. It uses no Belyi maps. The abc triple is A = B + (A − B), where A = ∏_{i even} (X+i)^C(ℓ,i) and B = ∏_{i odd} (X+i)^C(ℓ,i). These are built by the recursion A_{ℓ+1} = A_ℓ · B_ℓ(X+1), B_{ℓ+1} = B_ℓ · A_ℓ(X+1). A and B have degree 2^(ℓ−1), and A − B has degree at most 2^(ℓ−1) − ℓ, because f(x)g(x+1) − g(x)f(x+1) always loses a degree. abc then gives rad(n⋯(n+ℓ)) ≫ n^(ℓ−δ), and Q₂ ≤ (P/rad P)² gives part (i). The gcd of A(n) and B(n) needs no bound: it cancels in the abc inequality. See `notes/erdos935_all_ell_explicit_identity.md`.
+
+Credits: Feng et al. (arXiv:2601.22401, §4.2) noted that abc implies (iii). S. Hughes gave the abc argument for #367 (forum, 10 June 2026). The implication via Langevin's radical bound is classical. What is new here is the complete formal proof.
+
+---
+
 # Erdős #935 (part (i) for ℓ ≤ 2, part (iii) for every ℓ ≥ 2) and #367 (part (i), k ≤ 3) from Alpöge's abc statement (Lean 4)
 
 `Erdos935.lean` proves
