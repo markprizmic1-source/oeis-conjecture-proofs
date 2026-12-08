@@ -27,6 +27,9 @@ def disc(n):
 
 
 A276456 = [1, 3, 7, 11, 19, 27, 43, 67, 163]
+# the thirteen class-number-one discriminants (orders included), recomputed for |D| <= 4000
+assert [D for D in range(-3, -4001, -1) if D % 4 in (0, 1) and class_number(D) == 1] == \
+    [-3, -4, -7, -8, -11, -12, -16, -19, -27, -28, -43, -67, -163]
 assert [n for n in range(1, 1001) if class_number(disc(n)) == 1] == A276456
 assert {disc(n) for n in A276456} == {-4, -3, -7, -11, -19, -27, -43, -67, -163}
 assert class_number(disc(2)) == 2 and disc(2) == -32               # the Heegner number 2 drops out

@@ -48,4 +48,4 @@ Together they give A115767 ∩ Y = A048719 = A115767 ∩ A048719.
 
 The method is standard: these sets are 2-automatic, and in A115422 J. Shallit (Dec 2025) notes that Walnut can check such assertions.
 
-open-math-agents has Lean proofs, by a carry-state bisimulation of the same kind, of Karttunen's two equalities A115770: S(7, 11) = S(5, 13) and A115801: S(9, 25) = S(15, 19). The script re-checks both, but they are not counted here. They also settle two other cross-reference conjectures: A115770 ⊆ A391740 and A115801 ⊆ A391850 (the "m = 19, conjectured" subsequence). We found no earlier proof of the inclusions in the table.
+open-math-agents has Lean proofs, by a carry-state bisimulation of the same kind, of Karttunen's two equalities A115770: S(7, 11) = S(5, 13) and A115801: S(9, 25) = S(15, 19). The script re-checks both, but they are not counted here. The two equalities also settle two other cross-reference conjectures: A115770 ⊆ A391740 (since 5i = 13 ⊗ i on A115770) and A115801 ⊆ A391850 (since 15i = 19 ⊗ i on A115801, the "m = 19, conjectured" subsequence). We found no earlier proof of the inclusions in the table.

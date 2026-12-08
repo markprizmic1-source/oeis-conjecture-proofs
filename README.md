@@ -7,11 +7,11 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 | | Entries | Details |
 |---|---|---|
 | **Conjectures disproved** | 34 | [docs/disproved.md](docs/disproved.md) |
-| **New proofs** (no earlier proof found) | 918 | [docs/catalog.md](docs/catalog.md#new-proofs) |
+| **New proofs** (no earlier proof found) | 917 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 39 | [docs/errata.md](docs/errata.md) |
-| Independent proofs of results already proved elsewhere | 299 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
+| Independent proofs of results already proved elsewhere | 300 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
 
@@ -63,7 +63,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 | [Recurrences from finite automata (R. H. Hardin's "empirical" formulas)](docs/catalog.md#hardins-empirical-recurrences-finite-automata) | 473 |
 | [Formulas, generating functions and identities](docs/catalog.md#formulas-generating-functions-and-identities) | 215 |
 | [Continued fractions, generating functions and recurrences](docs/continued-fractions.md) | 168 |
-| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 107 |
+| [Number theory and characterizations](docs/catalog.md#number-theory-and-characterizations) | 106 |
 | [Congruences and parity patterns](docs/catalog.md#congruences-and-parity-patterns) | 52 |
 | [Integrality and divisibility](docs/catalog.md#integrality-and-divisibility) | 49 |
 | [Periodicity modulo k](docs/catalog.md#periodicity-modulo-k) | 14 |

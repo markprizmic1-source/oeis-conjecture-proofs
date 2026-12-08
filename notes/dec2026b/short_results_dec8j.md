@@ -43,7 +43,7 @@ The claim is that A249151(k) = k only for k = p − 1. Write n = k + 1 = q^e·u 
 - For primes q ∤ n there is nothing to check, by the lemma.
 - So A249151(k) ≥ k iff R_q ≥ U_q − e for every q | n, and A249151(k) ≥ k + 1 iff R_q ≥ U_q for every q | n.
 
-A composite n = k + 1 gives a fixed point exactly when some R_q falls in the window [U_q − e, U_q − 1]. Two cases are ruled out by hand:
+So a composite n = k + 1 gives a fixed point exactly when R_q ≥ U_q − e for every prime q | n and R_q ≤ U_q − 1 for at least one of them. Two cases are ruled out by hand:
 
 - **n = q^e with e ≥ 2.** Then R_q = 0 < U_q − e, so k! ∤ P(k).
 - **n has a prime factor q with q² > n, and n ≠ q.** Then e = 1, R_q = 0 and U_q − e = u − 1 ≥ 1, so again k! ∤ P(k).
