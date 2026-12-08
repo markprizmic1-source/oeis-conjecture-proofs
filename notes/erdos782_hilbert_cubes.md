@@ -22,3 +22,10 @@ The site records that (i) yes ⇒ (ii) yes, and that the answer to (ii) is no un
 **Status.** Conditional. Alpöge announced Vojta's conjecture, including Bombieri–Lang, on 7–8 Dec 2026, with statement files only. Uniformity needs Lang in **all** dimensions, so check that his statement covers that.
 
 **Credit.** The cube argument is Cilleruelo–Granville's, the (i)⇒(ii) reduction is Brown–Erdős–Freedman's, uniformity is Caporaso–Harris–Mazur's, and the input is Alpöge's. Claimed here: the complete write-up including the degenerate case, and the observation that **both** parts of #782 fall.
+
+## Version 2 (2026-12-08, strengthened)
+- Covers every presentation (repeated generators allowed; BEU26 remark that dimension depends on the presentation).
+- Explicit conditional bounds: d ≤ max(B(2)/4+1, 2) in general (factor 4 from (±x, ±y) plus the two rational points at infinity); d ≤ max(log₂ B(2), 2) when the 2^d sums are distinct.
+- (i)⇒(ii) now cited as a theorem of Brown–Erdős–Freedman (AP ⇒ QP ⇒ CP ⇒ C ⇒ DW; Zbl 0699.10069).
+- Lean: `lean/erdos782/Erdos782.lean`, theorem `Erdos782.cube_dim_le` (no sorry; axioms propext, Classical.choice, Quot.sound). Hypotheses: uniform bound hB, Fermat's four-squares theorem hFermat.
+- Added AABL12, DiEl15, CMY26; quasi-progression computation `scripts/dec2026/erdos782_quasiprog.py` (not used in the proof).
