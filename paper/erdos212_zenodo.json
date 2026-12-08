@@ -1,14 +1,32 @@
 {
-  "title": "Erdős Problem #212 (Erdős–Ulam) follows from L. Alpöge's announced proof of the Bombieri–Lang conjecture",
+  "title": "Erdős Problem #212 (Erdős–Ulam) and L. Alpöge's announced Bombieri–Lang theorem: the negative answer, its strengthenings, and a Lean formalization",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-08",
-  "creators": [{"name": "Prizmic, Mark Vladimir"}],
+  "creators": [
+    {
+      "name": "Prizmic, Mark Vladimir"
+    }
+  ],
   "description": "Erdős Problem #212 (Ulam, 1945) asks whether the plane contains a dense set of points with all pairwise distances rational. Tao (2014) and Shaffaf (2018) showed that the Bombieri–Lang conjecture for surfaces of general type over Q implies that no such set exists; Pasten (2017) showed the same from abc for number fields. On 7–8 December 2026 L. Alpöge announced proofs of Vojta's conjecture (including Bombieri–Lang) and of a uniform abc over number fields; statement files are public and the proofs are announced to follow. This note points out that either announced result, once released, answers Erdős Problem #212 in the negative, and gives the deduction in full with exact references. No new mathematics is claimed beyond identifying this consequence and assembling the argument; the result is conditional until Alpöge's proofs are released and checked. Prepared with the assistance of Claude (Anthropic). Not refereed.",
-  "keywords": ["Erdős–Ulam problem", "rational distance sets", "Bombieri–Lang conjecture", "Vojta's conjecture", "abc conjecture", "Erdős problems"],
+  "keywords": [
+    "Erdős–Ulam problem",
+    "rational distance sets",
+    "Bombieri–Lang conjecture",
+    "Vojta's conjecture",
+    "abc conjecture",
+    "Erdős problems",
+    "Lean"
+  ],
   "license": "cc-by-4.0",
   "related_identifiers": [
-    {"identifier": "https://github.com/markprizmic1-source/oeis-conjecture-proofs", "relation": "isSupplementedBy"},
-    {"identifier": "https://www.erdosproblems.com/212", "relation": "references"}
+    {
+      "identifier": "https://github.com/markprizmic1-source/oeis-conjecture-proofs",
+      "relation": "isSupplementedBy"
+    },
+    {
+      "identifier": "https://www.erdosproblems.com/212",
+      "relation": "references"
+    }
   ]
 }
