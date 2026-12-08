@@ -40,10 +40,11 @@ For 10 ≤ n < 10⁶, Q₂(n(n+1)(n+2)) exceeds n² for 67 values of n. The larg
 
 - The erdosproblems.com page (as quoted in search results) mentions abc only for part (iii).
 - formal-conjectures `ErdosProblems/935.lean` does not mention abc. PR #7650 says the abc remark was not formalized.
-- Not yet checked: the [Fe26] paper itself. Check it before claiming priority. The deduction is two lines from a well-known theorem, so it may be noted somewhere.
+- [Fe26] (Feng et al., arXiv:2601.22401, §4.2), read 8 Dec 2026, remarks only that abc implies finitely many n with three powerful numbers among n, …, n+ℓ, and that abc implies a positive answer to the third question. It does not state part (i).
+- The #935 forum thread (a cached copy, read 8 Dec 2026) mentions abc only for the third question.
 
 ## Formalization plan (race)
 
-1. **ℓ ≤ 2:** formalize the elementary proof against Alpöge's `AbcInequalityRationals.Statement`. This is short.
+1. **ℓ ≤ 2: DONE** (8 Dec 2026). See [`lean/erdos935/Erdos935.lean`](../lean/erdos935/Erdos935.lean), theorem `erdos_935_parts_i_of_abc_le_two`. The hypothesis is Alpöge's statement verbatim and the conclusion is formal-conjectures' `parts.i` for ℓ ≤ 2. No sorry; standard axioms only.
 2. **All ℓ:** formalize Langevin's theorem for polynomials with rational roots. The Belyi map for rational points is explicit; this is the main work, roughly days. Then the four lines above.
 3. On the abc release, replace the hypothesis with Alpöge's theorem and post to the erdosproblems forum (#935) and formal-conjectures.
