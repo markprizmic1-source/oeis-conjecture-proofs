@@ -1,5 +1,9 @@
 # Proofs and disproofs of OEIS conjectures
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24971377.svg)](https://doi.org/10.5281/zenodo.24971377)
+
+Archived on Zenodo (snapshot of 8 December 2026): https://doi.org/10.5281/zenodo.24971377
+
 Proofs, counterexamples and corrections for open conjectures recorded in the [On-Line Encyclopedia of Integer Sequences](https://oeis.org). Every result comes with a written argument and a script that checks it against the OEIS data.
 
 **Author:** Mark Vladimir Prizmic. The proofs and computer checks were produced with the assistance of Claude (Anthropic). Nothing here has been refereed.
