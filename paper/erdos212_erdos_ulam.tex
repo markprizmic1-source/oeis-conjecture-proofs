@@ -1,0 +1,192 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Erd\H{o}s Problem \#212 and Alp\"oge's announced Bombieri--Lang]{Erd\H{o}s Problem \#212 (Erd\H{o}s--Ulam) follows from L.~Alp\"oge's announced proof of the Bombieri--Lang conjecture}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{8 December 2026}
+\subjclass[2020]{52C10, 14G05, 11G35, 11D75}
+\keywords{Erd\H{o}s--Ulam problem, rational distance sets, Bombieri--Lang conjecture, Vojta's conjecture, abc conjecture, Erd\H{o}s problems}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem \#212 (Ulam, 1945) asks whether the plane contains a dense set of points whose pairwise
+distances are all rational. Tao (2014) and Shaffaf (2018) showed that the Bombieri--Lang conjecture for
+surfaces of general type over $\Q$ implies that no such set exists. Pasten (2017) showed the same from the
+abc conjecture for number fields. On 7--8 December 2026, L.~Alp\"oge announced proofs, obtained with a
+collaborator, of Vojta's conjecture (including Bombieri--Lang) and of a uniform abc conjecture over number
+fields. He has released Lean statement files, and the proofs are announced to follow. We point out that
+either announced result, once released, answers Erd\H{o}s Problem~\#212 in the negative. In fact it gives
+more: every rational distance set in the plane lies on one line or one circle, apart from finitely many points.
+We give the deduction in full, with exact references. No new mathematics is claimed beyond identifying
+this consequence and assembling the argument. The result is conditional until Alp\"oge's proofs are released and checked.
+\end{abstract}
+
+\maketitle
+
+\section{The problem}
+
+A \emph{rational distance set} is a set $S\subset\R^2$ such that $|P-Q|\in\Q$ for all $P,Q\in S$.
+
+\medskip
+\noindent\textbf{Erd\H{o}s Problem \#212} (\cite{EP212}; Ulam 1945). \emph{Is there a dense subset of $\R^2$ such
+that all pairwise distances are rational?}
+\medskip
+
+Anning and Erd\H{o}s \cite{AE45} proved that an infinite set with all distances integral lies on a line.
+Erd\H{o}s expected the answer to \#212 to be negative. The problem is listed as open on \cite{EP212}.
+
+\section{Status of the input}
+
+\begin{itemize}
+\item On 20 November 2026 Alp\"oge released a Lean~4 proof of the Riemann hypothesis. On 21 November the
+Lean FRO and the Mathlib Initiative certified the formal proof of RH. That proof is not used here. We mention
+it only as the precedent for the announcement below.
+\item On 7--8 December 2026 Alp\"oge announced \cite{Alp26} that he and an anonymous collaborator have proved,
+among other results: abc over number fields (uniform, optimal to first order); effective Roth; effective
+Mordell; and Vojta's conjecture, including Bombieri--Lang. Lean statement files have been released; the proofs
+have not yet been released.
+\end{itemize}
+
+Everything below is therefore conditional on the Bombieri--Lang conjecture in the form of
+Conjecture~\ref{conj:BL}, or on Conjecture~\ref{conj:abcK}. It becomes unconditional once either is
+available as a theorem.
+
+\begin{remark}[What has to be checked on release]
+Tao's argument needs only the case of \emph{surfaces over $\Q$} (Conjecture~\ref{conj:BL}). Vojta's main
+conjecture implies Bombieri--Lang in all dimensions and over all number fields
+(see e.g.\ \cite[Prop.~9.7]{AT20}), so Alp\"oge's announced theorem covers this case if it is stated in that
+generality. The second route (Section~\ref{sec:abc}) needs abc over number fields.
+\end{remark}
+
+\section{The deduction from Bombieri--Lang}
+
+\begin{conjecture}[Bombieri--Lang for surfaces over $\Q$]\label{conj:BL}
+For every smooth projective irreducible surface $X$ of general type defined over $\Q$, the set $X(\Q)$ is not
+Zariski dense in $X$.
+\end{conjecture}
+
+\begin{theorem}[Tao \cite{Tao14}; Shaffaf \cite{Sha18}; see also Kov\'acs \cite{Kov18}]\label{thm:tao}
+Assume Conjecture~\ref{conj:BL}. Then no rational distance set is dense in $\R^2$. More precisely, no rational
+distance set is Zariski dense in $\R^2$. That is, every rational distance set lies in a finite union of real
+algebraic curves.
+\end{theorem}
+
+The geometric input is unconditional: certain surfaces, built from the distances to a fixed set of points,
+are of general type. Tao builds a blow-up of a surface cut out by four quadrics, and shows it is of general
+type \cite[Thm.~4]{Tao14}. Bombieri--Lang is used only once, for those surfaces.
+
+\begin{theorem}[Solymosi--de Zeeuw \cite{SdZ10}]\label{thm:sdz}
+An irreducible real algebraic curve that is neither a line nor a circle contains only finitely many points of
+any rational distance set.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Assume Conjecture~\ref{conj:BL}, e.g.\ as a consequence of Alp\"oge's announced proof of Vojta's
+conjecture. Then:
+\begin{enumerate}
+\item the answer to Erd\H{o}s Problem \#212 is \emph{no}: no subset of $\R^2$ dense in the Euclidean topology
+has all pairwise distances rational;
+\item every rational distance set $S\subset\R^2$ lies in a finite union of lines and circles together with a
+finite set.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $S$ be a rational distance set. By Theorem~\ref{thm:tao}, $S\subseteq C_1\cup\dots\cup C_k$ for some
+irreducible real algebraic curves $C_i$. By Theorem~\ref{thm:sdz}, $S\cap C_i$ is finite whenever $C_i$ is
+neither a line nor a circle. Hence
+\[
+S \subseteq L_1\cup\dots\cup L_a\cup \Gamma_1\cup\dots\cup\Gamma_b\cup F,
+\]
+with lines $L_j$, circles $\Gamma_j$ and a finite set $F$. This proves (2). The set on the right is closed. It is a
+finite union of lines, circles and points, so it has empty interior. Its complement is therefore a non-empty
+open set that contains no point of $S$. So $S$ is not dense, which proves (1).
+\end{proof}
+
+\begin{remark}
+Tao \cite[Remark~5]{Tao14} sharpens (2): under the same hypothesis, a rational distance set lies on a single
+line or circle, except for finitely many points. Ascher, Braune and Turchet \cite{ABT20} show, under Lang's
+conjecture, that rational distance sets in general position have uniformly bounded size. If uniform
+Bombieri--Lang is among Alp\"oge's announced results, this bound becomes unconditional as well.
+\end{remark}
+
+\section{A second route through abc}\label{sec:abc}
+
+\begin{conjecture}[abc for a number field $L$]\label{conj:abcK}
+This is the abc conjecture for the number field $L$, in the form stated in \cite[Conjecture~1]{Pas17}.
+\end{conjecture}
+
+\begin{theorem}[Pasten \cite{Pas17}]
+The abc conjecture for number fields implies a negative answer to the Erd\H{o}s--Ulam problem.
+\end{theorem}
+
+Alp\"oge's announcement \cite{Alp26} includes abc over number fields, uniformly. Once released, this gives a
+second deduction of Corollary~\ref{cor:main}(1), independent of Bombieri--Lang. The public statement file
+\texttt{AbcInequalityRationals} covers abc over $\Q$ only. This route therefore waits for the number-field
+statement.
+
+\section{Priority and what is claimed}
+
+The implications ``Bombieri--Lang $\Rightarrow$ no'' and ``abc for number fields $\Rightarrow$ no'' are due to
+Tao and Shaffaf, and to Pasten, respectively. The last step (Theorem~\ref{thm:sdz}) is due to Solymosi and de
+Zeeuw. This note claims only the observation that Alp\"oge's announced results of 7--8 December 2026 settle
+Erd\H{o}s Problem \#212. It also gives the complete chain of references. A first version was made public on
+8 December 2026 at
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/blob/main/notes/erdos212_bombieri_lang.md}.
+
+Planned: a Lean~4 derivation of Corollary~\ref{cor:main}(1) from Alp\"oge's released statement files.
+
+\subsection*{Acknowledgement} Prepared with the assistance of Claude (Anthropic). Not refereed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alp26} L.~Alp\"oge, announcement on X of proofs of abc over number fields, effective Roth,
+effective Mordell, Vojta's conjecture (including Bombieri--Lang), effective Zilber--Pink and related results,
+7--8 December 2026; statements-only Lean files linked from the announcement (domain \texttt{alpo.ge}).
+
+\bibitem{AE45} N.~H.~Anning and P.~Erd\H{o}s, Integral distances, \emph{Bull. Amer. Math. Soc.} \textbf{51}
+(1945), 598--600.
+
+\bibitem{ABT20} K.~Ascher, L.~Braune and A.~Turchet, The Erd\H{o}s--Ulam problem, Lang's conjecture and
+uniformity, \emph{Bull. London Math. Soc.} \textbf{52} (2020), 1053--1063. arXiv:1901.02616.
+
+\bibitem{AT20} K.~Ascher and A.~Turchet, Hyperbolicity of varieties of log general type, arXiv:2001.10475.
+
+\bibitem{EP212} T.~F.~Bloom, Erd\H{o}s Problem \#212, \url{https://www.erdosproblems.com/212}.
+
+\bibitem{Kov18} S.~J.~Kov\'acs, Short proof of Terry Tao's Theorem~4 regarding Bombieri--Lang implies
+Erd\H{o}s--Ulam, 2018, \url{https://terrytao.files.wordpress.com/2018/11/bl-to-eu.pdf}.
+
+\bibitem{Pas17} H.~Pasten, Definability of Frobenius orbits and a result on rational distance sets,
+\emph{Monatsh. Math.} \textbf{182} (2017), no.~1, 99--126.
+
+\bibitem{Sha18} J.~Shaffaf, A solution of the Erd\H{o}s--Ulam problem on rational distance sets assuming the
+Bombieri--Lang conjecture, \emph{Discrete Comput. Geom.} \textbf{60} (2018), 283--293. arXiv:1501.00159.
+
+\bibitem{SdZ10} J.~Solymosi and F.~de Zeeuw, On a question of Erd\H{o}s and Ulam, \emph{Discrete Comput.
+Geom.} \textbf{43} (2010), 393--401. arXiv:0806.3095.
+
+\bibitem{Tao14} T.~Tao, The Erd\H{o}s--Ulam problem, varieties of general type, and the Bombieri--Lang
+conjecture, blog post, 20 December 2014,
+\url{https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/}.
+
+\end{thebibliography}
+
+\end{document}
