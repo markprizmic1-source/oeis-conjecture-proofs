@@ -1,6 +1,6 @@
 # Fermat–Catalan, weak Hall, equal sums of like powers, and polynomial maps ℚ×ℚ→ℚ from Alpöge's statements
 
-Paper: [paper/alpoge_diophantine_lean.pdf](../paper/alpoge_diophantine_lean.pdf) (9 December 2026).
+Paper: [paper/alpoge_diophantine_lean.pdf](../paper/alpoge_diophantine_lean.pdf) (9 December 2026). Zenodo: [10.5281/zenodo.24982466](https://doi.org/10.5281/zenodo.24982466) (all versions: 10.5281/zenodo.24982465). PDF sha256 5ffc167a6b61369dfef95b16cff8aed1107e759bea0ac7dfab0062a302a90ebf.
 
 All results are conditional on L. Alpöge's announced theorems (statements released 7–8 December 2026, proofs not yet public).
 
