@@ -6,11 +6,11 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 27 | [docs/disproved.md](docs/disproved.md) |
+| **Conjectures disproved** | 28 | [docs/disproved.md](docs/disproved.md) |
 | **New proofs** (no earlier proof found) | 870 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
-| Misprints found in OEIS formulas | 34 | [docs/errata.md](docs/errata.md) |
+| Misprints found in OEIS formulas | 35 | [docs/errata.md](docs/errata.md) |
 | Independent proofs of results already proved elsewhere | 298 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
@@ -46,6 +46,7 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A391105](https://oeis.org/A391105) | C((k+1)n, n) − C(kn, n) ≡ 1 (mod n^k) for every prime n | k = 4, n = 3 (235 ≡ 73 mod 81) |
 | [A003499](https://oeis.org/A003499) | Ramsey: every composite C ≡ ±3 (mod 8) has some i < (C−1)/2 with a(i) ≡ −6 (mod C) | C = 21 (never ≡ −6 mod 7) |
 | [A051831](https://oeis.org/A051831) | Detlefs: F(kp) mod p is F(k) or p − F(k) whenever p > F(k) | p = 5, k = 1 (F(5) ≡ 0) |
+| [A007412](https://oeis.org/A007412) | Jasinski: the noncubes are exactly the k for which y² = x³ − k has trivial torsion | k = 432 ((12, 36) has order 3) |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 

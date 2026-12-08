@@ -1107,3 +1107,5 @@ A247321, A247322, A247325, A247352, A247353, A247354	bounded lattice paths: the 
 A247323, A247326, A247355	the recurrence holds, but each printed g.f. has a one-coefficient misprint in its numerator (corrected g.f.s proved)	notes/dec2026b/bounded_paths_A247321.md	errata	gf
 A288572	order of n³ mod (n+1)³ in closed form: Israel's mod-16 claim, his recurrence and the empirical g.f. hold (and his “2n²” is 2(n+1)²)	notes/dec2026b/A288572.md	new	nt
 A003462, A052919, A057198, A083065, A152011, A168607	Detlefs's first-order rational sequences: each Möbius iteration s(n) equals the stated ratio of terms (diagonalize the map)	notes/dec2026b/detlefs_moebius.md	new	gf
+A007412	Jasinski: “noncubes = k with trivial torsion on y² = x³ − k” fails at k = 432, where (12, 36) has order 3; true: trivial iff k is neither a cube nor 432·m⁶	notes/dec2026b/short_results_dec8f.md	disproved	nt
+A145609	the ratio A145609(n)/A145610(n) is H(2n), not H(2n+2) as printed (twice)	notes/dec2026b/short_results_dec8f.md	errata	gf
