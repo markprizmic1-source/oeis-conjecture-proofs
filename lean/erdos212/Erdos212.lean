@@ -34,7 +34,7 @@ def Erdos212Statement : Prop :=
 def IsRationalDistanceSet (u : Set ℂ) : Prop :=
   u.Pairwise fun c₁ c₂ => dist c₁ c₂ ∈ Set.range (Rat.cast : ℚ → ℝ)
 
--- elaboration check: the two predicates are syntactically the same term
+-- elaboration check: the two sides are definitionally equal
 example : Erdos212Statement = ∃ u : Set ℂ, Dense u ∧ IsRationalDistanceSet u := rfl
 
 def coords (z : ℂ) : Fin 2 → ℝ := ![z.re, z.im]
