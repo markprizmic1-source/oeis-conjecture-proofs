@@ -1,0 +1,167 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{longtable,array,booktabs}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title[Erd\H{o}s problems after Alp\"oge's announcement]{Erd\H{o}s problems whose conditional resolutions become unconditional if Alp\"oge's December 2026 announcement holds: a status record, with a Lean bridge to the formal abc statement}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{8 December 2026}
+\subjclass[2020]{11-02, 11D75, 11G35, 11N25, 03B35}
+\keywords{Erd\H{o}s problems, abc conjecture, Bombieri--Lang conjecture, uniform Mordell, Lean}
+
+\begin{document}
+
+\begin{abstract}
+On 7--8 December 2026, L.~Alp\"oge announced proofs of the abc conjecture, Vojta's conjecture, uniform bounds for
+rational points on curves, the Erd\H{o}s--Szemer\'edi sum-product conjecture over number fields, and other
+results, and released their statements, without proofs, as Lean files. We list the Erd\H{o}s problems
+(erdosproblems.com) whose existing conditional resolutions would become unconditional. For each we give the
+statement file it needs, who proved the reduction, and what remains open. Most of the reductions are decades
+old and the credit is theirs. We add one formal ingredient: a Lean proof that Alp\"oge's abc statement implies
+the formal-conjectures statement \texttt{ABC.abc} and its constant form. Every existing Lean proof that assumes
+\texttt{ABC.abc} can therefore be run on Alp\"oge's statement directly.
+\end{abstract}
+
+\maketitle
+
+\section{The statement files}
+
+The archive \url{https://alpo.ge/statements_only.tar.gz} (retrieved 8 December 2026, sha256
+\texttt{8320c39d\ldots 6796}) contains 41 Lean files, each ending in \texttt{theorem statement : Statement :=
+sorry}. Those used here are:
+\begin{itemize}
+\item \texttt{AbcInequalityRationals}: for each $n$, coprime $a,b\ge1$ and $c=a+b$ satisfy
+$c\le\mathrm{tower}_3(12n+90)\operatorname{rad}(abc)^{1+1/(n+1)}$. This is the abc conjecture with explicit
+constants.
+\item \texttt{BombieriLangConjecture} (sha256 \texttt{9ce019f1\ldots 6be}), which contains \texttt{BombieriLang}:
+for every number field $k$, every projective variety $V/k$ of general type of any dimension $n>0$, and every number
+field $F\supseteq k$, the set $V(F)$ is not Zariski dense. This is Lang's conjecture in all dimensions.
+\item \texttt{UniformMordellCount}: every curve of genus $g\ge2$ over a number field $F$ has at most
+$G(g+[F:\Q])$ points over $F$, for an explicit~$G$.
+\item \texttt{ErdosSzemeredi}: the $h$-fold sum-product conjecture over number fields of bounded degree.
+\end{itemize}
+
+\section{Lean bridge to \texttt{ABC.abc}}
+
+The formal-conjectures repository states abc as \texttt{ABC.abc} in \path{FormalConjectures/Wikipedia/ABC.lean}:
+for every $\varepsilon>0$, only finitely many triples of pairwise coprime positive integers with $a+b=c$ satisfy
+$\operatorname{rad}(abc)^{1+\varepsilon}<c$. It also states a constant form,
+\path{ABC.abc.variants.lt_constant_mul}. Several Lean proofs of consequences assume \texttt{ABC.abc}.
+
+\begin{theorem}
+Alp\"oge's \texttt{AbcInequality} implies \texttt{ABC.abc} and \path{ABC.abc.variants.lt_constant_mul}, as
+stated in formal-conjectures.
+\end{theorem}
+
+\begin{proof}
+Given $\varepsilon$, choose $\delta=1/(n+1)<\varepsilon$ and $K=\mathrm{tower}_3(12n+90)$. Pairwise coprimality
+gives $\gcd(a,b)=1$, even when $a=b$, in which case $a=b=1$. For the constant form, $c\le K r^{1+\delta}\le K
+r^{1+\varepsilon}<(K+1)r^{1+\varepsilon}$, where $r=\operatorname{rad}(abc)\ge1$. For finiteness,
+$r^{1+\varepsilon}<c\le Kr^{1+\delta}$ gives $r^{\varepsilon-\delta}<K$. So $r\le R:=K^{1/(\varepsilon-\delta)}$
+and $c\le KR^{1+\delta}$. All three entries are therefore bounded.
+\end{proof}
+
+The file is \path{lean/abc_bridge/AbcBridge.lean}. It contains Alp\"oge's file
+\path{AbcInequalityRationals.lean},
+with its final \texttt{sorry} line removed, and the formal-conjectures radical copied verbatim. It has no
+\texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+\section{Status table}
+
+\emph{Reduction} names who proved that the hypothesis answers the question, as recorded on the problem page
+\cite{EP}, except where another source is cited. \emph{File} names the Alp\"oge statement used.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+\# & Question & File & Reduction & After the announcement\\
+\midrule\endhead
+52 & $\max(|A+A|,|AA|)\gg|A|^{2-\varepsilon}$ for $A\subseteq\mathbb Z$; \$250 & Erdos\-Szemeredi &
+Alp\"oge's statement itself & Solved, by Alp\"oge. Lean specialization in \cite{Pri52}.\\
+137 & can $k\ge3$ consecutive integers have a powerful product? & abc & \cite{Pri52} (from \#935) &
+Finitely many for each $k$ (Lean). ``Never'' remains open.\\
+145 & does $\lim\frac1x\sum_{s_n\le x}(s_{n+1}-s_n)^\alpha$ exist for all $\alpha\ge0$? & abc & Granville
+1998 & Solved (all $\alpha$).\\
+208(i) & squarefree gaps $\ll_\varepsilon s_n^\varepsilon$? & abc & Granville 1998 & Part (i) solved; (ii)
+open.\\
+212 & dense rational-distance set in the plane? & Bombieri--Lang; or abc over number fields & Tao; Shaffaf;
+Pasten & Solved (no). Write-up and Lean in \cite{Pri212}.\\
+213 & $n$ points, no 3 collinear, no 4 concyclic, integer distances, every $n$? & Bombieri--Lang, all dimensions &
+Ascher--Braune--Turchet 2020 & Solved (no, for large $n$). See \cite{Pri212}.\\
+364 & three consecutive powerful numbers? & abc & ``abc implies finitely many'' (page) & Finitely many; ``none''
+remains open.\\
+366 & $n$ 2-full and $n+1$ 3-full? & abc & Turturean (comment on page) & Finitely many; existence remains
+open.\\
+367(i), 935 & $Q_2$ of products of consecutive integers & abc & Prizmic (Lean) \cite{Pri935} & Solved for
+every~$\ell$.\\
+373 & $n!=a_1!\cdots a_k!$ has finitely many solutions & abc & Luca 2007 & Solved (as posed).\\
+393 & $f(n)\to\infty$ (factorials as products of numbers close together) & abc & Luca 2002 & Solved in the
+formalized form $f(n)\to\infty$.\\
+398 & Brocard: $n!+1=m^2$ only for $n=4,5,7$? & weak abc & Overholt 1993 & Finitely many; the exact list remains
+open.\\
+782 & quasi-progressions and Hilbert cubes in the squares & Uniform\-Mordell\-Count (or Bombieri--Lang) &
+Cilleruelo--Granville; Caporaso--Harris--Mazur; Brown--Erd\H{o}s--Freedman & Solved (no, both parts).
+\cite{Pri782}.\\
+936 & $2^n\pm1$, $n!\pm1$ powerful only finitely often? & abc & Cushing--Pascoe 2016 \cite{CuPa16};
+CrowdMath 2020 \cite{Cr20} & Solved (all four variants).\\
+977 (variant) & $P(n!+1)/n\to\infty$? & abc & Murty--Wong 2002 & Solved; the main problem was already solved
+unconditionally by Stewart.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{remark}[Not settled]
+The following problems are not settled by these statements, as far as we checked. \#850 needs an explicit abc of
+Baker's form, which is stronger than Alp\"oge's tower-sized constants. \#938 asks about three-term progressions of
+consecutive powerful numbers. \#252 and \#387 need Schinzel's Hypothesis~H. \#291 needs Schanuel's conjecture.
+Problems needing only GRH (\#233, \#985) depend on Alp\"oge's November~2026 certified GRH and are discussed
+elsewhere.
+\end{remark}
+
+\begin{remark}[Credit]
+Apart from \#137, \#935 and \#367, and the completion of the \#782 argument in \cite{Pri782}, the mathematics
+is in the cited reduction, and for \#52 in Alp\"oge's statement itself. The only change is that the hypothesis is
+now announced as a theorem. These problems should be credited to the authors of
+the reduction together with Alp\"oge and his colleague. This record only collects them and supplies the formal
+bridge above.
+\end{remark}
+
+\section{Release-day checklist}
+\begin{enumerate}
+\item Check that the released theorems match, unchanged, the statement files used here. These include
+the uniform count \texttt{UniformMordellCount} and the conjecture \texttt{BombieriLang}.
+\item Rebuild every Lean file listed here against the released statements, replacing each hypothesis by
+Alp\"oge's theorem.
+\item For \#393 and \#936, replace \texttt{ABC.abc} by the bridge theorem in the existing Lean proofs.
+\end{enumerate}
+Prepared with the assistance of Claude (Anthropic). Not refereed.
+
+\begin{thebibliography}{99}
+\bibitem{Alp26} L.~Alp\"oge, \emph{statements\_only}, \url{https://alpo.ge/statements_only.tar.gz}, 7 December 2026;
+announcement on X, 7--8 December 2026.
+\bibitem{Cr20} P.~A.~CrowdMath, Applications of the abc conjecture to powerful numbers, arXiv:2005.07321 (2020).
+\bibitem{CuPa16} D.~Cushing and J.~E.~Pascoe, Powerful numbers and the ABC-conjecture, arXiv:1611.01192 (2016).
+\bibitem{EP} T.~F.~Bloom, Erd\H{o}s problems, \url{https://www.erdosproblems.com} (pages for each problem number
+above).
+\bibitem{FC} Google DeepMind, formal-conjectures, \url{https://github.com/google-deepmind/formal-conjectures},
+commit \texttt{ebeedec}.
+\bibitem{Pri52} M.~V.~Prizmic, Erd\H{o}s Problems \#52 and \#137 from Alp\"oge's announced statements, Zenodo,
+doi:10.5281/zenodo.24978202 (2026).
+\bibitem{Pri212} M.~V.~Prizmic, Erd\H{o}s Problem \#212 (Erd\H{o}s--Ulam) under Bombieri--Lang and abc, Zenodo,
+doi:10.5281/zenodo.24972729 (2026).
+\bibitem{Pri782} M.~V.~Prizmic, Erd\H{o}s Problem \#782 under Lang's conjecture, Zenodo,
+doi:10.5281/zenodo.24976396 (2026).
+\bibitem{Pri935} M.~V.~Prizmic, Erd\H{o}s Problems \#935 and \#367 from Alp\"oge's abc statement (Lean), Zenodo,
+doi:10.5281/zenodo.24973749 (2026).
+\end{thebibliography}
+
+\end{document}
