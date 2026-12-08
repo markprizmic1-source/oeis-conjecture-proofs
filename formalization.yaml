@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Density Hypothesis for the Riemann zeta function from the Riemann Hypothesis"
+  description: >-
+    A Lean 4 proof that Mathlib's Riemann Hypothesis implies the Density Hypothesis for the
+    Riemann zeta function, in the form stated in the formal-conjectures repository
+    (DensityHypothesis.density_hypothesis_zeta_zeros): for every epsilon > 0 there is C > 0 with
+    N(sigma, T) <= C T^(2(1 - sigma) + epsilon) for 1/2 <= sigma <= 1 and T >= 2, where N(sigma, T)
+    counts the zeros of zeta, with multiplicity, with sigma <= Re s <= 1 and 0 < Im s <= T. The
+    main ingredient is an unconditional zero count, N(1/2, T) = O(T log T), proved with Jensen's
+    inequality for the alternating zeta function on discs of radius 8/5 centred on the line
+    Re s = 2.
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M06", "11M26", "03B35"]
+
+sources:
+  - title: "The Theory of the Riemann Zeta-Function (second edition, revised by D. R. Heath-Brown)"
+    authors:
+      - "E. C. Titchmarsh"
+    type: "book"
+    location: "Oxford University Press, 1986"
+    relationship: "independently-proves"
+    note: >-
+      Classical source for the bound N(T) = O(T log T) and for the fact that the Riemann
+      Hypothesis implies the Density Hypothesis. The formal proof here is independent.
+  - title: "formal-conjectures: DensityHypothesis.density_hypothesis_zeta_zeros"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/Wikipedia/DensityHypothesis.lean"
+    relationship: "other"
+    note: >-
+      The target statement. Its definitions zeroCountOn and zetaZeroCount are copied verbatim,
+      and the conclusion of DensityFromRH.density_hypothesis_of_RH is its statement word for word.
+      It is recorded there as open.
+    license: "Apache-2.0"
+  - title: "Note on the Riemann Hypothesis (with a Lean proof of Mathlib's RiemannHypothesis)"
+    authors:
+      - "L. Alpöge"
+    type: "paper"
+    location: "https://alpo.ge/remark.pdf"
+    relationship: "background"
+    note: >-
+      Proves the hypothesis RiemannHypothesis that DensityFromRH.density_hypothesis_of_RH takes as
+      an explicit argument. Nothing from it is used in this project.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/riemann-hypothesis"
+    relationship: "other"
+    note: >-
+      Lean proof of Mathlib's RiemannHypothesis. Together with
+      DensityFromRH.density_hypothesis_of_RH it gives the Density Hypothesis without hypotheses.
+
+status:
+  scope: >-
+    Formalized: (1) unconditionally, for every epsilon > 0 there is C with N(1/2, T) <= C T^(1 + epsilon)
+    for T >= 2 (the proof gives O(T log T), but only the epsilon form is stated); (2) the Density
+    Hypothesis in the formal-conjectures form, assuming Mathlib's RiemannHypothesis as an explicit
+    hypothesis. Not formalized: the Riemann Hypothesis itself, the Riemann-von Mangoldt asymptotic
+    for N(T), and any zero-density estimate that does not assume the Riemann Hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent wrote the Lean code, compiled it with lake, read compiler errors and fixed them,
+        and searched the Mathlib sources for existing results (Jensen's inequality,
+        AnalyticOnNhd.sum_divisor_le).
+      cost:
+        wall_time: "about 1 hour, including the port to Lean v4.36.0"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: >-
+        The maintainer asked for a Lean proof of the formal-conjectures Density Hypothesis statement
+        from the Riemann Hypothesis, and approved publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problem and approved publication. The AI agent wrote and checked all
+    Lean code. There was no line-by-line human review of the proof; correctness rests on the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    None known. The two definitions are copied verbatim from formal-conjectures, and the conclusion
+    of DensityFromRH.density_hypothesis_of_RH is the formal-conjectures statement word for word, with
+    Mathlib's RiemannHypothesis as an explicit extra hypothesis.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean, and #print axioms gives only propext, Classical.choice and Quot.sound for both
+    Solution theorems. The statements were compared by hand with the formal-conjectures file at
+    commit 456aa8e806ab2f916496ef86b15079411a7cad62. No independent human mathematical review.
+
+alignment:
+  namespace: "DensityFromRH"
+  statements:
+    - source: "formal-conjectures DensityHypothesis.density_hypothesis_zeta_zeros"
+      lean: "DensityFromRH.density_hypothesis_of_RH"
+      module: "Solution"
+      status: "proved"
+      note: "Proved from Mathlib's RiemannHypothesis, which is taken as an explicit argument."
+    - source: "Classical bound N(T) = O(T log T), for zeros with 1/2 <= Re s <= 1"
+      lean: "DensityFromRH.zeroCount_half_le"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as N(1/2, T) <= C T^(1 + epsilon) for every epsilon > 0; no hypothesis."
+
+acknowledgements: >-
+  Mathlib, in particular Jensen's formula and inequality (S. Kebekus and coauthors) and the theory
+  of the Riemann zeta function; the formal-conjectures project for the statement.
