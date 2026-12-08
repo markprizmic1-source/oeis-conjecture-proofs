@@ -20,7 +20,7 @@
 \title[Erd\H{o}s \#782 under Lang's conjecture]{Erd\H{o}s Problem \#782 (squares: quasi-progressions and Hilbert cubes) under Lang's conjecture: a complete proof, a Lean check of the reduction, and the status after Alp\"oge's December 2026 announcement}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
-\date{8 December 2026 (version 3)}
+\date{8 December 2026 (version 4)}
 \subjclass[2020]{11B30, 11D09, 11G30, 14G05}
 \keywords{Erd\H{o}s problems, Hilbert cubes, squares, quasi-progressions, uniformity of rational points, Lang's conjecture, Vojta's conjecture, Lean}
 
@@ -39,10 +39,12 @@ points the argument actually produces gives the explicit bound $d\le\max(B(2)/4+
 uniform bound for curves of genus $2$ over~$\Q$. For cubes with $2^d$ distinct elements the bound is
 $d\le\max(\log_2B(2),\,2)$. Since a theorem of Brown--Erd\H{o}s--Freedman gives (i)$\Rightarrow$(ii), both parts of \#782
 are answered \emph{no} under Lang's conjecture. The elementary reduction is checked in Lean~4 with Mathlib.
-On 7--8 December 2026, L.~Alp\"oge announced a proof of Vojta's conjecture, including Bombieri--Lang; only
-Lean statement files are public so far. If his theorem gives Lang's conjecture for varieties of general type
-of \emph{every} dimension over~$\Q$, Problem~\#782 is answered: no to both parts. It remains open until those
-proofs are released and verified. Independently of Lang, we show unconditionally that a cube with two distinct
+On 7--8 December 2026, L.~Alp\"oge announced proofs of Vojta's conjecture and related results. Only Lean
+statement files are public so far. One of them, \texttt{UniformMordellCount}, states directly that every curve of
+genus $g\ge2$ over a number field $F$ has at most $G(g+[F:\Q])$ rational points, for an explicit function~$G$.
+That is exactly the input needed. So, if this announced theorem holds, Problem~\#782 is answered no to both
+parts, without appeal to Lang's conjecture, and with the explicit (if astronomically large) bound
+$d\le\max(G(3)/4+1,\,2)$. The problem remains open until the proofs are released and verified. Independently of Lang, we show unconditionally that a cube with two distinct
 generators $b_i<b_j$ has dimension bounded in terms of the Mordell--Weil ranks of two elliptic curves with full
 rational $2$-torsion attached to $(b_i,b_j)$. So \#782 also follows if ranks of such curves are bounded outside a
 finite set, as the Park--Poonen--Voight--Wood heuristic predicts.
@@ -221,7 +223,8 @@ Corollary~\ref{cor:main}.
 \item the deduction of part~(i), so that all of \#782 is settled.
 \item a machine check of the elementary reduction (Section~\ref{sec:lean}).
 \end{itemize}
-The bounds are ineffective: no value of $B(2)$ is known, even conditionally.
+The bounds of Corollary~\ref{cor:main} are ineffective, but Alp\"oge's announced statement makes them explicit
+(Section~\ref{sec:status}).
 \end{remark}
 
 \begin{remark}[What does not suffice]
@@ -366,27 +369,48 @@ The following are not formalized:
 \item Fermat's theorem.
 \end{itemize}
 
-\section{Status after Alp\"oge's announcement}
+\section{Status after Alp\"oge's announcement}\label{sec:status}
 
 On 7--8 December 2026, L.~Alp\"oge announced \cite{Alp26} proofs, with an unnamed colleague, of Vojta's
 conjecture (including Bombieri--Lang) and other results. Only Lean statement files are public; the proofs are
-not. Corollary~\ref{cor:main} needs Conjecture~L over $\Q$ \emph{in all dimensions}, through
-Theorem~\ref{thm:CHM}.
+not.
+
+Among the released statements, \texttt{UniformMordellCount.lean} (sha256 \texttt{9bc7b753\ldots 1166}) defines
+smooth proper geometrically integral curves over a field, their genus, and their rational points. It then
+states:
+\begin{quote}
+\texttt{UniformPoints G}: for every number field $F$ and every such curve $C$ over $F$ of genus $g\ge2$,
+$\#C(F)\le G(g+[F:\Q])$,
+\end{quote}
+with $G=\texttt{degreeBound}$, an explicit Ackermann-type function. For $F=\Q$ and $g=2$ this is
+Theorem~\ref{thm:CHM} with $B(2)=G(3)$, and with no appeal to Conjecture~L.
+
+\begin{corollary}\label{cor:alpoge}
+Assume Alp\"oge's \texttt{UniformMordellCount} statement. Then every presentation of a Hilbert cube in the squares
+has dimension at most $\max(G(3)/4+1,\,2)$, and at most $\max(\log_2G(3),\,2)$ if its $2^d$ elements are
+distinct. Both parts of \#782 have answer \emph{no}.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:genus}, Proposition~\ref{prop:count} with $N=G(3)$, and Theorem~\ref{thm:BEF}.
+\end{proof}
+
+If Alp\"oge's Bombieri--Lang or Vojta statements give Conjecture~L in every dimension, Corollary~\ref{cor:main}
+also applies. We have not checked this against those statement files. Corollary~\ref{cor:alpoge} needs only the
+single statement \texttt{UniformMordellCount}.
 
 \noindent\textbf{Release-day checklist.}
 \begin{enumerate}
-\item Check that the released statement gives Conjecture~L, or Vojta's conjecture, for varieties of general type
-of every dimension over $\Q$ (or over every number field), not only for curves or surfaces.
-\item Check whether the release states uniformity (Theorem~\ref{thm:CHM}) directly. If so, that statement can
-replace Theorem~\ref{thm:CHM}.
+\item Check that \texttt{UniformMordellCount} is among the proved results, unchanged. Otherwise, check that the
+Bombieri--Lang or Vojta statement gives Conjecture~L in every dimension.
 \item Check that the proofs are released, and that the Lean development builds without \texttt{sorry} or extra
 axioms.
 \item Then \#782 is answered negatively in both parts. The credit is due to:
 \begin{itemize}
 \item Brown--Erd\H{o}s--Freedman, for the problem and (i)$\Rightarrow$(ii);
 \item Cilleruelo--Granville, for the cube argument;
-\item Caporaso--Harris--Mazur, for uniformity;
-\item Alp\"oge and his colleague, for the input.
+\item Caporaso--Harris--Mazur, for uniformity from Lang;
+\item Alp\"oge and his colleague, for the uniform bound itself.
 \end{itemize}
 \end{enumerate}
 The same hypothesis settles Erd\H{o}s Problem \#213 negatively for large $n$, by Ascher--Braune--Turchet; see the
@@ -402,7 +426,8 @@ This is an expository record. We claim only:
 Corollary~\ref{cor:ranks}, through bounded ranks of elliptic curves with full $2$-torsion;
 \item the observation that \emph{both} parts of \#782 fall;
 \item the Lean check of the reduction;
-\item the identification, on 8 December 2026, that Alp\"oge's announced results would settle \#782.
+\item the identification, on 8 December 2026, that Alp\"oge's announced results would settle \#782, and
+that his \texttt{UniformMordellCount} statement suffices on its own (Corollary~\ref{cor:alpoge}).
 \end{itemize}
 Prepared with the assistance of Claude (Anthropic). Not refereed.
 
@@ -413,7 +438,8 @@ Prepared with the assistance of Claude (Anthropic). Not refereed.
 
 \bibitem{Alp26} L.~Alp\"oge, post on X announcing proofs, with an unnamed colleague, of abc over number
 fields, effective Roth, effective Mordell, Vojta's conjecture (including Bombieri--Lang) and related results,
-7--8 December 2026, with a link to statements-only Lean files on \url{https://alpo.ge}.
+7--8 December 2026; Lean statements, proofs omitted, \url{https://alpo.ge/statements_only.tar.gz} (retrieved 8
+December 2026).
 
 \bibitem{AT20} K.~Ascher and A.~Turchet, Hyperbolicity of varieties of log general type, in \emph{Arithmetic
 Geometry of Logarithmic Pairs and Hyperbolicity of Moduli Spaces}, CRM Short Courses, Springer, 2020,

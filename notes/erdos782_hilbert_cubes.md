@@ -39,3 +39,7 @@ The site records that (i) yes ⇒ (ii) yes, and that the answer to (ii) is no un
 - Corollary: if all but finitely many elliptic curves over Q with full 2-torsion have rank ≤ R (PPVW heuristic predicts R=21), then #782 is answered no in both parts — independent of Lang.
 - Remark: no reduction of Lang to bounded dimension found (twist direction; variety of d-cubes is a CI of 2^d−d−1 quadrics in P^{2^d−1}, K = O(2^d−2d−2), general type for d ≥ 4 if singularities mild).
 - Zenodo v3: doi:10.5281/zenodo.24977247, published 2026-12-08 14:30:37 UTC; md5 5ac8a61e05e012b1e0190921f55bd490.
+
+## Version 4 (2026-12-08): Alpöge's UniformMordellCount suffices directly
+- Alpöge's `statements_only/UniformMordellCount.lean` (sha256 9bc7b753…1166): every smooth proper geometrically integral curve of genus g ≥ 2 over a number field F has #C(F) ≤ G(g + [F:Q]), G = degreeBound (explicit).
+- New Corollary: under that single statement, d ≤ max(G(3)/4+1, 2), and both parts of #782 are no — no Lang/CHM needed, explicit bound.

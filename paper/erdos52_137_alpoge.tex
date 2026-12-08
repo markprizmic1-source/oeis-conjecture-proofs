@@ -1,0 +1,180 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[Erd\H{o}s \#52 and \#137 from Alp\"oge's statements]{Erd\H{o}s Problems \#52 (sum-product) and \#137 (powerful products of consecutive integers) from Alp\"oge's announced statements, with Lean derivations}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{8 December 2026}
+\subjclass[2020]{11B30, 11B13, 11D75, 11N25, 03B35}
+\keywords{Erd\H{o}s problems, sum-product, Erd\H{o}s--Szemer\'edi conjecture, powerful numbers, abc conjecture, Lean}
+
+\begin{document}
+
+\begin{abstract}
+On 7--8 December 2026, L.~Alp\"oge announced proofs of several conjectures in Diophantine geometry and released
+their statements, without proofs, as Lean files. We record two consequences for Erd\H{o}s problems, each checked
+in Lean~4 with Mathlib from Alp\"oge's statement exactly as released.
+
+First, his file \texttt{ErdosSzemeredi} states the Erd\H{o}s--Szemer\'edi sum-product conjecture for finite sets
+in number fields of bounded degree, in its $h$-fold form. We derive Erd\H{o}s Problem~\#52 in exactly the form
+stated in the formal-conjectures repository: for every $\varepsilon>0$ and finite $A\subseteq\Z$,
+$\max(|A+A|,|AA|)\gg_\varepsilon|A|^{2-\varepsilon}$. We also derive the $h$-fold version over $\Z$ for every
+$h\ge2$. The mathematics is Alp\"oge's; this note checks the specialization formally.
+
+Second, from his abc statement we derive a partial answer to Erd\H{o}s Problem~\#137: for each $k\ge3$, only finitely
+many $n$ make $(n+1)(n+2)\cdots(n+k)$ powerful.
+
+Both results are conditional on Alp\"oge's announced proofs, which are not yet public.
+\end{abstract}
+
+\maketitle
+
+\section{Alp\"oge's statements}
+
+The file \url{https://alpo.ge/statements_only.tar.gz} (retrieved 8 December 2026) contains Lean statements, each
+ending in \texttt{theorem statement : Statement := sorry}. We use two of them, copied verbatim.
+\begin{itemize}
+\item \texttt{ErdosSzemeredi.lean} (sha256 \texttt{2d5088de\ldots d12384}). Its part \texttt{ManyTerms} says the
+following. For all $h\ge2$, $d\ge1$ and $n\ge0$, every number field $F$ with $[F:\Q]\le d$ and every finite
+nonempty $A\subseteq F$ satisfy
+\[
+|A|^{\,h-\frac1{n+1}}\ \le\ c(h,d,n)\,\max\big(|hA|,\ |A^{h}|\big),
+\]
+where $hA$ and $A^h$ are the $h$-fold sum and product sets and $c(h,d,n)=\mathrm{tower}_9(10^9h^4(n+1)^2+d+1)$.
+\item \texttt{AbcInequalityRationals.lean}. For every $n$, coprime $a,b\ge1$ and $c=a+b$ satisfy
+$c\le K_n\operatorname{rad}(abc)^{1+1/(n+1)}$, with $K_n=\mathrm{tower}_3(12n+90)$.
+\end{itemize}
+
+\section{Erd\H{o}s Problem \#52}
+
+Erd\H{o}s Problem \#52 \cite{EP52} asks whether, for every $\varepsilon>0$,
+$\max(|A+A|,|AA|)\gg_\varepsilon|A|^{2-\varepsilon}$ for all finite sets $A$ of integers. Erd\H{o}s and Szemer\'edi
+conjectured more generally that $\max(|hA|,|A^h|)\gg|A|^{h-o(1)}$ for every $h\ge2$ \cite{EP52,ES83}. A prize of
+\$250 is attached. The best unconditional exponent for integers is about $1.3356$, due to Cushman \cite{EP52}.
+
+\begin{theorem}\label{thm:52}
+Assume Alp\"oge's \texttt{ErdosSzemeredi} statement. Then for every $h\ge2$ and $\varepsilon>0$ there is $C>0$
+such that every finite nonempty $A\subseteq\Z$ satisfies $\max(|hA|,|A^h|)\ge C|A|^{h-\varepsilon}$. In
+particular, Erd\H{o}s Problem \#52 has a positive answer, in exactly the form of \texttt{Erdos52.erdos\_52} in
+formal-conjectures.
+\end{theorem}
+
+\begin{proof}
+Choose $n$ with $1/(n+1)<\varepsilon$, and apply \texttt{ManyTerms} with $F=\Q$, $d=1$, to the image of $A$ in~$\Q$.
+The inclusion $\Z\to\Q$ is an injective ring homomorphism. So it preserves $|A|$, $|hA|$ and $|A^h|$. Since
+$|A|\ge1$, we have $|A|^{h-\varepsilon}\le|A|^{h-1/(n+1)}$. Take $C=1/c(h,1,n)$. For $h=2$, the sets $2A$ and
+$A^2$ are $A+A$ and $AA$. The empty set satisfies the formal-conjectures statement trivially.
+\end{proof}
+
+\begin{remark}
+The conclusion is Alp\"oge's theorem, restricted to $\Z$; no new mathematics is claimed. The constant is explicit
+but tower-sized. Alp\"oge's statement concerns number fields of bounded degree, which include~$\Q$. What this note adds is a machine-checked derivation from the released statement to the community's
+formal statement of \#52. That rules out the kind of mismatch between statements, such as hypotheses or quantifier
+order, that a quick reading could miss.
+\end{remark}
+
+\section{Erd\H{o}s Problem \#137}
+
+A positive integer $N$ is \emph{powerful} if $p^2\mid N$ for every prime $p\mid N$. Erd\H{o}s Problem \#137
+\cite{EP137}, posed by Erd\H{o}s and Selfridge, asks whether the product of $k\ge3$ consecutive positive integers
+can ever be powerful. Erd\H{o}s and Selfridge proved that such a product is never a perfect power \cite{ErSe75}.
+Tao \cite{Tao26} calls an interval with powerful product \emph{very bad}, and bounds the number of integers in very
+bad intervals. Neither the problem page nor \cite{Tao26} states the following abc consequence.
+
+For a positive integer $M$, let $Q_2(M)$ be its \emph{powerful part}, the product of $p^{v_p(M)}$ over the primes
+with $v_p(M)\ge2$.
+
+\begin{theorem}[\cite{Pri26a}]\label{thm:935}
+Assume Alp\"oge's abc statement. For every $\varepsilon>0$ and $\ell\ge1$, for all sufficiently large $m$,
+\[
+Q_2\big(m(m+1)\cdots(m+\ell)\big)<m^{2+\varepsilon}.
+\]
+\end{theorem}
+
+This is Erd\H{o}s Problem \#935(i), proved in Lean in \cite{Pri26a}.
+
+\begin{theorem}\label{thm:137}
+Assume Alp\"oge's abc statement. For every $k\ge3$, only finitely many $n$ make $(n+1)(n+2)\cdots(n+k)$ powerful.
+\end{theorem}
+
+\begin{proof}
+Let $m=n+1$ and $M=m(m+1)\cdots(m+k-1)$. If $M$ is powerful then $Q_2(M)=M\ge m^k\ge m^3$. Theorem~\ref{thm:935}
+with $\varepsilon=\tfrac12$ and $\ell=k-1$ gives $Q_2(M)<m^{5/2}$ for all large $m$, a contradiction.
+\end{proof}
+
+\begin{remark}
+This answers \#137 only partly. Erd\H{o}s and Selfridge conjectured that no such product is powerful, which
+Theorem~\ref{thm:137} does not give. The finiteness is not uniform in~$k$, so it does not bound the number of
+very bad intervals of length at least~$3$. The argument is elementary given abc and may be known to experts. The
+contribution here is the formal proof, with the product written exactly as in \texttt{Erdos137.erdos\_137}.
+\end{remark}
+
+\section{Lean}
+
+Both files build with Lean~4 (\texttt{v4.33.1}) and Mathlib (revision \texttt{0df444a3}). Neither uses
+\texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Alp\"oge's hypotheses enter as explicit assumptions, copied verbatim.
+\begin{itemize}
+\item \texttt{lean/erdos52/Erdos52.lean} contains Alp\"oge's \texttt{ErdosSzemeredi.lean} with its final
+\texttt{sorry} line removed, and then the following theorems:
+\begin{itemize}
+\item \texttt{Erdos52FromAlpoge.erdos\_52\_of\_alpoge}, of type
+\texttt{ErdosSzemeredi.Statement} $\to$ \texttt{Erdos52Statement}, where \texttt{Erdos52Statement} is the
+formal-conjectures statement word for word;
+\item \texttt{Erdos52FromAlpoge.many\_fold\_int}, the $h$-fold version.
+\end{itemize}
+\item \texttt{lean/erdos935/Erdos137.lean} contains \texttt{Erdos137Abc.erdos\_137\_finite\_of\_abc}. It imports
+\texttt{Erdos935All} from \cite{Pri26a}. \texttt{Nat.Full} and \texttt{Nat.Powerful} are copied verbatim from
+formal-conjectures.
+\end{itemize}
+The repository is \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}.
+
+\section{Status and credit}
+
+If Alp\"oge's proofs are released and verified:
+\begin{itemize}
+\item \#52 is solved, by Alp\"oge and his colleague. This note only records the specialization.
+\item \#137 remains open in the form Erd\H{o}s and Selfridge conjectured. For each $k\ge3$ there are only finitely
+many exceptions.
+\end{itemize}
+Prepared with the assistance of Claude (Anthropic). Not refereed.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alp26} L.~Alp\"oge, \emph{statements\_only} (Lean statements, proofs omitted),
+\url{https://alpo.ge/statements_only.tar.gz}, 7 December 2026; announcement on X, 7--8 December 2026.
+
+\bibitem{EP52} T.~F.~Bloom, Erd\H{o}s Problem \#52, \url{https://www.erdosproblems.com/52}.
+
+\bibitem{EP137} T.~F.~Bloom, Erd\H{o}s Problem \#137, \url{https://www.erdosproblems.com/137}.
+
+\bibitem{ErSe75} P.~Erd\H{o}s and J.~L.~Selfridge, The product of consecutive integers is never a power,
+\emph{Illinois J. Math.} \textbf{19} (1975), 292--301.
+
+\bibitem{ES83} P.~Erd\H{o}s and E.~Szemer\'edi, On sums and products of integers, in \emph{Studies in Pure
+Mathematics}, Birkh\"auser, 1983, 213--218.
+
+\bibitem{FC} Google DeepMind, formal-conjectures, \url{https://github.com/google-deepmind/formal-conjectures},
+commit \texttt{ebeedec}.
+
+\bibitem{Pri26a} M.~V.~Prizmic, Erd\H{o}s Problems \#935 and \#367 from Alp\"oge's abc statement (Lean),
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos935}; Zenodo,
+doi:10.5281/zenodo.24973749 (2026).
+
+\bibitem{Tao26} T.~Tao, Products of consecutive integers with unusual anatomy, arXiv:2603.27990 (2026).
+
+\end{thebibliography}
+
+\end{document}
