@@ -8,7 +8,7 @@
 **Proof.** The candidate is A* = x + x² + (x³ + 3x⁴ + 3x⁵ + x⁶)/(1 − x⁴). The script `scripts/dec2026/check_A396099_A396807.py` checks the following exactly, as identities of rational functions mod 4:
 - A* ≡ x + A*^{∘2}·A*^{∘3} (mod 4), so A ≡ A*. This gives the pattern [1, 3, 3, 1] mod 4 for n > 2, and all terms odd.
 - A*^{∘2} ≡ x + 2x² (mod 4). This gives [xⁿ]A(A(x)) ≡ 0 mod 4 for n > 2.
-- A* − x·A*^{∘3} ≡ x + 2x³/(1 − x) (mod 4). This gives [xⁿ](A − x·A^{∘3}) ≡ 2 mod 4 for n > 2. ∎
+- A* − x·A*^{∘3} ≡ x + 2x³/(1 − x) (mod 4). This gives \[xⁿ](A − x·A^{∘3}) ≡ 2 mod 4 for n > 2. ∎
 
 ## A396807: a(n) ≡ 1 mod 10, and [xⁿ]A^{∘k} ≡ k^{n−1} mod 10
 **Equation.** A = x + A^{∘5}·A^{∘6}.

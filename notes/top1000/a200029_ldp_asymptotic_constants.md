@@ -81,7 +81,7 @@ The same type of conjecture (Le Duy Phuc, Nov 2026) is also proved for seven mor
 
 For both, ρ is the unique potential singularity of minimal modulus (next modulus 0.508 and 1.930), and the series branch tends to τ.
 
-**Central coefficients, A187925** (a(n) = [xⁿ](1+x+x²+x³+x⁴)ⁿ ~ c·dⁿ/√n; `scripts/top1000/check_a187925.py`).
+**Central coefficients, A187925** (a(n) = \[xⁿ](1+x+x²+x³+x⁴)ⁿ ~ c·dⁿ/√n; `scripts/top1000/check_a187925.py`).
 
 - The large-powers saddle point is x₀ > 0 with xF′ = F, i.e. 3x⁴ + 2x³ + x² − 1 = 0, and d = F(x₀)/x₀.
 - Since h″(x₀) = F″/F, we get c² = F(x₀)/(2π·x₀²·F″(x₀)).

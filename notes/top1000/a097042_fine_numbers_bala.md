@@ -24,7 +24,7 @@ A097042 is defined by the g.f. (1 + 4J(q))/φ(−q). Bala conjectured that this 
 
 Since g_0 = 1, B(q) = G(−1).
 
-**Step 2 (G at t = −q).** For |t| < 1 put V(t) = Σ_{n≥0} tⁿ/(−q;q)_n. Because 1/(−q;q)_{n−1} = (1+qⁿ)/(−q;q)_n, we get (1−t)V(t) = 2 − V(tq). So H(t) = (t;q)_∞ V(t), analytic for |t| < 1, also satisfies H(t) + H(tq) = 2(tq;q)_∞. Equation (1) fixes every Taylor coefficient (h_k (1+q^k) = 2[t^k](tq;q)_∞), so H = G on |t| < 1. At t = −q:
+**Step 2 (G at t = −q).** For |t| < 1 put V(t) = Σ_{n≥0} tⁿ/(−q;q)_n. Because 1/(−q;q)_{n−1} = (1+qⁿ)/(−q;q)_n, we get (1−t)V(t) = 2 − V(tq). So H(t) = (t;q)_∞ V(t), analytic for |t| < 1, also satisfies H(t) + H(tq) = 2(tq;q)_∞. Equation (1) fixes every Taylor coefficient (h_k (1+q^k) = 2\[t^k](tq;q)_∞), so H = G on |t| < 1. At t = −q:
 
   G(−q) = (−q;q)_∞ W,  where W = V(−q) = Σ_{n≥0} (−1)ⁿ qⁿ/(−q;q)_n.
 

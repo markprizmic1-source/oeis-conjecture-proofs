@@ -4,9 +4,9 @@ Prior art: none of these is in open-math-agents (2 Dec 07:52 UTC), and none has 
 
 **A143621.** The claim is that (−1)^{C(n, 2^r)} is periodic with period 2^{r+1}: a block of 2^r plus signs followed by 2^r minus signs. By Lucas' theorem, C(n, 2^r) ≡ bit_r(n) (mod 2), so (−1)^{C(n, 2^r)} = (−1)^{bit_r(n)}, which has exactly that block structure. ∎
 
-**A098441.** The claim is that a(n) = [xⁿ](x² + x + 16)ⁿ. For any a, b, c,
+**A098441.** The claim is that a(n) = \[xⁿ](x² + x + 16)ⁿ. For any a, b, c,
 
-  Σ_n [xⁿ](a + bx + cx²)ⁿ tⁿ = 1/√(1 − 2bt + (b² − 4ac)t²),
+  Σ_n \[xⁿ](a + bx + cx²)ⁿ tⁿ = 1/√(1 − 2bt + (b² − 4ac)t²),
 
 which follows by Lagrange inversion: the sum equals 1/(1 − tφ′(w)) with w = tφ(w), where φ(w) = a + bw + cw². With a = 16, b = c = 1, we have b² − 4ac = −63. ∎ (Equivalently, a(n) = Σ_k C(n,k)C(n−k,k)·16^k; checked against the data.)
 

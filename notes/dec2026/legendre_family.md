@@ -53,14 +53,14 @@ Two facts about R:
 Now take [x^p] of (1−x)^{−pe−1} S_p^e. The contributions are:
 
 - **j = 0:** the term C(pe+p, p) (in the form C(N+p−1, p) with N = pe+1).
-- **j = p:** [x^p](1+x^p)^e = e.
+- **j = p:** \[x^p](1+x^p)^e = e.
 - **0 < j < p:** e·p²·R_j·C(N+p−j−1, p−j). By Lucas, these binomials are all ≡ ε (mod p) with the same sign ε = ±1 for every j. Hence this part is ≡ ε·e·p²·Σ R_j ≡ 0 (mod p³), and also ≡ 0 (mod p⁴) when p | e.
 
 The j = 0 term is evaluated by Jacobsthal's theorem C(ap, bp) ≡ C(a,b) (mod p^{3+v_p(ab(a−b))}):
 
 - **A364116 (e = p):** C(p²+p, p) ≡ p+1 (mod p⁴), so a(p) ≡ (p+1) + p = 2p+1 (mod p⁴).
 - **A364117 (e = p+1):** C(p²+2p, p) ≡ p+2 (mod p³), and the j = p term is p+1, so a(p) ≡ 2p+3 (mod p³).
-- **A364301 (e = −p):** C(p²−1, p) = C(p², p)(p−1)/p ≡ p−1 (mod p⁴), and the j = p term is [x^p](1−x^p)^{−p} = p, so a(p) ≡ 2p−1 (mod p⁴).
+- **A364301 (e = −p):** C(p²−1, p) = C(p², p)(p−1)/p ≡ p−1 (mod p⁴), and the j = p term is \[x^p](1−x^p)^{−p} = p, so a(p) ≡ 2p−1 (mod p⁴).
 - **A364302 (e = −p−1):** C(p²+p−1, p) = C(p²+p, p)·p/(p+1) ≡ p (mod p⁵), and the j = p term is p+1, so a(p) ≡ 2p+1 (mod p³).
 
 For e = −p and e = −p−1, S_p(−x) has the same shape as S_p(x), and the Lucas signs cancel the alternating signs (−1)^j. ∎
@@ -89,9 +89,9 @@ Expand V^e by the binomial theorem in pW:
 - **e = p or e = −p:** V^e ≡ 1 ± p²W + p³·c·W² (mod p⁴), with c ∈ ℤ_(p). The cubic term carries C(±p, 3)·p³ ≡ 0 (mod p⁴).
 - **e = ±(p−1):** V^e ≡ 1 + e·pW + C(e,2)p²W² (mod p³).
 
-Since [y^{p−1}](1+y)^{p−1} = 1, it suffices to prove two facts.
+Since \[y^{p−1}](1+y)^{p−1} = 1, it suffices to prove two facts.
 
-**(A)** α := [y^{p−1}](1+y)^{p−1}W ≡ 0 (mod p²). Using C(p−1, k) ≡ (−1)^k(1 − pH_k),
+**(A)** α := \[y^{p−1}](1+y)^{p−1}W ≡ 0 (mod p²). Using C(p−1, k) ≡ (−1)^k(1 − pH_k),
 
     α = Σ_k w_k C(p−1,k) ≡ Σ 1/k − pΣ 1/k² − pΣ H_k/k   (mod p²).
 
@@ -101,7 +101,7 @@ Each sum vanishes to the needed order:
 - Σ 1/k² ≡ 0 (mod p);
 - Σ H_k/k = (H_{p−1}² + H^{(2)})/2 ≡ 0 (mod p).
 
-**(B)** β := [y^{p−1}](1+y)^{p−1}W² ≡ 0 (mod p). Modulo p, (1+y)^{p−1} ≡ Σ(−y)^m and W ≡ Σ(−y)^k/k, so
+**(B)** β := \[y^{p−1}](1+y)^{p−1}W² ≡ 0 (mod p). Modulo p, (1+y)^{p−1} ≡ Σ(−y)^m and W ≡ Σ(−y)^k/k, so
 
     β ≡ Σ_{m+k+l=p−1} 1/(kl) = Σ_{s≤p−1} 2H_{s−1}/s = H_{p−1}² − H^{(2)} ≡ 0   (mod p).
 
@@ -122,13 +122,13 @@ Here (−1)^{p−1} = 1, so there are no sign issues. ∎
 
 This is Bala's conjecture 3 in both entries, for p ≥ 5.
 
-**Proof.** Let n = p^k − 1. By the y-form above, a(n) = [yⁿ](1+y)ⁿ V^e with e = ±p^k. Write V = 1 + W, with
+**Proof.** Let n = p^k − 1. By the y-form above, a(n) = \[yⁿ](1+y)ⁿ V^e with e = ±p^k. Write V = 1 + W, with
 
     W = Σ_{1≤j≤n} c_j y^j,   c_j = C(n,j)·C(n+j,j).
 
 **Size of the coefficients c_j.** Since C(n+j, j) = (p^k/j)·Π_{i<j}(1 + p^k/i) and every factor of the product is a p-adic unit, we get v_p(c_j) = k − v_p(j) ≥ 1. For j = a·p^{k−1} with 1 ≤ a ≤ p−1, Lucas' theorem gives c_j = p·u(a) with u(a) ≡ (−1)^a/a (mod p).
 
-**Binomial expansion.** We have (1+W)^{±p^k} = Σ_i C(±p^k, i) W^i, where v_p(C(±p^k, i)) = k − v_p(i), and [yⁿ](1+y)ⁿ = 1. Treat each i ≥ 1 in turn.
+**Binomial expansion.** We have (1+W)^{±p^k} = Σ_i C(±p^k, i) W^i, where v_p(C(±p^k, i)) = k − v_p(i), and \[yⁿ](1+y)ⁿ = 1. Treat each i ≥ 1 in turn.
 
 - **i = 1.** The contribution is ±p^k·(A005258(n) − 1), since Σ_j C(n,j)² C(n+j,j) = A005258(n). By the Lemma below, A005258(p^k − 1) ≡ 1 (mod p³), so this term is ≡ 0 (mod p^{k+3}).
 - **i ≥ 3.** The valuation is at least k − v_p(i) + i ≥ k + 3, because i − v_p(i) ≥ 3 when p ≥ 5.
@@ -162,14 +162,14 @@ This is a special case of the Beukers–Coster supercongruences; here is a direc
 - A364116(p^k) ≡ 2p^k + 1 (mod p^{k+3}) and A364301(p^k) ≡ 2p^k − 1 (mod p^{k+3});
 - A364116((p−1)p^{k−1}) ≡ 1 and A364301((p−1)p^{k−1}) ≡ 1 (mod p^{k+2}).
 
-Throughout we use the y-form a = ±[yⁿ](1+y)ⁿ(1+W)^e with e = ±n and W = Σ_j c_j y^j, c_j = C(n,j)·C(n+j,j). We also use Jacobsthal's congruence in the form C(ap^r, bp^r) = C(a,b)·(1 + O(p³)), valid for p ≥ 5.
+Throughout we use the y-form a = ±\[yⁿ](1+y)ⁿ(1+W)^e with e = ±n and W = Σ_j c_j y^j, c_j = C(n,j)·C(n+j,j). We also use Jacobsthal's congruence in the form C(ap^r, bp^r) = C(a,b)·(1 + O(p³)), valid for p ≥ 5.
 
 ### (I) n = p^k
 **Valuations.** For 1 ≤ j < p^k we have v_p(C(p^k, j)) = k − v_p(j) ≥ 1, while C(p^k+j, j) is a unit. So W′ = Σ_{j<p^k} c_j y^j has all coefficients divisible by p.
 
 **Splitting off the top term.** The top coefficient is c_{p^k} = C(2p^k, p^k) ≡ 2 (mod p³). Since that term has degree n,
 
-    [yⁿ](1+y)ⁿ(1+W)^e = [yⁿ](1+y)ⁿ(1+W′)^e + e·C(2p^k, p^k).
+    \[yⁿ](1+y)ⁿ(1+W)^e = \[yⁿ](1+y)ⁿ(1+W′)^e + e·C(2p^k, p^k).
 
 The second part is ≡ ±2p^k (mod p^{k+3}).
 
@@ -201,7 +201,7 @@ These follow from Jacobsthal and C(p²−p, s) ≡ (−1)^s·p/s (mod p²).
   - the type-X terms are ≡ the k = 1 terms C(p−1,d)²C(p−1+d,d), whose sum is ≡ 0 (mod p³);
   - the type-Y terms are ≡ p²/s², which sum to ≡ 0 (mod p³);
   - all other terms have valuation at least 3.
-- **i = 2.** v_p(C(±n, 2)) = k−1, so it suffices that the valuation-2 part of [yⁿ](1+y)ⁿW² vanishes mod p³. By Lucas, C(n, j₁+j₂) ≢ 0 (mod p) only in two cases:
+- **i = 2.** v_p(C(±n, 2)) = k−1, so it suffices that the valuation-2 part of \[yⁿ](1+y)ⁿW² vanishes mod p³. By Lucas, C(n, j₁+j₂) ≢ 0 (mod p) only in two cases:
   - X + X with d₁ + d₂ ≤ p−1, where it is ≡ (−1)^{d₁+d₂};
   - Y + Y with s₁ + s₂ = p, where it is ≡ −1.
 

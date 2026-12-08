@@ -25,14 +25,14 @@ and therefore a(n+1) = 3(3n+1)(3n+2)(5n+2)/(2(n+2)(2n+5)(5n−3)) · a(n).
 Put x = θ(1−θ)³ and use Lagrange inversion in the form [xⁿ]H(θ) = [θⁿ] H(θ)(1−4θ)(1−θ)^{−3n−1}.
 
 1. g = (1−2θ)/(1−θ)³. Indeed, [xⁿ] of the right side is C(4n+3,n) − 6C(4n+2,n−1) + 8C(4n+1,n−2) = (4n+1)!/(n!(3n+3)!) · [(4n+3)(4n+2) − 6n(4n+2) + 8n(n−1)] = 6(4n+1)!/(n!(3n+3)!) = 2(4n+1)!/((3n+2)!(n+1)!).
-2. B = θ(1 − 2θ − 4θ²)/(1−θ)⁹. Here [xⁿ] is [θ^{n−1}](1 − 6θ + 4θ² + 16θ³)(1−θ)^{−3n−10}, that is C(4n+8,n−1) − 6C(4n+7,n−2) + 4C(4n+6,n−3) + 16C(4n+5,n−4). Over (4n+5)!/((n−1)!(3n+9)!) this is (4n+8)(4n+7)(4n+6) − 6(n−1)(4n+7)(4n+6) + 4(n−1)(n−2)(4n+6) + 16(n−1)(n−2)(n−3) = 60(13n+9). This gives T(n).
+2. B = θ(1 − 2θ − 4θ²)/(1−θ)⁹. Here [xⁿ] is \[θ^{n−1}](1 − 6θ + 4θ² + 16θ³)(1−θ)^{−3n−10}, that is C(4n+8,n−1) − 6C(4n+7,n−2) + 4C(4n+6,n−3) + 16C(4n+5,n−4). Over (4n+5)!/((n−1)!(3n+9)!) this is (4n+8)(4n+7)(4n+6) − 6(n−1)(4n+7)(4n+6) + 4(n−1)(n−2)(4n+6) + 16(n−1)(n−2)(n−3) = 60(13n+9). This gives T(n).
 3. Hence X = x g² = θ(1−2θ)²/(1−θ)³ and A(X) = B/g³ = θ(1 − 2θ − 4θ²)/(1−2θ)³. Substituting θ = t/(1+t) gives
 
   X = t(1−t)²,  A = t(1 − 5t²)/(1−t)³.
 
 4. Lagrange inversion for X = t(1−t)² reads [Xⁿ]H(t) = [tⁿ] H(t)(1−3t)(1−t)^{−2n−1}. So
 
-  a(n) = [t^{n−1}](1 − 3t − 5t² + 15t³)(1−t)^{−2n−4} = C(3n+2,n−1) − 3C(3n+1,n−2) − 5C(3n,n−3) + 15C(3n−1,n−4).
+  a(n) = \[t^{n−1}](1 − 3t − 5t² + 15t³)(1−t)^{−2n−4} = C(3n+2,n−1) − 3C(3n+1,n−2) − 5C(3n,n−3) + 15C(3n−1,n−4).
 
    Each term is C(3n,n)·n/((2n+1)(2n+2)(2n+3)) times, respectively, (3n+2)(3n+1), −3(3n+1)(n−1), −5(n−1)(n−2) and 5(n−1)(n−2)(n−3)/n. These add up to 10(5n−3)/n, so
 

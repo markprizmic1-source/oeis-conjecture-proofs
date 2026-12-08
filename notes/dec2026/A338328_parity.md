@@ -1,6 +1,6 @@
 # A338328: a(n) is odd iff n is a power of 2
 
-**Definition.** [xⁿ](1 + n·x − A(x))^{2n−1} = 0 for n ≥ 1, with A = x + …
+**Definition.** \[xⁿ](1 + n·x − A(x))^{2n−1} = 0 for n ≥ 1, with A = x + …
 
 **Uniqueness mod 2.** The part of the coefficient that is linear in a(n) is −(2n−1)·a(n), and 2n−1 is odd. Every other term involves only earlier coefficients. So the solution mod 2 is unique.
 

@@ -12,11 +12,11 @@ The usual singularity analysis does not apply directly. As a function of u = e^x
 
 ## Proof
 
-**1. Exact formula.** Expand log(1 + v) = Σ_j (−1)^{j−1}v^j/j with v = u^k, and collect powers of u. This gives F = Σ_m δ(m)·u^m/m, where δ(m) = Σ_{j|m} (−1)^{j−1} is the number of odd divisors of m minus the number of even divisors. Since n!·[x^n](e^x − 1)^m = m!·S(n, m),
+**1. Exact formula.** Expand log(1 + v) = Σ_j (−1)^{j−1}v^j/j with v = u^k, and collect powers of u. This gives F = Σ_m δ(m)·u^m/m, where δ(m) = Σ_{j|m} (−1)^{j−1} is the number of odd divisors of m minus the number of even divisors. Since n!·\[x^n](e^x − 1)^m = m!·S(n, m),
 
 a(n) = Σ_m δ(m)·g(m), with g(m) = (m−1)!·S(n, m) and h(m) = m·g(m) = m!·S(n, m).
 
-**2. Main term.** Let G = Σ_m g(m) = n!·[x^n](−log(2 − e^x)). This function has its dominant singularity at x = log 2, of type −log(1 − x/log 2). The other singularities, log 2 + 2πik, lie farther out. Hence
+**2. Main term.** Let G = Σ_m g(m) = n!·\[x^n](−log(2 − e^x)). This function has its dominant singularity at x = log 2, of type −log(1 − x/log 2). The other singularities, log 2 + 2πik, lie farther out. Hence
 
 G = (n−1)!·(log 2)^{−n}·(1 + O(r^n)) for some r < 1.
 

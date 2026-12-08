@@ -5,7 +5,7 @@
 ## A396102: a(n) ≡ 1 mod 3
 **Equation.** A(A(A(x))) = (1 + x)·A(A(x)).
 
-**Uniqueness.** [xⁿ]A^{∘3} = 3a(n) + (earlier terms), and [xⁿ](1 + x)A^{∘2} = 2a(n) + (earlier terms). So a(n) is determined, over Z and over Z/3.
+**Uniqueness.** [xⁿ]A^{∘3} = 3a(n) + (earlier terms), and \[xⁿ](1 + x)A^{∘2} = 2a(n) + (earlier terms). So a(n) is determined, over Z and over Z/3.
 
 **Proof.** Take f = x/(1−x). Then f^{∘k} = x/(1 − kx), so f^{∘3} ≡ x mod 3. On the other side, (1 + x)·f^{∘2} = (1 + x)·x/(1 − 2x) ≡ (1 + x)·x/(1 + x) = x mod 3. So A ≡ x/(1−x) mod 3. ∎ (Checked against 23 terms.)
 

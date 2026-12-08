@@ -54,7 +54,7 @@ The 12 values for a(6): 3741870, 5290230, 6064410, 6670290, 6838590, 7483740, 76
 
 For each leftover curve, PARI's `ellrankinit` builds the cubic field L = Q(∛(2m²)) used by the 2-descent; its class group and units are computed under GRH. Once that `bnf` is proved correct, `ellrank` on the same structure gives an unconditional upper bound.
 
-**a(6).** PARI's `bnfcertify` proves all 12 fields (13–34 s each). Rank bounds: 0, 2 or 4. See [logs/certify.log](../scripts/a060748/logs/certify.log).
+**a(6).** PARI's `bnfcertify` proves all 12 fields (13–34 s each). Rank bounds: 0, 2 or 4. See \[logs/certify.log](../scripts/a060748/logs/certify.log).
 
 **a(7).** `bnfcertify` needs 15–25 minutes per field at |d_L| ≈ 2·10¹⁷–10¹⁸ and hours at 10¹⁹–10²⁰ (it checks every prime ideal up to a bound of order √|d_L|). A different certificate is used (`acert.py`). Let h′, R′, g_i (generators of orders e_i) and ε′ be PARI's class number, regulator, class group generators and unit.
 

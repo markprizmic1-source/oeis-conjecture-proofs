@@ -4,7 +4,7 @@
 
 In 2016–2019 Peter Bala added the same kind of formula to 18 entries whose terms are products of central-type binomial coefficients. Each says that a(n) = [xⁿ] F(x)^{K·n} for an explicit K, where F(x) = 1 + x + … "appears to have integer coefficients". A typical line, from A006480, reads:
 
-> a(n) = binomial(2*n,n)*binomial(3*n,n) = ... = [x^n](F(x)^(6*n)), where F(x) = 1 + x + 2*x^2 + 14*x^3 + 127*x^4 + 1364*x^5 + 16219*x^6 + ... appears to have integer coefficients.
+> a(n) = binomial(2*n,n)*binomial(3*n,n) = ... = \[x^n](F(x)^(6*n)), where F(x) = 1 + x + 2*x^2 + 14*x^3 + 127*x^4 + 1364*x^5 + 16219*x^6 + ... appears to have integer coefficients.
 
 Four entries (A008978, A186420, A268554, A307618) also state that E(x) = exp((1/K)·Σ_{n≥1} a(n)xⁿ/n) appears to have integer coefficients.
 

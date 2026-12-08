@@ -14,7 +14,7 @@ In general, every e.g.f. F(eˣ − 1) with p-integral coefficients satisfies a(p
 
 **Proof.** We have log((1−x)/(1−2x)) = Σ_{j≥1} (2^j − 1)x^j/j, so
 
-  a(p) = p!·Σ_{j=1}^{p} ((2^j − 1)/j)·[x^{p−j}](1−x)^{−c}.
+  a(p) = p!·Σ_{j=1}^{p} ((2^j − 1)/j)·\[x^{p−j}](1−x)^{−c}.
 
 For j < p, p!/j ≡ 0 mod p. The term j = p is (p−1)!·(2^p − 1) ≡ (−1)(2 − 1) = −1 by Wilson's and Fermat's theorems. This works for every c, including c = 0. ∎
 

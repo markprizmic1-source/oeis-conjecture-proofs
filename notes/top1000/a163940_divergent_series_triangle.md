@@ -12,7 +12,7 @@ The entry's polynomials are M(x,m) = (−1)^m x^m A_m(1/x) and B_m(u) = (−1)^{
 
 ## 1. A closed form from the definition
 
-θ^{m+1}E is a power series, so A_m(1/x) cancels the non-positive powers of x in B_m(1/x)E(x). This gives M(x,m) = x^m·[x^{≤0}](ST(1/x, m)E(x)), where ST(u,m) = Σ_k S2(m+1,k)u^k. Reading off coefficients:
+θ^{m+1}E is a power series, so A_m(1/x) cancels the non-positive powers of x in B_m(1/x)E(x). This gives M(x,m) = x^m·\[x^{≤0}](ST(1/x, m)E(x)), where ST(u,m) = Σ_k S2(m+1,k)u^k. Reading off coefficients:
 
   T(n,k) = Σ_{j=0..k} (−1)^j j! S2(n+1, n+1+j−k).   (1)
 

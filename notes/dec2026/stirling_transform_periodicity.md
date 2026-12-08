@@ -2,7 +2,7 @@
 
 **Lemma.** Let F(t) = Σ f_m t^m have integer coefficients, and let a(n) = n![xⁿ]F(eˣ − 1). Then for every k ≥ 1, the sequence a(n) mod k is eventually periodic, with period dividing the Carmichael function λ(k), which divides φ(k).
 
-**Proof.** Since n![xⁿ](eˣ − 1)^m = m!·S₂(n, m), we have a(n) = Σ_m f_m·m!·S₂(n, m). Let m₀ be such that m₀! ≡ 0 mod k. Then every term with m ≥ m₀ vanishes mod k, so
+**Proof.** Since n!\[xⁿ](eˣ − 1)^m = m!·S₂(n, m), we have a(n) = Σ_m f_m·m!·S₂(n, m). Let m₀ be such that m₀! ≡ 0 mod k. Then every term with m ≥ m₀ vanishes mod k, so
 
   a(n) ≡ Σ_{m<m₀} f_m·Σ_{j≤m} (−1)^{m−j}·C(m, j)·jⁿ  (mod k),
 

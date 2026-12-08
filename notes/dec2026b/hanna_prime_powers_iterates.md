@@ -49,7 +49,7 @@ A_{<n} ≡ H + ε·x^(2k) (mod 2), where H = (1 + x)·G(x²) and ε = a(2k) mod 
 Up to degree 2k + 1 = n, A_{<n}^p ≡ H^p + ε·x^(2k)·H^(p−1), because the terms with ε² carry x^(4k), of degree above n. Then:
 
 - (1 + x)·H^p = (1 + x)^(p+1)·G(x²)^p ≡ (1 + x²)^((p+1)/2)·G(x²)^p is even in x, so its coefficient of x^(2k+1) vanishes mod 2;
-- [x^(2k+1)] ε·x^(2k)·(1 + x)·H^(p−1) = ε·[x¹](1 + x)^p·G(x²)^(p−1) = ε·p ≡ ε.
+- [x^(2k+1)] ε·x^(2k)·(1 + x)·H^(p−1) = ε·\[x¹](1 + x)^p·G(x²)^(p−1) = ε·p ≡ ε.
 
 So a(2k+1) ≡ a(2k), which completes the induction. ∎
 
@@ -63,7 +63,7 @@ So a(2k+1) ≡ a(2k), which completes the induction. ∎
 
 *Step 1: the recursion for a(n).* Write G = G_{<n} + a(n)·x^n + O(x^(n+1)). The first-order change of the k-th iterate is k·a(n)·x^n + O(x^(n+1)), since every derivative of an iterate is 1 + O(x) and G^(j)(x)^n = x^n + O(x^(n+1)). Higher orders start at x^(2n−1). So [x^n] G^(k) = k·a(n) + [x^n] G_{<n}^(k), and the defining relation gives
 
-a(n) = −[x^n](G_{<n}^(n) − G_{<n}^(n−1)).
+a(n) = −\[x^n](G_{<n}^(n) − G_{<n}^(n−1)).
 
 *Step 2: additive series mod 2.* Over F₂, an additive series Σ e_i·x^(2^i) corresponds to the polynomial Σ e_i·F^i, where F is the Frobenius x ↦ x². Composition corresponds to multiplication, and every such series has zero coefficients off the powers of 2.
 
@@ -74,7 +74,7 @@ a(n) = −[x^n](G_{<n}^(n) − G_{<n}^(n−1)).
   - f^(2^m) = f(F^(2^m)) ≡ 1 (mod F^(m+1));
   - f^(2^m − 1) = f^(2^m)·(1 + F)/(1 + F^m) ≡ (1 + F)(1 + F^m) ≡ 1 + F + F^m (mod F^(m+1)).
 
-  So [F^m](f^n − f^(n−1)) = 1, and a(2^m) is odd.
+  So \[F^m](f^n − f^(n−1)) = 1, and a(2^m) is odd.
 
 The base cases a(1) = a(2) = 1 are given. ∎
 
@@ -85,7 +85,7 @@ The base cases a(1) = a(2) = 1 are given. ∎
 **Status: PROVED.** By §3, G ≡ L = Σ_{k≥0} x^(2^k) (mod 2), and L corresponds to f = Σ F^k = (1 + F)^(−1). So G^(n) ≡ L^(n), which corresponds to (1 + F)^(−n).
 
 - If n is not a power of 2, [x^n] L^(n) = 0.
-- If n = 2^m with m ≥ 1, [x^n] L^(n) = [F^m](1 + F)^(−2^m) = [F^m](1 + F^(2^m))^(−1) = 0, since 1 ≤ m < 2^m.
+- If n = 2^m with m ≥ 1, [x^n] L^(n) = \[F^m](1 + F)^(−2^m) = \[F^m](1 + F^(2^m))^(−1) = 0, since 1 ≤ m < 2^m.
 
 So a(n) is even for every n ≥ 2, and a(1) = 1.
 

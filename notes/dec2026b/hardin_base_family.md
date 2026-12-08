@@ -48,7 +48,7 @@ At base = d(n−1), the shapes of range exactly d(n−1) are missing. A path sha
 
 **Circular words.** A shape is a sequence of n steps in [−d, d] with sum 0. So
 
-  S(Cₙ, d) = [x⁰](x^(−d) + … + x^d)ⁿ,
+  S(Cₙ, d) = \[x⁰](x^(−d) + … + x^d)ⁿ,
 
 the central coefficient of (1 + x + … + x^(2d))ⁿ. This is also its largest coefficient, since the coefficients are symmetric and unimodal. The condition base ≥ d·int(n/2) + 1 is b − 1 ≥ d⌊n/2⌋ = d·diam, so a(base, n) = a(base−1, n) + F(d) for all n ≥ 1. At n = 0 every count is 1, so the comment is meant for n ≥ 1.
 
@@ -58,7 +58,7 @@ the central coefficient of (1 + x + … + x^(2d))ⁿ. This is also its largest c
 
 **n × n arrays.** With b = base + 1 values, the condition base ≥ 2·diff·(n−1) is b − 1 ≥ d·diam, so the increment is S(grid, d), the number of n × n arrays over ℤ with adjacent differences at most d, up to a constant.
 
-- n = 2: the 2 × 2 grid is the 4-cycle, so S = [x⁰](x^(−d) + … + x^d)⁴ = Σ_{|t|≤2d} (2d+1−|t|)² = (2d+1)(8d² + 8d + 3)/3. This is A063496(d+1), since A063496(m) = (2m−1)(8m²−8m+3)/3 with offset 1. The printed index is correct.
+- n = 2: the 2 × 2 grid is the 4-cycle, so S = \[x⁰](x^(−d) + … + x^d)⁴ = Σ_{|t|≤2d} (2d+1−|t|)² = (2d+1)(8d² + 8d + 3)/3. This is A063496(d+1), since A063496(m) = (2m−1)(8m²−8m+3)/3 with offset 1. The printed index is correct.
 - n = 3, …, 6: A068744, …, A068747 are defined as exactly these shape counts ("counting arrays differing by a constant as one"), with offset 0. So F(n, diff) = A068744(diff), …, not A068744(diff+1). For example, for n = 3 and diff = 1 the increment is 1665 = A068744(1), while A068744(2) = 87825.
 
 ## A misprinted offset

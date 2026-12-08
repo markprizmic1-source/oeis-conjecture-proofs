@@ -20,7 +20,7 @@ In f∘f = f^m + Σ_{i<m} a_i f^i, every term a_i f^i with i ≤ m − 1 has deg
 
 **Coefficients a_{m−1}, …, a_1.** For 1 ≤ j ≤ m − 1, the coefficient of x^{m²−j} in f∘f comes from f^m alone:
 
-  [x^{m²−j}] f∘f = [x^{−j}](1+u)^m = m·a_{m−j} + P_j(a_{m−1}, …, a_{m−j+1}),
+  [x^{m²−j}] f∘f = \[x^{−j}](1+u)^m = m·a_{m−j} + P_j(a_{m−1}, …, a_{m−j+1}),
 
 where P_j collects the products of two or more factors of u. Since m is odd, m·a_{m−j} = a_{m−j} in F₂. So a_{m−1}, a_{m−2}, …, a_1 are read off successively.
 
