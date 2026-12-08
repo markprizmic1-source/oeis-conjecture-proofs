@@ -2,7 +2,9 @@
 
 Paper: [paper/alpoge_diophantine_lean.pdf](../paper/alpoge_diophantine_lean.pdf), version 2 (9 December 2026), 7 pages. PDF sha256 058c94e1baf0b9687ef54b8dcd549c26cd1becf53fa0dee400d9f8ff1ba322c6.
 
-Zenodo: version 1 is [10.5281/zenodo.24982466](https://doi.org/10.5281/zenodo.24982466) (all versions: 10.5281/zenodo.24982465; v1 PDF sha256 5ffc167a6b61369dfef95b16cff8aed1107e759bea0ac7dfab0062a302a90ebf). Version 2 adds Pillai, Brocard–Dąbrowski and non-Wieferich primes.
+Zenodo: version 2 is [10.5281/zenodo.24983435](https://doi.org/10.5281/zenodo.24983435) (published 8 December 2026, 18:12 UTC); version 1 is [10.5281/zenodo.24982466](https://doi.org/10.5281/zenodo.24982466) (v1 PDF sha256 5ffc167a6b61369dfef95b16cff8aed1107e759bea0ac7dfab0062a302a90ebf); all versions: [10.5281/zenodo.24982465](https://doi.org/10.5281/zenodo.24982465). Version 2 adds Pillai, Brocard–Dąbrowski and non-Wieferich primes.
+
+OEIS: the comment texts for the affected entries (A214618, A078933, A046881, A374418, A347773, A001220, A002064, A050914, A135518, A076427, A189117, A147306, A147639, A147641, A232802, A321883, A305237) are in [oeis_alpoge_comments.md](oeis_alpoge_comments.md).
 
 All results are conditional on L. Alpöge's announced theorems (statements released 7–8 December 2026, proofs not yet public).
 
