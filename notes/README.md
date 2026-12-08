@@ -14,7 +14,7 @@ Markdown write-ups. The catalog of everything is [docs/catalog.md](../docs/catal
 |---|---|
 | [a000926_a025052_idoneal_complete.md](a000926_a025052_idoneal_complete.md) | A000926, A025052: the idoneal list and the xy+yz+zx list are complete |
 | [erdos367_abc.md](erdos367_abc.md) | Erdős #367 part (i) for k ≤ 3: machine-checked from Alpöge's abc statement (math due to S. Hughes) |
-| [erdos935_abc_ell2.md](erdos935_abc_ell2.md) | Erdős #935 and #367 under abc: synthesis (the key bound was recorded by S. Hughes, June 2026) and a Lean proof for ℓ ≤ 2 |
+| [erdos935_abc_ell2.md](erdos935_abc_ell2.md) | Erdős #935 under abc: all three questions answered (found independently; the same argument was recorded for #367 by S. Hughes, June 2026) and a Lean proof for ℓ ≤ 2 |
 | [a002067_callan.md](a002067_callan.md) | A002067: Callan's Hafnian and Dyck-path conjectures |
 | [a007820_central_stirling.md](a007820_central_stirling.md) | A007820: for odd m, m² divides S(2m, m) |
 | [a030063_quintuples.md](a030063_quintuples.md) | A030063: there is no Diophantine quintuple |

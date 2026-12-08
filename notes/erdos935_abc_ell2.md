@@ -2,7 +2,7 @@
 
 Mark Vladimir Prizmic, 8 Dec 2026 (revised the same day).
 
-> **Priority correction (8 Dec 2026).** The main deduction is **not new**. On 10 June 2026 S. Hughes recorded in the Erdős #367 forum thread that under abc, ∏_{n≤m<n+k} B₂(m) ≪ n^(2+ε) for every fixed k, via the Granville–Langevin radical bound applied to ∏(x+i). The site states that #367 is equivalent, up to constants, to #935. Earlier versions of this note said no prior record existed; that was wrong. What this repository adds: the synthesis for both problems and their r-full variants, the elementary ℓ ≤ 2 proof with an explicit threshold, and a machine-checked Lean proof of #935(i) for ℓ ≤ 2 from Alpöge's exact abc statement. The paper is [`paper/erdos935_abc.pdf`](../paper/erdos935_abc.pdf). **Conditional on the abc conjecture.** On 7 Dec 2026 Levent Alpöge announced a proof of abc; the Lean statements are released, the proofs not yet. If that proof is released and checked, this becomes unconditional.
+> **Priority (8 Dec 2026).** The deduction below was obtained independently; we later found that S. Hughes had recorded the same radical-bound argument for the equivalent Problem #367 (#367 forum thread, 10 June 2026). Earlier versions of this note, written before we knew of his post, said no prior record existed. What is ours: the explicit statement for #935 (all three questions) and for its Q_r variants, the elementary ℓ ≤ 2 proof with an explicit threshold, and the machine-checked Lean proof of #935(i) for ℓ ≤ 2 from Alpöge's exact abc statement (plus #367(i) for k ≤ 3; see [`erdos367_abc.md`](erdos367_abc.md)). The paper is [`paper/erdos935_abc.pdf`](../paper/erdos935_abc.pdf).
 
 ## The problem
 
@@ -40,7 +40,7 @@ For 10 ≤ n < 10⁶, Q₂(n(n+1)(n+2)) exceeds n² for 67 values of n. The larg
 
 ## Prior work checked (8 Dec 2026)
 
-- **S. Hughes, #367 forum thread, 10 June 2026:** records the abc bound for ∏ B₂(m) via Granville–Langevin. This is the same argument, so priority belongs there.
+- **S. Hughes, #367 forum thread, 10 June 2026:** records the abc bound for ∏ B₂(m) via Granville–Langevin. This is the same radical-bound argument, recorded for the equivalent #367 before we found it independently, and it is credited as such.
 - [Fe26] (arXiv:2601.22401, §4.2): abc implies question (iii).
 - erdosproblems.com/935: mentions abc only for (iii). The page notes that #367 is equivalent to #935 up to constants.
 - van Doorn (#367 thread, 20 Nov 2025, verified by Tao, formalized by Alexeev): the second question of #367 is false for k ≥ 3, which also answers #935(ii).

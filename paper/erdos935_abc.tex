@@ -13,7 +13,7 @@
 
 \DeclareMathOperator{\rad}{rad}
 
-\title[Erd\H{o}s Problems \#367 and \#935 under abc]{Erd\H{o}s Problems \#367 and \#935 under the abc conjecture, with a Lean formalization}
+\title[Erd\H{o}s Problems \#367 and \#935 under abc]{Erd\H{o}s Problems \#367 and \#935 under the abc conjecture, with Lean formalizations}
 \author{Mark Vladimir Prizmic}
 \email{markvprizmic@alumni.ucla.edu}
 \date{8 December 2026}
@@ -29,11 +29,12 @@ $2$-full parts of $k$ consecutive integers is $\ll n^{2+o(1)}$ (Problem \#367). 
 ``seems very difficult to prove''. We give the full picture of what the abc conjecture implies for both
 problems and for their $r$-full variants: abc gives $Q_r(n(n+1)\cdots(n+\ell)) \ll n^{r/(r-1)+\epsilon}$ for all
 $r\ge2$ and $\ell\ge1$. Together with known unconditional results, abc therefore answers every yes/no question in
-both problems. The radical bound used is due to Langevin. Its application to Problem \#367 was recorded by
-S.~Hughes in June 2026, so the content here is a careful synthesis, not a new idea. We also give an
-elementary proof for $\ell\le2$, with an explicit threshold, and a machine-checked Lean~4 proof of the
-$\ell\le 2$ case of Problem \#935(i). The proof takes as its hypothesis the exact Lean statement of abc released
-by L.~Alp\"oge in December 2026.
+both problems. The radical bound used is due to Langevin. We obtained its application to these problems
+independently; we later found that S.~Hughes had recorded the same radical-bound argument for the
+equivalent Problem \#367 (June 2026). Our contributions are the explicit statement for Problem \#935 and for
+the $r$-full variants of both problems, an elementary proof for $\ell\le2$ with an explicit threshold, and
+machine-checked Lean~4 proofs of Problem \#935(i) for $\ell\le2$ and Problem \#367(i) for $k\le3$. Both proofs
+take as hypothesis the exact Lean statement of abc released by L.~Alp\"oge in December 2026.
 \end{abstract}
 
 \maketitle
@@ -63,8 +64,9 @@ bounds on the analogous product of $B_r$ for $r\ge3$. It notes that \#367 is equ
 Tao checked the argument and Alexeev formalized it in Lean. This answers the second question of \#367 negatively
 for $k\ge3$; it holds trivially for $k\le2$. It also answers \#935(ii) affirmatively (see also \cite{Fe26}).
 \item Feng et al.\ \cite{Fe26} note that abc implies a positive answer to \#935(iii).
-\item Hughes \cite{Hughes367} recorded that, under abc, $\prod_{n\le m<n+k}B_2(m)\ll_{k,\epsilon}n^{2+\epsilon}$,
-by the radical bound below applied to $\prod_{i<k}(x+i)$. He also gave unconditional lower bounds for the $B_r$
+\item Hughes \cite{Hughes367} recorded on the \#367 page that, under abc,
+$\prod_{n\le m<n+k}B_2(m)\ll_{k,\epsilon}n^{2+\epsilon}$, by the radical bound below applied to $\prod_{i<k}(x+i)$.
+We obtained the argument independently and learned of his note afterwards. He also gave unconditional lower bounds for the $B_r$
 products, and the bounds $\tfrac{40}{27}\le\limsup \log(B_3(n)B_3(n+1))/\log n\le\tfrac32$, the upper bound
 conditional on abc.
 \end{itemize}
@@ -167,17 +169,25 @@ apart from the enclosing namespace. That file states abc over $\mathbb Q$ with t
 \item There is no \texttt{sorry}. \texttt{\#print axioms} reports only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 \end{itemize}
-Source, at a fixed commit:
-\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/4181ed8ce9461a9c65f1066b46d53c9d597464f5/lean/erdos935}.
+The second theorem,
+\begin{center}\texttt{Erdos367Abc.erdos\_367\_parts\_i\_of\_abc\_le\_three},\end{center}
+proves \texttt{erdos\_367.parts.i} of \texttt{formal-conjectures} for $k\le3$, in its stated form with an $o(1)$
+error term, from the same hypothesis. It formalizes Lemma~\ref{lem:prod} as $B_r(a)B_r(b)\le B_r(ab)$ and
+reduces to the theorem above. The cases $k\le2$ hold unconditionally; $k=3$ is the first case that needs abc.
+Again there is no \texttt{sorry}, and only the three standard axioms are used.
+
+Source for both, at a fixed commit:
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/739e530a160464a29801a8972e447d30669cf836/lean/erdos935}.
 The general case needs a formal proof of \eqref{eq:radbound}, that is, of Langevin's argument for the rational
-points $0,-1,\dots,-\ell,\infty$. That would also give \#935(iii) and the first question of \#367 formally.
+points $0,-1,\dots,-\ell,\infty$. That would give \#935(i) for every $\ell$, \#935(iii), and \#367(i) for every
+$k$ formally.
 \end{sloppypar}
 
 \begin{remark}
 Alp\"oge has announced a proof of abc over number fields \cite{Alpoge}. So far only the Lean statements, without
 proofs, have been released. If the proof is released and confirmed, all of the above holds unconditionally, and
-applying the formal theorem to Alp\"oge's theorem gives the $\ell\le2$ case of \#935(i) as a machine-checked
-unconditional result.
+applying the formal theorems to Alp\"oge's theorem gives \#935(i) for $\ell\le2$ and \#367(i) for $k\le3$
+as machine-checked unconditional results.
 \end{remark}
 
 \begin{thebibliography}{99}

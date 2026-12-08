@@ -11,7 +11,7 @@ Let B₂(m) be the 2-full part of m.
 
 ## What is known, and what is new here
 
-- **Not new (credit S. Hughes, #367 forum thread, 10 June 2026):** under abc, part (i) holds for every k. The proof is the Granville–Langevin radical bound applied to ∏(x+i). See [`paper/erdos935_abc.pdf`](../paper/erdos935_abc.pdf) for the full argument.
+- **Due to S. Hughes** (#367 forum thread, 10 June 2026; we found the same argument independently through #935): under abc, part (i) holds for every k. The proof is the Granville–Langevin radical bound applied to ∏(x+i). See [`paper/erdos935_abc.pdf`](../paper/erdos935_abc.pdf) for the full argument.
 - **New here:** a machine-checked proof of part (i) for k ≤ 3 from Alpöge's exact Lean statement of abc. The conclusion is `erdos_367.parts.i` from google-deepmind/formal-conjectures, restricted to k ≤ 3, with its `o(1)` error term.
 
 ## The formal proof
