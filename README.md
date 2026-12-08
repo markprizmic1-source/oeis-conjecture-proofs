@@ -6,12 +6,12 @@ Proofs, counterexamples and corrections for open conjectures recorded in the [On
 
 | | Entries | Details |
 |---|---|---|
-| **Conjectures disproved** | 33 | [docs/disproved.md](docs/disproved.md) |
+| **Conjectures disproved** | 34 | [docs/disproved.md](docs/disproved.md) |
 | **New proofs** (no earlier proof found) | 904 | [docs/catalog.md](docs/catalog.md#new-proofs) |
 | Continued fractions, generating functions and recurrences | 168 | [docs/continued-fractions.md](docs/continued-fractions.md) (150 write-ups; partial results and re-derivations of earlier proofs are labelled there and not counted) |
 | Longer results with papers | about 100 | [docs/highlights.md](docs/highlights.md) · [papers](docs/papers.md) |
 | Misprints found in OEIS formulas | 37 | [docs/errata.md](docs/errata.md) |
-| Independent proofs of results already proved elsewhere | 298 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
+| Independent proofs of results already proved elsewhere | 299 | [docs/catalog.md](docs/catalog.md#independent-proofs-of-known-results) |
 
 ## Conjectures disproved
 
@@ -52,6 +52,7 @@ Each of these was stated on an OEIS page and is false. [disproved.md](docs/dispr
 | [A296205](https://oeis.org/A296205), [A307370](https://oeis.org/A307370) | Wiseman: the terms are the cubefree numbers with two distinct prime factors | k = 810000 = 30⁴ |
 | [A115772](https://oeis.org/A115772), [A178891](https://oeis.org/A178891) | Detlefs: the terms are the numbers x OR 4x | 325 = 65 OR 260 |
 | [A345992](https://oeis.org/A345992) | a(n) = n/3 iff n ∈ 3·{2^odd, primes ≡ −1 (mod 6)} | n = 375 = 3·5³ (a(375) = 125) |
+| [A254636](https://oeis.org/A254636) | the same as A091529 except for the first few terms | n = 1092 (1093 is a Wieferich prime) |
 
 We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([details](docs/disproved.md#outside-the-oeis)).
 
