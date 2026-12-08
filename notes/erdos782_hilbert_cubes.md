@@ -38,3 +38,4 @@ The site records that (i) yes ⇒ (ii) yes, and that the answer to (ii) is no un
 - Theorem (unconditional, via Dimitrov–Gao–Habegger + Kühne): d ≤ c^{1+ρ}/4 + 1, ρ = rk E1 + rk E2 for any pair b_i<b_j; 2^d ≤ c^{1+ρ} for distinct elements.
 - Corollary: if all but finitely many elliptic curves over Q with full 2-torsion have rank ≤ R (PPVW heuristic predicts R=21), then #782 is answered no in both parts — independent of Lang.
 - Remark: no reduction of Lang to bounded dimension found (twist direction; variety of d-cubes is a CI of 2^d−d−1 quadrics in P^{2^d−1}, K = O(2^d−2d−2), general type for d ≥ 4 if singularities mild).
+- Zenodo v3: doi:10.5281/zenodo.24977247, published 2026-12-08 14:30:37 UTC; md5 5ac8a61e05e012b1e0190921f55bd490.
