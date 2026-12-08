@@ -5,7 +5,7 @@ Every OEIS entry settled in December 2026, sorted by status and then by area. En
 | | Entries |
 |---|---|
 | [Conjectures disproved](disproved.md) (full list) | see [disproved.md](disproved.md) |
-| [New proofs](#new-proofs) | 880 |
+| [New proofs](#new-proofs) | 881 |
 | [Independent proofs of known results](#independent-proofs-of-known-results) | 298 |
 | [Errata: misprints in OEIS formulas](#errata) | 141 |
 
@@ -38,6 +38,8 @@ Conjectures on OEIS pages that we showed to be false, each with a counterexample
 | [A003499](https://oeis.org/A003499) | Ramsey’s composite claim (some i < (C−1)/2 has a(i) ≡ −6 mod C) fails at C = 21; his two prime congruences hold | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 | [A051831](https://oeis.org/A051831) | “F(kp) ≡ ±F(k) (mod p) whenever p > F(k)” fails at p = 5; true for every p ≠ 5, with sign (5/p) | [short_results_dec8e.md](../notes/dec2026b/short_results_dec8e.md) |
 | [A007412](https://oeis.org/A007412) | Jasinski: “noncubes = k with trivial torsion on y² = x³ − k” fails at k = 432, where (12, 36) has order 3; true: trivial iff k is neither a cube nor 432·m⁶ | [short_results_dec8f.md](../notes/dec2026b/short_results_dec8f.md) |
+| [A115772](https://oeis.org/A115772), [A178891](https://oeis.org/A178891) | Detlefs's “the terms are the numbers x OR 4x” fails at 325 = 65 OR 260 (not a term), so A178891 is not a rearrangement of A115772; every term is of the form x OR 4x (finite-automaton proof) | [short_results_dec8h.md](../notes/dec2026b/short_results_dec8h.md) |
+| [A296205](https://oeis.org/A296205), [A307370](https://oeis.org/A307370) | Wiseman's “cubefree with two distinct prime factors” fails at 810000 = 30⁴ (so does A307370's Heinz-number comment); the terms are 1, those numbers, and (p₁⋯p_w)^(2^(w−1)) for w ≥ 3 | [short_results_dec8h.md](../notes/dec2026b/short_results_dec8h.md) |
 
 ## New proofs
 
@@ -50,7 +52,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [Periodicity modulo k](#periodicity-modulo-k) | 11 |
 | [Integrality and divisibility](#integrality-and-divisibility) | 47 |
 | [Formulas, generating functions and identities](#formulas-generating-functions-and-identities) | 212 |
-| [Number theory and characterizations](#number-theory-and-characterizations) | 78 |
+| [Number theory and characterizations](#number-theory-and-characterizations) | 79 |
 | [Hardin's empirical recurrences (finite automata)](#hardins-empirical-recurrences-finite-automata) | 473 |
 
 ### Congruences and parity patterns
@@ -320,6 +322,7 @@ As far as we could find (the OEIS entry, open-math-agents, the OEIS Open benchma
 | [A072823](https://oeis.org/A072823), [A070179](https://oeis.org/A070179), [A065296](https://oeis.org/A065296), [A328961](https://oeis.org/A328961), [A291166](https://oeis.org/A291166) | “appears to be” characterizations hold: Detlefs's bitwise test (A072823) and quartic-residue test (A070179); every term of A065296 is prime (CRT, and s = 1 + p^(k−1) for prime powers); the terms of A328961 are the signatures {2,2} and {2,1,1}; H(n) is connected iff the binary positions of n have gcd 1 (A291166, from the standard Haar-graph lemma) | [short_results_dec8g.md](../notes/dec2026b/short_results_dec8g.md) |
 | [A069040](https://oeis.org/A069040) | Ferreira's characterization Σ_{j≤2k} j^(2k) ≡ k² (mod 2k) holds: power sums modulo prime powers reduce it to “no prime p ∣ k with (p−1) ∣ 2k” | [short_results_dec8g.md](../notes/dec2026b/short_results_dec8g.md) |
 | [A182103](https://oeis.org/A182103) | ∫₀^∞ e^(−x)Φ_n(x) dx > 0 for every n > 1: the cyclotomic coefficients satisfy ∣c_j∣ ≤ p(min(j, φ(n)−j)), so a(n) ≥ φ(n)! − B(φ(n)) > 0 | [short_results_dec8g.md](../notes/dec2026b/short_results_dec8g.md) |
+| [A115774](https://oeis.org/A115774) | A115774 ⊆ A115772 (the question in both entries): a product of carry automata on binary digits has no reachable bad state | [short_results_dec8h.md](../notes/dec2026b/short_results_dec8h.md) |
 
 ### Hardin's empirical recurrences (finite automata)
 

@@ -1117,3 +1117,6 @@ A072823, A070179, A065296, A328961, A291166	“appears to be” characterization
 A069040	Ferreira's characterization Σ_{j≤2k} j^(2k) ≡ k² (mod 2k) holds: power sums modulo prime powers reduce it to “no prime p ∣ k with (p−1) ∣ 2k”	notes/dec2026b/short_results_dec8g.md	new	nt
 A182103	∫₀^∞ e^(−x)Φ_n(x) dx > 0 for every n > 1: the cyclotomic coefficients satisfy |c_j| ≤ p(min(j, φ(n)−j)), so a(n) ≥ φ(n)! − B(φ(n)) > 0	notes/dec2026b/short_results_dec8g.md	new	nt
 A047229	Cloitre's “n never divides 3^x−2^x for x>=0” is empty as written (x = 0 gives 0); with x ≥ 1 it holds: the terms are the n with gcd(n, 6) > 1	notes/dec2026b/short_results_dec8g.md	errata	nt
+A296205, A307370	Wiseman's “cubefree with two distinct prime factors” fails at 810000 = 30⁴ (so does A307370's Heinz-number comment); the terms are 1, those numbers, and (p₁⋯p_w)^(2^(w−1)) for w ≥ 3	notes/dec2026b/short_results_dec8h.md	disproved	nt
+A115772, A178891	Detlefs's “the terms are the numbers x OR 4x” fails at 325 = 65 OR 260 (not a term), so A178891 is not a rearrangement of A115772; every term is of the form x OR 4x (finite-automaton proof)	notes/dec2026b/short_results_dec8h.md	disproved	nt
+A115774	A115774 ⊆ A115772 (the question in both entries): a product of carry automata on binary digits has no reachable bad state	notes/dec2026b/short_results_dec8h.md	new	nt
