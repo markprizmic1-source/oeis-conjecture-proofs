@@ -12,7 +12,7 @@
 
 \title{Proof of Bala's supercongruence for OEIS A333593\\ and its two-parameter generalization}
 \author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
-\date{November 2026}
+\date{November 2026; revised 10 December 2026}
 
 \begin{document}
 \maketitle
@@ -151,6 +151,8 @@ Steps 1 and 2 show more than the theorem: the subsum over $p\mid k$ and the subs
 \begin{remark}\label{rem:negB}
 For $B\le-1$ the sum becomes a partial alternating sum $\sum_{k=0}^{An}(-1)^{n+k}\binom{|B|n}{k}^2$. We checked the congruences numerically for $1\le A\le3$, $1\le|B|\le4$ and $p\in\{5,7\}$, $r\le2$. The same two-step argument should apply, with $\binom{BN+K}{K}$ replaced by $\binom{|B|N-1}{K}$ and the sign changes squared away. We do not give the details here.
 \end{remark}
+
+\paragraph{Prior work.} As far as we could find (the OEIS entry, the open-math-agents Lean registry, arXiv and a web search, 10 December 2026), only Bala's case $m=r=1$ had been proved before.
 
 \paragraph{Verification.} The accompanying script \texttt{scripts/a333593.py} checks Theorem~\ref{thm:main} for $p\in\{5,7,11,13\}$ and small $m,r$ (including $5^4$ and $7^3$). It also checks the two-step split, Lemma~\ref{lem:odd}, and the generalization for $1\le A,B\le3$.
 

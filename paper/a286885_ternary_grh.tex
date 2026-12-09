@@ -12,7 +12,7 @@
 
 \title{Sun's conjecture $6n+1=x^2+3y^2+54z^2$ (OEIS A286885)\\ holds under GRH}
 \author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
-\date{November 2026}
+\date{November 2026; revised 10 December 2026}
 
 \begin{document}
 \maketitle
@@ -27,6 +27,8 @@ We prove the conjecture assuming the Generalized Riemann Hypothesis for the Diri
 \item Chandee's explicit GRH bound for $L$-functions on the critical line, coupled through the common character $\chi_{-8N}$ with the explicit GRH lower bound for $L(1,\chi)$ of Lamzouri, Li and Soundararajan, which makes the conditional argument effective from $N\approx4\cdot10^5$;
 \item a computer verification of all $N\equiv1\pmod 6$ up to $2.1\cdot10^{12}$.
 \end{itemize}
+Apart from GRH, the argument uses one numerically determined input: the Waldspurger constant $\kappa$ of Section~4, computed to $38$ digits.
+
 Unconditionally, the conjecture holds for all $6n+1\le2.1\cdot10^{12}$ and for all sufficiently large $n$, by Duke--Schulze-Pillot.
 \end{abstract}
 
@@ -40,6 +42,10 @@ Assume GRH for $L(s,\chi_{-8N})$ and for $L(s,E\otimes\chi_{-8N})$, where $E$ is
 \begin{theorem}[unconditional]\label{uncond}
 $r_1(6n+1)>0$ for all $6n+1\le 2.1\cdot10^{12}$. Moreover $r_1(6n+1)>0$ for all sufficiently large $n$, with an ineffective bound.
 \end{theorem}
+
+The strategy is that of Ono and Soundararajan for Ramanujan's form $x^2+y^2+10z^2$ \cite{os}: an exact genus formula, Waldspurger's theorem, explicit GRH bounds, and a finite computation.
+
+As far as we could find, no proof of Sun's conjecture has been published. The papers of Wu--Sun \cite{wusun} and Hejda--Kala \cite{hk} linked from A286885 do not treat this form. The collaborative project open-math-agents has partial Lean formalizations of reductions of the conjecture (problem \texttt{oeis-a286885} and its sub-steps at \url{https://lefttosolve.com}), but, as of 10 December 2026, no complete proof.
 
 Throughout, $L=\langle1,3,6\rangle=x^2+3y^2+6z^2$. Lattice computations use PARI/GP \cite{pari}. Scripts are in \texttt{scripts/a286885/} of the repository.
 
@@ -150,7 +156,7 @@ The program agrees with brute force below $2\cdot10^5$. With $54$ replaced by $1
 Together with \S5 this proves Theorem~\ref{main}. The unconditional tail statement of Theorem~\ref{uncond} is Duke--Schulze-Pillot \cite{dsp}: the genus has one spinor genus and $\gcd(N,6)=1$.
 
 \begin{remark}
-In November 2026 L.~Alpöge announced a Lean-verified proof of GRH for Dirichlet $L$-functions. That covers the hypothesis on $L(s,\chi_{-8N})$, though its status is still debated. GRH for the twists $L(s,E\otimes\chi_{-8N})$ remains open, and it is needed for Chandee's bound.
+On 20 November 2026 L.~Alpöge released a Lean proof of GRH for Dirichlet $L$-functions, which the Lean FRO and the Mathlib Initiative certified on 21 November 2026. That covers the hypothesis on $L(s,\chi_{-8N})$. GRH for the twists $L(s,E\otimes\chi_{-8N})$ remains open, and it is needed for Chandee's bound, so Theorem~\ref{main} remains conditional.
 \end{remark}
 
 \begin{thebibliography}{9}
@@ -160,6 +166,8 @@ In November 2026 L.~Alpöge announced a Lean-verified proof of GRH for Dirichlet
 \bibitem{os} K.~Ono and K.~Soundararajan, Ramanujan's ternary quadratic form, \emph{Invent.\ Math.} 130 (1997), 415--454.
 \bibitem{pari} The PARI Group, PARI/GP, version 2.19.1 (via cypari2).
 \bibitem{sun} Z.-W.~Sun, OEIS A286885 (2017).
+\bibitem{hk} T.~Hejda and V.~Kala, Ternary quadratic forms representing arithmetic progressions, arXiv:1906.02538 (2019).
+\bibitem{wusun} H.-L.~Wu and Z.-W.~Sun, Arithmetic progressions represented by diagonal ternary quadratic forms, arXiv:1811.05855 (2018).
 \bibitem{wald} J.-L.~Waldspurger, Sur les coefficients de Fourier des formes modulaires de poids demi-entier, \emph{J.\ Math.\ Pures Appl.} 60 (1981), 375--484.
 \end{thebibliography}
 \end{document}
