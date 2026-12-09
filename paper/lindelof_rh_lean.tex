@@ -1,0 +1,173 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,
+  literate={ℂ}{{$\mathbb{C}$}}1 {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {∃}{{$\exists$}}1 {∀}{{$\forall$}}1
+  {∧}{{$\wedge$}}1 {∈}{{$\in$}}1 {≠}{{$\neq$}}1 {¬}{{$\neg$}}1 {→}{{$\to$}}1 {ε}{{$\varepsilon$}}1
+  {ζ}{{$\zeta$}}1 {‖}{{$\|$}}1 {≤}{{$\le$}}1 {∘}{{$\circ$}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\title[RH implies Lindel\"of, in Lean]{A Lean 4 formalization of Littlewood's theorem:\\ the Riemann hypothesis implies the Lindel\"of hypothesis}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{9 December 2026}
+\subjclass[2020]{11M06, 11M26, 30D15, 03B35}
+\keywords{Riemann zeta function, Lindel\"of hypothesis, Riemann hypothesis, Borel--Carath\'eodory theorem, Hadamard three circles theorem, Lean, Mathlib, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We give a complete formal proof, in Lean~4 with Mathlib, that the Riemann hypothesis implies the
+Lindel\"of hypothesis: for every real $\varepsilon>0$ there is $C$ with
+$|\zeta(\tfrac12+it)|\le C(1+|t|)^{\varepsilon}$ for all real $t$. The hypothesis is Mathlib's
+\texttt{RiemannHypothesis}. The proof follows Littlewood (1912) as presented by Titchmarsh. It
+combines a polynomial bound for $\zeta$ in a vertical strip, a holomorphic logarithm of $\zeta$ on discs
+to the right of the critical line, the Borel--Carath\'eodory theorem, and Hadamard's three circles
+theorem, which we derive from Mathlib's three lines theorem. The development has about $1{,}100$ new
+lines on top of Mathlib v4.36.0, contains no \texttt{sorry}, and uses only the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. We also note that the Lean
+statement of the Lindel\"of hypothesis in the problem list of the AIM workshop \emph{AI and Number
+Theory} (May 2026) quantifies over natural numbers $\varepsilon$, because its binder has no type.
+\end{abstract}
+
+\maketitle
+
+\section{The statement}
+
+\begin{lstlisting}
+theorem Lindelof.lindeloef_hypothesis_of_riemannHypothesis (hRH : RiemannHypothesis) :
+    ∀ ε : ℝ, ε > 0 → ∃ C : ℝ, ∀ t : ℝ,
+      ‖riemannZeta (1 / 2 + t * Complex.I)‖ ≤ C * (1 + |t|) ^ ε
+\end{lstlisting}
+
+Here \texttt{RiemannHypothesis} and \texttt{riemannZeta} are Mathlib's: every zero $s$ of
+$\zeta$ with $s\ne1$ that is not of the form $-2(n+1)$ has $\Re s=\tfrac12$. The Lindel\"of
+hypothesis is Problem~7 of the problem list of the AIM workshop \emph{AI and Number Theory} (May 2026),
+whose Lean file states it as
+\begin{lstlisting}
+theorem lindeloef_hypothesis : ∀ ε > 0, ∃ C : ℝ, ∀ t : ℝ, ‖riemannZeta (1 / 2 + t * Complex.I)‖
+    ≤ C * (1 + |t|) ^ ε
+\end{lstlisting}
+
+\begin{remark}
+In that statement the binder `$\forall\,\varepsilon>0$' carries no type ascription. Lean elaborates
+$\varepsilon$ as a natural number, so the exponent is a natural power. As filed, the statement asks only
+for the bounds with $\varepsilon=1,2,3,\dots$. These follow from the convexity bound and are far weaker
+than the Lindel\"of hypothesis. Our theorem types $\varepsilon$ as a real number, which is the intended
+meaning.
+\end{remark}
+
+The source code is at
+\url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/palomar-lindelof-rh}
+(commit \texttt{4cae42e}). It is laid out as a Palomar package, with \texttt{Challenge.lean},
+\texttt{Solution.lean}, \texttt{comparator.json} and \texttt{formalization.yaml}.
+
+\section{The argument}
+
+Throughout, $s=\sigma+it$. The proof has five steps. Each step corresponds to one file of the
+development.
+
+\subsection*{Step 1: a crude bound (\texttt{Crude.lean})}
+Let $\eta(s)=\sum_{n\ge1}(-1)^{n-1}n^{-s}$ (summed in pairs). It is holomorphic for $\sigma>0$. It
+satisfies $|\eta(s)|\le K|s|$ for $\sigma\ge\frac1{10}$, and
+$\eta(s)=(1-2^{1-s})\zeta(s)$ for $\sigma>0$, $t>0$. The factor $1-2^{1-s}$ vanishes exactly at
+$s_j=1+2\pi ij/\log 2$. Writing $2^{1-s}=e^{x+iy}$, we have
+\[
+|1-e^{x+iy}|^2=(1-e^x)^2+4e^x\sin^2(y/2).
+\]
+With Jordan's inequality this gives $|1-2^{1-w}|\ge\frac1{50}$ whenever $|w-s_j|\ge\frac18$ for all
+$j$. Near some $s_j$, we apply the maximum modulus principle to $\zeta$ on the disc
+$|w-s_j|\le\frac12$. Its boundary is at distance $\frac12$ from $s_j$, and at least $8$ from the
+other zeros of the factor, since $2\pi/\log 2>9$. The result is
+\begin{equation}\label{crude}
+|\zeta(s)|\le 50K\,(t+5)\qquad(\tfrac14\le\sigma\le4,\ t\ge2).
+\end{equation}
+
+\subsection*{Step 2: three circles and logarithms (\texttt{ThreeCircles.lean})}
+If $f$ is holomorphic on $|w-c|<R$ and $0<r_1<r_3<R$, apply Mathlib's Hadamard three lines theorem
+to $z\mapsto f(c+e^z)$ on the strip $\log r_1\le\Re z\le\log r_3$. This function is bounded there,
+because it is periodic in $\Im z$ and continuous on a compact annulus. The result is the three circles
+theorem
+\[
+|f(w)|\le a^{1-\theta}b^{\theta},\qquad \theta=\frac{\log(|w-c|/r_1)}{\log(r_3/r_1)},
+\]
+where $a$ and $b$ bound $|f|$ on the circles of radii $r_1$ and $r_3$. A nonvanishing holomorphic
+$f$ on a disc has a holomorphic logarithm $g$ with $g(c)=\operatorname{Log} f(c)$. To construct it,
+take a primitive of $f'/f$, which exists by Mathlib's Morera theorem on discs, and check that
+$fe^{-g}$ is constant.
+
+\subsection*{Step 3: bounds for $\log\zeta$ (\texttt{Bounds.lean})}
+Assume RH. For $t\ge10$ and $c=2+it$, $\zeta$ has no zeros in $|s-c|<\frac32$. Let $g$ be its
+logarithm there, so that $\Re g=\log|\zeta|$. At the centre,
+$2-\pi^2/6\le|\zeta(c)|\le\sum_n n^{-5/4}$, so $|g(c)|\le B_0$. The Borel--Carath\'eodory theorem
+(in Mathlib) gives two bounds:
+\begin{itemize}
+\item on $|s-c|=\frac12$: $|g|\le B_1$, using $|\zeta|\le\sum n^{-5/4}$ for $\sigma\ge\frac54$;
+\item on $|s-c|=\frac32-\frac\delta2$: $|g|\ll_\delta\log t$, using \eqref{crude} on
+$|s-c|<\frac32-\frac\delta4$.
+\end{itemize}
+By three circles, $|g(s)|\ll_\delta(\log t)^{\theta_\delta}$ for $\frac12+\delta\le\sigma\le\frac32$,
+where $\theta_\delta=\log(3-2\delta)/\log(3-\delta)<1$. Hence
+$|\zeta(s)|=e^{\Re g(s)}\le t^{\varepsilon}$ for $t\ge T(\delta,\varepsilon)$.
+
+\subsection*{Step 4: the critical line (\texttt{Main.lean})}
+Apply three circles to $\zeta$ itself on the circles $|s-(1+it)|=\frac12-\delta$ and $\frac34$. On the
+first circle, Step~3 gives $|\zeta|\le(t+1)^{\varepsilon/2}$. On the second, \eqref{crude} gives
+$|\zeta|\le 50K(t+6)$. At $s=\frac12+it$ the exponent is
+\[
+\theta^*=\frac{\log\frac{1/2}{1/2-\delta}}{\log\frac{3/4}{1/2-\delta}}\le\frac{4\delta}{\log(3/2)},
+\]
+so choosing $\delta\le\varepsilon\log(3/2)/8$ gives $|\zeta(\tfrac12+it)|\ll(1+t)^{\varepsilon}$
+for large $t$.
+
+\subsection*{Step 5: all $t$}
+Small $|t|$ are handled by continuity on a compact interval. Negative $t$ follow from
+$\zeta(\bar s)=\overline{\zeta(s)}$ (Mathlib's \texttt{riemannZeta\_conj}).
+
+\section{Verification}
+
+\begin{itemize}
+\item Toolchain: Lean v4.36.0, Mathlib v4.36.0. Build with \texttt{lake exe cache get \&\& lake build}.
+\item \texttt{\#print axioms} for the theorem
+\texttt{Lindelof.lindeloef\_hypothesis\_of\_riemannHypothesis} gives
+\texttt{[propext, Classical.choice, Quot.sound]}.
+\item Files: \texttt{Eta.lean} (the $\eta$ lemmas, taken from the author's density hypothesis
+development), \texttt{Crude.lean}, \texttt{ThreeCircles.lean}, \texttt{Bounds.lean},
+\texttt{Main.lean}.
+\end{itemize}
+
+The result is conditional on \texttt{RiemannHypothesis}. The formal-conjectures repository records the
+Riemann hypothesis as solved, with a link to a Lean development. Combining that development with this
+one would give the Lindel\"of hypothesis unconditionally; we have not carried out this combination.
+
+\section*{Use of AI}
+The Lean code was planned, written and checked by an AI agent (Claude Opus 5.5, Anthropic), working
+at the author's request. Correctness rests on the Lean kernel. No line-by-line human review of the
+proof was made.
+
+\begin{thebibliography}{9}
+\bibitem{Li12} J.~E.~Littlewood, \emph{Quelques cons\'equences de l'hypoth\`ese que la fonction
+$\zeta(s)$ de Riemann n'a pas de z\'eros dans le demi-plan $R(s)>1/2$}, C.~R. Acad. Sci. Paris
+\textbf{154} (1912), 263--266.
+\bibitem{Ti86} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by
+D.~R.~Heath-Brown, Oxford University Press, 1986, \S14.2.
+\bibitem{AIM} American Institute of Mathematics, \emph{AI and Number Theory}, problem list (May 2026),
+\url{https://www.aimath.org/pastworkshops/aint26problemlist.lean}.
+\bibitem{ML} The Mathlib Community, \emph{The Lean mathematical library}, Proceedings of CPP 2020,
+367--381.
+\end{thebibliography}
+
+\end{document}

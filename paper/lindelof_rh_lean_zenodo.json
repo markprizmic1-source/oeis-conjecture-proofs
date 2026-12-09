@@ -1,0 +1,34 @@
+{
+  "title": "A Lean 4 formalization of Littlewood's theorem: the Riemann hypothesis implies the Lindelöf hypothesis",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-09",
+  "creators": [
+    {
+      "name": "Prizmic, Mark Vladimir"
+    }
+  ],
+  "description": "We give a complete formal proof, in Lean 4 with Mathlib, that the Riemann hypothesis implies the Lindelöf hypothesis: for every real ε > 0 there is C with |ζ(1/2 + it)| ≤ C (1 + |t|)^ε for all real t. The hypothesis is Mathlib's RiemannHypothesis. The proof follows Littlewood (1912) as presented by Titchmarsh (§14.2): a polynomial bound for ζ in a vertical strip from the alternating zeta function and the maximum modulus principle, a holomorphic logarithm of ζ on discs to the right of the critical line, the Borel–Carathéodory theorem, and Hadamard's three circles theorem, derived from Mathlib's three lines theorem. The development has about 1,100 new lines on top of Mathlib v4.36.0, contains no sorry, and uses only the standard axioms. We also note that the Lean statement of the Lindelöf hypothesis in the problem list of the AIM workshop 'AI and Number Theory' (May 2026) elaborates ε as a natural number. Prepared with the assistance of Claude (Anthropic). Not refereed.",
+  "keywords": [
+    "Riemann zeta function",
+    "Lindelöf hypothesis",
+    "Riemann hypothesis",
+    "Borel–Carathéodory theorem",
+    "Hadamard three circles theorem",
+    "Lean",
+    "Mathlib",
+    "formal verification"
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/palomar-lindelof-rh",
+      "relation": "isSupplementedBy"
+    },
+    {
+      "identifier": "https://www.aimath.org/pastworkshops/aint26problemlist.lean",
+      "relation": "references"
+    }
+  ],
+  "version": "1"
+}
