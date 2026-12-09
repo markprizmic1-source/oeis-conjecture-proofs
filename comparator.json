@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos137.erdos_137.variants.finite_of_abc",
+    "Erdos398.erdos_398.variants.finite_of_abc",
+    "Erdos398.erdos_398.variants.dabrowski_of_abc",
+    "Erdos364.erdos_364.variants.finite_of_abc",
+    "Erdos366.erdos_366.variants.finite_of_abc",
+    "Erdos366.erdos_366.variants.three_two_finite_of_abc",
+    "Erdos366.erdos_366.variants.weaker_finite_of_abc"
+  ],
+  "definition_names": [
+    "ABC.radical",
+    "Nat.Full",
+    "Nat.Powerful"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

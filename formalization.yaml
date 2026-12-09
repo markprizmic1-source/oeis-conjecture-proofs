@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problems 137, 364, 366 and 398 from the abc conjecture"
+  description: >-
+    A Lean 4 proof that the abc conjecture, in the form stated in the formal-conjectures repository
+    (ABC.abc), implies: (1) for every k >= 3, only finitely many products (n+1)(n+2)...(n+k) of k
+    consecutive positive integers are powerful (Erdős Problem 137 for each fixed k); (2) Brocard's
+    equation n! + 1 = m^2 has only finitely many solutions (Erdős Problem 398, finiteness);
+    (3) for every A >= 1, n! + A = m^2 has only finitely many solutions (Dąbrowski's generalization);
+    (4) only finitely many n make n, n+1, n+2 all powerful (Erdős Problem 364, finiteness); and
+    (5) only finitely many n > 0 are 2-full with n+1 3-full (Erdős Problem 366, finiteness), and the
+    same with 2 and 3 exchanged and for two consecutive 3-full numbers.
+    For (1), the abc conjecture is applied to polynomial identities A_l = B_l + (A_l - B_l) built from
+    products of shifted linear factors, giving that the powerful part of n(n+1)...(n+l) is below
+    n^(2+ε) for large n (Erdős Problem 935, part (i)); a powerful product of k >= 3 consecutive
+    integers is its own powerful part and exceeds n^3. For (2) and (3), abc with ε = 1/2 is applied
+    to n! + A = m^2, with the radical of n! bounded by the primorial of n, at most 4^n. For (4), abc
+    with ε = 1/6 is applied to 1 + n(n+2) = (n+1)^2, using rad(m)^2 <= m for powerful m. For (5),
+    abc with ε = 1/12 is applied to n + 1 = n + 1, using rad(m)^k <= m for k-full m.
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11A05", "11D72", "11D61", "03B35"]
+
+sources:
+  - title: "The Diophantine equation n! + 1 = m^2"
+    authors:
+      - "Marius Overholt"
+    type: "article"
+    location: "Bulletin of the London Mathematical Society 25 (1993), no. 2, p. 104"
+    relationship: "background"
+    note: >-
+      Shows that a weak form of Szpiro's conjecture, which follows from the abc conjecture, implies
+      that Brocard's equation has only finitely many solutions.
+  - title: "On the Diophantine equation x! + A = y^2"
+    authors:
+      - "Andrzej Dąbrowski"
+    type: "article"
+    location: "Nieuw Archief voor Wiskunde (4) 14 (1996), no. 3, pp. 321-324"
+    relationship: "background"
+    note: >-
+      Finiteness for x! + A = y^2: unconditional when A is not a square, and under a weak form of
+      Szpiro's conjecture when A is a square.
+  - title: "Erdős Problems 137, 364, 366, 398 and 935"
+    authors:
+      - "Thomas Bloom"
+    type: "website"
+    location: "https://www.erdosproblems.com/137"
+    relationship: "background"
+    note: "Problem statements and literature for Erdős Problems 137, 364, 366, 398 and 935."
+  - title: "formal-conjectures: ABC.abc, Erdos137.erdos_137, Erdos364.erdos_364, Erdos366.erdos_366, Erdos398.erdos_398, Nat.Full, Nat.Powerful"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/tree/bac2f2e7484f4ad64ce293add671dfa4774ba5ac"
+    relationship: "other"
+    note: >-
+      The target statements. In each theorem the hypothesis is the statement of ABC.abc, word for
+      word; the sets are those of Erdos137.erdos_137, Erdos364.erdos_364, Erdos366.erdos_366 (and its
+      variants) and Erdos398.erdos_398; ABC.radical, Nat.Full and Nat.Powerful are copied verbatim.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean"
+    relationship: "other"
+    note: >-
+      Earlier Lean v4.33.1 versions by the same author (directories erdos935 and brocard), which
+      derive the same conclusions from L. Alpöge's announced explicit abc inequality (Lean statement
+      released December 2026). The present entry assumes only the abc conjecture as stated in
+      formal-conjectures.
+
+status:
+  scope: >-
+    Formalized: the abc conjecture in the form of formal-conjectures' ABC.abc, taken as an explicit
+    hypothesis, implies finiteness for Erdős Problem 137 at each fixed k >= 3, finiteness of the
+    solutions of Brocard's equation (Erdős Problem 398), Dąbrowski's finiteness for n! + A = m^2
+    with A >= 1, finiteness for Erdős Problem 364, and finiteness for Erdős Problem 366 and two
+    related pairs. Not formalized: the abc conjecture itself; the open problems themselves (whether
+    any such product, triple or pair exists beyond the known ones, and whether Brocard's equation
+    has solutions other than n = 4, 5, 7) remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent wrote the Lean code, compiled it with lake, and fixed errors, adapting earlier
+        proofs from L. Alpöge's explicit abc inequality to the formal-conjectures form of abc.
+      cost:
+        wall_time: "about 1 hour for this version"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: >-
+        The maintainer asked for consequences of the abc conjecture for Erdős problems to be
+        formalized and approved publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problems and approved publication. The AI agent wrote and checked all
+    Lean code. There was no line-by-line human review of the proofs; correctness rests on the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    None. The hypothesis of each theorem is the statement of formal-conjectures' ABC.abc, written
+    out; the conclusions are finiteness statements about the sets in Erdos137.erdos_137,
+    Erdos364.erdos_364, Erdos366.erdos_366 and Erdos398.erdos_398, which are conditional variants,
+    not those open statements themselves.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean, and #print axioms gives only propext, Classical.choice and Quot.sound for all
+    seven Solution theorems. The statements were compared with formal-conjectures at commit
+    bac2f2e7484f4ad64ce293add671dfa4774ba5ac. No independent human mathematical review.
+
+alignment:
+  namespace: "Erdos137"
+  statements:
+    - source: "formal-conjectures ABC.abc implies: for each k >= 3, the set in Erdos137.erdos_137 is finite"
+      lean: "Erdos137.erdos_137.variants.finite_of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures ABC.abc implies: the set in Erdos398.erdos_398 is finite"
+      lean: "Erdos398.erdos_398.variants.finite_of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures ABC.abc implies: n! + A = m^2 has finitely many solutions for A >= 1"
+      lean: "Erdos398.erdos_398.variants.dabrowski_of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures ABC.abc implies: the set in Erdos364.erdos_364 is finite"
+      lean: "Erdos364.erdos_364.variants.finite_of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures ABC.abc implies: the set in Erdos366.erdos_366 is finite"
+      lean: "Erdos366.erdos_366.variants.finite_of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures ABC.abc implies: finitely many n > 0 are 3-full with n + 1 2-full"
+      lean: "Erdos366.erdos_366.variants.three_two_finite_of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures ABC.abc implies: finitely many n > 0 are 3-full with n + 1 3-full"
+      lean: "Erdos366.erdos_366.variants.weaker_finite_of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+
+acknowledgements: >-
+  Mathlib (primorial bound, factorial growth, polynomials); the formal-conjectures project for the
+  statements.
