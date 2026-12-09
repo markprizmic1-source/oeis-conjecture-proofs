@@ -55,6 +55,24 @@ sources:
     location: "https://www.erdosproblems.com/137"
     relationship: "background"
     note: "Problem statements and literature for Erdős Problems 137, 364, 366, 398 and 935."
+  - title: "Erdős Problems #52 (sum-product) and #137 (powerful products of consecutive integers) from Alpöge's announced statements, with Lean derivations"
+    authors:
+      - "Mark Vladimir Prizmic"
+    type: "article"
+    id: "doi:10.5281/zenodo.24979506"
+    location: "the section on Erdős Problem #137"
+    relationship: "formalizes"
+    note: >-
+      Derives, under the abc conjecture, that for each k >= 3 only finitely many products of k
+      consecutive integers are powerful. The same argument is formalized here, with
+      formal-conjectures' ABC.abc as the hypothesis.
+  - title: "Finiteness for Erdős Problems 364, 366 and 398 under the abc conjecture"
+    type: "folklore"
+    relationship: "formalizes"
+    note: >-
+      Each follows by applying the abc conjecture to one family of triples: a = n(n+2), b = 1,
+      c = (n+1)^2 for 364; a = n, b = 1, c = n + 1 for 366; and x! + A = y^2 for 398. Overholt and
+      Dabrowski, listed above, derive the 398 statements from a weak form of Szpiro's conjecture.
   - title: "formal-conjectures: ABC.abc, Erdos137.erdos_137, Erdos364.erdos_364, Erdos366.erdos_366, Erdos398.erdos_398, Nat.Full, Nat.Powerful"
     authors:
       - "The Formal Conjectures Authors"
