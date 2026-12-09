@@ -6,19 +6,22 @@ project:
   description: >-
     A Lean 4 proof that the generalized Riemann hypothesis for Dirichlet L-functions, in the form
     DirichletLNonvanishingRightOfHalf of leanprover-community/riemann-hypothesis (no L(s, χ) vanishes
-    for Re s > 1/2 except at the pole of the trivial character), implies the Lindelöf hypothesis in
-    the t-aspect for every Dirichlet character χ: for every real ε > 0 there is C with
+    for Re s > 1/2 except at the pole of the trivial character at s = 1), implies the Lindelöf
+    hypothesis in the t-aspect for every Dirichlet character χ: for every real ε > 0 there is C with
     |L(1/2 + it, χ)| ≤ C (1 + |t|)^ε for all real t. The character mod 1 gives the Lindelöf
     hypothesis for ζ. Littlewood's argument (Titchmarsh §14.2) is formalized once for an abstract
-    function F with five properties in the upper half-plane (holomorphy, no zeros right of 1/2,
-    |F| ≤ Σ n^(-5/4) for Re s ≥ 5/4, |F(2 + it)| ≥ 2 - π²/6, and a crude bound C (Im s + 5) in the
-    strip 1/4 ≤ Re s ≤ 4): Borel–Carathéodory for log F on discs around 2 + it, then Hadamard's three
-    circles theorem twice. These properties are checked for L(s, χ) and for s ↦ conj L(conj s, χ),
-    which covers negative t. For χ ≠ 1 the crude bound comes from writing L(s, χ) as a series of
-    blocks of N consecutive terms, which converges absolutely on Re s > 0 because each block's
-    character sum vanishes, and is identified with Mathlib's DirichletCharacter.LFunction by the
-    identity theorem; for the trivial character it comes from L(s, 1) = Π_{p | N} (1 - p^(-s)) ζ(s)
-    and a crude bound for ζ. Small |t| are handled by compactness.
+    function F with five properties: F is holomorphic on Re s > 1/8, Im s > 1; F has no zeros with
+    Re s > 1/2, Im s > 1; |F(s)| ≤ Σ n^(-5/4) for Re s ≥ 5/4, Im s > 1; |F(2 + it)| ≥ 2 - π²/6 for
+    t ≥ 2; and |F(s)| ≤ C (Im s + 5) for 1/4 ≤ Re s ≤ 4, Im s ≥ 2 (away from the pole at s = 1). For
+    t ≥ 10, F has a holomorphic logarithm on the disc |s - (2 + it)| < 3/2; Borel–Carathéodory bounds
+    it on two circles, and Hadamard's three circles theorem, applied twice, gives
+    |F(1/2 + it)| ≤ C' (1 + t)^ε for all large positive t. These properties are checked for L(s, χ)
+    and for s ↦ conj L(conj s, χ), which covers large negative t. For χ ≠ 1 the crude bound comes
+    from writing L(s, χ) as a series of blocks of N consecutive terms, which converges absolutely on
+    Re s > 0 because each block's character sum vanishes, and is identified with Mathlib's
+    DirichletCharacter.LFunction by the identity theorem; for the trivial character it comes from
+    L(s, 1) = Π_{p | N} (1 - p^(-s)) ζ(s) and a crude bound for ζ for |Im s| ≥ 2. The remaining
+    bounded range of t is handled by compactness.
   authors:
     - "Mark Vladimir Prizmic"
   license: "MIT"
@@ -27,7 +30,7 @@ project:
 
 classification:
   arxiv: ["math.NT", "math.CV"]
-  msc2020: ["11M06", "11M26", "30D15", "03B35"]
+  msc2020: ["11M06", "11M26", "30D15"]
 
 sources:
   - title: "The generalized Riemann hypothesis implies the Lindelöf hypothesis for Dirichlet L-functions (t-aspect)"
