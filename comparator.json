@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Lindelof.lindeloef_hypothesis_dirichletL_of_GRH",
+    "Lindelof.lindeloef_hypothesis_of_GRH"
+  ],
+  "definition_names": [
+    "DirichletLNonvanishingRightOfHalf"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

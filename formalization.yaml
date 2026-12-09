@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Lindelöf hypothesis for Dirichlet L-functions from GRH"
+  description: >-
+    A Lean 4 proof that the generalized Riemann hypothesis for Dirichlet L-functions, in the form
+    DirichletLNonvanishingRightOfHalf of leanprover-community/riemann-hypothesis (no L(s, χ) vanishes
+    for Re s > 1/2 except at the pole of the trivial character), implies the Lindelöf hypothesis in
+    the t-aspect for every Dirichlet character χ: for every real ε > 0 there is C with
+    |L(1/2 + it, χ)| ≤ C (1 + |t|)^ε for all real t. The character mod 1 gives the Lindelöf
+    hypothesis for ζ. Littlewood's argument (Titchmarsh §14.2) is formalized once for an abstract
+    function F with five properties in the upper half-plane (holomorphy, no zeros right of 1/2,
+    |F| ≤ Σ n^(-5/4) for Re s ≥ 5/4, |F(2 + it)| ≥ 2 - π²/6, and a crude bound C (Im s + 5) in the
+    strip 1/4 ≤ Re s ≤ 4): Borel–Carathéodory for log F on discs around 2 + it, then Hadamard's three
+    circles theorem twice. These properties are checked for L(s, χ) and for s ↦ conj L(conj s, χ),
+    which covers negative t. For χ ≠ 1 the crude bound comes from writing L(s, χ) as a series of
+    blocks of N consecutive terms, which converges absolutely on Re s > 0 because each block's
+    character sum vanishes, and is identified with Mathlib's DirichletCharacter.LFunction by the
+    identity theorem; for the trivial character it comes from L(s, 1) = Π_{p | N} (1 - p^(-s)) ζ(s)
+    and a crude bound for ζ. Small |t| are handled by compactness.
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT", "math.CV"]
+  msc2020: ["11M06", "11M26", "30D15", "03B35"]
+
+sources:
+  - title: "The generalized Riemann hypothesis implies the Lindelöf hypothesis for Dirichlet L-functions (t-aspect)"
+    type: "folklore"
+    relationship: "formalizes"
+    note: >-
+      The standard extension of Littlewood's argument for ζ to Dirichlet L-functions, formalized
+      here for every Dirichlet character, including imprimitive and trivial ones.
+  - title: "Quelques conséquences de l'hypothèse que la fonction ζ(s) de Riemann n'a pas de zéros dans le demi-plan R(s) > 1/2"
+    authors:
+      - "J. E. Littlewood"
+    type: "article"
+    location: "Comptes Rendus de l'Académie des Sciences Paris 154 (1912), pp. 263-266"
+    relationship: "adapts"
+    note: "Littlewood's proof for ζ, adapted here to an abstract function and to L(s, χ)."
+  - title: "The Theory of the Riemann Zeta-Function"
+    authors:
+      - "E. C. Titchmarsh"
+      - "D. R. Heath-Brown"
+    type: "book"
+    location: "2nd edition, Oxford University Press, 1986, §14.2"
+    relationship: "adapts"
+    note: "The argument (Borel–Carathéodory and Hadamard three circles applied to log ζ), for ζ."
+  - title: "leanprover-community/riemann-hypothesis: src/Statements.lean (DirichletLNonvanishingRightOfHalf)"
+    authors:
+      - "Levent Alpöge"
+    type: "formalization"
+    location: "https://github.com/leanprover-community/riemann-hypothesis/blob/bb0975594eb45fa46f3432a87b09018b8105db9c/src/Statements.lean"
+    relationship: "other"
+    note: >-
+      The hypothesis is this definition, word for word. The repository contains L. Alpöge's Lean
+      proof of it (20 Nov 2026), certified by the Lean FRO and the Mathlib Initiative on
+      21 Nov 2026; that proof is not imported here, so the result is stated conditionally.
+  - title: "AI and Number Theory: problem list (Problem 7, lindeloef_hypothesis)"
+    authors:
+      - "American Institute of Mathematics"
+    type: "website"
+    location: "https://www.aimath.org/pastworkshops/aint26problemlist.lean"
+    relationship: "other"
+    note: >-
+      The conclusion of Lindelof.lindeloef_hypothesis_of_GRH is this statement with ε written as a
+      real number (in the AIM file the binder `∀ ε > 0` has no type ascription and Lean elaborates ε
+      as a natural number).
+
+related_formalizations:
+  - id: "https://github.com/markprizmic1-source/lindelof-rh-lean"
+    relationship: "builds-on"
+    note: >-
+      The same author's proof that Mathlib's RiemannHypothesis implies the Lindelöf hypothesis for
+      ζ. Its files ThreeCircles.lean, Eta.lean and Crude.lean are reused unchanged, and its
+      Bounds.lean and Main.lean are generalized here to an abstract function (Littlewood.lean).
+
+status:
+  scope: >-
+    Formalized: DirichletLNonvanishingRightOfHalf (GRH for Dirichlet L-functions, as stated in
+    leanprover-community/riemann-hypothesis) implies, for every N ≥ 1, every Dirichlet character χ
+    mod N and every real ε > 0, a constant C with ‖L(1/2 + t i, χ)‖ ≤ C (1 + |t|)^ε for all real t;
+    and the case N = 1, the Lindelöf hypothesis for ζ. Not formalized here: GRH itself, which is an
+    explicit hypothesis (it is proved in the riemann-hypothesis repository, not imported), and
+    uniformity in the modulus N (the q-aspect).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent generalized the author's Lean proof for ζ, wrote the L-function inputs, compiled
+        with lake, and fixed errors.
+      cost:
+        wall_time: "about 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: >-
+        The maintainer asked for the Lindelöf hypothesis for Dirichlet L-functions to be formalized
+        from GRH and approved publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problem and approved publication. The AI agent wrote and checked all
+    Lean code. There was no line-by-line human review of the proof; correctness rests on the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    None for the hypothesis, which is copied word for word. The conclusion is the usual t-aspect
+    Lindelöf bound for a fixed character; the constant depends on χ and ε. For N = 1 the conclusion is
+    AIM Problem 7 with the type of ε written out as ℝ.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean, and #print axioms gives only propext, Classical.choice and Quot.sound for both
+    Solution theorems. No independent human mathematical review.
+
+alignment:
+  namespace: "Lindelof"
+  statements:
+    - source: "GRH implies the Lindelöf hypothesis for every Dirichlet L-function (t-aspect)"
+      lean: "Lindelof.lindeloef_hypothesis_dirichletL_of_GRH"
+      module: "Solution"
+      status: "proved"
+      note: "GRH is an explicit hypothesis (DirichletLNonvanishingRightOfHalf)."
+    - source: "GRH implies the Lindelöf hypothesis for ζ (AIM Problem 7)"
+      lean: "Lindelof.lindeloef_hypothesis_of_GRH"
+      module: "Solution"
+      status: "proved"
+      note: "The case of the character mod 1."
+
+acknowledgements: >-
+  Mathlib (Dirichlet L-functions and their continuation by Loeffler and Stoll, the Borel–Carathéodory
+  theorem, Hadamard's three lines theorem, the identity theorem, the Riemann zeta function and its
+  conjugation symmetry); leanprover-community/riemann-hypothesis for the statement of GRH.

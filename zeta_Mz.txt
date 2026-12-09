@@ -1,0 +1,20 @@
+/-- `‖ζ(s)‖ ≤ ∑ (n+1)^(-5/4)` for `Re s ≥ 5/4`. -/
+lemma zeta_norm_le_Mz {s : ℂ} (hs : 5 / 4 ≤ s.re) : ‖riemannZeta s‖ ≤ Mz := by
+  rw [zeta_eq_tsum_one_div_nat_add_one_cpow (by linarith)]
+  have hterm : ∀ n : ℕ, ‖1 / ((n : ℂ) + 1) ^ s‖ ≤ ((n : ℝ) + 1) ^ (-(5 / 4 : ℝ)) := by
+    intro n
+    have hn : ((n : ℂ) + 1) = ((n + 1 : ℕ) : ℂ) := by push_cast; ring
+    rw [hn, norm_div, norm_one, Complex.norm_natCast_cpow_of_pos (Nat.succ_pos n)]
+    push_cast
+    have hpos : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+    rw [one_div, ← Real.rpow_neg hpos.le]
+    apply Real.rpow_le_rpow_of_exponent_le
+    · have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      linarith
+    · linarith
+  have hs' : Summable (fun n : ℕ => ‖1 / ((n : ℂ) + 1) ^ s‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm summable_Mz
+  calc ‖∑' n : ℕ, 1 / ((n : ℂ) + 1) ^ s‖ ≤ ∑' n : ℕ, ‖1 / ((n : ℂ) + 1) ^ s‖ :=
+        norm_tsum_le_tsum_norm hs'
+    _ ≤ Mz := hs'.tsum_le_tsum hterm summable_Mz
+
