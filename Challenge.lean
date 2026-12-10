@@ -12,8 +12,11 @@ The Lindelöf hypothesis for a Dirichlet `L`-function `L(s, χ)` (in the `t`-asp
 The hypothesis here is `DirichletLNonvanishingRightOfHalf`, copied word for word from
 `src/Statements.lean` of `leanprover-community/riemann-hypothesis` (commit
 bb0975594eb45fa46f3432a87b09018b8105db9c): no Dirichlet `L`-function vanishes for `Re s > 1/2`,
-apart from the pole of the trivial character at `s = 1`. That repository contains L. Alpöge's Lean
-proof of this statement, certified by the Lean FRO and the Mathlib Initiative on 21 November 2026.
+apart from the pole of the trivial character at `s = 1`. At that commit, `src/Main.lean` of the
+same repository proves it as `theorem LFunction_ne_zero_of_half_lt_re :
+DirichletLNonvanishingRightOfHalf` (L. Alpöge's proof, in the condensed edition based on
+`lsernau/grh-lean`); the repository's README records that Comparator checks it there. That proof
+is not imported here, so both theorems take the statement as an explicit hypothesis.
 
 The second theorem is the case of the character mod `1`, i.e. the Lindelöf hypothesis for `ζ`, in
 the form of Problem 7 (`lindeloef_hypothesis`) of the AIM problem list "AI and Number Theory"

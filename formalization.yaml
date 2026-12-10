@@ -61,9 +61,10 @@ sources:
     location: "https://github.com/leanprover-community/riemann-hypothesis/blob/bb0975594eb45fa46f3432a87b09018b8105db9c/src/Statements.lean"
     relationship: "other"
     note: >-
-      The hypothesis is this definition, word for word. The repository contains L. Alpöge's Lean
-      proof of it (20 Nov 2026), certified by the Lean FRO and the Mathlib Initiative on
-      21 Nov 2026; that proof is not imported here, so the result is stated conditionally.
+      The hypothesis is this definition, word for word. At the same commit, src/Main.lean of
+      this repository proves it as `theorem LFunction_ne_zero_of_half_lt_re :
+      DirichletLNonvanishingRightOfHalf` (L. Alpöge's proof, released 20 Nov 2026); that proof
+      is not imported here, so the result is stated conditionally.
   - title: "AI and Number Theory: problem list (Problem 7, lindeloef_hypothesis)"
     authors:
       - "American Institute of Mathematics"

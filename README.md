@@ -17,8 +17,9 @@ theorem Lindelof.lindeloef_hypothesis_of_GRH (hGRH : DirichletLNonvanishingRight
 
 `DirichletLNonvanishingRightOfHalf` is copied word for word from `src/Statements.lean` of
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
-(commit `bb09755`), the repository with L. Alpöge's Lean proof of it (20 Nov 2026), certified by the
-Lean FRO and the Mathlib Initiative on 21 Nov 2026. That proof is **not** imported here (it is a very
+(commit `bb09755`). At that commit, `src/Main.lean` of the same repository proves it as
+`theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf` (L. Alpöge's proof,
+released 20 Nov 2026; the repository's README records that Comparator checks it there). That proof is **not** imported here (it is a very
 large library), so the theorems are stated with GRH as an explicit hypothesis. `DirichletCharacter`,
 `DirichletCharacter.LFunction` and `riemannZeta` are Mathlib's. The first theorem covers every
 Dirichlet character, primitive or not, including the trivial one; the second is the character mod 1,

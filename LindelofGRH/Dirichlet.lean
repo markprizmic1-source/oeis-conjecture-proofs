@@ -24,8 +24,8 @@ open Complex Metric Set Filter Topology Finset ComplexConjugate
 noncomputable section
 
 /-- **GRH for Dirichlet `L`-functions**, word for word as `DirichletLNonvanishingRightOfHalf` in
-`src/Statements.lean` of `leanprover-community/riemann-hypothesis` (the repository of L. Alpöge's
-proof, certified by the Lean FRO and the Mathlib Initiative on 21 Nov 2026). -/
+`src/Statements.lean` of `leanprover-community/riemann-hypothesis` at commit `bb09755`, where
+`src/Main.lean` proves it as `LFunction_ne_zero_of_half_lt_re` (L. Alpöge's proof). -/
 def DirichletLNonvanishingRightOfHalf : Prop :=
   ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
     1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0
