@@ -1,8 +1,8 @@
 # Proofs and disproofs of OEIS conjectures
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24973749.svg)](https://doi.org/10.5281/zenodo.24973749)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134529.svg)](https://doi.org/10.5281/zenodo.25134529)
 
-Archived on Zenodo: snapshot 2 with the complete Lean proofs, https://doi.org/10.5281/zenodo.24973749 (first snapshot, same day: https://doi.org/10.5281/zenodo.24971377)
+Archived on Zenodo: snapshot of 13 Dec 2026 with the unconditional Lean proofs, https://doi.org/10.5281/zenodo.25134529. Earlier: snapshot 2 with the complete Lean proofs, https://doi.org/10.5281/zenodo.24973749 (first snapshot, same day: https://doi.org/10.5281/zenodo.24971377)
 
 **13 Dec 2026: unconditional versions.** OpenAI's Lean proof of the *abc* conjecture ([openai/math](https://github.com/openai/math), 12 Dec 2026) turns the *abc*-conditional results here into unconditional Lean theorems: Erdős #935 (i, iii), #367 (i), #137, #977 (n!+1); Fermat–Catalan; Pillai; weak Hall; infinitely many non-Wieferich primes; Brocard/Dąbrowski. See [lean/openai_unconditional](lean/openai_unconditional/README.md).
 

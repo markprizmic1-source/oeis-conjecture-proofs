@@ -70,3 +70,5 @@ lake build MarkPort.Unconditional935 MarkPort.UnconditionalFermatCatalan MarkPor
 ```
 
 Mark Vladimir Prizmic, with the assistance of Claude (Anthropic).
+
+Archived: Zenodo DOI [10.5281/zenodo.25134529](https://doi.org/10.5281/zenodo.25134529) (GitHub release `snapshot-2026-12-13`, commit 8e198ea, 12 Dec 2026 19:19 UTC).
