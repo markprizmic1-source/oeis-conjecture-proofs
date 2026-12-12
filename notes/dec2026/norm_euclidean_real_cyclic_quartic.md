@@ -26,6 +26,43 @@ Script `scripts/quartic_witness_prime.py`, all 165,976 primes p = 1 mod 8 below 
 **only p = 17, 41, 73, 89, 113 survive.** Largest witness needed: 1343.
 All five have h = 1 (PARI bnfinit, certified flag). Conductor 16 (Q(zeta_16)^+) also survives, h = 1.
 
+### Structured witness and the explicit bound (Case A)
+Let chi be the quartic character mod p (even, since p = 1 mod 8), and let qa != qb be primes
+with chi(qa), chi(qb) != 1. If n = qa*u with qa not dividing u, p - n = qb*v with qb not dividing v,
+and chi(n) = 1, then n is a witness (a single factor qa, or qb, makes an integer a non-norm).
+
+**Lemma (unconditional).** With T = (p-1)/(qa*qb) - 1 and
+B(p) = (2/pi^2) sqrt(p) log p + (4/pi^2) sqrt(p) log log p + 1.5 sqrt(p)
+(Pomerance's explicit Polya-Vinogradov bound for primitive even characters), if
+T (1 - 1/qa - 1/qb) > 9 B(p) + 3, then a structured witness exists.
+Proof: u runs over the progression u = u0 mod qb (u0 = p/qa mod qb) with qa*u < p, so it has at least T terms.
+Detect chi(u) = conj(chi(qa)) with (1/4) sum_j conj(c)^j chi^j(u); chi, chi^2, chi^3 are primitive
+and even, and each sum over the progression is an interval sum, so it is at most B(p).
+This gives at least T/4 - 3B/4 terms. Remove u divisible by qa, and u with qb^2 | p - qa*u
+(each is a sub-progression; count at most (T/q + 1)/4 + 3B/4). QED.
+
+**GRH input (certified for Dirichlet L-functions).** For p >= 10^8:
+- q1 < (1.17 log p - 6.36)^2 (Bach 1990, as stated in McGown, arXiv:1102.2043, Thm 3.1).
+- q2 < 3 (log(p*q1))^2: apply Bach's least prime outside a proper subgroup, coprime to the modulus,
+  with modulus p*q1 and H = {x : chi(x) = 1}.
+
+Plugging in gives every p > 2.05e20 (script below; `p0` cell). **Problem: 2e20 is far too large to sieve.**
+
+Sharpening routes:
+(a) use the actual q1, q2: the lemma succeeds for (q1, q2) = (2, 3) once p > 3.4e6, (11, 13) once p > 9.9e7,
+    and (29, 31) once p > 4.0e9. So above 1e10 only primes whose two smallest non-quartic-residue primes
+    are both large can fail. Those p are quadratic residues of almost every small prime, which is a
+    congruence condition (pseudosquare-type sieve);
+(b) a sharper explicit Polya-Vinogradov bound (arXiv:1909.01052, constant about 1/4 of Pomerance's log term);
+(c) explicit GRH bounds for the character sums themselves.
+
+### Sieve to 10^10 (13 Dec 2026)
+`scripts/quartic_qsieve.c` (C, structured witnesses only), run on 4 cores in 412 s:
+all 113,758,759 primes p = 1 mod 8 with p <= 10^10 checked; **exceptions: 17, 41, 73, 89, 113 only**
+(the same five as the Python full-search sieve to 10^7, which this program reproduces exactly).
+Combined status of Case A: the only possible norm-Euclidean fields with prime conductor
+p <= 10^10 are p = 17, 41, 73, 89, 113 (plus conductor 16). Gap still open: 10^10 < p < 2.05e20.
+
 ## Case B: composite conductor
 PARI enumeration of all real cyclic quartic fields with conductor <= 1500: 430 fields, 178 with h = 1.
 The witness test eliminates 118. The 60 survivors all have quadratic subfield
