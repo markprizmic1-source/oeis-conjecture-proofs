@@ -41,3 +41,12 @@ scan of the closure found no `sorry`, `axiom`, `native_decide`, `implemented_by`
 
 To build it, copy the import closure of the OAI modules it imports from openai/math (`closure.py`
 computes it from a sparse checkout) into the source directory next to `Mark/`.
+
+## OEIS A114362, conjecture 1
+
+`Mark/A114362.lean` (Mathlib only): if π and ζ(n) are algebraically independent over ℚ, then
+ζ(2n)/ζ(n)² is irrational (`MarkA114362.key`). `Mark/UnconditionalA114362.lean` proves
+formal-conjectures `OeisA114362.conjecture1` (statement copied character for character): for every odd
+n > 1, Re(ζ(2n)/ζ(n)²) is irrational, from OpenAI's
+`OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta` (compiled here;
+`#print axioms` = `[propext, Classical.choice, Quot.sound]`).
