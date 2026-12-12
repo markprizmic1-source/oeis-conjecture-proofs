@@ -28,3 +28,16 @@ algebraic matroid of ℂ over ℚ.
 
 Build: Lean v4.34.1, Mathlib d13f23b7 (`lake exe cache get && lake build`). No `sorry`, no axioms
 beyond `propext`, `Classical.choice`, `Quot.sound`.
+
+## Unconditional versions (OpenAI, openai/math commit 0a7d702)
+
+`Mark/UnconditionalS1.lean` restates formal-conjectures' `Transcendental.exp_add_pi_transcendental`,
+`Transcendental.exp_mul_pi_transcendental`, `Irrational.irrational_e_plus_pi`,
+`Irrational.irrational_e_times_pi` and `Irrational.irrational_e_to_e` word for word and proves them
+from OpenAI's `algebraicIndependent_e_add_pi_e_mul_pi` and `transcendental_e_pow_e`.
+Checked 13 Dec 2026: OpenAI's import closure (≈860 modules, Mathlib only) compiled on Lean v4.34.1 /
+Mathlib d13f23b7; `#print axioms` = `[propext, Classical.choice, Quot.sound]` for every theorem; a source
+scan of the closure found no `sorry`, `axiom`, `native_decide`, `implemented_by` or `extern`.
+
+To build it, copy the import closure of the OAI modules it imports from openai/math (`closure.py`
+computes it from a sparse checkout) into the source directory next to `Mark/`.
