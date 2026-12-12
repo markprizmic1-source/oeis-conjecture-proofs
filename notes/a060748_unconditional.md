@@ -89,6 +89,7 @@ For each leftover curve, PARI's `ellrankinit` builds the cubic field L = Q(∛(2
 
 **Limits specific to this section.**
 - Conditional on GRH. The unconditional method of section 3 would need the class group certificate on about 188,000 cubic fields with discriminants up to about 10²⁶; this was not attempted.
+- **Update, 13 December 2026.** The hypothesis used is GRH for the Dedekind zeta functions of the cubic fields Q(∛(2m²)) (the Bach bound behind PARI's class groups). This is the extended Riemann hypothesis, which OpenAI claims to prove for all Dedekind zeta functions (preprint "The extended Riemann hypothesis for Dedekind zeta functions", 11 Dec 2026, github.com/openai/math commit 0a7d702, Lean declaration `OAI.NumberTheory.ERH.extended_riemann_hypothesis`; not yet refereed). If that claim stands, a(8) = 1683200989470 is minimal with no further hypothesis. Alpöge's certified November 2026 proof covers only Dirichlet L-functions and does not suffice here (the fields are non-abelian cubic fields).
 - The filter ran once, on three rented machines (44 cores, about 19 hours). The complete lists of kept m and the complete `ellrank` output were not archived; only the summary in `results.md` was. The filter is deterministic and can be re-run.
 - `sel8.c` is the section 2 code with wider integer types. It was compared with that code on test ranges but has no independent second implementation.
 - No rank-7 statement is made for this range: curves with D = 8 were not examined.
