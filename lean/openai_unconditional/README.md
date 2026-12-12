@@ -44,7 +44,7 @@ statement are kept: `weakStatement_of_statement` and `AbcInequality.of_alpoge` s
 
 `ERHOpenAI.lean` restates the Artin (via Hooley) and Green #93 (via Breuillard–Varjú) bridges with OpenAI's
 `OAI.NumberTheory.ERH.extended_riemann_hypothesis` as input. Its definitions are word for word formal-conjectures'
-`ERH.ExtendedRiemannHypothesis`. A file that discharges this input with OpenAI's theorem will be added once OpenAI's ERH modules (about 1,100) finish compiling here. Hooley's and
+`ERH.ExtendedRiemannHypothesis`. `OAIERH.lean` discharges that input with OpenAI's theorem: `ArtinPrimitiveRootsConjecture.hooleyHypothesis a` (GRH for every Kummer field ℚ(ζ_k, a^{1/k})) holds unconditionally for every integer a. OpenAI's ERH closure (1,414 modules together with abc) compiled here in 34 minutes; `riemannHypothesis`, `generalized_riemann_hypothesis` and `extended_riemann_hypothesis` all have axioms `[propext, Classical.choice, Quot.sound]`. Hooley's and
 Breuillard–Varjú's theorems remain explicit hypotheses, as before; they are not formalized.
 
 ## Verification
