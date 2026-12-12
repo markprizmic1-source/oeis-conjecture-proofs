@@ -15,6 +15,7 @@ Each conclusion is the same statement as in the conditional version (the formal-
 
 | Theorem | Statement | File |
 |---|---|---|
+| **`Unconditional.erdos_373`** | **Erdős #373: `n! = a₁!⋯a_k!` with `n − 1 > a₁ ≥ ⋯ ≥ a_k ≥ 2` has only finitely many solutions.** This is `Erdos373.S.Finite`, the open main statement `erdos_373` of formal-conjectures, with `S` copied verbatim | `Unconditional373.lean` |
 | `Unconditional.erdos_935_parts_i_and_iii` | Erdős #935 (i) for every ℓ ≥ 1 and (iii) for every ℓ ≥ 2 (formal-conjectures `erdos_935.parts.i/iii`) | `Unconditional935.lean` |
 | `Unconditional.erdos_367_parts_i` | Erdős #367 (i) for every k (formal-conjectures `erdos_367.parts.i`) | `Unconditional935.lean` |
 | `Unconditional.erdos_137_finite` | Erdős #137: for k ≥ 3, the product of k consecutive integers is powerful only finitely often | `Unconditional935.lean` |
@@ -29,6 +30,16 @@ The mathematics of each implication is classical: Langevin and Granville for #93
 Dąbrowski and Overholt for Brocard; Silverman for non-Wieferich primes; and the standard arguments for Fermat–Catalan,
 Pillai and Hall. The papers in `paper/` give the credits. What is new here is the complete machine-checked
 derivation from a proved *abc* theorem.
+
+## Erdős #373
+
+`Erdos373Abc.finite_of_abc` (repo markprizmic1-source/erdos373-abc-lean, commit 7645045; Palomar record
+PALOMAR-2026-12-10-000029; formal-conjectures `erdos_373.variants.of_abc`, merged in PR #10113) proves finiteness
+from the statement of formal-conjectures' `ABC.abc`. OpenAI proves that statement word for word (`OAI.NumberTheory.ABC.abc`).
+`Unconditional.erdos_373` composes the two. The mathematics is Luca's (Math. Proc. Camb. Phil. Soc. 143 (2007) 533–542,
+conditional on abc). The #373 package was written for Mathlib v4.36.0 and uses the prime number theorem. The files in
+`Backport/` bring that theorem to OpenAI's Mathlib (see `Backport/README.md`). The #373 files themselves are unchanged,
+except that the `module`/`public` keywords were removed and `Analysis.lean` imports `Backport.WeakPNT`.
 
 ## How the bridge works
 
@@ -64,7 +75,7 @@ Breuillard–Varjú's theorems remain explicit hypotheses, as before; they are n
 cd lean/openai_unconditional
 scripts/fetch_oai.sh          # copies the needed openai/math modules (Apache-2.0)
 lake exe cache get
-lake build MarkPort.Unconditional935 MarkPort.UnconditionalFermatCatalan MarkPort.UnconditionalPillai \
+lake build MarkPort.Unconditional373 MarkPort.Unconditional935 MarkPort.UnconditionalFermatCatalan MarkPort.UnconditionalPillai \
   MarkPort.UnconditionalWeakHall MarkPort.UnconditionalNonWieferich MarkPort.UnconditionalBrocard \
   MarkPort.UnconditionalErdos977
 ```

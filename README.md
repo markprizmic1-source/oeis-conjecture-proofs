@@ -4,7 +4,7 @@
 
 Archived on Zenodo: snapshot of 13 Dec 2026 with the unconditional Lean proofs, https://doi.org/10.5281/zenodo.25134529. Earlier: snapshot 2 with the complete Lean proofs, https://doi.org/10.5281/zenodo.24973749 (first snapshot, same day: https://doi.org/10.5281/zenodo.24971377)
 
-**13 Dec 2026: unconditional versions.** OpenAI's Lean proof of the *abc* conjecture ([openai/math](https://github.com/openai/math), 12 Dec 2026) turns the *abc*-conditional results here into unconditional Lean theorems: Erdős #935 (i, iii), #367 (i), #137, #977 (n!+1); Fermat–Catalan; Pillai; weak Hall; infinitely many non-Wieferich primes; Brocard/Dąbrowski. See [lean/openai_unconditional](lean/openai_unconditional/README.md).
+**13 Dec 2026: unconditional versions.** OpenAI's Lean proof of the *abc* conjecture ([openai/math](https://github.com/openai/math), 12 Dec 2026) turns the *abc*-conditional results here into unconditional Lean theorems: **Erdős #373 (the full problem: finitely many solutions of n! = a₁!⋯a_k!)**, Erdős #935 (i, iii), #367 (i), #137, #977 (n!+1); Fermat–Catalan; Pillai; weak Hall; infinitely many non-Wieferich primes; Brocard/Dąbrowski. See [lean/openai_unconditional](lean/openai_unconditional/README.md).
 
 Proofs, counterexamples and corrections for open conjectures recorded in the [On-Line Encyclopedia of Integer Sequences](https://oeis.org). Every result comes with a written argument and a script that checks it against the OEIS data.
 
