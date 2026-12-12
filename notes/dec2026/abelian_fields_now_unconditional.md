@@ -29,3 +29,21 @@ J. Klüners and T. Komatsu, arXiv:2004.03308: complete lists under ERH for every
 ## OEIS
 
 No OEIS entries for the exponent-3, 4, 5, 8 lists or for norm-Euclidean cyclic quintic/septic fields were found by text search (13 Dec 2026); A316743 (exponent 2) already has keyword `full`. These would be new sequences built from the published data.
+
+## 4. First look at the open Lezowski–McGown candidates (13 Dec)
+
+PARI (`polsubcyclo`, `bnfinit`; GRH-conditional, but these fields are abelian, so covered) for the degree-ℓ cyclic field of conductor f:
+
+| ℓ | f | class number | residue degree of 2, 3, 5, 7, 11, 13 |
+|---|---|---|---|
+| 11 | 23 | 1 | all inert (11) |
+| 11 | 67 | 1 | all inert (11) |
+| 11 | 331 | 1 | 2 splits completely; 3, 5, 7, 11, 13 inert |
+| 13 | 53 | 1 | all inert (13) |
+| 13 | 131 | 1 | all inert (13) |
+| 17 | 137 | 1 | all inert (17) |
+| 23 | 47 | 1 | all inert (23) |
+| 23 | 139 | 1 | all inert (23) |
+| 29 | 59 | 1 | all inert (29) |
+
+All have class number 1, so none is excluded for that reason; with almost every small prime inert, the usual residue-class obstruction (an element class mod a small prime missed by units and small-norm elements) does not apply, which is why they survive Lezowski–McGown's tests. Deciding them needs the Euclidean minimum (Cerri / Lezowski algorithm) in degree ≥ 11, which Lezowski–McGown describe as out of reach of their implementation. Not attempted further here.
