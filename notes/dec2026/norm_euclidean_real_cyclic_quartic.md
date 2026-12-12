@@ -70,6 +70,18 @@ k = Q(sqrt 5), Q(sqrt 2) or Q(sqrt 13) (so m = 5, 2 or 13 is too small for the l
 times one extra prime ramified only in K/k. These look like infinite families:
 a relative (K/k) version of the Heilbronn argument is needed to show finiteness.
 
+### Literature context for Cases A and B (found 13 Dec 2026)
+- Heilbronn, "On Euclid's algorithm in cyclic fields", Canad. J. Math. 3 (1951), Theorem 1: for each degree k >= 4,
+  only finitely many cyclic fields of degree k with prime-power discriminant are Euclidean (inexplicit).
+  For k = 4 that is exactly Case A, so Case A finiteness is known; our contribution would be the explicit,
+  complete list (as McGown and Lezowski-McGown did for prime degree).
+- Heilbronn (same paper, last section; quoted in Lemmermeyer's "Euclidean Rings", arXiv:2608.23216)
+  names the real quartic fields Q(sqrt(omega*p)), omega = (5+sqrt5)/2, disc 125 p^2, p = 3 mod 20, as a
+  family in which E.A. "may possibly hold in an infinity of cases". That is our Case B family over Q(sqrt 5).
+  **So Case B contains a 75-year-old open question of Heilbronn; a full classification is not a realistic target.**
+- Genus theory explains the Case B shape: real cyclic quartic with h = 1 and composite conductor needs
+  conductor p*r with p = 5 mod 8 totally ramified and r = 3 mod 4 (or 4, 8), or 2-power analogues.
+
 ## Plan
 1. Case A: GRH bound for the quartic character (now certified: Alpoge's Dirichlet GRH),
    then extend the sieve to that bound; settle 16, 17, 41, 73, 89, 113 by Euclidean-minimum computation.
