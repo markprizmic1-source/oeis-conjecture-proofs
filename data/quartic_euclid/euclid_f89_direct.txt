@@ -1,0 +1,281 @@
+polynomial =x^4 - x^3 - 33*x^2 - 39*x + 8, n = 4 , r1 = 4 , r2 = 0.
+norm of the ideal considered = 1.
+sigma = 
+[1.000000, -4.395144, 1.517185, 6.734176;
+ 1.000000, -1.517185, -0.178153, -4.395144;
+ 1.000000, 0.178153, -6.734176, -1.517185;
+ 1.000000, 6.734176, 4.395144, 0.178153]
+sigma^(-1) = 
+[0.249193, 0.322856, 0.197807, 0.230144;
+ -0.051385, -0.092712, 0.051385, 0.092712;
+ 0.019049, 0.073663, -0.125049, 0.032337;
+ 0.073663, -0.125049, 0.032337, 0.019049]
+units (transposed)= 
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+There are 2 roots of unity in the number field, a generator is 
+[-1.000000; -1.000000; -1.000000; -1.000000]
+[-4.395144, 9.251361], step = 0.243688
+[-6.090482, 1.000000], step = 0.126616
+[-8.251361, 1.178153], step = 0.168384
+[0.000000, 12.307473], step = 0.219776
+Time of computation of the integers: 71 ms.
+First cutting and absorption test.
+Time : 0 ms.
+Time (initial cutting): 190 ms.
+Initial number of problems: 8
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 5.000000.
+K2=0.450000, K3 = 0.450000, K=4.241667, K4 = 5.000000
+First cutting and absorption test.
+Time : 191 ms.
+Time (initial cutting): 160 ms.
+Initial number of problems: 72
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 66 problems.
+Action of units: there remains 66 problems.
+Cutting of problems: 0 possible problems (on 1056 a priori)
+0 problems.
+No problem, we will try with k < 4.241667.
+K2=0.450000, K3 = 0.450000, K=3.609722, K4 = 4.241667
+First cutting and absorption test.
+Time : 360 ms.
+Time (initial cutting): 565 ms.
+Initial number of problems: 302
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 302 problems.
+Cutting of problems: 0 possible problems (on 4832 a priori)
+0 problems.
+No problem, we will try with k < 3.609722.
+K2=0.450000, K3 = 0.450000, K=3.083102, K4 = 3.609722
+First cutting and absorption test.
+Time : 987 ms.
+Time (initial cutting): 1542 ms.
+Initial number of problems: 938
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 938 problems.
+Cutting of problems: 10 possible problems (on 15008 a priori)
+10 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 3.083102.
+K2=0.450000, K3 = 0.450000, K=2.644252, K4 = 3.083102
+First cutting and absorption test.
+Time : 3113 ms.
+Time (initial cutting): 4044 ms.
+Initial number of problems: 2306
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 2306 problems.
+Cutting of problems: 82 possible problems (on 36896 a priori)
+82 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 2.644252.
+K2=0.450000, K3 = 0.450000, K=2.278543, K4 = 2.644252
+First cutting and absorption test.
+Time : 9545 ms.
+Time (initial cutting): 8090 ms.
+Initial number of problems: 5028
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 5028 problems.
+Cutting of problems: 444 possible problems (on 80448 a priori)
+444 problems.
+Action of units: there remains 28 problems.
+Action of units: there remains 2 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 2.278543.
+K2=0.450000, K3 = 0.450000, K=1.973786, K4 = 2.278543
+First cutting and absorption test.
+Time : 27608 ms.
+Time (initial cutting): 14305 ms.
+Initial number of problems: 8988
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 8988 problems.
+Cutting of problems: 1744 possible problems (on 143808 a priori)
+1744 problems.
+Action of units: there remains 720 problems.
+Action of units: there remains 584 problems.
+Action of units: there remains 532 problems.
+Action of units: there remains 532 problems.
+Cutting of problems: 6 possible problems (on 8512 a priori)
+6 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 1.973786.
+K2=0.450000, K3 = 0.450000, K=1.719821, K4 = 1.973786
+First cutting and absorption test.
+Time : 69225 ms.
+Time (initial cutting): 24640 ms.
+Initial number of problems: 13744
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 13744 problems.
+Cutting of problems: 5380 possible problems (on 219904 a priori)
+5380 problems.
+Action of units: there remains 4476 problems.
+Action of units: there remains 4392 problems.
+Action of units: there remains 4382 problems.
+Action of units: there remains 4382 problems.
+Cutting of problems: 180 possible problems (on 70112 a priori)
+180 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 1.719821.
+K2=0.450000, K3 = 0.450000, K=1.508185, K4 = 1.719821
+First cutting and absorption test.
+Time : 170608 ms.
+Time (initial cutting): 33670 ms.
+Initial number of problems: 19502
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 19502 problems.
+Cutting of problems: 13156 possible problems (on 312032 a priori)
+13156 problems.
+Action of units: there remains 12450 problems.
+Action of units: there remains 12450 problems.
+Cutting of problems: 1656 possible problems (on 199200 a priori)
+1656 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 1.508185.
+K2=0.450000, K3 = 0.450000, K=1.331820, K4 = 1.508185
+First cutting and absorption test.
+Time : 358570 ms.
+Time (initial cutting): 41655 ms.
+Initial number of problems: 25390
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 25390 problems.
+Cutting of problems: 27090 possible problems (on 406240 a priori)
+27090 problems.
+Action of units: there remains 26610 problems.
+Action of units: there remains 26610 problems.
+Cutting of problems: 7418 possible problems (on 425760 a priori)
+7418 problems.
+Action of units: there remains 46 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 1.331820.
+K2=0.450000, K3 = 0.450000, K=1.184850, K4 = 1.331820
+First cutting and absorption test.
+Time : 727509 ms.
+Time (initial cutting): 53507 ms.
+Initial number of problems: 31006
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 31006 problems.
+Cutting of problems: 49980 possible problems (on 496096 a priori)
+49980 problems.
+Action of units: there remains 49674 problems.
+Action of units: there remains 49674 problems.
+Cutting of problems: 23812 possible problems (on 794784 a priori)
+23812 problems.
+Action of units: there remains 1930 problems.
+Action of units: there remains 76 problems.
+Action of units: there remains 6 problems.
+Action of units: there remains 6 problems.
+Cutting of problems: 0 possible problems (on 96 a priori)
+0 problems.
+No problem, we will try with k < 1.184850.
+K2=0.450000, K3 = 0.450000, K=1.062375, K4 = 1.184850
+First cutting and absorption test.
+Time : 1475671 ms.
+Time (initial cutting): 64643 ms.
+Initial number of problems: 36068
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 36068 problems.
+Cutting of problems: 81424 possible problems (on 577088 a priori)
+81424 problems.
+Action of units: there remains 81314 problems.
+Action of units: there remains 81314 problems.
+Cutting of problems: 60350 possible problems (on 1301024 a priori)
+60350 problems.
+Action of units: there remains 15600 problems.
+Action of units: there remains 10200 problems.
+Action of units: there remains 8850 problems.
+Action of units: there remains 8306 problems.
+Action of units: there remains 8066 problems.
+Action of units: there remains 7950 problems.
+Action of units: there remains 7912 problems.
+Action of units: there remains 7868 problems.
+Action of units: there remains 7862 problems.
+Action of units: there remains 7862 problems.
+Cutting of problems: 2142 possible problems (on 125792 a priori)
+2142 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 1.062375.
+K2=0.450000, K3 = 0.450000, K=0.960313, K4 = 1.062375
+First cutting and absorption test.
+Time : 3013344 ms.
+Time (initial cutting): 70755 ms.
+Initial number of problems: 40490
+Units used :
+[-5.565839, 21.683686, -0.000180, -46.117667;
+ 46.117667, 5.565839, -21.683686, 0.000180;
+ 21.683686, -0.000180, -46.117667, -5.565839]
+3 unit(s) will be used.
+Action of units: there remains 40490 problems.
+Cutting of problems: 120324 possible problems (on 647840 a priori)
+120324 problems.
+Action of units: there remains 120322 problems.
+Action of units: there remains 120322 problems.
+Cutting of problems: 126732 possible problems (on 1925152 a priori)
+126732 problems.
+Action of units: there remains 58072 problems.
+Action of units: there remains 52690 problems.
+Action of units: there remains 52320 problems.
+Action of units: there remains 52236 problems.
+Action of units: there remains 52188 problems.
+Action of units: there remains 52188 problems.
+Cutting of problems: 23064 possible problems (on 835008 a priori)
+23064 problems.
+Action of units: there remains 4 problems.
+Action of units: there remains 2 problems.
+Action of units: there remains 2 problems.
+Cutting of problems: 0 possible problems (on 32 a priori)
+0 problems.
+No problem, we will try with k < 0.960313.
+K2=0.450000, K3 = 0.450000, K=0.875261, K4 = 0.960313
+First cutting and absorption test.
+f=89 exit=143 time=6504s
+STOPPED by Claude after M < 0.960313 was proved (norm-Euclidean established)
