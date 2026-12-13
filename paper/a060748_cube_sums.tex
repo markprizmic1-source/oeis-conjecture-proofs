@@ -23,32 +23,32 @@
 \maketitle
 
 \begin{abstract}
-For a positive integer $m$ let $E_m$ be the elliptic curve $x^3+y^3=m$, and let $a(r)$ be the least $m$ for which $E_m(\Q)$ has rank $r$ (OEIS A060748). Elkies and Rogers found $a(6)=9902523$ and $a(7)=1144421889$, and showed that these values are minimal assuming the Birch--Swinnerton-Dyer conjecture and the Generalized Riemann Hypothesis. We prove minimality without either hypothesis.
+For a positive integer $m$ let $E_m$ be the elliptic curve $x^3+y^3=m$, and let $a(r)$ be the least $m$ for which $E_m(\Q)$ has rank $r$ (OEIS A060748). Elkies and Rogers found $a(6)=9902523$ and $a(7)=1144421889$, and showed that these values are minimal assuming the weak Birch--Swinnerton-Dyer conjecture and the Generalized Riemann Hypothesis for the $L$-functions $L(E_{k},s)$ with $k$ below the record. We prove minimality without either hypothesis.
 
-The proof has two steps. First, an exact $\lambda$-descent over $\Q(\omega)$, with $\lambda=1-\omega$, bounds the rank of every cube-free $m$ below the target. All but $12$ (for rank $6$) and $226$ (for rank $7$) values of $m$ are eliminated. Second, a certified $2$-descent handles the remaining curves. This needs class groups and units of pure cubic fields with discriminants up to about $10^{20}$. We certify them with a fast analytic class-number certificate: an exact saturation argument combined with a smoothed form of the analytic class number formula, with an explicit tail bound and an explicit bound on floating-point error.
+The proof has two steps. First, the classical $3$-isogeny descent, used by Elkies and Rogers, in the form of an exact $\lambda$-descent over $\Q(\omega)$ with $\lambda=1-\omega$, bounds the rank of every cube-free $m$ below the target. All but $12$ (for rank $6$) and $226$ (for rank $7$) values of $m$ are eliminated. Second, a certified $2$-descent handles the remaining curves. This needs class groups and units of pure cubic fields with discriminants up to about $10^{20}$. We certify them by the standard analytic verification of $hR$, combined with an exact saturation argument, and we give explicit bounds for the truncation and floating-point errors. This is much faster than PARI's \texttt{bnfcertify} at this size.
 
-With the same filter and an uncertified $2$-descent, we also show that $a(8)=1683200989470$ is the least $m$ of rank~$8$, assuming GRH for the Dedekind zeta functions of about $188{,}000$ pure cubic fields. BSD is not assumed.
+With the same filter and an uncertified $2$-descent, we also show that $a(8)=1683200989470$, assuming GRH for the Hecke $L$-functions of the pure cubic fields attached to the $187{,}660$ values of $m$ retained by the filter and to $m=1683200989470$. BSD is not assumed.
 \end{abstract}
 
 \section{Introduction}
 
-Let $E_m\colon x^3+y^3=m$. For $m$ not a cube this is an elliptic curve, and $E_m\cong E_{mc^3}$ over $\Q$, so we may take $m$ cube-free. The curve $E_m$ has a Weierstrass model $Y^2=X^3-432m^2$ and complex multiplication by $\Z[\omega]$, where $\omega^2+\omega+1=0$. OEIS A060748 lists the least $m$ for which $\operatorname{rank}E_m(\Q)=r$:
+Let $E_m\colon x^3+y^3=m$. For $m$ not a cube this is an elliptic curve, and $E_m\cong E_{mc^3}$ over $\Q$, so we may take $m$ cube-free. The curve $E_m$ has a Weierstrass model $Y^2=X^3-432m^2$ and complex multiplication by $\Z[\omega]$, where $\omega^2+\omega+1=0$. OEIS A060748 lists the least $m$ for which $\operatorname{rank}E_m(\Q)=r$. It begins
 \[
 1,\ 6,\ 19,\ 657,\ 21691,\ 489489,\ 9902523,\ 1144421889,\ 1683200989470 \qquad (r=0,\dots,8).
 \]
-Elkies and Rogers~\cite{ER} found the last three values. They proved minimality for ranks $6$ and $7$ assuming the weak BSD conjecture, used to rule out smaller $m$ through analytic rank, and GRH. For rank $8$ the value was recorded as the least $m$ found.
+Elkies and Rogers~\cite{ER} found the last three values. They proved minimality for ranks $6$ and $7$ assuming the weak BSD conjecture and GRH for the $L$-functions $L(E_{k'},s)$, $k'<k$~\cite[\S5]{ER}; these hypotheses are used to rule out smaller $m$ through analytic rank. Elkies and Rogers judged the rank-$8$ value ``likely to be minimal'', because among the smaller $k$ with large $3$-Selmer group it stood out in partial Euler products of $L(E_k,1)$.
 
 \begin{theorem}\label{thm:main}
 Every cube-free $m$ with $1\le m<9902523$ has $\operatorname{rank}E_m(\Q)\le5$, and every cube-free $m$ with $1\le m<1144421889$ has $\operatorname{rank}E_m(\Q)\le6$. The curves $E_{9902523}$ and $E_{1144421889}$ have rank exactly $6$ and $7$. Hence $a(6)=9902523$ and $a(7)=1144421889$, unconditionally.
 \end{theorem}
 
 \begin{theorem}\label{thm:a8}
-Assume GRH for the Dedekind zeta functions of the fields $\Q(\sqrt[3]{2m^2})$, $m<1683200989470$. Then every cube-free $m<1683200989470$ has $\operatorname{rank}E_m(\Q)\le7$. Since $\operatorname{rank}E_{1683200989470}(\Q)\ge 8$ unconditionally, $a(8)=1683200989470$.
+Assume, for $m=1683200989470$ and for the $187{,}660$ values $m<1683200989470$ retained by the filter of Section~\ref{sec:filter}, the form of GRH under which PARI's \texttt{bnfinit} is correct (Bach's bound; it concerns the Hecke $L$-functions of $L=\Q(\sqrt[3]{2m^2})$, equivalently the Dedekind zeta functions of $L$ and of its abelian extensions). Then every cube-free $m<1683200989470$ has $\operatorname{rank}E_m(\Q)\le7$, and $\operatorname{rank}E_{1683200989470}(\Q)=8$. Hence $a(8)=1683200989470$.
 \end{theorem}
 
-The hypothesis of Theorem~\ref{thm:a8} is a special case of the extended Riemann hypothesis for Dedekind zeta functions. A proof of that hypothesis was announced in December 2026, with a Lean formalization~\cite{OAI}; it has not been refereed. If it stands, Theorem~\ref{thm:a8} holds unconditionally. GRH for Dirichlet $L$-functions, proved in a Lean formalization by Alpöge and certified in November 2026, does not suffice here: the fields $\Q(\sqrt[3]{2m^2})$ are not abelian, so their zeta functions are not products of Dirichlet $L$-functions.
+The hypothesis of Theorem~\ref{thm:a8} follows from the extended Riemann hypothesis for the Dedekind zeta functions of all number fields. A proof of that hypothesis was announced in December 2026, with a Lean formalization~\cite{OAI}; it has not been refereed. If it stands, Theorem~\ref{thm:a8} holds unconditionally. GRH for Dirichlet $L$-functions, proved in a Lean formalization by Alpöge and certified in November 2026~\cite{Alp}, does not suffice here: the fields $\Q(\sqrt[3]{2m^2})$ are not abelian, so their zeta functions are not products of Dirichlet $L$-functions.
 
-\paragraph{Method and prior work.} The overall plan follows Guillochon's unconditional treatment of rank records for Mordell curves $y^2=x^3\pm k$~\cite{G}: a cheap descent bound eliminates almost all $m$, and a certified $2$-descent treats the rest. Our cheap bound is an exact $\lambda$-Selmer computation over $\Q(\omega)$ (Section~\ref{sec:sel}). For rank $7$, PARI's \texttt{bnfcertify}~\cite{PARI} is too slow on the fields involved, which have $|d|$ up to $10^{20}$. Section~\ref{sec:cert} gives a faster certificate for the class group and units, which is the main technical novelty.
+\paragraph{Method and prior work.} The rank bound of Section~\ref{sec:sel} is the classical descent via $3$-isogeny going back to Selmer~\cite{Se}. Elkies and Rogers~\cite[\S3]{ER} give it as an explicit $\F_3$-matrix bound and used it to enumerate the smaller $k$ with large Selmer group. Our $\lambda$-Selmer group over $\Q(\omega)$ carries the same information; we present it in this form because it is what our programs compute. The overall plan follows Guillochon's unconditional treatment of rank records for Mordell curves $y^2=x^3\pm k$~\cite{G}: a cheap descent bound eliminates almost all $m$, and a certified $2$-descent treats the rest. For rank $7$, PARI's \texttt{bnfcertify}~\cite{PARI} is too slow on the fields involved, which have $|d|$ up to $10^{20}$. Section~\ref{sec:cert} replaces it by the standard analytic verification of $hR$ (as in~\cite[\S10.3]{Cohen}, \cite{Dok}), combined with a saturation argument, with explicit truncation and rounding bounds. What is new is the unconditional minimality, not the individual tools.
 
 \section{An exact $\lambda$-descent bound}\label{sec:sel}
 
@@ -67,9 +67,9 @@ has a point over $K_v$ for every place $v$ (the archimedean place imposes nothin
 
 \paragraph{Local conditions.} $K(S,3)$ is generated modulo cubes by $\omega$, $\lambda$ and one generator $\pi$ of each prime of $K$ dividing $m$. Writing $\beta$ by its exponent vector, the conditions are linear over $\F_3$.
 \begin{itemize}
-\item \emph{$\pi\mid m$, $\pi\nmid3$.} Let $e=v_\pi(m)\in\{1,2\}$ and $k=v_\pi(\beta)$. Then $C_\beta$ is soluble at $\pi$ if and only if $\chi_\pi(\beta\pi^{-k})=\tfrac{k}{e}\,\chi_\pi(m\pi^{-e})$ in $\F_3$. Here $\chi_\pi$ is the cubic residue symbol modulo $\pi$, written additively. The proof is a valuation count on $u^3+\beta v^3+(m/\beta)w^3=0$ together with Hensel's lemma.
-\item \emph{$\pi\nmid 3m$.} No condition: $C_\beta$ has good reduction and a smooth point modulo $\pi$ by the Hasse bound, since every residue field has at least $4$ elements.
-\item \emph{$\lambda$.} The group $K_\lambda^\times/K_\lambda^{\times3}$ has $\F_3$-dimension $4$, and a unit is a cube once it is $\equiv$ a cube modulo $\lambda^4$. For each of the $81$ classes of $m$ in $K_\lambda^\times/K_\lambda^{\times3}$, we found the soluble classes of $\beta$ by exhaustive search. For each of the three variables, we ran over the other two modulo $\lambda^4$ and tested whether the resulting term is a cube. In every case the soluble set is a subgroup of order $9$. This gives two linear conditions.
+\item \emph{$\pi\mid m$, $\pi\nmid3$.} Let $e=v_\pi(m)\in\{1,2\}$ and $k=v_\pi(\beta)$. Then $C_\beta$ is soluble at $\pi$ if and only if $\chi_\pi(\beta\pi^{-k})=\tfrac{k}{e}\,\chi_\pi(m\pi^{-e})$ in $\F_3$. Here $\chi_\pi$ is the cubic residue symbol modulo $\pi$, written additively. For the proof, write $\beta=\pi^k\beta_0$ and $m/\beta=\pi^{e-k}\mu_0$ (adjusted by cubes so that $0\le k,e-k$ after replacing $k$ by its residue). In a primitive solution, the three terms $u^3$, $\beta v^3$, $(m/\beta)w^3$ have valuations in three distinct classes mod $3$ unless two of them are units; so exactly two terms are units and their ratio is a cube mod $\pi$. Running through the six cases $e\in\{1,2\}$, $k\in\{0,1,2\}$ gives the stated condition, and Hensel's lemma (valid since $\pi\nmid3$) lifts the solution.
+\item \emph{$\pi\nmid 3m$.} No condition: $C_\beta$ has good reduction and a smooth point modulo $\pi$ by the Hasse bound.
+\item \emph{$\lambda$.} The group $K_\lambda^\times/K_\lambda^{\times3}$ has $\F_3$-dimension $4$, and a unit is a cube once it is $\equiv$ a cube modulo $\lambda^4$. For each of the $81$ classes of $m$ in $K_\lambda^\times/K_\lambda^{\times3}$, we found the soluble classes of $\beta$ by exhaustive search. For each of the three variables, we ran over the other two modulo $\lambda^4$ and tested whether the resulting term is a cube. In every case the search finds a subgroup of order $9$. The search only exhibits solutions, but it is also complete: the soluble set is the image of $E(K_\lambda)/\lambda E(K_\lambda)$, whose order is $\#E(K_\lambda)[\lambda]\cdot|\lambda|_\lambda^{-1}=3\cdot3=9$ by the standard formula for an isogeny of a curve to itself (the Tamagawa factors cancel). This gives two linear conditions.
 \end{itemize}
 Thus $D(m)$ is the corank of a matrix over $\F_3$ with one row for each prime of $K$ above $m$ coprime to $3$, and two rows for $\lambda$.
 
@@ -86,11 +86,11 @@ We computed $D(m)$ for every cube-free $m$ below the target. The values with $D(
 \item rank $6$, $m<9902523$: $12$ values, namely $3741870$, $5290230$, $6064410$, $6670290$, $6838590$, $7483740$, $7612770$, $7646430$, $8622570$, $9024510$, $9161130$ and $9598710$;
 \item rank $7$, $m<1144421889$: $226$ values, listed in the data files~\cite{data}.
 \end{itemize}
-Almost all of them are products of many primes from $\{2,3\}\cup\{p\equiv2\bmod3\}$. Such primes are inert in $K$, so they impose almost no conditions. The resulting excess in $\Sel^\lambda$ comes from the $\lambda$-part of the Tate--Shafarevich group, not from rank.
+Almost all of them are products of many primes from $\{2,3\}\cup\{p\equiv2\bmod3\}$. Primes $p\equiv2\bmod3$ are inert in $K$, and every rational integer is a cube modulo such a $p$, so their rows involve only the $\omega$ and $\lambda$ columns; the prime $3$ is ramified. The resulting excess in $\Sel^\lambda$ comes from the $\lambda$-part of the Tate--Shafarevich group, not from rank.
 
 \section{Certified $2$-descent on the remaining curves}\label{sec:cert}
 
-PARI's \texttt{ellrank} bounds the rank of $E_m$ by a $2$-descent. It uses the cubic field $L=\Q(\sqrt[3]{2m^2})$ (the $2$-division field of $Y^2=X^3-432m^2$), and the class group and unit group of $L$ are computed assuming GRH. Once these data are proved correct, the resulting upper bound is unconditional. Each $L$ is a complex cubic field: $r_1=r_2=1$, the only roots of unity are $\pm1$, and the unit rank is $1$.
+PARI's \texttt{ellrank} (version 2.15 or later) bounds the rank of $E_m$ by a $2$-descent: the upper bound is the $2$-Selmer rank reduced by the Cassels--Tate pairing, with no root-number or parity input. It uses the cubic field $L=\Q(\sqrt[3]{2m^2})$ (the $2$-division field of $Y^2=X^3-432m^2$), and the class group and unit group of $L$ are computed assuming GRH. Once these data are proved correct, the resulting upper bound is unconditional; in our programs \texttt{ellrank} is run on the same \texttt{bnf} structure that is certified. Each $L$ is a complex cubic field: $r_1=r_2=1$, the only roots of unity are $\pm1$, and the unit rank is $1$.
 
 For the $12$ rank-$6$ fields, PARI's \texttt{bnfcertify} proves the data correct in under a minute each. For the $226$ rank-$7$ fields, $|d_L|$ lies between about $10^{17}$ and $10^{20}$. There \texttt{bnfcertify} takes from $15$ minutes to hours per field, because it examines every prime ideal up to a bound of order $\sqrt{|d_L|}$. We use the following certificate instead. Let $h'$, $R'$, $\varepsilon'$ and $g_1,\dots,g_t$ (of orders $e_i$) be the class number, regulator, unit and class group generators returned by PARI, and let $h$, $R$, $\varepsilon>1$ be the true values.
 
@@ -98,8 +98,8 @@ For the $12$ rank-$6$ fields, PARI's \texttt{bnfcertify} proves the data correct
 
 \begin{enumerate}
 \item The factored unit $\varepsilon'$ generates the unit ideal, and $\log|\varepsilon'|=R'$ at the real place. For each $i$, an element $\alpha_i$ with $(\alpha_i)=g_i^{e_i}$ is verified by valuations at every prime ideal involved.
-\item \emph{Unit index.} For a complex cubic field Artin's inequality $|d_L|<4\varepsilon^3+24$ gives $R\ge R_{\min}=\tfrac13\log\frac{|d_L|-24}{4}$. Since $\varepsilon'=\pm\varepsilon^k$ with $k\le R'/R_{\min}$, it suffices to show that $\pm\varepsilon'$ is not a $p$-th power for each prime $p\le R'/R_{\min}$. For each such $p$ we exhibit a prime $Q$ of degree one at which the image of $\varepsilon'$ in $\F_Q^\times$ is not a $p$-th power. Then $k=1$ and $R=R'$.
-\item \emph{Class group subgroup.} Let $H$ be the subgroup of $\operatorname{Cl}_L$ generated by the $g_i$. Then $\#H\le h'$ by the verified relations. For each prime $p\mid 6h'$, we show that $-1$ (when $p=2$), $\varepsilon'$ and the $\alpha_i$ with $p\mid e_i$ are independent in $L^\times/L^{\times p}$, using $p$-th power residue characters at degree-one primes. This independence forces the $p$-part of $H$ to have the same structure as that of PARI's group, so $\#H=h'$.
+\item \emph{Unit index.} For a complex cubic field Artin's inequality $|d_L|<4\varepsilon^3+24$ gives $R\ge R_{\min}=\tfrac13\log\frac{|d_L|-24}{4}$. Since $\varepsilon'=\pm\varepsilon^k$ with $k\le R'/R_{\min}$, it suffices to show that $\pm\varepsilon'$ is not a $p$-th power for each prime $p\le R'/R_{\min}$ (for $p=2$, both $\varepsilon'$ and $-\varepsilon'$). For each such $p$ we exhibit a prime $Q$ of degree one at which the image of $\varepsilon'$ in $\F_Q^\times$ is not a $p$-th power. Then $k=1$ and $R=R'$.
+\item \emph{Class group subgroup.} Let $H$ be the subgroup of $\operatorname{Cl}_L$ generated by the $g_i$. Then $\#H\le h'$ by the verified relations. For each prime $p\mid 6h'$, we show that $-1$ (when $p=2$), $\varepsilon'$ and the $\alpha_i$ with $p\mid e_i$ are independent in $L^\times/L^{\times p}$, using $p$-th power residue characters at degree-one primes. This forces $\#H=h'$. Indeed, by step~2 the unit group is $\langle-1,\varepsilon'\rangle$. Suppose the relation lattice of the $g_i$ is strictly larger than $\bigoplus e_i\Z$. Then it contains $c\notin\bigoplus e_i\Z$ with $pc\in\bigoplus e_i\Z$ for some prime $p\mid h'$; so $\prod_i g_i^{c_i}=1$ with $p\mid e_i$ wherever $c_i\not\equiv0\bmod e_i$. Writing $c_i=t_ie_i/p$, the ideal $\prod_i(\alpha_i)^{t_i}$ is a $p$-th power of a principal ideal, so $\prod_{p\mid e_i}\alpha_i^{t_i}\in\langle-1,\varepsilon'\rangle L^{\times p}$ with some $t_i\not\equiv0\bmod p$, contradicting independence.
 \end{enumerate}
 Consequently $h=[\operatorname{Cl}_L:H]\,h'$ and $hR=[\operatorname{Cl}_L:H]\,h'R'$. The correctness of PARI's data is therefore equivalent to $hR<2h'R'$.
 
@@ -110,7 +110,7 @@ Write $\zeta_L(s)=\zeta(s)L(s,\rho)$, where $\rho$ is the $2$-dimensional irredu
 hR=\sum_{n\ge1}a_n\,g(x_n),\qquad g(x)=\frac{e^{-x}}{x}+E_1(x),\qquad x_n=\frac{2\pi n}{\sqrt{|d_L|}} .
 \end{equation}
 
-The coefficients $a_n$ are multiplicative. For a prime $p\nmid 3m$ the local factor of $L(s,\rho)$ is $(1-p^{-s})^{-2}$ if $p$ splits completely in $L$ (possible only for $p\equiv1\bmod3$), $(1+p^{-s}+p^{-2s})^{-1}$ if $p$ is inert (likewise), and $(1-p^{-2s})^{-1}$ if $p\equiv2\bmod3$, when $p$ has one prime of degree one and one of degree two. At ramified primes the factor is $(1\mp p^{-s})^{-1}$ or $1$. In all cases $|a_n|\le d(n)$, the number of divisors of $n$.
+The coefficients $a_n$ are multiplicative. For a prime $p\nmid 3m$ the local factor of $L(s,\rho)$ is $(1-p^{-s})^{-2}$ if $p$ splits completely in $L$ (possible only for $p\equiv1\bmod3$), $(1+p^{-s}+p^{-2s})^{-1}$ if $p$ is inert (likewise), and $(1-p^{-2s})^{-1}$ if $p\equiv2\bmod3$, when $p$ has one prime of degree one and one of degree two. At $p=3$ the factor is $(1-3^{-s})^{-1}$ or $1$, and at the other ramified primes it is $1$. In all cases $|a_n|\le d(n)$, the number of divisors of $n$.
 
 \begin{lemma}[tail]\label{lem:tail}
 Let $M\ge 3$ and $x_M=2\pi M/\sqrt{|d_L|}$. Then
@@ -120,20 +120,20 @@ Let $M\ge 3$ and $x_M=2\pi M/\sqrt{|d_L|}$. Then
 \end{lemma}
 
 \begin{proof}
-We have $E_1(x)<e^{-x}/x$, so $0<g(x)<2e^{-x}/x$. Use $|a_n|\le d(n)$ and $\sum_{n\le u}d(n)\le u(\log u+1)$, and sum by parts against the decreasing function $2e^{-x}/x$.
+We have $E_1(x)<e^{-x}/x$, so $0<g(x)<2e^{-x}/x$. Use $|a_n|\le d(n)$ and $\sum_{n\le u}d(n)\le u(\log u+1)$, Abel summation with $D(u)=\sum_{n\le u}d(n)$ and $\phi(u)=2e^{-\alpha u}/(\alpha u)$, $\alpha=2\pi/\sqrt{|d_L|}$, gives $\sum_{n>M}d(n)\phi(n)\le\int_M^\infty D(u)|\phi'(u)|\,du$; inserting $D(u)\le u(\log u+1)$ and $|\phi'(u)|=\phi(u)(\alpha+1/u)$ and using that $(\log u+2)/u$ is decreasing gives the bound.
 \end{proof}
 
 \begin{lemma}[floating-point error]\label{lem:fp}
-Let $\widetilde S$ be the value of $S=\sum_{n\le M}a_ng(x_n)$ computed by our program. Then $|\widetilde S-S|\le\eta\,(1+\eta)\,\frac{\sqrt{|d_L|}}{\pi}(1+\log M)^2$, where $\eta=\rho+10^{-12}+\gamma$. Here:
+Let $\widetilde S$ be the value of $S=\sum_{n\le M}a_ng(x_n)$ computed by our program. Then $|\widetilde S-S|\le\eta\,(1+\eta)\,\frac{\sqrt{|d_L|}}{\pi}(1+\log M)^2$, where $\eta=\delta_{\mathrm{int}}+10^{-11}+\gamma$. Here:
 \begin{itemize}
-\item $\rho=2.6\cdot10^{-8}$ bounds the relative error of the cubic Hermite interpolation of $g$ used for $x\ge0.02$ (step $2^{-11}$);
-\item $10^{-12}$ bounds the relative error of the direct evaluation of $g$ and $g'$;
+\item $\delta_{\mathrm{int}}=2.6\cdot10^{-8}$ bounds the relative error of the cubic Hermite interpolation of $g$ used for $x\ge0.02$ (step $2^{-11}$);
+\item $10^{-11}$ bounds the relative error of the direct evaluation of $g$ and $g'$ at the nodes (a comparison against $50$-digit values on a dense grid gives at most $2.2\cdot10^{-15}$), the rounding of $x_n=\alpha n$ and of $|d_L|$ to double precision, and the propagation of node errors through the Hermite basis;
 \item $\gamma=nu/(1-nu)$, with $u=2^{-53}$ and $n=2^{20}+M/2^{20}+17$, is the standard bound for the longest chain of floating-point additions~\cite{Higham}.
 \end{itemize}
 \end{lemma}
 
 \begin{proof}
-Each computed term is $a_ng(x_n)(1+\delta_n)$ with $|\delta_n|\le\rho+10^{-12}$. The bound $\rho$ follows from the error formula $\frac{h^4}{384}\max|g^{(4)}|$ for cubic Hermite interpolation, with
+Each computed term is $a_ng(x_n)(1+\delta_n)$ with $|\delta_n|\le\delta_{\mathrm{int}}+10^{-11}$. The bound $\delta_{\mathrm{int}}$ follows from the error formula $\frac{h^4}{384}\max|g^{(4)}|$ for cubic Hermite interpolation, with
 \[
 |g^{(4)}(x)|\le e^{-x}\Bigl[\tfrac2x(1+\tfrac1x)(1+\tfrac2x)(1+\tfrac3x)+\tfrac1{x^2}(1+\tfrac2x)(1+\tfrac3x)(1+\tfrac4x)\Bigr]
 \]
@@ -184,7 +184,7 @@ with height regulator $6092151.33$. The rank is $7$.
 This completes the proof of Theorem~\ref{thm:main}.
 
 \section{Rank $8$ assuming GRH}
-A $128$-bit version of the filter was run over all cube-free $m<1683200989470$ on $44$ cores (about $19$ hours). It kept the $187{,}660$ values with $D(m)\ge9$: $187{,}488$ with $D=9$ and $172$ with $D=10$. All other $m$ have rank at most $7$ by~\eqref{eq:bound}.
+A $128$-bit version of the filter, with a sound prefilter that skips $m$ having too few prime factors in $K$ for $D(m)\ge9$ (since $D(m)$ is at most the number of columns), was run over all cube-free $m<1683200989470$ on $44$ cores (about $19$ hours). It kept the $187{,}660$ values with $D(m)\ge9$: $187{,}488$ with $D=9$ and $172$ with $D=10$. All other $m$ have rank at most $7$ by~\eqref{eq:bound}.
 
 PARI's \texttt{ellrank} was then run on each kept curve. Its rank upper bound is at most $6$ for every one, as shown in Table~\ref{tab:a8}. The class groups and units in this step are computed under GRH and were not certified; this is the only use of GRH.
 
@@ -206,7 +206,7 @@ For $m=1683200989470=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot29\cdot41\cdot
 (8746272844,\,817216147010528),\ (12633038716,\,1419481965027664),\ (1214093521,\,23783909305031),\\
 (1502372041,\,46552218884261),\ (5468797489,\,402908772015287).
 \end{gather*}
-Their height regulator is $2145812661.93$, so they are independent and the rank is at least $8$ unconditionally. This proves Theorem~\ref{thm:a8}.
+Their height regulator is $2145812661.93$, so they are independent and the rank is at least $8$ unconditionally. Under the GRH hypothesis of Theorem~\ref{thm:a8}, \texttt{ellrank} gives the upper bound $8$, so the rank is exactly $8$. This proves Theorem~\ref{thm:a8}.
 
 \section{Scope and limitations}
 \begin{itemize}
@@ -222,9 +222,12 @@ Their height regulator is $2145812661.93$, so they are independent and the rank 
 \paragraph{Acknowledgement.} The computations and the writing were done with the AI assistant Claude (Anthropic). The author is responsible for the content.
 
 \begin{thebibliography}{9}
-\bibitem{ER} N.~D.~Elkies and N.~F.~Rogers, \emph{Elliptic curves $x^3+y^3=k$ of high rank}, in: Algorithmic Number Theory (ANTS VI), Lecture Notes in Comput.\ Sci.\ 3076, Springer, 2004, 184--193. arXiv:math/0403116.
+\bibitem{ER} N.~D.~Elkies and N.~F.~Rogers, \emph{Elliptic curves $x^3+y^3=k$ of high rank}, in: D.~Buell (ed.), Algorithmic Number Theory (ANTS VI), Lecture Notes in Comput.\ Sci.\ 3076, Springer, 2004, 184--193, doi:10.1007/978-3-540-24847-7\_13. arXiv:math/0403116.
+\bibitem{Se} E.~S.~Selmer, \emph{The Diophantine equation $ax^3+by^3+cz^3=0$}, Acta Math.\ 85 (1951), 203--362.
+\bibitem{Dok} T.~Dokchitser, \emph{Computing special values of motivic $L$-functions}, Experiment.\ Math.\ 13 (2004), 137--149.
+\bibitem{Alp} L.~Alpöge, \emph{Note on the Riemann Hypothesis}, \url{https://alpo.ge/remark.pdf}, 20 November 2026; Lean formalization (\texttt{DirichletLZerosOnLine}) at \url{https://github.com/leanprover-community/riemann-hypothesis}, certified by the Lean FRO and the Mathlib Initiative on 21 November 2026. Not yet refereed.
 \bibitem{G} J.~Guillochon, \emph{oeis-results: A031507}, GitHub, September 2026, \url{https://github.com/guillochon/oeis-results/tree/main/A031507}.
-\bibitem{PARI} The PARI~Group, \emph{PARI/GP}, Univ.\ Bordeaux, \url{https://pari.math.u-bordeaux.fr/}.
+\bibitem{PARI} The PARI~Group, \emph{PARI/GP}, version 2.15 or later, Univ.\ Bordeaux, \url{https://pari.math.u-bordeaux.fr/}.
 \bibitem{Cohen} H.~Cohen, \emph{Advanced Topics in Computational Number Theory}, Graduate Texts in Mathematics 193, Springer, 2000.
 \bibitem{Higham} N.~J.~Higham, \emph{Accuracy and Stability of Numerical Algorithms}, 2nd ed., SIAM, 2002.
 \bibitem{OAI} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, OpenAI Math Release preprint, 11 December 2026, \url{https://github.com/openai/math} (commit \texttt{0a7d702}); not yet refereed.
