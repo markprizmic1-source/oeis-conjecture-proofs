@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\OO}{\mathcal{O}}
+
+\title{Norm-Euclidean real cyclic quartic fields\\ of prime-power conductor}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Heilbronn proved in 1951 that only finitely many cyclic quartic fields of prime-power discriminant are norm-Euclidean, but his argument gives no explicit list. We determine the real ones. A real cyclic quartic field of prime-power conductor $f$ has $f=16$ or $f=p\equiv1\pmod 8$ prime. We prove that the field is norm-Euclidean when $f\in\{16,17,41,73,89\}$, and that it is not norm-Euclidean when $f\notin\{16,17,41,73,89,113\}$. The conductor $113$ remains open; we show that its Euclidean minimum is at least $98/113$.
+
+The proof assumes the Generalized Riemann Hypothesis for Dirichlet $L$-functions. That hypothesis was proved in November 2026 in a Lean formalization certified by the Lean FRO and the Mathlib Initiative. The argument combines four ingredients:
+\begin{itemize}
+\item a Heilbronn-type witness criterion;
+\item an explicit construction of witnesses following McGown's treatment of cyclic cubic fields, which removes every $p>1.55\cdot10^{11}$;
+\item a sieve over all $1.62\cdot10^9$ primes $p\equiv1\pmod8$ up to $1.6\cdot10^{11}$;
+\item Euclidean-minimum computations with Lezowski's algorithm for the six surviving fields.
+\end{itemize}
+\end{abstract}
+
+\section{Introduction}
+
+A number field $K$ is \emph{norm-Euclidean} if for every $\xi\in K$ there is $\gamma\in\OO_K$ with $|N(\xi-\gamma)|<1$; equivalently, its Euclidean minimum $M(K)$ is less than $1$ (or equal to 1 and not attained). Norm-Euclidean fields have been classified in several families:
+\begin{itemize}
+\item real quadratic fields (classical);
+\item imaginary cyclic quartic fields, where the only examples are $\Q(\zeta_5)$ and the quartic subfield of $\Q(\zeta_{13})$ (Lemmermeyer~\cite{Lem});
+\item cyclic cubic fields, assuming GRH by McGown~\cite{McG} and unconditionally by Bagger, Booker, Kerr, McGown, Starichkova and Trudgian~\cite{BBKMST};
+\item cyclic fields of prime degree $5$, $7$, $11$, $13$, assuming GRH (McGown; Lezowski--McGown~\cite{LM}).
+\end{itemize}
+For real cyclic quartic fields we found no classification in the literature. Heilbronn~\cite{Hei} proved that for each degree $\ell\ge 4$ only finitely many cyclic fields of degree $\ell$ and prime-power discriminant are norm-Euclidean, but his bound is not explicit.
+
+\paragraph{Prime-power conductor.} Let $K$ be real cyclic quartic with conductor $f=q^k$, $q$ prime. Then $K$ corresponds to an even Dirichlet character $\chi$ of order $4$ that is primitive mod $f$.
+\begin{itemize}
+\item For $q$ odd, every character of order $4$ mod $q^k$ factors through $(\Z/q)^\times$, since $4\nmid q$. So $f=p$ is prime with $p\equiv1\pmod4$, and $\chi(-1)=(-1)^{(p-1)/4}$, so $\chi$ is even exactly when $p\equiv1\pmod 8$.
+\item For $q=2$, the characters of order $4$ have conductor $16$, and exactly one Galois orbit is even. It gives $\Q(\zeta_{16})^+$.
+\end{itemize}
+
+\begin{theorem}\label{thm:main}
+Assume GRH for Dirichlet $L$-functions. Let $K$ be a real cyclic quartic field of prime-power conductor $f$.
+\begin{enumerate}
+\item If $f\in\{16,17,41,73,89\}$, then $K$ is norm-Euclidean.
+\item If $f\notin\{16,17,41,73,89,113\}$, then $K$ is not norm-Euclidean.
+\item If $f=113$, then $M(K)\ge 98/113$.
+\end{enumerate}
+\end{theorem}
+
+Part~1 is unconditional. GRH enters only through the explicit bounds of Section~\ref{sec:grh} (Bach; McGown). Since every $\zeta_K$ here is a product of Dirichlet $L$-functions, the hypothesis needed is GRH for Dirichlet $L$-functions alone, including RH for $\zeta$. Alpöge released a Lean proof of this on 20 November 2026, and the Lean FRO and the Mathlib Initiative certified it on 21 November 2026~\cite{Alp}. With that proof, Theorem~\ref{thm:main} is unconditional.
+
+\paragraph{Composite conductor.} We do not treat composite conductors. The real cyclic quartic fields of conductor $\le1500$ with class number $1$ that survive our witness test all have quadratic subfield $\Q(\sqrt5)$, $\Q(\sqrt2)$ or $\Q(\sqrt{13})$. This includes Heilbronn's family $\Q\bigl(\sqrt{\omega p}\bigr)$, $\omega=(5+\sqrt5)/2$, in which he suggested Euclid's algorithm ``may possibly hold in an infinity of cases''~\cite{Hei}. A classification of that family would answer Heilbronn's question and is beyond this paper.
+
+\section{A witness criterion}
+
+Let $K$ be real cyclic quartic and let $m$ be the product of the primes totally ramified in $K$. For prime-power conductor, $m=f$ if $f$ is an odd prime and $m=2$ if $f=16$. Let $M$ be the product of the primes of $K$ above $m$. Then $M$ is Galois-stable, $\OO_K/M\cong\Z/m$ and $N(M)=m$.
+
+\begin{lemma}\label{lem:witness}
+Suppose $h(K)=1$, and let $r=a^4\bmod m$ for some integer $a$ coprime to $m$. Assume that no positive integer $n<m$ coprime to $m$ with $n\equiv\pm r\pmod m$ is the norm of an integral ideal of $K$. Then $K$ is not norm-Euclidean.
+\end{lemma}
+
+\begin{proof}
+Write $M=(\beta)$. If $K$ is norm-Euclidean, then for $\xi=a/\beta$ there is $\eta\in\OO_K$ with $|N(a-\eta\beta)|<|N(\beta)|=m$. Put $\gamma=a-\eta\beta$. For each $\sigma\in\operatorname{Gal}(K/\Q)$ we have $\sigma(\gamma)\equiv a\pmod{\sigma(M)=M}$. Hence $N(\gamma)\equiv a^4\pmod{M\cap\Z=m\Z}$. Since $\gamma\notin M$ and $M$ is the only prime above each $q\mid m$, $(\gamma)$ is coprime to $m$ and $N(\gamma)\neq0$. Then $n=|N(\gamma)|$ is the norm of the ideal $(\gamma)$, coprime to $m$, with $n<m$ and $n\equiv\pm r$. This contradicts the assumption.
+\end{proof}
+
+A norm-Euclidean field has $h(K)=1$, so Lemma~\ref{lem:witness} also applies when $h(K)>1$. When $f=p$ is prime, the norms of integral ideals coprime to $p$ are the products of prime powers $q^e$ such that:
+\begin{itemize}
+\item $e$ is arbitrary if $\chi(q)=1$ ($q$ splits completely);
+\item $e$ is even if $\chi(q)=-1$ ($q$ is a product of two primes of degree $2$);
+\item $4\mid e$ if $\chi(q)=\pm i$ ($q$ is inert).
+\end{itemize}
+Since $p\equiv1\pmod8$, $-1$ is a quartic residue. The quartic residues mod $p$ are exactly the $n$ with $\chi(n)=1$.
+
+\begin{corollary}[structured witness]\label{cor:struct}
+Let $f=p$ be prime, and let $q_a\neq q_b$ be primes with $\chi(q_a)\ne1$ and $\chi(q_b)\ne1$. Suppose $0<n<p$ satisfies $\chi(n)=1$, $q_a\,\|\,n$ and $q_b\,\|\,p-n$. Then $K$ is not norm-Euclidean.
+\end{corollary}
+
+\begin{proof}
+Take $r=n$ in Lemma~\ref{lem:witness}. The integers below $p$ congruent to $\pm n$ are $n$ and $p-n$. Neither is an ideal norm, because each contains a prime $q$ with $\chi(q)\ne1$ to the first power.
+\end{proof}
+
+\section{Large conductors}\label{sec:grh}
+
+Let $p\equiv1\pmod8$ be prime, let $\chi$ be a quartic character mod $p$, and let $q_1<q_2$ be the two smallest primes with $\chi(q)\ne1$.
+
+\begin{lemma}[unconditional]\label{lem:pv}
+Let $B(p)=\frac{2}{\pi^2}\sqrt p\log p+\frac4{\pi^2}\sqrt p\log\log p+\frac32\sqrt p$, and let $q_a\ne q_b$ be primes with $\chi(q_a),\chi(q_b)\ne1$. Put $T=\frac{p-1}{q_aq_b}-1$. If $T(1-1/q_a-1/q_b)>9B(p)+3$, then a structured witness exists.
+\end{lemma}
+
+\begin{proof}
+Look for $n=q_au$. The condition $q_b\mid p-n$ means $u\equiv u_0:=p\,q_a^{-1}\pmod{q_b}$. The integers $u$ with $q_au<p$ in this class form a progression of at least $T$ terms. The condition $\chi(n)=1$ reads $\chi(u)=c:=\overline{\chi(q_a)}$. It is detected by $\frac14\sum_{j=0}^3\bar c^{\,j}\chi^j(u)$.
+
+The characters $\chi,\chi^2,\chi^3$ are primitive and even mod $p$. A sum of each over our progression is a sum over an interval: substitute $u=u_0+q_bt$ and note that $\chi^j(u_0+q_bt)=\chi^j(q_b)\chi^j(q_b^{-1}u_0+t)$. Each such sum is at most $B(p)$ in absolute value, by Pomerance's explicit Pólya--Vinogradov inequality for primitive even characters~\cite{Pom}. Hence at least $T/4-3B/4$ terms have $\chi(u)=c$.
+
+From these we remove the $u$ with $q_a\mid u$ and those with $q_b^2\mid p-q_au$. Each set is a sub-progression, and by the same argument each contains at most $(T/q+1)/4+3B/4$ terms with $\chi(u)=c$, where $q=q_a$ or $q_b$. The stated inequality makes the remainder positive.
+\end{proof}
+
+For $(q_1,q_2)=(2,3)$ the lemma applies for $p>3.4\cdot10^6$.
+
+\begin{proposition}[GRH bounds]\label{prop:grh}
+Assume GRH for Dirichlet $L$-functions. Let $L=\log p$ with $p\ge10^{10}$. Then:
+\begin{enumerate}
+\item[(a)] $q_1<(1.17L-6.36)^2$ (Bach~\cite{Bach}, as stated in~\cite[Thm.~3.1]{McG});
+\item[(b)] $q_2<2.5L^2$ (\cite[Thm.~3.2]{McG}, for non-principal even $\chi$ mod $m\ge10^9$);
+\item[(c)] for every primes $q,q'$ and every fourth root of unity $\omega\ne1$, there is $r\ge1$ with $(r,qq')=1$, $\chi(r)=\omega$ and $r<22.5L^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[On (c)]
+McGown~\cite[Thm.~3.3]{McG} proves $r<2.5(\ell-1)^2(\log f)^2$ for a primitive character of odd prime order $\ell$ mod a prime $f\ge10^8$, under GRH for $\zeta_K$. With $\ell=4$ the constant is $2.5\cdot 9=22.5$.
+
+We checked that his proof (Lemmas~3.19--3.22 and Proposition~3.23 of~\cite{McG}) uses $\ell$ only through the following facts, all of which hold for our $\chi$ with $\ell=4$:
+\begin{itemize}
+\item $\chi^k$ is primitive mod $f$ for $1\le k\le\ell-1$;
+\item $\sum_{k=0}^{\ell-1}\omega^{-k}\chi^k(r)$ detects $\chi(r)=\omega$, and $\sum_{k=0}^{\ell-1}\omega^{-k}=0$;
+\item $K$ is totally real, with $\zeta_K=\prod_k L(s,\chi^k)$ and discriminant $f^{\ell-1}$.
+\end{itemize}
+The third fact holds because $p\equiv1\pmod 8$. We also rechecked his numerical steps with $\ell=4$. His inequalities with constants $0.82$, $0.14$ and $2.27\ell$ hold for $x\ge3393$, and the last step, $\sqrt x\le1.51(\ell-1)\log f$, requires $\log f\ge14.5$. Both hold for $p\ge10^{10}$.
+\end{proof}
+
+\begin{proposition}\label{prop:construct}
+Assume GRH for Dirichlet $L$-functions. If $p>1.55\cdot10^{11}$, then a structured witness exists.
+\end{proposition}
+
+\begin{proof}
+Choose $r$ as in Proposition~\ref{prop:grh}(c) with $(r,q_1q_2)=1$ and $\chi(r)=\chi(q_2)^{-1}$. We construct $n$ with $\chi(n)=1$, $q_2\,\|\,n$ and $q_1\,\|\,p-n$, so that Corollary~\ref{cor:struct} applies with $(q_a,q_b)=(q_2,q_1)$. We use throughout that every integer below $q_2$ other than a multiple of $q_1$ has $\chi=1$, and that every integer below $q_1$ has $\chi=1$.
+
+\emph{Case $q_1\ge3$.}
+\begin{itemize}
+\item Let $k_0\in[1,q_1-1]$ satisfy $k_0\equiv p\,(q_2r)^{-1}\pmod{q_1}$, and put $n_0=q_2rk_0$. Then $\chi(n_0)=\chi(k_0)=1$, $q_2\,\|\,n_0$ and $q_1\mid p-n_0$.
+\item If $q_1^2\mid p-n_0$, let $m$ be the least prime not dividing $k_0$. When $q_1\ge5$ we have $m<q_1$, since the product of the primes below $q_1$ exceeds $q_1$. When $q_1=3$ we have $k_0\in\{1,2\}$, and we take $m=2$ if $k_0=1$ and $m=4$ if $k_0=2$. In all cases $\chi(m)=1$.
+\item Let $k_1\in[1,q_1-1]$ satisfy $mk_1\equiv k_0\pmod{q_1}$, and put $n_1=q_2rmk_1$. Then $mk_1\ne k_0$, and both are below $q_1^2$. So $n_0$ and $n_1$ are congruent mod $q_1$ but not mod $q_1^2$, and at most one of $p-n_0$, $p-n_1$ is divisible by $q_1^2$.
+\end{itemize}
+For $q_1<2310=2\cdot3\cdot5\cdot7\cdot11$ we have $m\le11$, so $n\le11q_1q_2r$. In general $n<q_1^2q_2r$.
+
+\emph{Case $q_1=2$, $q_2\ge5$.} Here $\chi(3)=1$. Take $n=q_2r$ if $q_2r\equiv3\pmod4$, and $n=3q_2r$ otherwise. Then $p-n\equiv2\pmod 4$, so $2\,\|\,p-n$, and $n\le3q_2r$.
+
+\emph{Case $(q_1,q_2)=(2,3)$.} Lemma~\ref{lem:pv} applies.
+
+It remains to check $n<p$. By Proposition~\ref{prop:grh}, $11q_1q_2r<11(1.17L-6.36)^2\cdot2.5L^2\cdot22.5L^2$. This is below $e^L$ for all $L\ge25.77$, that is $p\ge1.55\cdot10^{11}$, at least up to $L=46.5$, where $q_1<2310$ is guaranteed. For $L\ge33$ the cruder bound $q_1^2q_2r<e^L$ holds as well. Both inequalities were checked on a grid of step $10^{-3}$ in $L$, using that the left sides are polynomials in $L$.
+\end{proof}
+
+\section{The sieve below $1.6\cdot10^{11}$}
+
+For each prime $p\equiv1\pmod8$ with $p\le1.6\cdot10^{11}$ we searched for a structured witness (Corollary~\ref{cor:struct}), with $q_a,q_b$ running over small primes with $\chi\ne1$. A C program did this in about $1$ hour on $4$ cores.
+\begin{itemize}
+\item All $113{,}758{,}759$ primes $p\le10^{10}$ and all $1{,}502{,}113{,}122$ primes in $(10^{10},1.6\cdot10^{11}]$ were checked. The only primes without a witness are $p=17$, $41$, $73$, $89$ and $113$.
+\item A separate Python search for unrestricted witnesses (Lemma~\ref{lem:witness}) over all $165{,}976$ primes $p\equiv1\pmod 8$ below $10^7$ finds the same five exceptions. The largest witness needed is $1343$.
+\end{itemize}
+Since $1.6\cdot10^{11}>1.55\cdot10^{11}$, this proves part~2 of Theorem~\ref{thm:main} for odd conductors. The conductor $16$ is not eliminated.
+
+\section{The six remaining fields}
+
+All six fields have class number $1$, by PARI's \texttt{bnfinit} together with \texttt{bnfcertify}. We computed Euclidean minima with Lezowski's program \texttt{euclid}~1.0~\cite{Lez}, built against PARI~2.5.5. The program covers the fundamental domain with boxes, eliminates boxes on which some lattice translate has small norm, and then uses the unit action to remove the remaining finitely many problem boxes. If no boxes remain at threshold $k$, then $M(K)<k$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrlll}
+\toprule
+$f$ & $d_K$ & defining polynomial & $M(K)$ & source\\
+\midrule
+16 & 2048 & $x^4-4x^2+2$ & $1/2$ & Lezowski's tables~\cite{Lez}\\
+17 & 4913 & $x^4-x^3-6x^2+x+1$ & $1/4$ & Lezowski's tables~\cite{Lez}\\
+41 & 68921 & $x^4-x^3-15x^2-18x-4$ & $31/41$ & \texttt{euclid}, 37\,s; 8 critical points\\
+73 & 389017 & $x^4-x^3-27x^2+41x+2$ & $[36/73,\,1)$ & patched \texttt{euclid}, test $k=1$\\
+89 & 704969 & $x^4-x^3-33x^2-39x+8$ & $[50/89,\,0.9604)$ & \texttt{euclid}\\
+113 & 1442897 & $x^4-x^3-42x^2+120x-64$ & $\ge 98/113$ & open\\
+\bottomrule
+\end{tabular}
+\caption{Euclidean minima of the six surviving fields.}\label{tab:min}
+\end{table}
+
+\paragraph{Lower bounds.} For $f\in\{41,73,89,113\}$ we computed $m(\xi)=\min_{\gamma}|N(\xi-\gamma)|$ exactly at every point $\xi\in K/\OO_K$ whose denominator ideal has norm at most $1500$. The maximum is $(f-c)/f$ with $c=10$, $37$, $39$ and $15$ respectively, attained at points with denominator the prime above $f$. This gives the lower bounds in Table~\ref{tab:min}.
+
+\paragraph{Upper bounds.} For $f=73$ the unmodified program did not finish in $5.5$ hours, because of a linear scan over all problem boxes for each candidate unit translate. We replaced this scan by an index together with an exact Fincke--Pohst enumeration of the lattice vectors whose image can meet a problem box. Both changes are conservative. The index is a snapshot that contains the live problem list, and the enumeration covers every vector the original loop could accept. So the patched program can only report more intersections, and can never eliminate a box that the original keeps. The patched program reproduces the unpatched output (minimum and critical points) for $f=16$, $17$ and $41$. For $f=73$ it reports no remaining problems at $k=1$, in $1784$\,s (patch~1) and $792$\,s (patch~2), so $M(K)<1$. For $f=89$ the unpatched program proves the successive bounds $k<5,\,4.24,\dots,1.062,\,0.9604$.
+
+For $f=113$ the patched program starts from $42{,}118$ problem boxes after the initial cutting. At the time of writing it has not finished. This is the only gap in the classification.
+
+\section{Limitations}
+\begin{itemize}
+\item The theorem uses GRH for Dirichlet $L$-functions. We rely on Alpöge's certified Lean proof~\cite{Alp} for it; that proof has not yet appeared in a refereed journal.
+\item Proposition~\ref{prop:grh}(c) uses McGown's argument with $\ell=4$ in place of an odd prime. We checked the properties his proof uses and his numerical constants, but we have not reproduced every line of his proof here.
+\item \texttt{euclid} works in double-precision floating point with fixed tolerances, as in Lezowski's published computations. Our results for $f=73$ and $f=89$ inherit this. The margin for $f=89$ is $1-0.9604$; for $f=73$ the program's exit at $k=1$ shows only that $M(K)<1$.
+\item The sieve programs have not been independently reimplemented. The first range was cross-checked against the Python search.
+\end{itemize}
+
+\paragraph{Data and code.} The sieve, witness and lower-bound scripts, the \texttt{euclid} patches and all logs are at~\cite{data}.
+
+\paragraph{Acknowledgement.} The computations and the writing were done with the AI assistant Claude (Anthropic). The author is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Alp} L.~Alpöge, \emph{Lean proof of the generalized Riemann hypothesis for Dirichlet $L$-functions} (declaration \texttt{DirichletLZerosOnLine}), released 20 November 2026; certified by the Lean FRO and the Mathlib Initiative, 21 November 2026.
+\bibitem{Bach} E.~Bach, \emph{Explicit bounds for primality testing and related problems}, Math.\ Comp.\ 55 (1990), 355--380.
+\bibitem{BBKMST} S.~Bagger, A.~R.~Booker, M.~Kerr, K.~J.~McGown, V.~V.~Starichkova and T.~Trudgian, \emph{Norm-Euclidean cyclic cubic fields}, arXiv:2507.05862.
+\bibitem{Hei} H.~Heilbronn, \emph{On Euclid's algorithm in cyclic fields}, Canad.\ J.\ Math.\ 3 (1951), 257--268.
+\bibitem{Lem} F.~Lemmermeyer, arXiv:1108.6215; see also \emph{The Euclidean algorithm in algebraic number fields}, Expo.\ Math.\ 13 (1995), 385--416.
+\bibitem{Lez} P.~Lezowski, \emph{Computation of the Euclidean minimum of algebraic number fields}, Math.\ Comp.\ 83 (2014), 1397--1426; program \texttt{euclid} 1.0 and tables, \url{https://www.math.u-bordeaux.fr/~plezowsk/euclid/}.
+\bibitem{LM} P.~Lezowski and K.~J.~McGown, \emph{The Euclidean algorithm in quintic and septic cyclic fields}, arXiv:1601.03433.
+\bibitem{McG} K.~J.~McGown, \emph{Norm-Euclidean Galois fields and the generalized Riemann hypothesis}, J.\ Th\'eor.\ Nombres Bordeaux 24 (2012), 425--445. arXiv:1102.2043.
+\bibitem{Pom} C.~Pomerance, \emph{Remarks on the Pólya--Vinogradov inequality}, Integers 11 (2011), A19.
+\bibitem{data} M.~V.~Prizmic, \emph{oeis-conjecture-proofs}, \texttt{notes/dec2026/norm\_euclidean\_real\_cyclic\_quartic.md}, \texttt{scripts/quartic\_*}, \texttt{scripts/euclid\_patch}, \texttt{data/quartic\_euclid}, \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}.
+\end{thebibliography}
+\end{document}
