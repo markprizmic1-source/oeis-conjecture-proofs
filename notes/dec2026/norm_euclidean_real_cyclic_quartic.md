@@ -97,6 +97,9 @@ Since 1.6e11 > P0 = 1.55e11, under GRH Case A reduces to p in {17, 41, 73, 89, 1
   8 critical points, all with denominator the prime above 41). Matches our lower bound exactly.
 - Conductor 89 (disc 704969): **M(K) < 0.960313, norm-Euclidean** (euclid proved the bounds k < 5, 4.24, ..., 1.062, 0.960
   in turn; stopped once below 1). With our lower bound: 50/89 <= M(K) < 0.9604. Log: data/quartic_euclid/euclid_f89_direct.txt.
+- Conductor 73 (disc 389017): **M(K) < 1, norm-Euclidean** (patched euclid, k = 1 test, 1784 s: "No problem, we will try
+  with k < 1.000000"; units with embeddings ~198). Unpatched euclid did not finish in 5.5 h. Lower bound 36/73.
+  Log: data/quartic_euclid/euclid_f73_fast.txt; patch: scripts/euclid_patch/.
 - Conductors 41, 73, 89, 113: no non-Euclidean point with denominator of norm <= 4000
   (coset-covering certificate search; it does detect p = 97, 137, 193, 233). Exact m(xi) over all rational
   points with denominator norm <= 1500 gives the rigorous lower bounds

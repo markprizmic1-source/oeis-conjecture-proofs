@@ -1,0 +1,45 @@
+polynomial =x^4 - x^3 - 27*x^2 + 41*x + 2, n = 4 , r1 = 4 , r2 = 0.
+norm of the ideal considered = 1.
+sigma = 
+[1.000000, -5.397269, -4.819311, 0.047309;
+ 1.000000, -0.047309, 5.397269, -1.625267;
+ 1.000000, 1.625267, 0.047309, -4.819311;
+ 1.000000, 4.819311, -1.625267, 5.397269]
+sigma^(-1) = 
+[0.268839, 0.312593, 0.172640, 0.245927;
+ -0.096199, -0.066666, 0.096199, 0.066666;
+ -0.043754, 0.139953, -0.073287, -0.022912;
+ 0.022912, 0.043754, -0.139953, 0.073287]
+units (transposed)= 
+[-194.533185, 10.622188, 0.005141, -0.094143;
+ -10.622188, -0.005141, 0.094143, 194.533185;
+ -0.983565, -10.799678, -0.000476, 197.783719]
+There are 2 roots of unity in the number field, a generator is 
+[-1.000000; -1.000000; -1.000000; -1.000000]
+[-10.216580, 1.047309], step = 0.201141
+[-1.672576, 6.397269], step = 0.144104
+[-4.819311, 2.672576], step = 0.133784
+[-1.625267, 11.216580], step = 0.229319
+Time of computation of the integers: 97 ms.
+First cutting and absorption test.
+Time : 0 ms.
+Time (initial cutting): 30060 ms.
+Initial number of problems: 22906
+Units used :
+[-194.533185, 10.622188, 0.005141, -0.094143;
+ -10.622188, -0.005141, 0.094143, 194.533185;
+ -0.983565, -10.799678, -0.000476, 197.783719]
+3 unit(s) will be used.
+Action of units: there remains 22906 problems.
+Cutting of problems: 27986 possible problems (on 366496 a priori)
+27986 problems.
+Action of units: there remains 27828 problems.
+Action of units: there remains 27828 problems.
+Cutting of problems: 5396 possible problems (on 445248 a priori)
+5396 problems.
+Action of units: there remains 108 problems.
+Action of units: there remains 0 problems.
+No problem, we will try with k < 1.000000.
+Le corps a un minimum plus petit que la valeur max 1.000000.
+Time: 1783681 ms.
+f=73 exit=0 time=1800s
