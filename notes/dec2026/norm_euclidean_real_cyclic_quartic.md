@@ -63,6 +63,40 @@ all 113,758,759 primes p = 1 mod 8 with p <= 10^10 checked; **exceptions: 17, 41
 Combined status of Case A: the only possible norm-Euclidean fields with prime conductor
 p <= 10^10 are p = 17, 41, 73, 89, 113 (plus conductor 16). Gap still open: 10^10 < p < 2.05e20.
 
+### GRH threshold 1.55e11 (McGown-type construction, 13 Dec 2026)
+Assume GRH for the Dirichlet L-functions of conductor dividing 4*p*q1*q2 (claimed proved by Alpoge, Nov 2026).
+Let p = 1 mod 8 be prime, chi the quartic character mod p, q1 < q2 the two smallest primes with chi(q) != 1.
+
+**Construction.** Let r > 0 with (r, q1 q2) = 1 and chi(r) = chi(q2)^(-1).
+- q1 >= 3: let k0 in [1, q1-1] with k0 = p (q2 r)^(-1) mod q1, and n0 = q2 r k0.
+  Every k < q1 is a product of primes < q1, so chi(k) = 1, so chi(n0) = 1; q2 || n0; q1 | p - n0.
+  If q1^2 divides p - n0, take the least prime m not dividing k0 (m < q1 when q1 >= 5; for q1 = 3, k0 = 2, use m = 4),
+  k1 in [1, q1-1] with m k1 = k0 mod q1, n1 = q2 r m k1. Then m k1 != k0 and both are < q1^2, so they lie in
+  different classes mod q1^2, and only one class makes q1^2 | p - n. So q1 || p - n for n = n0 or n1.
+- q1 = 2: n = q2 r if q2 r = 3 mod 4; otherwise n = 3 q2 r (needs q2 >= 5; (q1,q2) = (2,3) is covered by the
+  unconditional Polya-Vinogradov lemma for p > 3.4e6). Then 2 || p - n.
+In every case n is a witness once n < p, and n <= m q1 q2 r <= 11 q1 q2 r (for q1 < 2310), 9 q2 r (q1 = 3), 3 q2 r (q1 = 2).
+
+**GRH bounds** (p >= 10^10, L = log p):
+- q1 < (1.17 L - 6.36)^2: Bach 1990, as stated in McGown, J. Theor. Nombres Bordeaux 24 (2012), Thm 3.1.
+- q2 < 2.5 L^2: McGown Thm 3.2 (any non-principal even chi mod m >= 10^9).
+- r < 22.5 L^2: McGown Thm 3.3 with l = 4. His proof (Lemmas 3.19-3.22, Prop 3.23) uses l only as the
+  degree of K: chi^k primitive for k = 1..l-1 (true mod a prime p), sum over k of omega^(-k) = 0,
+  K totally real with Delta = p^(l-1) = p^3 (true since p = 1 mod 8). His numerical steps were rechecked with
+  l = 4: 0.82, 0.14, 2.27 l hold for x >= 3393, and the final step sqrt(x) <= 1.51 (l-1) log f needs log f >= 14.5.
+**Result:** 11 q1 q2 r < p for all p > P0 = 1.55e11 (log P0 = 25.77); for log p >= 60 the crude bound
+q1^2 q2 r < p is used. So, under GRH, no field of prime conductor p > 1.55e11 is norm-Euclidean.
+With the sieve (to 10^10 done; 10^10 to 1.6e11 running), Case A reduces to p in {17, 41, 73, 89, 113} plus conductor 16.
+
+### The six surviving fields
+- Conductor 16 (disc 2048): M(K) = 1/2, norm-Euclidean (Lezowski's euclid database, table_euc.db).
+- Conductor 17 (disc 4913): M(K) = 1/4, norm-Euclidean (same database; our lower bound 1/4 agrees).
+- Conductors 41, 73, 89, 113: no non-Euclidean point with denominator of norm <= 4000
+  (coset-covering certificate search; it does detect p = 97, 137, 193, 233). Exact m(xi) over all rational
+  points with denominator norm <= 1500 gives the rigorous lower bounds
+  M >= 31/41, 36/73, 50/89, 98/113, each attained at the ramified prime. These are probably the true minima,
+  so all four are probably norm-Euclidean. **Proof still needed**: run Lezowski's euclid program (GPL, needs PARI 2.5).
+
 ## Case B: composite conductor
 PARI enumeration of all real cyclic quartic fields with conductor <= 1500: 430 fields, 178 with h = 1.
 The witness test eliminates 118. The 60 survivors all have quadratic subfield
