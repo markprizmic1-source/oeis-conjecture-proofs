@@ -15,3 +15,11 @@ Build: PARI 2.5.5 with --kernel=none and CFLAGS "-O1 -fno-strict-aliasing -fcomm
 (the default x86_64 asm kernel segfaults in nfinit with a modern gcc); then
 gcc -O2 -fcommon -fno-strict-aliasing src/*.c -lpari -lm -ldl.
 Config for norm-Euclideanity: INITIAL_VALUE_OF_K 1, MINIMAL_VALUE_OF_K 1, DISPLAY_LEVEL 1.
+
+## Patch 2 (main_patch2.c): exact pruning of the lattice-vector enumeration
+`intersection_unite(vec)` can only succeed if c2 - sigma*vec lies within tol of a problem centre, so inside
+[Pmin - tol, Pmax + tol] coordinatewise (Pmin/Pmax over the snapshot). Patch 2 enumerates (Fincke-Pohst) every
+integer vector whose image lies in an ellipsoid containing that box. Every vector at which the original loop could
+succeed is tested, and extra vectors can only add intersections, so the patch stays conservative.
+Validation: identical output on disc 2048, 4913 and conductor 41; conductor 73 again gives M < 1
+(792 s, against 1784 s for patch 1; same sequence of passes).
