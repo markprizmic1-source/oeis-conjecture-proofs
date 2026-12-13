@@ -86,11 +86,15 @@ In every case n is a witness once n < p, and n <= m q1 q2 r <= 11 q1 q2 r (for q
   l = 4: 0.82, 0.14, 2.27 l hold for x >= 3393, and the final step sqrt(x) <= 1.51 (l-1) log f needs log f >= 14.5.
 **Result:** 11 q1 q2 r < p for all p > P0 = 1.55e11 (log P0 = 25.77); for log p >= 60 the crude bound
 q1^2 q2 r < p is used. So, under GRH, no field of prime conductor p > 1.55e11 is norm-Euclidean.
-With the sieve (to 10^10 done; 10^10 to 1.6e11 running), Case A reduces to p in {17, 41, 73, 89, 113} plus conductor 16.
+**Sieve 10^10 < p <= 1.6e11 complete (13 Dec 2026):** 1,502,113,122 primes p = 1 mod 8 (four ranges:
+390,750,376 + 376,473,825 + 369,690,132 + 365,198,789), exceptions: none (45 min on 4 cores, scripts/quartic_qsieve.c).
+Since 1.6e11 > P0 = 1.55e11, under GRH Case A reduces to p in {17, 41, 73, 89, 113} plus conductor 16.
 
 ### The six surviving fields
 - Conductor 16 (disc 2048): M(K) = 1/2, norm-Euclidean (Lezowski's euclid database, table_euc.db).
 - Conductor 17 (disc 4913): M(K) = 1/4, norm-Euclidean (same database; our lower bound 1/4 agrees).
+- Conductor 41 (disc 68921): **M(K) = 31/41, norm-Euclidean** (Lezowski's euclid 1.0, PARI 2.5.5, 37 s;
+  8 critical points, all with denominator the prime above 41). Matches our lower bound exactly.
 - Conductors 41, 73, 89, 113: no non-Euclidean point with denominator of norm <= 4000
   (coset-covering certificate search; it does detect p = 97, 137, 193, 233). Exact m(xi) over all rational
   points with denominator norm <= 1500 gives the rigorous lower bounds
