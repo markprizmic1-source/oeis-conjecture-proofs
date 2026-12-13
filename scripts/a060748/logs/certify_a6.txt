@@ -1,0 +1,14 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"m": 3741870, "bnfcertify": 1, "rank_lo": 2, "rank_hi": 2, "pts": [], "reg": null, "t": 59.7}
+{"m": 5290230, "bnfcertify": 1, "rank_lo": 0, "rank_hi": 0, "pts": [], "reg": null, "t": 114.3}
+{"m": 6064410, "bnfcertify": 1, "rank_lo": 2, "rank_hi": 2, "pts": [], "reg": null, "t": 135.0}
+{"m": 6670290, "bnfcertify": 1, "rank_lo": 0, "rank_hi": 0, "pts": [], "reg": null, "t": 160.3}
+{"m": 6838590, "bnfcertify": 1, "rank_lo": 0, "rank_hi": 0, "pts": [], "reg": null, "t": 163.8}
+{"m": 7483740, "bnfcertify": 1, "rank_lo": 4, "rank_hi": 4, "pts": [], "reg": null, "t": 60.6}
+{"m": 7612770, "bnfcertify": 1, "rank_lo": 0, "rank_hi": 0, "pts": [], "reg": null, "t": 76.6}
+{"m": 7646430, "bnfcertify": 1, "rank_lo": 2, "rank_hi": 2, "pts": [], "reg": null, "t": 89.9}
+{"m": 8622570, "bnfcertify": 1, "rank_lo": 2, "rank_hi": 2, "pts": [], "reg": null, "t": 85.7}
+{"m": 9024510, "bnfcertify": 1, "rank_lo": 2, "rank_hi": 2, "pts": [], "reg": null, "t": 101.3}
+{"m": 9161130, "bnfcertify": 1, "rank_lo": 2, "rank_hi": 2, "pts": [], "reg": null, "t": 101.7}
+{"m": 9598710, "bnfcertify": 1, "rank_lo": 2, "rank_hi": 2, "pts": [], "reg": null, "t": 92.9}
+{"m": 9902523, "bnfcertify": 1, "rank_lo": 6, "rank_hi": 6, "pts": ["[78315844, 693065737916]", "[13203364/25, 40494717388/125]", "[43589188/121, 88167543092/1331]", "[47151649/25, 322752721607/125]", "[160838929/400, 1203995988217/8000]", "[301868692/841, 1519818430220/24389]"], "reg": 357096.6997436302, "t": 599.5}

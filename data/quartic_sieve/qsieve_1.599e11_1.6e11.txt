@@ -1,0 +1,5 @@
+DONE range [159900000000,160000000000] primes=969682 exceptions=0
+
+real	0m10.812s
+user	0m5.271s
+sys	0m0.008s
