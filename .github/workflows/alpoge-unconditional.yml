@@ -1,0 +1,37 @@
+name: Alpöge release – unconditional builds
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lean/alpoge_unconditional/**'
+      - '.github/workflows/alpoge-unconditional.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: project-12, target: FourTerm }
+          - { project: project-03, target: Erdos52 }
+          - { project: project-07, target: Serre }
+          - { project: project-04, target: Erdos782Unconditional }
+    name: ${{ matrix.project }} / ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and check axioms
+        run: |
+          nproc; free -g
+          WORK=$RUNNER_TEMP/work bash lean/alpoge_unconditional/scripts/build.sh ${{ matrix.project }} ${{ matrix.target }}
