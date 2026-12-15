@@ -6,6 +6,8 @@ Archived on Zenodo: snapshot of 13 Dec 2026 with the unconditional Lean proofs, 
 
 **13 Dec 2026: unconditional versions.** OpenAI's Lean proof of the *abc* conjecture ([openai/math](https://github.com/openai/math), 12 Dec 2026) turns the *abc*-conditional results here into unconditional Lean theorems: **Erdős #373 (the full problem: finitely many solutions of n! = a₁!⋯a_k!)**, Erdős #935 (i, iii), #367 (i), #137, #977 (n!+1); Fermat–Catalan; Pillai; weak Hall; infinitely many non-Wieferich primes; Brocard/Dąbrowski. See [lean/openai_unconditional](lean/openai_unconditional/README.md).
 
+**15 Dec 2026: checks of OpenAI's Beal and Erdős–Mollin–Walsh preprints.** Computer checks, not proofs: the repunit claim behind their Nagell–Ljunggren result (Theorem 8.1) for x ≤ 100, 12 ≤ n ≤ 36, and no powerful triples with step 1 or 2 below 10¹⁴. See [notes/openai385_checks.md](notes/openai385_checks.md).
+
 Proofs, counterexamples and corrections for open conjectures recorded in the [On-Line Encyclopedia of Integer Sequences](https://oeis.org). Every result comes with a written argument and a script that checks it against the OEIS data.
 
 **Author:** Mark Vladimir Prizmic. The proofs and computer checks were produced with the assistance of Claude (Anthropic). Nothing here has been refereed.
