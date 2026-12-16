@@ -3,6 +3,7 @@
 **Status: conditional, not refereed.** If the intermediate coverage of two published distributed searches holds (stated exactly below), then the largest number of unit-distance pairs among 25 points in the plane is **72**, so A186705(25) = 72. The OEIS entry currently lists terms only through a(21). The best upper bound in the literature is 78 (Alexeev, Mixon and Parshall, arXiv:2412.11914).
 
 - Write-up: [A186705-25-conditional-proof.pdf](A186705-25-conditional-proof.pdf) (8 pages; the same text is in [package/Unit25.md](package/Unit25.md), [package/Reduction.md](package/Reduction.md) and [package/Rim.md](package/Rim.md)).
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.25303514 (repository snapshot of 17 December 2026).
 - Checker, graph data and logs: [package/](package/). Run `node Unit25.cjs` in that folder with Node.js 18 or later. It needs no other software and takes about 20 seconds.
 
 ## The result
