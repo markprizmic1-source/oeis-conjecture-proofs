@@ -1,0 +1,1 @@
+class P{static void Main(string[] a){var i=System.Array.ConvertAll(a[..5],int.Parse);System.Console.WriteLine(string.Join(' ',a)+' '+RulerFocus.Segment(i[0],i[1],i[2],i[3],i[4],4000000000000L,"2027-01-01T00:00:00Z",a[5]));}}
