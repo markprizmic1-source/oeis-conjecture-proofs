@@ -1,4 +1,4 @@
-# Three classical conditional results that follow from OpenAI's December 2026 claims
+# Six classical conditional results that follow from OpenAI's December 2026 claims
 
 *Mark Vladimir Prizmic, 27 December 2026*
 
@@ -40,21 +40,60 @@ Poonen–Stoll (*The Cassels–Tate pairing on polarized abelian varieties*, Ann
 
 Before this, nonsquare Ш was known only for individual examples, e.g. Stein's abelian varieties with #Ш = p·n².
 
-## 4. Explicit Sato–Tate for semistable curves (added 27 Dec, later)
+## 4. Explicit Sato–Tate for semistable curves
 
-Rouse–Thorner (*The explicit Sato–Tate conjecture and densities pertaining to Lehmer-type questions*, Trans. AMS 369 (2017); arXiv:1305.5283) prove the following for a non-CM newform f of weight k and squarefree level N:
+Rouse–Thorner (*The explicit Sato–Tate conjecture and densities pertaining to Lehmer-type questions*, Trans. AMS 369 (2017); arXiv:1305.5283), Theorem 1.2, concerns a non-CM newform f of squarefree level N and even weight k ≥ 2 satisfying their Conjecture 1.1. For x ≥ 2 and every interval I = [α, β] ⊂ [0, π], with q(f) = N(k − 1),
 
-  |#{p ≤ x : θ_p ∈ I} − μ_ST(I) Li(x)| ≤ 3.34 · x^{3/4} log(Nkx)/log x,
+  |π_{f,I}(x) − μ_ST(I) Li(x)| ≤ 3.33 x^{3/4} − 3 x^{3/4} log log x / log x + 202 x^{3/4} log q(f) / log x.
 
-for x large. This assumes that the symmetric-power L-functions of f have certain analytic properties: continuation, functional equation, the expected conductor, and RH.
+Conjecture 1.1 asks the following for every n ≥ 0. The proof uses n ≤ 2.41 x^{1/4}/log x.
 
-For f attached to a semistable non-CM E/Q (k = 2, N squarefree):
-- continuation, the functional equation and the conductor follow from Newton–Thorne's automorphy of all symmetric powers;
-- RH for every symmetric power is claimed in OpenAI's 19 Dec 2026 paper *The Riemann hypothesis for elliptic curves over Q and their symmetric powers*.
+- (a) conductor N^n;
+- (b) the expected gamma factor;
+- (c) the expected Euler factor at p | N;
+- (d) a functional equation;
+- (e) entireness;
+- (f) RH for L(s, Sym^n f).
 
-**Corollary 4 (subject to a line-by-line check of Rouse–Thorner's hypothesis list).** For every semistable non-CM E/Q, the displayed explicit Sato–Tate bound holds.
+For f attached to a semistable non-CM elliptic curve E/Q (k = 2, N squarefree):
 
-**Status.** I have checked only the abstract-level hypotheses, not every item of their Conjecture 1.1 against Newton–Thorne. Treat this item as provisional.
+- **(a)–(e).** Newton–Thorne (*Symmetric power functoriality for holomorphic modular forms* I, II; Publ. IHÉS 2021) prove Sym^n f automorphic, cuspidal on GL_{n+1}, for every n, compatibly with local Langlands at every place.
+  - At p ‖ N the local component is an unramified quadratic twist of Steinberg. Its n-th symmetric power is the corresponding twist of Steinberg on GL_{n+1}, which gives conductor p^n and the Euler factor in (c).
+  - (b) comes from the archimedean component.
+  - (d) and (e) are Godement–Jacquet for cuspidal representations. The case n = 0 is ζ itself.
+- **(f)** is claimed in OpenAI's 19 Dec 2026 paper *The Riemann hypothesis for elliptic curves over Q and their symmetric powers*.
+
+**Corollary 4.** For every semistable non-CM elliptic curve E/Q of conductor N, every interval I ⊂ [0, π] and every x ≥ 2, the displayed bound holds with k = 2. In particular, for log x ≥ N^{68}, the error is at most 3.33 x^{3/4}.
+
+Rouse–Thorner's Lehmer-type results for τ(n) need RH for the symmetric powers of Δ, which OpenAI does not claim. They are not covered.
+
+## 5. Goldfeld's conjecture fails over number fields
+
+Dokchitser–Dokchitser (*Elliptic curves with all quadratic twists of positive rank*, Acta Arith. 137 (2009); arXiv:0802.4027) call E/K *lawful evil* when w(E/K) = −1 but w(E/L) = +1 for every quadratic extension L/K. These root-number statements are unconditional. Since w(E/L) = w(E/K)·w(E^d/K) for L = K(√d), every quadratic twist E^d/K then has root number −1.
+
+Their examples are:
+- 121C1 over Q(ζ₃, ∛(11m)) or Q(⁶√(−11m)), for m > 0 coprime to 11;
+- 1849C1 over the sextic subfield of Q(ζ₄₃);
+- 49A1 over Q(i).
+
+Dokchitser–Dokchitser (*Root numbers and parity of ranks of elliptic curves*, J. reine angew. Math. 658 (2011); arXiv:0906.1815) prove that finiteness of Ш implies the parity conjecture for all elliptic curves over number fields. OpenAI's 19 Dec 2026 paper claims finiteness of Ш for every abelian variety over a number field.
+
+**Corollary 5.** For each curve above, every quadratic twist E^d/K has odd, hence positive, Mordell–Weil rank. So the natural analogue of Goldfeld's conjecture (half of the twists have rank 0) is false over these number fields.
+
+Numerical check: PARI confirms w(121C1/K) = −1 for K = Q(ζ₃, ∛11). The check of random twists over K is in progress.
+
+## 6. Lang–Trotter upper bounds
+
+Zywina (*Bounds for the Lang–Trotter conjectures*, arXiv:1508.07682) proves, assuming GRH for the Dedekind zeta function of every number field, the following for non-CM E/Q:
+
+- **Theorem 1.2.** P_{E,a}(x) = #{p ≤ x : a_p(E) = a} ≪_E x^{4/5}/(log x)^{3/5}, and P_{E,0}(x) ≪_E x^{3/4}/(log x)^{1/2}.
+- **Theorem 1.3(i).** For an imaginary quadratic k, the number of p ≤ x with Frobenius field k is ≪_E h_k^{−3/5} x^{4/5}/(log x)^{3/5} + x^{1/2}(log x)³.
+
+His Section 2 uses Artin holomorphy only for abelian extensions, where it is known. OpenAI's 11 Dec 2026 preprint *The extended Riemann hypothesis for Dedekind zeta functions* claims exactly this GRH.
+
+**Corollary 6.** Under OpenAI's ERH claim, Zywina's Theorems 1.2 and 1.3(i) hold with no further hypothesis. These improve the previously best GRH bounds of Murty–Murty–Saradha and Cojocaru–David by log factors.
+
+This item uses OpenAI's 11–12 December release rather than the December 19–25 BSD release.
 
 ## Prior-art check
 
