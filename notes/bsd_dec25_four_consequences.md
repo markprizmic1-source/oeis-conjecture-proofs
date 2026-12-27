@@ -146,3 +146,5 @@ Whenever this root number is −1, the curve y² = x³ + k has infinitely many r
 - Sections 1, 3 and 4 are short deductions from [OAI-19] or [OAI-25] combined with published theorems: the Mahler identities, Fujiwara–Kan, and the classical local root numbers.
 - The root-number formulas in Sections 3 and 4 and the power of 2 in Section 2 were determined and checked computationally.
 - As of 27 December 2026 we found no prior posting of these consequences.
+
+Archived (with the L(E,3) extension): DOI 10.5281/zenodo.25684379 (release snapshot-2026-12-27d).
