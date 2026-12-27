@@ -45,6 +45,25 @@ We rechecked the first two numerically to 30 digits:
 
 **Corollary.** The numbers m(x + 1/x + y + 1/y + 1) and m(x + 1/x + y + 1/y + 3) are each transcendental, and they are algebraically independent of each other and of π, ζ(3), log 2 and so on. The conductors 14, 15, 20, 21, 30 and 36 give six Mahler measures that are jointly algebraically independent over 𝒫.
 
+**Extension (added 27 Dec): L(E, 3), three-variable Mahler measures and extra terms.** The independence theorem of [OAI-25] covers every m ≥ 2, and 𝒫 is a field containing all mixed Tate periods. So Theorem 1 holds verbatim for any identity of the form
+
+  m(P) = r·L(E, m)·π^{−j} + q,  with r ∈ Q^×, m ≥ 2 an integer, j ∈ Z, q ∈ 𝒫.
+
+Here q may be a Q-combination of logarithms of algebraic numbers, Bloch–Wigner dilogarithm values at algebraic points, Dirichlet L-values or ζ(3), all of which are periods of mixed Tate motives. This covers the many identities with such additional terms proved by Brunault, Zudilin, Lalín and coauthors.
+
+**Theorem 1′.** The Boyd–Rodriguez-Villegas identity
+
+  m((1 + x)(1 + y) + z) = −2L′(E₁₅, −1) = (225/4π⁴)·L(E₁₅, 3),
+
+proved by Brunault (*Modular regulators and multiple Eisenstein values*, arXiv:2303.15554), gives the following:
+
+- the 3-variable Mahler measure m((1 + x)(1 + y) + z) is transcendental and lies outside 𝒫;
+- it is algebraically independent over 𝒫 of m(x + 1/x + y + 1/y + 1) = (15/4π²)·L(E₁₅, 2), even though both come from the same curve of conductor 15. This is because [OAI-25] makes L(E, 2) and L(E, 3) jointly independent.
+
+Numerically, m((1 + x)(1 + y) + z) = 0.48399797347863853577… = −2L′(E₁₅, −1), agreeing to 20 digits.
+
+Similarly, the hypergeometric and lattice-sum evaluations of L(E, 2) proved by Rogers and Zudilin (*From L-series of elliptic curves to Mahler measures*, conductors 20, 24, and CM conductors 27, 36) and by Rogers (arXiv:0806.3590) are transcendental, whenever the proven formula has the shape r·L(E, 2)·π^{−j} + q with q ∈ 𝒫.
+
 Two remarks:
 
 - Mahler measures are periods in the sense of Kontsevich–Zagier. Theorem 1 therefore says that these particular periods lie outside the subfield 𝒫.

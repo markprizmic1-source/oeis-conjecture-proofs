@@ -44,6 +44,20 @@ print("m(P_1) =", mahler_k(1), " L'(E15,0) =", lprime0([1, 1, 1, -10, -10], 15))
 print("m(P_3) =", mahler_k(3), " 2L'(E21,0) =", 2 * lprime0([1, 0, 0, -4, -1], 21))
 
 
+# 1'. Three-variable: m((1+x)(1+y)+z) = -2 L'(E15,-1)   (Brunault)
+def mahler_3var():
+    def inner(a):
+        c = 4 * mp.cos(a / 2)
+        if c <= 1:
+            return mp.mpf(0)
+        return mp.quad(lambda b: mp.log(c * mp.cos(b / 2)), [0, 2 * mp.acos(1 / c)])
+    return mp.quad(inner, [0, 2 * mp.acos(mp.mpf(1) / 4)]) / mp.pi ** 2
+
+
+print("m((1+x)(1+y)+z) =", mahler_3var(), " -2L'(E15,-1) =",
+      -2 * pari.lfun(pari.ellinit([1, 1, 1, -10, -10]), -1, 1))
+
+
 # 2. Sha of congruent-number curves
 def count(n, a, b, c):
     cnt = 0
