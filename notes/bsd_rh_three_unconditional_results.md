@@ -99,4 +99,4 @@ This item uses OpenAI's 11–12 December release rather than the December 19–2
 
 As of 27 Dec 2026, searches of Zenodo, arXiv and the web turned up no claim of any of these corollaries.
 
-Archived: DOI 10.5281/zenodo.25684961 (release snapshot-2026-12-27e).
+Archived: DOI 10.5281/zenodo.25684961 (snapshot-2026-12-27e, items 1–3); items 4–6 in DOI 10.5281/zenodo.25685397 (snapshot-2026-12-27f).
