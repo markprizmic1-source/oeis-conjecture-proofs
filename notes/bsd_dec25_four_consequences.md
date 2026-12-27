@@ -1,6 +1,6 @@
 # Four consequences of OpenAI's December 2026 BSD papers: transcendence of Mahler measures, Sha of congruent-number curves, θ-congruent numbers, Mordell curves
 
-Mark Vladimir Prizmic, 27 December 2026
+Mark Vladimir Prizmic, 27 December 2026 · archived at [doi:10.5281/zenodo.25684139](https://doi.org/10.5281/zenodo.25684139)
 
 All four sections use two preprints in openai/math, both unrefereed:
 
