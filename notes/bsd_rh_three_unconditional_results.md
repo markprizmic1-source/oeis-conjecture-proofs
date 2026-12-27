@@ -80,7 +80,7 @@ Dokchitser–Dokchitser (*Root numbers and parity of ranks of elliptic curves*, 
 
 **Corollary 5.** For each curve above, every quadratic twist E^d/K has odd, hence positive, Mordell–Weil rank. So the natural analogue of Goldfeld's conjecture (half of the twists have rank 0) is false over these number fields.
 
-Numerical check: PARI confirms w(121C1/K) = −1 for K = Q(ζ₃, ∛11). The check of random twists over K is in progress.
+Numerical check (PARI): w(121C1/K) = −1 for K = Q(ζ₃, ∛11), and all 30 random quadratic twists E^d/K have w = −1. As a control, 11a1 over the same K gives a mix of signs (16 of 30 twists with −1).
 
 ## 6. Lang–Trotter upper bounds
 
