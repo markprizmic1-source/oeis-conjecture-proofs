@@ -40,8 +40,24 @@ Poonen–Stoll (*The Cassels–Tate pairing on polarized abelian varieties*, Ann
 
 Before this, nonsquare Ш was known only for individual examples, e.g. Stein's abelian varieties with #Ш = p·n².
 
+## 4. Explicit Sato–Tate for semistable curves (added 27 Dec, later)
+
+Rouse–Thorner (*The explicit Sato–Tate conjecture and densities pertaining to Lehmer-type questions*, Trans. AMS 369 (2017); arXiv:1305.5283) prove the following for a non-CM newform f of weight k and squarefree level N:
+
+  |#{p ≤ x : θ_p ∈ I} − μ_ST(I) Li(x)| ≤ 3.34 · x^{3/4} log(Nkx)/log x,
+
+for x large. This assumes that the symmetric-power L-functions of f have certain analytic properties: continuation, functional equation, the expected conductor, and RH.
+
+For f attached to a semistable non-CM E/Q (k = 2, N squarefree):
+- continuation, the functional equation and the conductor follow from Newton–Thorne's automorphy of all symmetric powers;
+- RH for every symmetric power is claimed in OpenAI's 19 Dec 2026 paper *The Riemann hypothesis for elliptic curves over Q and their symmetric powers*.
+
+**Corollary 4 (subject to a line-by-line check of Rouse–Thorner's hypothesis list).** For every semistable non-CM E/Q, the displayed explicit Sato–Tate bound holds.
+
+**Status.** I have checked only the abstract-level hypotheses, not every item of their Conjecture 1.1 against Newton–Thorne. Treat this item as provisional.
+
 ## Prior-art check
 
-As of 27 Dec 2026, searches of Zenodo, arXiv and the web turned up no claim of any of the three corollaries.
+As of 27 Dec 2026, searches of Zenodo, arXiv and the web turned up no claim of any of these corollaries.
 
 Archived: DOI 10.5281/zenodo.25684961 (release snapshot-2026-12-27e).
