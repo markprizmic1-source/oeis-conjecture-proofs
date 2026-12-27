@@ -1,6 +1,8 @@
-# Three classical conditional results made unconditional by OpenAI's December 2026 theorems
+# Three classical conditional results that follow from OpenAI's December 2026 claims
 
 *Mark Vladimir Prizmic, 27 December 2026*
+
+> **Status.** Every result here assumes theorems that OpenAI claimed in December 2026 preprints that have not been refereed. "Unconditional" below means "conditional only on those claims". Where a certificate was not re-run by us, this is stated.
 
 Inputs are claims of OpenAI's 19 December 2026 release (github.com/openai/math, history.md), taken as true and not yet refereed:
 

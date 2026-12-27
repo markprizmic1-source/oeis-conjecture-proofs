@@ -83,8 +83,8 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 
 ## Selected results
 
-- **Exact ranks of the record elliptic curves, now unconditional** (`notes/record_ranks_unconditional.md`, `scripts/record_rank_explicit_formula.py`). These are the curves of rank 20–24 in Bober (2013) and the record curves of rank 28, 29, 30, 31 and 32. Each was previously known to have exactly that rank only under GRH, or under GRH plus BSD. OpenAI's claimed RH for L(E,s), BSD rank equality and Dedekind ERH remove the hypotheses. We recomputed Bober's explicit-formula certificates for E20–E22.
-- **Three classical conditional results made unconditional** (`notes/bsd_rh_three_unconditional_results.md`):
+- **Exact ranks of the record elliptic curves, given OpenAI's claimed (unrefereed) theorems** (`notes/record_ranks_unconditional.md`, `scripts/record_rank_explicit_formula.py`). These are the curves of rank 20–24 in Bober (2013) and the record curves of rank 28, 29, 30, 31 and 32. Each was previously known to have exactly that rank only under GRH, or under GRH plus BSD. If OpenAI's claimed RH for L(E,s), BSD rank equality and Dedekind ERH hold, the hypotheses are removed. We recomputed Bober's explicit-formula certificates for E20–E22; for ranks 28–32 we cite the published certificates without re-running them.
+- **Three classical conditional results that follow from OpenAI's claims** (`notes/bsd_rh_three_unconditional_results.md`):
   - rank E(Q) ≪ log N / log log N (Mestre);
   - superexponential decay of the proportion of curves with rank ≥ R (Heath-Brown);
   - a positive proportion of genus-2 Jacobians have nonsquare #Ш (Poonen–Stoll).

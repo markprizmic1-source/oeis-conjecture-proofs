@@ -1,6 +1,8 @@
-# Exact ranks of record elliptic curves, unconditionally
+# Exact ranks of record elliptic curves, conditional only on OpenAI's December 2026 claims
 
 *Mark Vladimir Prizmic, 27 December 2026*
+
+> **Status.** Every result here assumes theorems that OpenAI claimed in December 2026 preprints that have not been refereed. "Unconditional" below means "conditional only on those claims". Where a certificate was not re-run by us, this is stated.
 
 ## Statement
 
