@@ -65,6 +65,17 @@ OpenAI's 25 December strong-BSD paper gives that formula for every E/Q. So the a
 
 This is the only item in this note that needs the 25 December paper rather than the 19 December one.
 
+## Lean formalization
+
+Sections 1 and 2 are formalized in Lean 4 with Mathlib v4.36.0. The two converses of Tunnell's theorem are taken from formal-conjectures as explicit hypotheses. The formalization has no `sorry` outside the challenge file and uses only the axioms propext, Classical.choice and Quot.sound.
+
+It proves three things:
+- every squarefree n ≡ 5, 6, 7 (mod 8) is congruent;
+- some m ∈ {1, 2, 3, 5} makes m·n congruent;
+- A290349(n) ∈ {1, 2, 3, 5}.
+
+The code is in [lean/a290349](../lean/a290349/) and in the repository [a290349-congruent-lean](https://github.com/markprizmic1-source/a290349-congruent-lean), commit 15f6ef9. That commit was submitted to the Palomar registry on 27 Dec 2026.
+
 ## Status
 
-OEIS comments for these entries are being submitted (December 2026).
+OEIS comments are queued: the submitting account is at its limit of pending edits.

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CongruentNumber.congruentNumber_of_mod_eight_of_tunnell",
+    "CongruentNumber.a290349_exists_of_tunnell",
+    "CongruentNumber.a290349_of_tunnell"
+  ],
+  "definition_names": [
+    "CongruentNumber.congruentNumber",
+    "CongruentNumber.A",
+    "CongruentNumber.B",
+    "CongruentNumber.C",
+    "CongruentNumber.D"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Congruent numbers from the converses of Tunnell's theorem, and OEIS A290349"
+  description: >-
+    A Lean 4 proof that the two converses of Tunnell's theorem, as stated in formal-conjectures
+    (CongruentNumber.Tunnell_odd_converse and CongruentNumber.Tunnell_even_converse, taken as
+    explicit hypotheses), imply that every squarefree n with n = 5, 6, 7 (mod 8) is a congruent
+    number, and that for every n >= 1 the least m >= 1 with m*n congruent (OEIS A290349) lies in
+    {1, 2, 3, 5}. For n = 5, 7 (mod 8) the four ternary forms of Tunnell's theorem do not represent
+    n (checked in ZMod 8 and ZMod 16), so Tunnell's identity holds as 0 = 0. For A290349, the
+    squarefree kernel of m*s, for m in {1, 2, 3, 5} and squarefree s, is fixed modulo 8 by s modulo
+    240, and a decided check over all residues r < 240 with 4 not dividing r finds a suitable m.
+    Congruence is invariant under multiplication by nonzero squares.
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11G05", "11D09", "11A07"]
+
+sources:
+  - title: "A classical Diophantine problem and modular forms of weight 3/2"
+    authors:
+      - "Jerrold B. Tunnell"
+    type: "article"
+    location: "Inventiones Mathematicae 72 (1983), no. 2, pp. 323-334"
+    relationship: "background"
+    note: >-
+      Tunnell's theorem and its converse under the Birch and Swinnerton-Dyer conjecture; the
+      hypotheses here are the converses.
+  - title: "OEIS A290349: Least multiplier of n such that n*a(n) becomes a congruent number"
+    authors:
+      - "Frank M. Jackson"
+    type: "website"
+    location: "https://oeis.org/A290349"
+    relationship: "formalizes"
+    note: >-
+      The entry's comment states that, conditional on the Birch and Swinnerton-Dyer conjecture, the
+      only values are 1, 2, 3, 5. The Lean proof formalizes this with the converses of Tunnell's
+      theorem as the hypothesis.
+  - title: "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+    authors:
+      - "OpenAI"
+    type: "preprint"
+    location: "https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+    relationship: "background"
+    note: >-
+      Claims the rank part of the Birch and Swinnerton-Dyer conjecture for every elliptic curve over
+      Q (19 December 2026, unrefereed), from which the converses of Tunnell's theorem follow. Not
+      used in the Lean proof.
+  - title: "formal-conjectures: CongruentNumber"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f/FormalConjectures/Wikipedia/CongruentNumber.lean"
+    relationship: "other"
+    note: >-
+      Source of the definitions congruentNumber, A, B, C, D (copied verbatim) and of the two
+      converse statements used as hypotheses (written out word for word).
+    license: "Apache-2.0"
+
+status:
+  scope: >-
+    Formalized: from formal-conjectures' two converses of Tunnell's theorem as explicit hypotheses,
+    (1) every squarefree n = 5, 6, 7 (mod 8) is congruent; (2) for every n >= 1 some m in
+    {1, 2, 3, 5} makes m*n congruent; (3) the least m >= 1 with m*n congruent lies in {1, 2, 3, 5}.
+    Not formalized: Tunnell's theorem, its converses, and the Birch and Swinnerton-Dyer conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent worked out the argument, wrote the Lean code, compiled it with lake, and fixed
+        errors.
+      cost:
+        wall_time: "about 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: >-
+        The maintainer asked for consequences of the December 2026 Birch and Swinnerton-Dyer
+        preprints to be formalized and approved publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problem and approved publication. The AI agent wrote and checked all
+    Lean code. There was no line-by-line human review of the proof; correctness rests on the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    None. The hypotheses are the statements of formal-conjectures' Tunnell_odd_converse and
+    Tunnell_even_converse, written out; the definitions are copied verbatim. The least multiplier
+    is expressed by explicit minimality hypotheses rather than Nat.find.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean, and #print axioms gives only propext, Classical.choice and Quot.sound for all
+    three Solution theorems. No independent human mathematical review.
+
+alignment:
+  namespace: "CongruentNumber"
+  statements:
+    - source: "Converses of Tunnell imply: squarefree n = 5, 6, 7 (mod 8) is congruent"
+      lean: "CongruentNumber.congruentNumber_of_mod_eight_of_tunnell"
+      module: "Solution"
+      status: "proved"
+      note: "The converses are explicit hypotheses."
+    - source: "Converses of Tunnell imply: some m in {1, 2, 3, 5} makes m*n congruent"
+      lean: "CongruentNumber.a290349_exists_of_tunnell"
+      module: "Solution"
+      status: "proved"
+      note: "The converses are explicit hypotheses."
+    - source: "OEIS A290349, comment of F. M. Jackson: the values are 1, 2, 3, 5"
+      lean: "CongruentNumber.a290349_of_tunnell"
+      module: "Solution"
+      status: "proved"
+      note: "The converses are explicit hypotheses."
+
+acknowledgements: >-
+  Mathlib (ZMod, squarefree decomposition); the formal-conjectures project for the statements.
