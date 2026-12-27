@@ -80,3 +80,5 @@ We have recomputed the certificates for E20–E24 only. For ranks 28–32 we rel
 - J.-F. Mestre, *Formules explicites et minorations de conducteurs de variétés algébriques*, Compositio Math. 58 (1986).
 - OpenAI, history.md, entries of 19 and 25 December 2026, https://github.com/openai/math.
 - Z. Klagsbrun, T. Sherman, J. Weigandt, *The Elkies curve has rank 28 subject only to GRH*, Math. Comp. 88 (2019).
+
+Archived: DOI 10.5281/zenodo.25684961 (release snapshot-2026-12-27e).

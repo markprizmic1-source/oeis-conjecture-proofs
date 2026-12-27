@@ -43,3 +43,5 @@ Before this, nonsquare Ш was known only for individual examples, e.g. Stein's a
 ## Prior-art check
 
 As of 27 Dec 2026, searches of Zenodo, arXiv and the web turned up no claim of any of the three corollaries.
+
+Archived: DOI 10.5281/zenodo.25684961 (release snapshot-2026-12-27e).
