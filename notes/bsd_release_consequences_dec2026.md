@@ -1,6 +1,6 @@
 # OEIS entries made unconditional by the OpenAI BSD papers (December 2026)
 
-Mark Vladimir Prizmic, 27 December 2026
+Mark Vladimir Prizmic, 27 December 2026 · archived at [doi:10.5281/zenodo.25683034](https://doi.org/10.5281/zenodo.25683034)
 
 OpenAI posted two sets of BSD papers in its `openai/math` repository:
 
