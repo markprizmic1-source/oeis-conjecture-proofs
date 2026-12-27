@@ -10,7 +10,7 @@ Let E20, E21, E22 be the curves of rank at least 20, 21 and 22 listed in Bober, 
 
   **rank E_n(Q) = n for n = 20, 21, 22, 23, 24,**
 
-with no hypotheses beyond the theorems of OpenAI's 19 December 2026 release. We recomputed the certificates for n = 20, 21 and 22; E23 is in progress. The same holds for the record curves of rank 28–32 (section below), using also OpenAI's 11–12 December Dedekind ERH.
+with no hypotheses beyond the theorems of OpenAI's 19 December 2026 release. We recomputed the certificates for n = 20, 21, 22 and 23; E24 is cited from Bober. The same holds for the record curves of rank 28–32 (section below), using also OpenAI's 11–12 December Dedekind ERH.
 
 Klagsbrun–Sherman–Weigandt (Math. Comp. 88 (2019)) also proved rank E_n = n for n = 20–24 using only GRH for Dedekind zeta functions of cubic fields (class-group computations). This gives a second, independent route through OpenAI's ERH.
 
@@ -45,10 +45,10 @@ The implementation was first validated against directly computed zeros (PARI `lf
 | E20 | 170.088 | +1 | 2.0 | 21.691 | 21.70 | rank ≤ 21, even ⇒ **20** |
 | E21 | 196.680 | −1 | 2.5 | 22.673 | 22.68 | rank ≤ 22, odd ⇒ **21** |
 | E22 | 182.725 | +1 | 2.0 | 23.705 | 23.71 | rank ≤ 23, even ⇒ **22** |
-| E23 | 205.06 | −1 | 2.5 | (computing) | 24.49 | Bober: rank ≤ 24, odd ⇒ **23** |
-| E24 | 219.93 | (computing) | 2.5 | (computing) | 25.57 | Bober: rank ≤ 25 ⇒ **24** |
+| E23 | 205.061 | −1 | 2.5 | 24.483 | 24.49 | rank ≤ 24, odd ⇒ **23** |
+| E24 | 219.93 | — | 2.5 | not recomputed (discriminant factorization > 30 min) | 25.57 | Bober: rank ≤ 25 ⇒ **24** |
 
-Each sum sits at least 0.29 below the next integer. Floating-point error in a double-precision sum of about 10⁵–10⁶ terms of size at most 10 is below 10⁻⁸, so rounding cannot matter.
+Each recomputed sum sits at least 0.29 below the next integer. Floating-point error in a double-precision sum of about 10⁵–10⁶ terms of size at most 10 is below 10⁻⁸, so rounding cannot matter.
 
 ## The record curves of rank 28–32
 
