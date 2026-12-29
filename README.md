@@ -1,8 +1,8 @@
 # Proofs and disproofs of OEIS conjectures
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25303514.svg)](https://doi.org/10.5281/zenodo.25303514)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25755294.svg)](https://doi.org/10.5281/zenodo.25755294)
 
-Archived on Zenodo: snapshot of 17 Dec 2026 with A186705(25), https://doi.org/10.5281/zenodo.25303514. Earlier: snapshot of 13 Dec 2026 with the unconditional Lean proofs, https://doi.org/10.5281/zenodo.25134529; snapshot 2 with the complete Lean proofs, https://doi.org/10.5281/zenodo.24973749 (first snapshot, same day: https://doi.org/10.5281/zenodo.24971377)
+Archived on Zenodo: snapshot of 29 Dec 2026 with Poonen N = 6 and A286885, https://doi.org/10.5281/zenodo.25755294. Earlier: snapshot of 17 Dec 2026 with A186705(25), https://doi.org/10.5281/zenodo.25303514; snapshot of 13 Dec 2026 with the unconditional Lean proofs, https://doi.org/10.5281/zenodo.25134529; snapshot 2 with the complete Lean proofs, https://doi.org/10.5281/zenodo.24973749 (first snapshot, same day: https://doi.org/10.5281/zenodo.24971377)
 
 **13 Dec 2026: unconditional versions.** OpenAI's Lean proof of the *abc* conjecture ([openai/math](https://github.com/openai/math), 12 Dec 2026) turns the *abc*-conditional results here into unconditional Lean theorems: **Erdős #373 (the full problem: finitely many solutions of n! = a₁!⋯a_k!)**, Erdős #935 (i, iii), #367 (i), #137, #977 (n!+1); Fermat–Catalan; Pillai; weak Hall; infinitely many non-Wieferich primes; Brocard/Dąbrowski. See [lean/openai_unconditional](lean/openai_unconditional/README.md).
 
@@ -106,7 +106,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 - **[A333593](https://oeis.org/A333593):** a full proof of Bala's supercongruence a(mp^r) ≡ a(mp^{r−1}) (mod p^{3r}), together with his two-parameter family. [Paper](paper/a333593_supercongruence.pdf)
 - **[A244973](https://oeis.org/A244973):** Sun's (pn)³ supercongruence for all n. The last step uses Coleman integration. [Write-up](notes/a244973_full_proof.md)
 - **[A357508](https://oeis.org/A357508) family, and A352655, A357506, A357507:** Bala's p^{3r+3} supercongruences for every p ≥ 5 and r ≥ 2. [Write-up](notes/bala_p3r3_supercongruences.md)
-- **Poonen's conjecture, period 6: no rational 6-cycles for x² + c.** Stoll (2008) proved this assuming (H1) the functional equation of L(J,s) and (H2) weak BSD for the Jacobian J of the genus-4 curve X₀^dyn(6). (H1) follows from the Hasse–Weil theorem in the Lean library constantterm/gln, and (H2) from OpenAI's Lean BSD theorem for abelian varieties (both unrefereed). We certify L'''(J,1) = 0.836013594… ± 4·10⁻¹⁰ by ball arithmetic. [Paper](paper/poonen_period6.pdf) · [Code](scripts/poonen_period6/)
+- **Poonen's conjecture, period 6: no rational 6-cycles for x² + c.** Stoll (2008) proved this assuming (H1) the functional equation of L(J,s) and (H2) weak BSD for the Jacobian J of the genus-4 curve X₀^dyn(6). (H1) follows from the Hasse–Weil theorem in the Lean library constantterm/gln, and (H2) from OpenAI's Lean BSD theorem for abelian varieties (both unrefereed). We certify L'''(J,1) = 0.836013594… ± 4·10⁻¹⁰ by ball arithmetic. [Paper](paper/poonen_period6.pdf) · [Code](scripts/poonen_period6/) ([doi:10.5281/zenodo.25755294](https://doi.org/10.5281/zenodo.25755294))
 - **[A286885](https://oeis.org/A286885):** Sun's 6n+1 = x²+3y²+54z², proved (Dec 29 2026), using the Lean proofs of GRH for Dirichlet L-functions (Alpöge) and of RH for elliptic curves over Q (OpenAI); verified independently of these to 2.1·10¹². [Paper](paper/a286885_ternary_grh.pdf)
 - **[A228143](https://oeis.org/A228143):** positivity of Sun's Hankel determinants for the ζ(2)-Apéry numbers. [Write-up](notes/a228143_apery_hankel.md)
 - **[A232686](https://oeis.org/A232686) and [A233319](https://oeis.org/A233319):** Hanna's infinite families of congruences (2^k and 3^k), for all k. [Write-up](notes/dec2026/A232686.md)

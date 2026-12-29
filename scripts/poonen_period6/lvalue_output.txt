@@ -1,0 +1,29 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+a_1..a_12: [1, -4, -5, 6, -3, 20, -7, 0, 10, 12, -6, -30]
+F4 at X=[3.6361878 +/- 2.74e-8]: residues [2.13402357276768 +/- 2.68e-15], integral [2.13402357276768 +/- 2.68e-15]
+F4 at X=[0.51945540 +/- 3.91e-9]: residues [0.0255188904029663 +/- 3.61e-17], integral [0.0255188904029663 +/- 3.61e-17]
+F4 at X=[0.012120626 +/- 9.11e-11]: residues [1.00907380688271e-7 +/- 3.25e-22], integral [1.00907380688271e-7 +/- 3.25e-22]
+Lambda'(1)     = [+/- 1.47e-8]
+Lambda'''(1)   = [3.039902453 +/- 8.90e-10]
+Lambda'''(1)/A = [0.836013594 +/- 4.04e-10]   (= L'''(J,1) when ord_{s=1} L(J,s) >= 3)
+Lambda'''(1) > 0 certified: True
+FE defect, N=4p, eps=-1: [+/- 8.02e-11]
+FE defect, N=4p, eps=+1: [-0.015454149 +/- 2.89e-10]
+N=2^0 p, eps=-1: defect [-0.0252813 +/- 3.62e-8], excludes 0: True
+N=2^0 p, eps=+1: defect [-0.00494391 +/- 1.60e-9], excludes 0: True
+N=2^1 p, eps=-1: defect [-0.0197429 +/- 5.43e-9], excludes 0: True
+N=2^1 p, eps=+1: defect [-0.00988139 +/- 1.94e-9], excludes 0: True
+N=2^3 p, eps=-1: defect [0.0394858 +/- 1.41e-8], excludes 0: True
+N=2^3 p, eps=+1: defect [-0.0197628 +/- 1.94e-8], excludes 0: True
+N=2^4 p, eps=-1: defect [0.101125 +/- 4.44e-7], excludes 0: True
+N=2^4 p, eps=+1: defect [-0.019776 +/- 4.66e-7], excludes 0: True
+N=2^5 p, eps=-1: defect [0.18073 +/- 4.53e-6], excludes 0: True
+N=2^5 p, eps=+1: defect [-0.01177 +/- 2.54e-6], excludes 0: True
+N=2^6 p, eps=-1: defect [0.2643 +/- 4.84e-5], excludes 0: True
+N=2^6 p, eps=+1: defect [0.0075 +/- 4.28e-5], excludes 0: True
+2-factor (1+T+2T^2)^2(1-T)^2, eps=-1: defect [-0.278461 +/- 1.54e-7], excludes 0: True
+2-factor (1+T+2T^2)^2(1-T)^2, eps=+1: defect [-0.00734695 +/- 1.58e-9], excludes 0: True
+2-factor (1+T+2T^2)^2, eps=-1: defect [-0.0670820 +/- 1.74e-8], excludes 0: True
+2-factor (1+T+2T^2)^2, eps=+1: defect [-0.0248730 +/- 2.87e-8], excludes 0: True
+2-factor (1+T+2T^2)^2(1-T^2), eps=-1: defect [-0.0926219 +/- 4.25e-8], excludes 0: True
+2-factor (1+T+2T^2)^2(1-T^2), eps=+1: defect [-0.0207460 +/- 2.42e-8], excludes 0: True
