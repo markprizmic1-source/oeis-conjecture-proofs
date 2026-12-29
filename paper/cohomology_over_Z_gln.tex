@@ -18,13 +18,13 @@
 
 \title{The cohomology of smooth proper schemes over $\Z$ in degrees $\le 22$:\\ the Chenevier--Lannes predictions, given the \texttt{constantterm/gln} library}
 \author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
-\date{29 December 2026}
+\date{29 December 2026 (revised after an independent review the same day)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Chenevier and Lannes classified the cuspidal algebraic automorphic representations of $\mathrm{PGL}_m$ over $\Q$ that are unramified at every prime and of motivic weight at most $22$: there are exactly eleven. Assuming the conjectures of Langlands and Fontaine--Mazur, this classification predicts the Galois representations that can occur in the $\ell$-adic cohomology, in degrees $k\le22$, of any scheme that is smooth and proper over $\Z$. We observe that the anonymous Lean~4 library \lean{constantterm/gln} (December 2026) states and proves exactly the automorphy input needed, with local--global compatibility at every place. So the predictions hold, given the library. If $X$ is smooth and proper over $\Z$, then: $H^k(X_{\Qb},\Ql)=0$ for odd $k\le 9$; for even $k\le 20$ its semisimplification is a sum of copies of $\Ql(-k/2)$, and $h^{p,q}(X_\C)=0$ for $p\ne q$, $p+q=k$; and for $k\le22$ every irreducible constituent is a Tate twist of one of the eleven Galois representations attached to the Chenevier--Lannes list. Before, the vanishing of off-diagonal Hodge numbers was known unconditionally only for $k\le3$ (Fontaine, Abrashkin). The library is unrefereed, and its independent machine checks are still in progress.
+Chenevier and Lannes classified the cuspidal algebraic automorphic representations of $\mathrm{PGL}_m$ over $\Q$ that are unramified at every prime and of motivic weight at most $22$: there are exactly eleven. Assuming the conjectures of Langlands and Fontaine--Mazur, this classification predicts the Galois representations that can occur in the $\ell$-adic cohomology, in degrees $k\le22$, of any scheme that is smooth and proper over $\Z$. We observe that the anonymous Lean~4 library \lean{constantterm/gln} (December 2026) states, and claims to prove, exactly the automorphy input needed, with local--global compatibility at every place. So the predictions hold, given the library. If $X$ is smooth and proper over $\Z$, then: $H^k(X_{\Qb},\Ql)=0$ for odd $k\le 9$; for even $k\le 20$ its semisimplification is a sum of copies of $\Ql(-k/2)$, and $h^{p,q}(X_\C)=0$ for $p\ne q$, $p+q=k$; and for $k\le22$ every irreducible constituent is a Tate twist of one of the eleven Galois representations attached to the Chenevier--Lannes list. To our knowledge, the vanishing of off-diagonal Hodge numbers was previously known unconditionally only for $k\le3$ (Fontaine, Abrashkin). The library is unrefereed, and its independent machine checks are still in progress.
 \end{abstract}
 
 \section{The result}
@@ -40,7 +40,7 @@ Here the motivic weight of an algebraic $\pi$ is the spread of its archimedean H
 Assuming that every irreducible constituent of $H^k$ comes from a cuspidal algebraic automorphic representation, unramified wherever the constituent is, with matching Hodge weights, Theorem~\ref{thm:CL} pins down the constituents of $H^k$ for $k\le22$. This deduction is well known and is the source of the predictions in \cite{CL,BF,CLA,Pay}. Our point is that the hypothesis is now supplied by the library~\cite{gln}.
 
 \begin{theorem}\label{thm:main}
-Assume the theorems \lean{Results.words} and \lean{Results.galois\_to\_automorphic} of the Lean library \lean{constantterm/gln}~\cite{gln}. Let $X$ be smooth and proper over $\Z$, let $k\le 22$, and let $V$ be an irreducible constituent of $H^k(X_{\Qb},\Ql)$. Then $V\cong\rho_\pi(-t)$ for one of the eleven $\pi$ of Theorem~\ref{thm:CL}, its Galois representation $\rho_\pi$ normalised to be effective with smallest Hodge--Tate weight $0$, and some integer $t\ge0$ with $w(\pi)+2t=k$.
+Assume the theorems \lean{Results.words} and \lean{Results.galois\_to\_automorphic} of the Lean library \lean{constantterm/gln}~\cite{gln}. Let $X$ be smooth and proper over $\Z$, let $k\le 22$, and let $V$ be an irreducible constituent of $H^k(X_{\Qb},\Ql)$. Then $V\cong\rho_\pi(-t)^{\mathrm{ss}}$ (in fact irreducible) for one of the eleven $\pi$ of Theorem~\ref{thm:CL}, its Galois representation $\rho_\pi$ normalised to be effective with smallest Hodge--Tate weight $0$, and some integer $t\ge0$ with $w(\pi)+2t=k$.
 \end{theorem}
 
 \begin{corollary}\label{cor}
@@ -61,45 +61,45 @@ The weight $w(\pi)+2t=k$ has the parity of $w(\pi)$. Among the eleven, only the 
 
 Line numbers refer to \lean{Challenge.lean} at commit \lean{9924a353b}~\cite{gln}.
 \begin{itemize}
-\item \lean{theorem galois\_to\_automorphic} (l.~37661) asserts, for every number field $F$ and every local Langlands datum $(a,\varepsilon,\mathrm{rec})$ with \lean{IsLocalLanglandsData} (l.~8273), the statements \lean{GeometricRepresentations}, \lean{Place.Compatibility} and \lean{PureRepresentations}, among others. Such a datum exists by \lean{LocalCorrespondence.LLC} (l.~8289), a conjunct of \lean{theorem words} (l.~37621).
+\item \lean{theorem galois\_to\_automorphic} (l.~37661) asserts, for every number field $F$ and every local Langlands datum $(a,\varepsilon,\mathrm{rec})$ with \lean{IsLocalLanglandsData} (l.~8273), the statements \lean{GeometricRepresentations}, \lean{Place.Compatibility} and \lean{PureRepresentations}, among others. Such a datum exists by \lean{LocalCorrespondence.LLC} (l.~8289), a conjunct of \lean{theorem words} (l.~37621). The same theorem asserts \lean{Place.Words} (l.~32011), which supplies the embeddings and local restrictions used below.
 \item \lean{Geometric} (l.~23677): $\rho$ is continuous, unramified outside a finite set of primes and de Rham at $\ell$ (the Fontaine--Mazur notion).
 \item \lean{GeometricRepresentations} (l.~24287): every geometric $\rho:G_F\to\mathrm{GL}_r(\Qb_\ell)$ has an isobaric \lean{Algebraic} automorphic family $\psi$, unique up to isomorphism, such that \lean{Matching}~$\rho$~$\psi$ (l.~23713): the Frobenius eigenvalues of $\rho$ and the Satake parameters of $\psi$ agree at almost all primes.
-\item \lean{PureRepresentations} (l.~24284): if moreover $\rho$ is pure, there are $\psi,D,m$ with \lean{IsGaloisSide} (l.~24258), whose field \lean{cuspidal} says that $\rho$ is irreducible if and only if $\psi$ is (the family of) a cuspidal representation.
-\item \lean{Place.Compatibility} (l.~32017): for geometric $\rho$ and isobaric $\psi$ with \lean{Matching}, \lean{IsCompatible} (l.~31992) holds. Its field \lean{places} says that, for $\rho$ semisimple or pure, $\rho|_{G_{\Q_v}}$ is unramified (for $v\nmid\ell$) or crystalline (for $v\mid\ell$) if and only if $\psi_v$ is unramified. Its field \lean{hodgeTate} identifies the Hodge--Tate weights of $\rho$ with the archimedean Hodge weights $(p_i)$ of $\psi_\infty$. Its field \lean{weights} says that $\psi$ is isobaric with central exponents $-w/2$.
+\item \lean{PureRepresentations} (l.~24284): if moreover $\rho$ is pure of weight $w$ (in the library's sense \lean{IsPure}, l.~24164, which asks for the purity bound at infinitely many primes and so is implied by Deligne's purity), there are $\psi,D,m$ with \lean{IsLFunction} (l.~24241) and \lean{IsGaloisSide} (l.~24258). The field \lean{isobaric} of \lean{IsLFunction} says that $\psi$ is isobaric with central exponent $-w/2$ and algebraic. The field \lean{matching} of \lean{IsGaloisSide} gives \lean{Matching}~$\rho$~$\psi$, and its field \lean{cuspidal} says that $\rho$ is irreducible if and only if $\psi$ comes from a cuspidal representation.
+\item \lean{Place.Compatibility} (l.~32017): for geometric $\rho$ and isobaric $\psi$ with \lean{Matching}, \lean{IsCompatible} (l.~31992) holds. Its field \lean{places} says that, for $\rho$ semisimple or pure, $\rho|_{G_{\Q_v}}$ is unramified (for $v\nmid\ell$) or crystalline (for $v\mid\ell$) if and only if $\psi_v$ is unramified. Its field \lean{hodgeTate} identifies the Hodge--Tate weights of $\rho$ at embeddings over $\tau$ with the archimedean Hodge weights $(p_i)$ of $\psi_\infty$, and at embeddings over the conjugate of $\tau$ with $(q_i)$. Its field \lean{pure} gives $p_i+q_i=w$ when $\rho$ is pure of weight $w$.
 \end{itemize}
 
 \section{Proof of Theorem~\ref{thm:main}}
 
-Let $V$ be an irreducible constituent of $H^k=H^k(X_{\Qb},\Ql)$, of dimension $r$. By classical results it is:
+Fix $\iota:\Qb_\ell\cong\C$. Let $V$ be an irreducible constituent of $H^k\otimes\Qb_\ell$, with $H^k=H^k(X_{\Qb},\Ql)$, of dimension $r$. By classical results it is:
 \begin{itemize}
-\item unramified at every $p\ne\ell$ (smooth and proper base change), and crystalline at $\ell$, since $H^k$ is crystalline by the crystalline comparison theorem~\cite{Fal} for the smooth proper $\Z_\ell$-scheme $X_{\Z_\ell}$, and subquotients of crystalline representations are crystalline. Hence $V$ is \lean{Geometric};
+\item unramified at every $p\ne\ell$ (smooth and proper base change), and crystalline at $\ell$, since $H^k$ is crystalline by the crystalline comparison theorem~\cite{Fal,Tsu,BMS} for the smooth proper $\Z_\ell$-scheme $X_{\Z_\ell}$, and subquotients of crystalline representations are crystalline. Hence $V$ is \lean{Geometric};
 \item pure of weight $k$ (Deligne);
-\item effective: its Hodge--Tate weights lie in $[0,k]$ and come in pairs $p,k-p$, because those of $H^k$ are the Hodge numbers $h^{p,k-p}$~\cite{Fal}.
+\item effective: its Hodge--Tate weights lie in $[0,k]$, since those of $H^k$ are given by the Hodge numbers $h^{p,k-p}$~\cite{Fal,Tsu,BMS} and are additive in composition series.
 \end{itemize}
-Apply \lean{GeometricRepresentations} and \lean{PureRepresentations} with $F=\Q$. They give an isobaric algebraic $\psi$ matching $V$, and since $V$ is irreducible, $\psi$ comes from a cuspidal automorphic representation $\Pi$ of $\mathrm{GL}_r(\mathbb{A}_\Q)$. By \lean{IsCompatible}:
+Apply \lean{PureRepresentations} with $F=\Q$ and $w=k$. It gives $\psi$, isobaric with central exponent $-k/2$ and algebraic, with \lean{Matching}~$V$~$\psi$. Since $V$ is irreducible, \lean{cuspidal} gives a cuspidal $\Pi$ of $\mathrm{GL}_r(\mathbb{A}_\Q)$ attached to $\psi$, and by strong multiplicity one (Jacquet--Shalika) $\psi$ is the family of $\Pi$. As $\psi$ is isobaric and matches the geometric $V$, \lean{Place.Compatibility} gives \lean{IsCompatible}~$V$~$\psi$. So:
 \begin{itemize}
 \item \lean{places}: $\Pi_p$ is unramified for every prime $p$, $V$ being unramified at $p\ne\ell$ and crystalline at $\ell$;
-\item \lean{hodgeTate}: the Hodge weights of $\Pi_\infty$ are the Hodge--Tate weights $p_1,\dots,p_r\in[0,k]$ of $V$;
-\item \lean{weights}: $\Pi$ has central exponent $-k/2$.
+\item \lean{hodgeTate} and \lean{pure}: the Hodge weights $p_i$ of $\Pi_\infty$ are the Hodge--Tate weights of $V$, which lie in $[0,k]$. Since $F=\Q$, the only embedding $\tau$ is real and equals its conjugate, so the two clauses of \lean{hodgeTate} give $\{p_i\}=\{q_i\}$ as multisets, while \lean{pure} gives $q_i=k-p_i$. Hence the Hodge--Tate weights of $V$ are symmetric under $p\mapsto k-p$, and $\max_ip_i=k-\min_ip_i$;
+\item \lean{IsLFunction}: $\Pi$ has central exponent $-k/2$.
 \end{itemize}
-Put $t=\min_i p_i$ and $\pi=\Pi\otimes|\cdot|^{k/2}$. Then $\pi$ is unitary, and its central character is unramified at every prime and of finite order, hence trivial, as $\Q$ has class number one. So $\pi$ is a cuspidal representation of $\mathrm{PGL}_r$ over $\Q$, unramified at every prime, algebraic, with Hodge weights $p_i-k/2$ and motivic weight $\max_ip_i-\min_ip_i=k-2t\le k\le22$. By Theorem~\ref{thm:CL}, $\pi$ is one of the eleven, with $w(\pi)=k-2t$.
+Put $t=\min_i p_i$ and $\pi=\Pi\otimes|\cdot|^{k/2}$. Then $\pi$ is unitary, and its central character $\omega$ is unitary, unramified at every prime and algebraic at infinity, hence of finite order. As $\Q^\times\backslash\mathbb{A}^\times/\widehat{\Z}^\times\cong\mathbb{R}_{>0}$, a finite-order character unramified at every prime is trivial. So $\pi$ is a cuspidal representation of $\mathrm{PGL}_r$ over $\Q$, unramified at every prime, algebraic, with Hodge weights $p_i-k/2$ and motivic weight $\max_ip_i-\min_ip_i=k-2t\le k\le22$. By Theorem~\ref{thm:CL}, $\pi$ is one of the eleven, with $w(\pi)=k-2t$.
 
-It remains to see that $V\cong\rho_\pi(-t)$. Each of the eleven has an attached irreducible $\ell$-adic Galois representation $\rho_\pi$ (Deligne for $\Delta_w$; for $\mathrm{Sym}^2\Delta_{11}$ its symmetric square; Weissauer for the Siegel cases; see \cite{CL}), whose Frobenius eigenvalues are the Satake parameters. So $V$ and $\rho_\pi(-t)$ are semisimple, and they have the same Frobenius characteristic polynomials at almost all primes, by \lean{Matching}. By Chebotarev and Brauer--Nesbitt they are isomorphic. \qed
+It remains to see that $V\cong\rho_\pi(-t)$. Each of the eleven has an attached $\ell$-adic Galois representation $\rho_\pi$, whose Frobenius eigenvalues are the Satake parameters: Deligne for $\Delta_w$, its symmetric square for $\mathrm{Sym}^2\Delta_{11}$, and Weissauer~\cite{Wei} for the genus-$2$ cases (see \cite{CL}). Then $V$ and $\rho_\pi(-t)^{\mathrm{ss}}$ are semisimple and have the same Frobenius characteristic polynomials at almost all primes, by \lean{Matching}. By Chebotarev and Brauer--Nesbitt, $V\cong\rho_\pi(-t)^{\mathrm{ss}}$, which is therefore irreducible. \qed
 
 \begin{remark}
 We do not use Chenevier--Lannes's Galois-side theorem (\cite[Theorem~4.2]{Pay}), which assumes analytic properties of $L(V\otimes W,s)$. Automorphy of $V$ reduces everything to their unconditional automorphic classification. No Tate conjecture and no semisimplicity of $H^k$ are needed: we only describe the Jordan--H\"older constituents.
 \end{remark}
 
 \begin{remark}[Moduli spaces of curves]
-The argument uses only that each constituent of $H^k$ is unramified away from $\ell$, crystalline at $\ell$, pure of weight $k$, and has Hodge--Tate weights given by the Hodge numbers. Whenever these hold for a smooth proper Deligne--Mumford stack over $\Z$, the same conclusions follow. This is the case for $\overline{M}_{g,n}$, assuming the $p$-adic comparison theorems for smooth proper Deligne--Mumford stacks over $\Z_\ell$. We have not checked the exact hypotheses of the available references. Payne~\cite{Pay} lists the predicted Tate type of $H^k(\overline{M}_{g,n})$ in even degrees $k\le 20$, and notes that the vanishing for odd $k<11$ and the Tate type for even $k\le14$ are known unconditionally (references [BFP24] and [CLP24] of~\cite{Pay}); we have not checked whether the remaining cases have been settled since. Given the library, Corollary~\ref{cor}(2) would supply $k=16,18,20$ at the level of Hodge numbers and Galois constituents.
+The argument uses only that each constituent of $H^k$ is unramified away from $\ell$, crystalline at $\ell$, pure of weight $k$, and has Hodge--Tate weights given by the Hodge numbers. Whenever these hold for a smooth proper Deligne--Mumford stack over $\Z$, the same conclusions follow. This is the case for $\overline{M}_{g,n}$, assuming the $p$-adic comparison theorems for smooth proper Deligne--Mumford stacks over $\Z_\ell$. We have not checked the exact hypotheses of the available references. Payne~\cite{Pay}, also assuming the Tate conjecture and possibly with a stronger notion of Tate type than the one obtained here (Galois constituents and Hodge numbers), lists the predicted Tate type of $H^k(\overline{M}_{g,n})$ in even degrees $k\le 20$, and notes that the vanishing for odd $k<11$ and the Tate type for even $k\le14$ are known unconditionally (references [BFP24] and [CLP24] of~\cite{Pay}); we have not checked whether the remaining cases have been settled since. Given the library, Corollary~\ref{cor}(2) would supply $k=16,18,20$ at the level of Hodge numbers and Galois constituents.
 \end{remark}
 
 \section{What this rests on}
 
 \begin{itemize}
-\item The theorems \lean{words} and \lean{galois\_to\_automorphic} of~\cite{gln}. As of 29 December 2026, 06:34 UTC, Sutherland's independent checks report 4 of 8 passed, 2 running and 2 without a verdict (the export is too large for one checker), with none failed~\cite{Sut}. The library is anonymous and unrefereed.
+\item The theorems \lean{words} and \lean{galois\_to\_automorphic} of~\cite{gln}, whose proofs are claimed in \lean{Results}. As of 29 December 2026, 06:34 UTC, Sutherland's independent checks report 4 of 8 passed, 2 running and 2 without a verdict (the export is too large for one checker), with none failed~\cite{Sut}. The library is anonymous and unrefereed.
 \item The correspondence between the library's definitions and the classical notions (geometric, crystalline, Hodge--Tate weights, matching, cuspidal). We read it from the statement file. It is not machine-checked.
-\item Classical results: smooth and proper base change, Deligne's purity, Faltings's crystalline and Hodge--Tate comparison theorems, Chebotarev and Brauer--Nesbitt, the Galois representations attached to the eleven $\pi$, and the classification of Chenevier and Lannes~\cite{CL}, which is unconditional.
+\item Classical results: smooth and proper base change, Deligne's purity, the crystalline and Hodge--Tate comparison theorems (Faltings, Tsuji, Bhatt--Morrow--Scholze), strong multiplicity one, Chebotarev and Brauer--Nesbitt, the Galois representations attached to the eleven $\pi$, and the classification of Chenevier and Lannes~\cite{CL}, which is unconditional.
 \end{itemize}
 We have not built the library or checked its proofs.
 
@@ -107,11 +107,14 @@ We have not built the library or checked its proofs.
 \bibitem{Abr} V.~A.~Abrashkin, \emph{Group schemes of period $p$ over the ring of Witt vectors}, Dokl.\ Akad.\ Nauk SSSR 283 (1985), 1289--1294.
 \bibitem{BF} J.~Bergstr\"om, C.~Faber, \emph{Cohomology of moduli spaces via a result of Chenevier and Lannes}, arXiv:2207.05130.
 \bibitem{CL} G.~Chenevier, J.~Lannes, \emph{Automorphic forms and even unimodular lattices}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 69, Springer, 2019.
-\bibitem{CLA} \emph{The low degree cohomology of compactifications of $A_g$}, arXiv:2601.05888.
+\bibitem{CLA} S.~Canning, D.~Petersen, O.~Ta\"ibi, \emph{The low degree cohomology of compactifications of $A_g$}, arXiv:2601.05888.
 \bibitem{Fal} G.~Faltings, \emph{Crystalline cohomology and $p$-adic Galois representations}, in: Algebraic analysis, geometry, and number theory, Johns Hopkins Univ.\ Press, 1989, 25--80.
+\bibitem{BMS} B.~Bhatt, M.~Morrow, P.~Scholze, \emph{Integral $p$-adic Hodge theory}, Publ.\ Math.\ IH\'ES 128 (2018), 219--397.
 \bibitem{Fon} J.-M.~Fontaine, \emph{Il n'y a pas de vari\'et\'e ab\'elienne sur $\Z$}, Invent.\ Math.\ 81 (1985), 515--538.
 \bibitem{gln} \texttt{constantterm}, \emph{gln} (Lean~4 library, Lean v4.34.1), \url{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}.
 \bibitem{Pay} S.~Payne, \emph{On the Hodge and Tate conjectures for moduli spaces of curves}, arXiv:2605.20453.
+\bibitem{Tsu} T.~Tsuji, \emph{$p$-adic \'etale cohomology and crystalline cohomology in the semi-stable reduction case}, Invent.\ Math.\ 137 (1999), 233--411.
+\bibitem{Wei} R.~Weissauer, \emph{Four dimensional Galois representations}, Ast\'erisque 302 (2005), 67--150.
 \bibitem{Sut} A.~V.~Sutherland, \emph{gln Lean proof: verification files}, \url{https://math.mit.edu/~drew/gln/}.
 \end{thebibliography}
 \end{document}
