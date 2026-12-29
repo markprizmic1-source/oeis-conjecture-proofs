@@ -1,13 +1,13 @@
 {
   "upload_type": "software",
-  "title": "Smooth hypersurfaces over Z: Chenevier's bounds without the Hasse-Weil hypothesis (snapshot of 29 December 2026)",
+  "title": "The cohomology of smooth proper schemes over Z in degrees up to 22: the Chenevier-Lannes predictions, given the constantterm/gln library (snapshot of 29 December 2026)",
   "creators": [
     {
       "name": "Prizmic, Mark Vladimir",
       "affiliation": "Independent researcher"
     }
   ],
-  "description": "Snapshot of oeis-conjecture-proofs, 29 December 2026 (c). New: paper/smooth_hypersurfaces_gln.pdf. Chenevier (arXiv:2611.41105) proved, assuming the Hasse-Weil conjecture for smooth hypersurfaces over Z, that a degree-d (d >= 3) hypersurface in P^{n-1}_Z smooth over Z requires n(d-2)/d > 661.168 (n odd) or > 555.6408 (n even). The theorem hasse_weil_smooth_proper of the anonymous Lean library constantterm/gln supplies this hypothesis (for even n with r_Z replaced by the Tate multiplicity), so the bounds hold unconditionally given the library, which is unrefereed and whose independent checks are in progress. Also contains the earlier generalized Fermat, Poonen N = 6 and A286885 work.",
+  "description": "Snapshot of oeis-conjecture-proofs, 29 December 2026 (d). New: paper/cohomology_over_Z_gln.pdf. With the anonymous Lean library constantterm/gln supplying automorphy (with local-global compatibility) of geometric Galois representations, the unconditional Chenevier-Lannes classification of level-one algebraic cusp forms of motivic weight at most 22 determines the cohomology of schemes smooth and proper over Z in degrees k <= 22: H^k = 0 for odd k <= 9, H^k is of Tate type for even k <= 20, and every constituent is a Tate twist of one of eleven explicit Galois representations. The library is unrefereed and its independent checks are in progress. Also contains the earlier smooth-hypersurfaces, generalized Fermat, Poonen N = 6 and A286885 work.",
   "keywords": [
     "OEIS",
     "integer sequences",
@@ -39,7 +39,10 @@
     "extended Riemann hypothesis",
     "smooth hypersurfaces",
     "Hasse-Weil conjecture",
-    "explicit formula"
+    "explicit formula",
+    "Chenevier-Lannes",
+    "smooth proper schemes over Z",
+    "Langlands reciprocity"
   ],
   "license": "cc-by-4.0",
   "language": "eng",
