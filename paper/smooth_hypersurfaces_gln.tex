@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\sloppy
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ql}{\mathbb{Q}_\ell}
+\newcommand{\GR}{\Gamma_{\mathbb{R}}}
+\newcommand{\GC}{\Gamma_{\mathbb{C}}}
+\newcommand{\lean}[1]{\texttt{\allowbreak #1}}
+
+\title{Smooth hypersurfaces over $\Z$:\\ Chenevier's bounds without the Hasse--Weil hypothesis}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chenevier recently proved that, assuming the Hasse--Weil conjecture for the middle cohomology of smooth hypersurfaces over $\Z$, a hypersurface of degree $d\ge 3$ in $\PP^{n-1}_\Z$ that is smooth over $\Z$ can exist only if $n(d-2)/d>661.168$ for $n$ odd and $n(d-2)/d>555.6408$ for $n$ even. We check that his hypothesis is supplied by the theorem \lean{hasse\_weil\_smooth\_proper} of the anonymous Lean~4 library \lean{constantterm/gln} (December 2026), together with classical facts about automorphic $L$-functions. One point needs care for even $n$: the library controls the multiplicity $m$ of the Tate twist in $\ell$-adic cohomology, not the rank $r_Z$ of algebraic classes. Chenevier's argument goes through with $r_Z$ replaced by $m$. So his Theorem~A holds unconditionally, given the library. In particular, for $3\le n\le 555$, and for odd $n\le 661$, no hypersurface of degree $d\ge3$ in $\PP^{n-1}_\Z$ is smooth over $\Z$. The library has not been refereed, and its independent machine checks are still in progress.
+\end{abstract}
+
+\section{The result}
+
+Let $n,d\ge 3$. Following Chenevier~\cite{Che}, call a hypersurface $Z\subset\PP^{n-1}_\Z$ of degree $d$ \emph{smooth over $\Z$} if $Z\to\operatorname{Spec}\Z$ is smooth. Abrashkin and Fontaine showed that there is no smooth projective curve of positive genus over $\Z$. Chenevier asks for which $(n,d)$ smooth hypersurfaces over $\Z$ exist (\cite[Question~A]{Che}).
+
+\begin{theorem}\label{thm:main}
+Assume the theorem \lean{Results.hasse\_weil\_smooth\_proper} of the Lean library \lean{constantterm/gln}~\cite{gln}. Let $n,d\ge3$ with $(n,d)\ne(4,3)$, and let $Z\subset\PP^{n-1}_\Z$ be a hypersurface of degree $d$ that is smooth over $\Z$. Then
+\[
+n\,\frac{d-2}{d} > 661.168 \quad (n \text{ odd}), \qquad n\,\frac{d-2}{d} > 555.6408 \quad (n\text{ even}).
+\]
+\end{theorem}
+
+The case $(n,d)=(4,3)$ is excluded unconditionally by \cite[Prop.~3.10]{Che}: there is no smooth cubic surface over $\Z$.
+
+Since $(d-2)/d<1$, Theorem~\ref{thm:main} gives, for instance:
+\begin{itemize}
+\item for $3\le n\le 555$, and for odd $n$ with $3\le n\le 661$, there is no smooth hypersurface over $\Z$ of any degree $d\ge3$ in $\PP^{n-1}_\Z$;
+\item there is no smooth cubic over $\Z$ of odd dimension $\le 1981$ (that is, $n\le 1983$ odd), nor of even dimension $\le 1664$;
+\item there is no smooth quartic over $\Z$ in $\PP^{n-1}_\Z$ for odd $n\le1321$ or even $n\le1110$.
+\end{itemize}
+
+For odd $n$ the deduction is direct (\S\ref{sec:match}). For even $n$ it needs the small change explained in \S\ref{sec:even}.
+
+\section{Chenevier's hypothesis}
+
+Let $Z$ be smooth over $\Z$, $Z_\Q$ its generic fibre, $w=n-2$, and $H=H^{w}(Z_{\overline\Q},\Ql)$, a $\mathrm{Gal}(\overline\Q/\Q)$-representation unramified at every $p\ne\ell$ by smooth and proper base change. Chenevier's hypothesis $\mathrm{HW}(Z)$~\cite[\S1.2]{Che} asks that the completed $L$-function
+\[
+\Lambda(s,Z)=\Gamma(s+\tfrac w2,Z)\,L(s+\tfrac w2,Z)
+\]
+satisfy:
+\begin{enumerate}
+\item[(HW1)] $\Lambda(s,Z)$ continues meromorphically to $\C$ and $\Lambda(1-s,Z)=\pm\Lambda(s,Z)$;
+\item[(HW2)] $\Lambda(s,Z)\,\xi(s)^{-r_Z}$ is entire and bounded in vertical strips, where $\xi(s)=\GR(s)\zeta(s)$ and $r_Z$ is the rank of the classes of algebraic cycles of codimension $w/2$ defined over $\Q$ (so $r_Z=0$ for $n$ odd);
+\item[(HW3)] $\Gamma(s,Z)$ is given by Serre's recipe~\cite{Ser}. For $n$ odd it is $\prod_{p+q=w,\,p<q}\GC(s-p)^{h^{p,q}}$ in the normalisation above (\cite[(2.6)]{Che}). For $n$ even it also contains $\GR(s-\tfrac w2)^{h^+}\GR(s-\tfrac w2+1)^{h^-}$, where $h^\pm$ are the dimensions of the eigenspaces of $(-1)^{w/2}\sigma$ on $H^{w/2,w/2}$, $\sigma$ being complex conjugation (\cite[(2.7)]{Che}).
+\end{enumerate}
+His proof applies Mestre's explicit formula~\cite{Mes} to $\Lambda(s)=\Lambda(s,Z)/\xi(s)^{r_Z}$ (\cite[\S3.2]{Che}). It uses that this function is entire, satisfies the functional equation, has conductor~$1$ and the stated archimedean factor, and, for even $n$, that
+\begin{equation}\label{eq:hplus}
+h^+\ \ge\ r_Z \qquad\text{(\cite[(2.9)]{Che})},
+\end{equation}
+which makes the coefficient of $\mathcal J_H(\GR(s))$ in the proof of \cite[Prop.~3.6]{Che} non-negative. The test functions $H$ vanish for $|x|\ge\log 2$ (condition (A2) of \cite[\S3]{Che}), so the prime sum in the explicit formula vanishes and no information about the Euler factors is used beyond the Euler product itself.
+
+\section{What the library states}\label{sec:gln}
+
+The library~\cite{gln} (commit \lean{9924a353b}) contains 37{,}779 lines of statements in \lean{Challenge.lean} and their proofs in \lean{Results}. Its theorem \lean{hasse\_weil\_smooth\_proper} (statement at \lean{Challenge.lean}, l.~37692) asserts \lean{HasseWeilSerre}~$\varepsilon$~$\mathrm{rec}$~$F$ for every number field $F$ and every local Langlands datum. Unfolding the definitions (line numbers refer to \lean{Challenge.lean}):
+\begin{itemize}
+\item \lean{HasseWeilSerre} (l.~24290): for every smooth projective variety $X/F$ (\lean{IsVariety}, l.~9620) and every degree $i$, there are an isobaric automorphic family $\psi$, local factors $D$ and an integer $m\ge0$ with \lean{IsLFunctionOfCohomology} (l.~24268).
+\item \lean{IsLFunctionOfCohomology} has the fields:
+  \begin{itemize}
+  \item \lean{equation}: a completed function $\Lambda$ with \lean{IsCompleted D i (replicate m 0) C}~$\eta$~$\Lambda$, $\eta=\pm1$ and $\Lambda(s)=\eta\Lambda(i+1-s)$;
+  \item \lean{hodge}: for every projective embedding and every $\tau:F\to\C$, the multiset \lean{D.hodge}~$\tau$ is the multiset of Hodge types of $H^i(X_\tau(\C))$;
+  \item \lean{galois}: for every $\ell$ and every $\ell$-adic realisation $\rho$ of $H^i$, \lean{IsGaloisSide} (l.~24258) holds.
+  \end{itemize}
+\item \lean{IsGaloisSide} contains \lean{factors} ($D$ is the unique set of Serre factors of $\rho$, \lean{IsSerreFactors}), \lean{pole} (\lean{IsTateMultiplicity}~$\rho$~$i$~$m$, l.~24169: $m=0$ if $i$ is odd, and $m$ is the multiplicity of the Tate character $\Ql(-i/2)$ in $\rho$ if $i$ is even), \lean{matching} ($\psi$ corresponds to $\rho$ under reciprocity) and \lean{models}, whose \lean{conductor} field identifies the conductor $C$ with the Artin conductor of $\rho$ (\lean{HasArtinConductor}, l.~19619).
+\item \lean{IsCompleted} (l.~24158) and \lean{Completes} (l.~9833): the archimedean factor is \lean{D.gamma} (\lean{Factors.gamma}, l.~24121). Over $\Q$ it is
+  \[
+  \GR(s-\tfrac w2)^{D^+}\,\GR(s-\tfrac w2+1)^{D^-}\prod_{a\in D.\mathrm{hodge},\ 2a<w}\GC(s-a),
+  \]
+  which is Serre's recipe. Moreover $\Lambda$ is entire, and the $L$-function times the archimedean factor times $C^{s/2}$ equals $\Lambda(s)/(s(s-1))^m$ in the normalised variable.
+\item \lean{IsIntrinsic} (l.~24137), part of \lean{IsSerreFactors}: \lean{middle} says $D^++D^-$ is the number of Hodge types $a$ with $2a=w$, and \lean{sign} says that the $(-1)^{w/2}$-eigenspace of $\rho(c)$, for $c$ a complex conjugation, has dimension $D^+$ plus the number of $a$ with $2a<w$, and similarly for $D^-$.
+\end{itemize}
+
+\section{Matching for odd $n$}\label{sec:match}
+
+Apply \lean{HasseWeilSerre} to $X=Z_\Q$, $F=\Q$, $i=w=n-2$ odd.
+\begin{itemize}
+\item \emph{Poles.} $m=0$ by \lean{pole}, so $\Lambda$ itself is entire, and bounded in vertical strips by \lean{IsAnalytic} (l.~24175), part of \lean{IsLFunction}. This is (HW2) with $r_Z=0$.
+\item \emph{Functional equation.} \lean{equation} gives (HW1), with the shift $s\mapsto s+w/2$.
+\item \emph{Archimedean factor.} For odd $w$ there are no Hodge types with $2a=w$, so $D^+=D^-=0$ and \lean{D.gamma} is $\prod_{2a<w}\GC(s-a)$ over the Hodge types of $H^w(Z(\C))$ by \lean{hodge}. This is (HW3).
+\item \emph{Conductor.} Take $\ell=2$. $\rho$ is unramified at every odd $p$ (smooth proper base change), so its Artin exponent there is $0$, and \lean{HasArtinConductor} gives $C=2^{a}$ for some $a\ge0$. With $\ell=3$ the same argument gives $C=3^{b}$. The number $C$ in \lean{equation} is the same for both, so $C=1$.
+\end{itemize}
+These are exactly the inputs of \cite[\S3.2, Prop.~3.6]{Che} for odd $n$, which proves the bound $661.168$.
+
+\section{Even $n$: replacing $r_Z$ by $m$}\label{sec:even}
+
+Now let $w$ be even, $j=w/2$, and let $m$ be the Tate multiplicity from \lean{pole}. The library gives the conductor and the archimedean factor as above, now with real terms $\GR(s-j)^{D^+}\GR(s-j+1)^{D^-}$, and the completed $L$-function $\Lambda(s)/(s(s-1))^m$. It does not say that $m=r_Z$ (that would be the Tate conjecture for $H^w$). We use $m$ in place of $r_Z$.
+
+\begin{lemma}\label{lem:split}
+Let $\rho'$ be the complement of the $m$ copies of $\Ql(-j)$ in the semisimplification of $\rho$. Then:
+\begin{enumerate}
+\item $L(s,\rho)=\zeta(s-j)^m L(s,\rho')$, and the completed $L$-function of $\rho'$ is entire and bounded in vertical strips, with conductor $1$;
+\item its archimedean factor is $\GR(s-j)^{D^+-m}\GR(s-j+1)^{D^-}\prod_{2a<w}\GC(s-a)$, and $D^+\ge m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By \lean{matching}, $\psi$ is the isobaric sum corresponding to $\rho$. The $m$ Tate constituents correspond to $m$ copies of $|\cdot|^{-j}$, and the rest is an isobaric sum $\psi'$ of unitary cuspidal representations twisted by $|\cdot|^{-j}$, none of them the trivial character (by purity of weight $w$ and the definition of $m$). The standard $L$-function of a unitary cuspidal representation of $\mathrm{GL}_r(\mathbb A_\Q)$, other than the trivial character, is entire and bounded in vertical strips (Godement--Jacquet; Gelbart--Shahidi), so the same holds for $\psi'$. Its conductor divides $C=1$.
+
+(2) $c$ has order $2$, so $\rho(c)$ is diagonalisable and eigenspace dimensions add along the semisimplification. The Tate character sends $c$ to $(-1)^{j}$, so the $m$ Tate constituents lie in the $(-1)^{j}$-eigenspace and have Hodge type $j$. Apply \lean{sign} and \lean{middle} to $\rho'$. Its Serre factors exist by \lean{PureRepresentations} (l.~24284), since $\rho'$ is a pure geometric subquotient of cohomology (\lean{TateTwistSubquotients}, l.~24293). The number of types with $2a<w$ is unchanged, and the $(-1)^j$-eigenspace loses exactly $m$ dimensions. Hence $D'^{+}=D^+-m$, which is $\ge0$ because it is a dimension count. The archimedean factor of $\rho'$ is therefore as stated, and it agrees with the quotient of \lean{D.gamma} by $\GR(s-j)^m$, the archimedean factor of $\zeta(s-j)^m$.
+\end{proof}
+
+Chenevier's function $\Lambda(s,Z)/\xi(s)^{r_Z}$ is thus replaced by the completed $L$-function of $\rho'$. By Lemma~\ref{lem:split} it is entire, has conductor~$1$, satisfies the functional equation (the quotient of two functions satisfying one), and has archimedean factor with exponents $D^+-m\ge0$ and $D^-\ge0$. Here $D^\pm$ are Chenevier's $h^\pm$: \lean{sign} computes them from the eigenspaces of complex conjugation on $\ell$-adic cohomology, which agree with the Betti eigenspaces under the comparison isomorphism, and that is Serre's recipe~(HW3). The proof of \cite[Prop.~3.6]{Che} uses $r_Z$ only through the shape of this quotient and through \eqref{eq:hplus}. Our $m$ satisfies $D^+-m\ge0$ by Lemma~\ref{lem:split}. The value of $r_Z$ enters only for $(n,d)=(4,3)$, which is excluded anyway. So the proof gives the bound $555.6408$ for even $n$, $(n,d)\ne(4,3)$. This proves Theorem~\ref{thm:main}. \qed
+
+\section{What this rests on}
+
+\begin{itemize}
+\item The theorem \lean{hasse\_weil\_smooth\_proper} of~\cite{gln}. As of 29 December 2026, 06:34 UTC, Sutherland's independent checks report 4 of 8 passed, 2 running and 2 without a verdict (the export is too large for one checker), with none failed~\cite{Sut}. The library is anonymous and unrefereed.
+\item The correspondence between the library's definitions and the classical notions (Hodge types, Artin conductor, Tate multiplicity, Serre's recipe). We read it from the statement file. It is not machine-checked.
+\item Classical facts: smooth and proper base change; holomorphy and boundedness in vertical strips of cuspidal standard $L$-functions; the comparison between $\ell$-adic and Betti cohomology. And, of course, Chenevier's analysis~\cite{Che}, which we use exactly as published, with $r_Z$ replaced by $m$.
+\end{itemize}
+We have not built the library or checked its proofs.
+
+\begin{remark}
+If one is willing to assume the Tate conjecture for $H^w(Z)$, then $m=r_Z$ and the library gives $\mathrm{HW}(Z)$ literally. The argument above avoids that.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Che} G.~Chenevier, \emph{On smooth projective hypersurfaces over $\Z$}, arXiv:2611.41105, 1 December 2026.
+\bibitem{gln} \texttt{constantterm}, \emph{gln} (Lean~4 library, Lean v4.34.1), \url{https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451}.
+\bibitem{Mes} J.-F.~Mestre, \emph{Formules explicites et minorations de conducteurs de vari\'et\'es alg\'ebriques}, Compositio Math.~58 (1986), 209--232.
+\bibitem{Ser} J.-P.~Serre, \emph{Facteurs locaux des fonctions z\^eta des vari\'et\'es alg\'ebriques (d\'efinitions et conjectures)}, S\'em.\ Delange--Pisot--Poitou 11 (1969/70), exp.~19.
+\bibitem{Sut} A.~V.~Sutherland, \emph{gln Lean proof: verification files}, \url{https://math.mit.edu/~drew/gln/}.
+\end{thebibliography}
+\end{document}
