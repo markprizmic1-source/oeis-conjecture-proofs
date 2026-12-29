@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{There are no rational $6$-cycles for $x\mapsto x^2+c$:\\ Stoll's conditional theorem made unconditional}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{29 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Poonen conjectured that no quadratic polynomial $x^2+c$ with $c\in\Q$ has a rational periodic point of exact period $N>3$. The cases $N=4$ and $N=5$ were settled by Morton and by Flynn, Poonen and Schaefer. Stoll proved the case $N=6$ assuming two hypotheses about the Jacobian $J$ of the genus-$4$ curve $X_0^{\mathrm{dyn}}(6)$: that $L(J,s)$ is entire with the standard functional equation, and the weak Birch and Swinnerton-Dyer conjecture for $J$. Both hypotheses are now covered by Lean theorems released in December 2026: the Hasse--Weil theorem in the anonymous \texttt{constantterm/gln} library and OpenAI's Birch and Swinnerton-Dyer theorem for abelian varieties over number fields. Neither has been refereed. What remains is to show that $L'''(J,1)\neq 0$, which Stoll checked only numerically. We compute
+\[
+L'''(J,1)=0.836013594\ldots \pm 4.1\cdot10^{-10}
+\]
+with ball arithmetic and explicit error bounds. Together with Stoll's work this gives: \emph{for every $c\in\Q$, no rational number has exact period $6$ under $x\mapsto x^2+c$.}
+\end{abstract}
+
+\section{The result}
+
+For $c\in\Q$ let $f_c(x)=x^2+c$.
+
+\begin{theorem}\label{main}
+For every $c\in\Q$ there is no $x\in\Q$ of exact period $6$ under $f_c$.
+\end{theorem}
+
+Theorem~\ref{main} is the case $N=6$ of Poonen's conjecture \cite{poonen}. The cases $N=4$ and $N=5$ are due to Morton \cite{morton} and to Flynn, Poonen and Schaefer \cite{fps}. Stoll \cite{stoll} proved Theorem~\ref{main} under two hypotheses on the Jacobian $J$ of the genus-$4$ curve $X_0^{\mathrm{dyn}}(6)$:
+\begin{itemize}
+\item[(H1)] $L(J,s)$ extends to an entire function satisfying the standard functional equation;
+\item[(H2)] the weak Birch and Swinnerton-Dyer conjecture holds for $J$: $\operatorname{rank}J(\Q)=\operatorname{ord}_{s=1}L(J,s)$.
+\end{itemize}
+
+Theorem~\ref{main} is conditional only on the correctness of the two Lean developments of Section~\ref{sec:lean}, which are machine-checked but have not been refereed. Section~\ref{sec:rests} lists everything the proof uses.
+
+\section{Stoll's reduction}
+
+We recall what Stoll proves unconditionally \cite{stoll}. The curve $C=X_0^{\mathrm{dyn}}(6)$ has the smooth model
+\[
+G(u,w)=w^2(w+1)u^3-(5w^2+w+1)u^2-w(w^2-2w-7)u+(w+1)(w-3)=0
+\]
+of bidegree $(3,3)$ in $\mathbb{P}^1\times\mathbb{P}^1$. It has good reduction away from $2$ and $p_0=8\,029\,187$.
+\begin{itemize}
+\item \cite[Lemma~1]{stoll}: $J$ has conductor $N_J=2^2p_0$, and its Euler factor at $2$ is $(1+T+2T^2)^2(1+T)^2$.
+\item \cite[Lemma~4]{stoll}: the ten known rational points of $C$ generate a subgroup $G\cong\mathbb{Z}^3$ of $J(\Q)$, and $J(\Q)$ is torsion-free. In particular $\operatorname{rank}J(\Q)\ge3$.
+\item \cite[Lemma~5, Theorem~6]{stoll}: if $\operatorname{rank}J(\Q)=3$, then $C(\Q)$ consists of the ten known points, and none of them comes from a rational $6$-cycle.
+\end{itemize}
+So Theorem~\ref{main} follows once $\operatorname{rank}J(\Q)\le3$. Stoll noted that a $2$-descent would need the class group and units of a number field of degree $119$, which is out of reach. Instead, under (H1) and (H2) the rank equals the order of vanishing of $L(J,s)$ at $s=1$, and it is enough to show $L'''(J,1)\neq0$. Stoll found $L'''(J,1)=0.83601\ldots$ numerically \cite[\S4]{stoll}.
+
+\section{The two Lean inputs}\label{sec:lean}
+
+\paragraph{(A) Order of vanishing equals rank.} OpenAI's repository \cite{oai} contains the Lean theorem \texttt{OAI.\allowbreak AlgebraicGeometry.\allowbreak AbelianVariety.\allowbreak birchSwinnertonDyer} (challenge file \texttt{lean/\allowbreak ComparatorChallenges/\allowbreak NumberFieldBSD.lean}). For every abelian variety $A$ over a number field $K$, it states that $A(K)$ is finitely generated and that, for every function $L$ that is analytic on $\{\operatorname{Re}s>1\}\cup\{1\}$ and equals the Euler product of $A$ for $\operatorname{Re}s>3/2$,
+\[
+\operatorname{analyticOrderAt}\,L\,1=\operatorname{rank}A(K).
+\]
+It also gives the leading coefficient. This is (H2) for $J$, in a form that needs only local continuation around $s=1$. Sutherland's verification page for this challenge (commit \texttt{0364b3e}) reports no failure: six of its eight checks passed and two were still running when last read \cite{suthbsd}.
+
+\paragraph{(B) Continuation and functional equation.} The anonymous library \cite{gln} contains the theorem \texttt{Results.\allowbreak purity\_and\_\allowbreak riemann\_hypothesis}. One of its conjuncts is \texttt{FontaineMazurTheory.\allowbreak HasseWeilWithTrueFactors}. Apply it to the $\ell$-adic representation $\rho$ on $H^1_{\mathrm{et}}(C_{\bar\Q},\Q_\ell)$ (dimension $8$, weight $1$), with $S=\{2,p_0\}$ and $P_p$ the characteristic polynomials of Frobenius, which are integral Weil polynomials by Weil's theorem. It gives:
+\begin{itemize}
+\item Euler factors $Q_p$ at all primes $p$, equal to the characteristic polynomial of Frobenius on the inertia invariants (the true local factors);
+\item a multiset $\mu$ of eight odd integers $\le3$, a positive integer $N$, a complex number $\varepsilon$ with $|\varepsilon|=1$, and a factor at $\ell$ with $\le 8$ roots of absolute value $\le1$;
+\item an entire function $\xi$ that equals, for $\operatorname{Re}s>1$,
+\[
+N^{s/2}\prod_{k\in\mu}\Gamma_{\mathbb R}\!\bigl(s+\tfrac k2\bigr)\cdot(\text{factor at }\ell)\cdot\prod_{p\neq\ell}\ \prod_{\alpha}\bigl(1-\alpha\,p^{-1/2-s}\bigr)^{-1},
+\]
+satisfies $\xi(s)=\varepsilon\,\overline{\xi(1-\bar s)}$, and has all its zeros on $\operatorname{Re}s=\tfrac12$.
+\end{itemize}
+Sutherland's checks of this library had passed four of eight runs, with two still running and none rejected, when this paper was written \cite{suthgln}.
+
+\paragraph{The parameters.} To evaluate $L(J,s)$ at $s=1$ we need $N$, $\mu$ and $\varepsilon$.
+
+\begin{proposition}\label{params}
+$N=N_J=2^2p_0$, $\prod_{k\in\mu}\Gamma_{\mathbb R}(s+k/2)=\Gamma_{\mathbb C}(s+\tfrac12)^4$, and $\varepsilon=-1$. Equivalently, with $\Lambda(s)=N_J^{s/2}\Gamma_{\mathbb C}(s)^4L(J,s)$ and $\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)$, we have $\Lambda(s)=-\Lambda(2-s)$.
+\end{proposition}
+
+\begin{proof}[Argument]
+The library's theorem \texttt{Results.\allowbreak galois\_to\_\allowbreak automorphic} attaches to $\rho$ an isobaric automorphic representation $\psi$ of $\mathrm{GL}_8(\mathbb A_\Q)$ whose $L$-function matches $L(\rho,s)$. Its clause \texttt{Place.Compatibility} makes $\psi$ locally compatible with $\rho$ at every place, through the local Langlands correspondence. The local correspondence preserves conductors and $\varepsilon$-factors (Henniart), so the Godement--Jacquet functional equation of $L(s,\psi)$ has conductor equal to the Artin conductor $N_J$ of $\rho$. Its archimedean factor is the one fixed by the Hodge numbers $h^{1,0}=h^{0,1}=4$, namely $\Gamma_{\mathbb C}(s+\tfrac12)^4=\prod\Gamma_{\mathbb R}(s+\tfrac12)^4\Gamma_{\mathbb R}(s+\tfrac32)^4$.
+
+For a Dirichlet series with such a functional equation, the conductor and the gamma factor (all $\lambda_j=\tfrac12$ here) are invariants of the series (Kaczorowski--Perelli \cite{kp}). So the data in (B) must agree with these. The coefficients are real, so $\varepsilon=\pm1$. Lemma~\ref{fe} below shows by a rigorous computation that $\varepsilon=+1$ is impossible.
+\end{proof}
+
+\begin{remark}
+This argument combines the Lean statements with classical theory; the combination has not itself been formalized. Independently, Lemma~\ref{fe} checks the functional equation numerically for $N=2^2p_0$, the gamma factor above and $\varepsilon=-1$. It also rules out, rigorously, every other conductor $2^ep_0$ with $0\le e\le6$ and either sign, and three alternative Euler factors at $2$. A wrong parameter would show up as a nonzero defect.
+\end{remark}
+
+\section{The computation}
+
+\subsection{Coefficients}
+For each prime $3\le p\le 60000$ we counted $\#C(\F_p)$ with a C program that, for each $w\in\mathbb{P}^1(\F_p)$, counts the distinct roots in $\mathbb{P}^1(\F_p)$ of the binary cubic $G(\,\cdot\,,w)$ (via $\gcd(f,x^p-x)$). It agrees with brute force for $p\le200$. For $p^k\le60000$ with $k=2,3,4$ we counted $\#C(\F_{p^k})$ in PARI/GP \cite{pari} over $\F_{p^k}$, and the counts over $\F_p$ for $p\le150$ were cross-checked between the two programs. For $p\le13$ these give the full degree-$8$ $L$-polynomial. At $p=5$ and $p=7$ it equals Stoll's \cite[proof of Lemma~2]{stoll}:
+\begin{align*}
+P_5(T)&=1+3T+6T^2+6T^3-8T^4+30T^5+150T^6+375T^7+625T^8,\\
+P_7(T)&=1+7T+28T^2+94T^3+276T^4+658T^5+1372T^6+2401T^7+2401T^8.
+\end{align*}
+For larger $p$ we only need $a_{p^j}$ for $p^j\le60000$, which Newton's identities give from the first $j$ point counts. At $2$ we use Stoll's Euler factor. The prime $p_0$ exceeds the range, so its factor is not needed. Every $|a_p|$ satisfies the Weil bound. The first coefficients are
+\[
+a_1,\dots,a_{12}=1,-4,-5,6,-3,20,-7,0,10,12,-6,-30.
+\]
+
+\subsection{The formula}
+Put $A=\sqrt{N_J}/(2\pi)^4$ and $\Lambda(s)=A^s\Gamma(s)^4L(J,s)$ (this differs from Proposition~\ref{params} by the constant $16$). The Euler product converges absolutely for $\operatorname{Re}s>3/2$. Shifting the contour of $\frac{1}{2\pi i}\int\Lambda(z)\,\frac{dz}{z-s}$ from $\operatorname{Re}z=c>3/2$ to $\operatorname{Re}z=2-c$ and using $\Lambda(z)=\varepsilon\Lambda(2-z)$ gives
+\[
+\Lambda(s)=\sum_{n\ge1}a_n\bigl(f_n(s)+\varepsilon f_n(2-s)\bigr),\qquad f_n(s)=\frac{1}{2\pi i}\int_{(c)}\Gamma(z)^4\Bigl(\frac An\Bigr)^z\frac{dz}{z-s}.
+\]
+With $\varepsilon=-1$ this gives
+\[
+\Lambda'''(1)=12\sum_{n\ge1}a_n\,F_4(A/n),\qquad \Lambda'(1)=2\sum_{n\ge1}a_n\,F_2(A/n),\qquad F_m(X)=\frac{1}{2\pi i}\int_{(2)}\Gamma(z)^4X^z\frac{dz}{(z-1)^m}.
+\]
+\paragraph{Evaluating $F_m$.} Closing the contour to the left, $F_m(X)$ is the sum of the residues at $z=1$ and $z=-k$, $k\ge0$. With $z=-k+t$ we have $\Gamma(z)^4=t^{-4}\Gamma(1+t)^4\prod_{j=1}^k(t-j)^{-4}$, so each residue is $X^{-k}$ times a cubic polynomial in $\log X$. Its coefficients come from the Taylor series of $\Gamma(1+t)$ (through $\gamma$ and $\zeta(2),\zeta(3)$). We sum $k\le80$ in ball arithmetic (Arb via python-flint \cite{flint}, $320$ bits). The rest is bounded by Cauchy's estimate on $|t|=\tfrac12$, using $|\Gamma(1+t)|\le\Gamma(\tfrac12)$ there:
+\[
+|\mathrm{Res}_{z=-k}|\le X^{-k}\,\frac{8\pi^2e^{|\log X|}}{\prod_{j=1}^k(j-\tfrac12)^4\,(k+\tfrac12)^m},
+\]
+which decreases geometrically for $k>80$ in our range of $X$. As an independent check, $F_4$ was also computed by rigorous numerical integration on $\operatorname{Re}z=2$ at $X=A,A/7,A/300$. The two methods agree to all $15$ digits printed.
+
+\paragraph{The tail.} We use $|a_n|\le d_8(n)\sqrt n$, which holds at all primes, including $2$ and $p_0$. We also use $|F_m(X)|\le X^c\Gamma(c)^4c/(4(c-1)^m)$ for $c>1$, from $|\Gamma(c+iy)|^2\le\Gamma(c)^2/(1+y^2/c^2)$. Together these bound the terms with $n>M=60000$ by
+\[
+\frac{\Gamma(c)^4\,c}{4(c-1)^m}\,A^c\,\zeta(2)^8\,M^{5/2-c},
+\]
+minimized over integers $6\le c<60$.
+
+\subsection{Results}
+\begin{theorem}\label{num}
+With the data above,
+\[
+\Lambda'''(1)=3.039902453\ldots\pm8.9\cdot10^{-10},\qquad \frac{\Lambda'''(1)}{A}=0.836013594\ldots\pm4.1\cdot10^{-10},\qquad |\Lambda'(1)|\le1.5\cdot10^{-8}.
+\]
+\end{theorem}
+
+Since $A^s\Gamma(s)^4$ is analytic and nonzero near $s=1$, $\Lambda'''(1)\neq0$ gives $\operatorname{ord}_{s=1}L(J,s)\le3$. (By (A) and $\operatorname{rank}J(\Q)\ge3$ the order is exactly $3$, so $L'''(J,1)=\Lambda'''(1)/A$, in agreement with Stoll's $0.83601$. The vanishing of $\Lambda'(1)$ to $1.5\cdot10^{-8}$ is a further consistency check.)
+
+\begin{lemma}\label{fe}
+Let $\theta(t)=\sum_na_n\varphi(nt)$, where $\varphi$ is the inverse Mellin transform of $\Gamma(s)^4$. The functional equation is equivalent to $\theta(1/(A^2t))=\varepsilon A^2t^2\theta(t)$. At $t=1/(1.2A)$:
+\begin{itemize}
+\item[\textup{(i)}] with $N=2^2p_0$ and $\varepsilon=-1$, the defect $\theta(1.2/A)-\varepsilon\,\theta(1/(1.2A))/1.44$ is $0$ to within its error bound;
+\item[\textup{(ii)}] with $\varepsilon=+1$, or with $N=2^ep_0$ for $e\in\{0,1,3,4,5,6\}$ and either sign, or with Euler factor at $2$ equal to $(1+T+2T^2)^2(1-T)^2$, $(1+T+2T^2)^2$ or $(1+T+2T^2)^2(1-T^2)$, the defect excludes $0$ rigorously.
+\end{itemize}
+\end{lemma}
+The values are in Table~\ref{tab:fe}. $\varphi$ is computed from the same residues as $F_m$, with the same kind of error bounds.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llll l}
+$N$ & $\varepsilon$ & Euler factor at $2$ & defect at $t=1/(1.2A)$ & \\ \hline
+$2^2p_0$ & $-1$ & Stoll & $0\pm7.4\cdot10^{-7}$ \ (with $n\le60000$: $0\pm8.0\cdot10^{-11}$) & consistent \\
+$2^2p_0$ & $+1$ & Stoll & $-0.015454\pm8.9\cdot10^{-7}$ & excluded \\
+$2^0p_0$ & $-1$ & Stoll & $-0.0252813\pm3.7\cdot10^{-8}$ & excluded \\
+$2^0p_0$ & $+1$ & Stoll & $-0.00494391\pm2.7\cdot10^{-9}$ & excluded \\
+$2^1p_0$ & $-1$ & Stoll & $-0.0197429\pm3.8\cdot10^{-8}$ & excluded \\
+$2^1p_0$ & $+1$ & Stoll & $-0.0098814\pm4.0\cdot10^{-8}$ & excluded \\
+$2^3p_0$ & $-1$ & Stoll & $0.0395\pm2.6\cdot10^{-5}$ & excluded \\
+$2^3p_0$ & $+1$ & Stoll & $-0.0198\pm4.9\cdot10^{-5}$ & excluded \\
+$2^4p_0$ & $-1$ & Stoll & $0.101\pm2.9\cdot10^{-4}$ & excluded \\
+$2^4p_0$ & $+1$ & Stoll & $-0.020\pm3.9\cdot10^{-4}$ & excluded \\
+$2^5p_0$ & $-1$ & Stoll & $0.18\pm2.6\cdot10^{-3}$ & excluded \\
+$2^5p_0$ & $+1$ & Stoll & $-0.01\pm3.7\cdot10^{-3}$ & excluded \\
+$2^6p_0$ & $-1$ & Stoll & $0.3\pm0.053$ & excluded \\
+$2^6p_0$ & $+1$ & Stoll & $0.0075\pm4.3\cdot10^{-5}$ \ ($n\le60000$) & excluded \\
+$2^2p_0$ & $-1$ & $(1+T+2T^2)^2(1-T)^2$ & $-0.278461\pm8.9\cdot10^{-7}$ & excluded \\
+$2^2p_0$ & $+1$ & $(1+T+2T^2)^2(1-T)^2$ & $-0.007347\pm7.9\cdot10^{-7}$ & excluded \\
+$2^2p_0$ & $-1$ & $(1+T+2T^2)^2$ & $-0.067082\pm7.5\cdot10^{-7}$ & excluded \\
+$2^2p_0$ & $+1$ & $(1+T+2T^2)^2$ & $-0.024873\pm7.6\cdot10^{-7}$ & excluded \\
+$2^2p_0$ & $-1$ & $(1+T+2T^2)^2(1-T^2)$ & $-0.092622\pm8.8\cdot10^{-7}$ & excluded \\
+$2^2p_0$ & $+1$ & $(1+T+2T^2)^2(1-T^2)$ & $-0.020746\pm7.6\cdot10^{-7}$ & excluded \\
+\end{tabular}
+\caption{Functional-equation test (Lemma~\ref{fe}). Sums over $n\le20000$ with rigorous tail bounds, except where marked. ``Stoll'' is $(1+T+2T^2)^2(1+T)^2$.}\label{tab:fe}
+\end{table}
+
+\section{Proof of Theorem~\ref{main}}
+By (B) and Proposition~\ref{params}, $L(J,s)$ continues to an entire function with the standard functional equation. This is (H1), and it justifies the formula above. By Theorem~\ref{num}, $\operatorname{ord}_{s=1}L(J,s)\le3$. The function $L(J,s)$ is analytic near $s=1$ and equals the Euler product for $\operatorname{Re}s>3/2$. So (A) applies and gives $\operatorname{rank}J(\Q)=\operatorname{ord}_{s=1}L(J,s)\le3$; with \cite[Lemma~4]{stoll}, $\operatorname{rank}J(\Q)=3$. Then \cite[Theorem~6]{stoll} gives $C(\Q)=\{P_0,\dots,P_9\}$, and no rational $6$-cycle exists.
+
+(In (B) the factor at $\ell$ is only bounded, not identified. It has no effect on the computation: take $\ell>60000$ a prime of good reduction. Then the coefficients $a_n$ with $n\le60000$ are the true ones, and the tail bound still holds because the factor's roots have absolute value $\le1$. The function of (B) and the true $L(J,s)$ differ by a ratio of finite Euler factors at $\ell$ that is analytic and nonzero near $s=1$, so their orders of vanishing at $s=1$ agree. If the factor at $\ell$ lacked a root of the true one, $\xi$ would vanish on $\operatorname{Re}s=0$, against the clause that all its zeros lie on $\operatorname{Re}s=\tfrac12$.)
+
+\section{What this rests on}\label{sec:rests}
+\begin{itemize}
+\item \textbf{Two unrefereed Lean developments.} OpenAI's Birch and Swinnerton-Dyer theorem (A) and the Hasse--Weil theorem of \texttt{constantterm/gln} (B). Machine checks confirm that the proofs match their Lean statements, not that the statements mean what their names say. The 37\,779-line statement file of \cite{gln} defines its own objects.
+\item \textbf{Proposition~\ref{params}.} It combines Lean statements with classical facts (local Langlands preserves conductors; invariance of conductor and gamma factor). This step is not formalized. Lemma~\ref{fe} confirms the parameters numerically.
+\item \textbf{Stoll's paper} \cite{stoll}, refereed: the model, the conductor and Euler factor at $2$ (from the minimal regular model), the rank-$3$ subgroup, and the Chabauty argument at $p=5$. These were computed in Magma; we did not redo them. Our Euler factors at $5$ and $7$ agree with his.
+\item \textbf{Our computation:} exact point counts and rigorous ball arithmetic. Scripts: \texttt{scripts/poonen\_period6/} in the repository.
+\end{itemize}
+Poonen's conjecture for $N\ge7$ remains open; Stoll explains why $X_0^{\mathrm{dyn}}(7)$, of genus $16$ with a $35$-digit bad prime, is far out of reach of this method \cite[\S5]{stoll}.
+
+\paragraph{Acknowledgement.} The computation and this text were prepared with the assistance of Claude (Anthropic).
+
+\begin{thebibliography}{99}
+\bibitem{fps} E.~V.~Flynn, B.~Poonen and E.~F.~Schaefer, Cycles of quadratic polynomials and rational points on a genus-2 curve, \emph{Duke Math.\ J.} 90 (1997), 435--463.
+\bibitem{flint} F.~Johansson et al., Arb / FLINT, and python-flint 0.9.0.
+\bibitem{gln} Anonymous (\texttt{constantterm}), Lean library \texttt{gln}, \url{https://github.com/constantterm/gln}, commit \texttt{9924a353b}, 29 December 2026.
+\bibitem{kp} J.~Kaczorowski and A.~Perelli, On the structure of the Selberg class, I: $0\le d\le1$, \emph{Acta Math.} 182 (1999), 207--241.
+\bibitem{morton} P.~Morton, Arithmetic properties of periodic points of quadratic maps, II, \emph{Acta Arith.} 87 (1998), 89--102.
+\bibitem{oai} OpenAI, \url{https://github.com/openai/math}, family 387 (25 December 2026), \texttt{lean/\allowbreak ComparatorChallenges/\allowbreak NumberFieldBSD.lean}.
+\bibitem{pari} The PARI Group, PARI/GP (via cypari2 2.2.0).
+\bibitem{poonen} B.~Poonen, The classification of rational preperiodic points of quadratic polynomials over $\Q$: a refined conjecture, \emph{Math.\ Z.} 228 (1998), 11--29.
+\bibitem{stoll} M.~Stoll, Rational $6$-cycles under iteration of quadratic polynomials, \emph{LMS J.\ Comput.\ Math.} 11 (2008), 367--380; arXiv:0803.2836.
+\bibitem{suthbsd} A.~V.~Sutherland, Lean proofs of the Birch and Swinnerton-Dyer and Sato--Tate conjectures for abelian varieties over number fields: verification files, \url{https://math.mit.edu/~drew/full-bsd}.
+\bibitem{suthgln} A.~V.~Sutherland, verification page for \texttt{constantterm/gln}, \url{https://math.mit.edu/~drew/gln/}, updated 29 December 2026.
+\end{thebibliography}
+\end{document}
