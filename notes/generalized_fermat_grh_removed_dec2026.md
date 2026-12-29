@@ -1,6 +1,6 @@
 # Four generalized Fermat equations whose GRH hypothesis is now discharged
 
-Mark Vladimir Prizmic, 29 December 2026
+Mark Vladimir Prizmic, 29 December 2026 · archived at [doi:10.5281/zenodo.25756309](https://doi.org/10.5281/zenodo.25756309)
 
 ## Statement
 
