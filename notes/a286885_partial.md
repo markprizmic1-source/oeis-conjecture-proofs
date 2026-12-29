@@ -1,6 +1,6 @@
 # A286885 (Sun): 6n+1 = x² + 3y² + 54z². Partial results
 
-> **Superseded (30 Nov 2026):** the conjecture is now proved **assuming GRH**. See [`paper/a286885_ternary_grh.pdf`](../paper/a286885_ternary_grh.pdf). This note is kept for its record of the elementary approaches that fail.
+> **Superseded (30 Nov 2026; updated 29 Dec 2026):** the conjecture is now proved: assuming GRH (30 Nov), and since 29 Dec using the Lean proofs of GRH for Dirichlet L-functions and of RH for elliptic curves over Q. See [`paper/a286885_ternary_grh.pdf`](../paper/a286885_ternary_grh.pdf). This note is kept for its record of the elementary approaches that fail.
 
 **Status (29 Nov): not proved.** This note records verification to 10¹², the genus structure, an exact identity reducing the conjecture to a counting inequality, and an asymptotic (ineffective) result from the literature. It also explains why the elementary methods that worked for Sun's neighbouring forms fail here.
 

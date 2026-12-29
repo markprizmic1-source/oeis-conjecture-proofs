@@ -16,7 +16,7 @@ These are the results with full papers or long write-ups, mostly from November 2
 - [Bala periodicity for A179929, A276371, A365777, A365782, A365794 (with a counterexample at k = 4)](#bala-periodicity-for-a179929-a276371-a365777-a365782-a365794-with-a-counterexample-at-k--4)
 - [Plane-partition congruences (A049505, A005157; also A008793): independent proofs](#plane-partition-congruences-a049505-a005157-also-a008793-independent-proofs)
 - [A262242 and A117547: Barker's conjectures, via exponential Diophantine equations](#a262242-and-a117547-barkers-conjectures-via-exponential-diophantine-equations)
-- [A286885 (Sun): 6n+1 = x²+3y²+54z². Proved under GRH; verified unconditionally to 2.1·10¹²](#a286885-sun-6n1--x²3y²54z²-proved-under-grh-verified-unconditionally-to-2110¹²)
+- [A286885 (Sun): 6n+1 = x²+3y²+54z². Proved, using the Lean proofs of Dirichlet GRH and of RH for elliptic curves](#a286885-sun-6n1--x²3y²54z²-proved-using-the-lean-proofs-of-dirichlet-grh-and-of-rh-for-elliptic-curves)
 - [A193236, A193237, A202210, A111984, A202438: Bala's mod 5 / mod 7 congruences (independent proof; Lean proofs already in open-math-agents)](#a193236-a193237-a202210-a111984-a202438-balas-mod-5--mod-7-congruences-independent-proof-lean-proofs-already-in-open-math-agents)
 - [A007820: m² divides S(2m, m) for odd m (Bala's conjecture; independent proof, first proved in Lean in open-math-agents)](#a007820-m²-divides-s2m-m-for-odd-m-balas-conjecture-independent-proof-first-proved-in-lean-in-open-math-agents)
 - [Bala's fractional-factorial integrality conjectures: 24 OEIS entries, plus A324478 (independent proofs; Lean proofs already in open-math-agents)](#balas-fractional-factorial-integrality-conjectures-24-oeis-entries-plus-a324478-independent-proofs-lean-proofs-already-in-open-math-agents)
@@ -147,13 +147,14 @@ Write-up: [`notes/a262242_a117547.md`](../notes/a262242_a117547.md). Script: `sc
 
 The deep inputs are published theorems; the reductions and finite checks are ours. As of 29 Nov 2026, neither OEIS page cites a proof, and both are listed as open in [open-math-agents](https://github.com/lefttosolve2/open-math-agents).
 
-## A286885 (Sun): 6n+1 = x²+3y²+54z². Proved under GRH; verified unconditionally to 2.1·10¹²
+## A286885 (Sun): 6n+1 = x²+3y²+54z². Proved, using the Lean proofs of Dirichlet GRH and of RH for elliptic curves
 
 Paper: [`paper/a286885_ternary_grh.pdf`](../paper/a286885_ternary_grh.pdf). Code: `scripts/a286885/`.
 
 - **Exact formula.** The genus of the form has two classes. Together with Siegel's formula for x²+3y²+6z², this gives, for squarefree N ≡ 1 (mod 6), r(N) = (2/3)(h(−8N) + c(N)).
 - **The cusp part.** c(N) is the coefficient of a weight-3/2 Hecke eigenform whose Shimura lift is the elliptic curve **54b1**. By Waldspurger's theorem, c(N)² = κ√N·L(1, E⊗χ₋₈N), with κ = 1.551740553690…
 - **Conditional theorem.** Combine Chandee's explicit GRH bound for L(1, E⊗χ) with the Lamzouri–Li–Soundararajan explicit GRH lower bound for L(1, χ), coupled through the shared χ(p). Then every squarefree N ≥ 1.25·10⁹ is represented, and the bound is in fact effective from about 4·10⁵. Together with the verification to 2.1·10¹², this proves the conjecture **assuming GRH** for L(s, χ₋₈N) and L(s, E⊗χ₋₈N).
+- **The hypotheses are now theorems (29 Dec 2026).** GRH for Dirichlet L-functions, including RH, is Alpöge's Lean proof (Nov 2026). The twist of 54b1 by −8N is an elliptic curve over Q, so RH for L(s, E⊗χ₋₈N) is OpenAI's Lean theorem `OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis` (19 Dec 2026; Sutherland's checks pass). Neither has been refereed. The Waldspurger constant κ is now enclosed rigorously by ball arithmetic (`scripts/a286885/kappa_certify.py`).
 - **Unconditional results.** The conjecture is verified for all 6n+1 ≤ 2.1·10¹² (3.5·10¹¹ values, z ≤ 68), and holds for all sufficiently large n by Duke–Schulze-Pillot.
 
 Related work: as of 30 Nov 2026, [open-math-agents](https://github.com/lefttosolve2/open-math-agents) has unconditional Lean reductions for A286885 (credited to @dogaozden). They cover prime 6n+1, which equal x²+3y² with z=0, and composite 6n+1 with n ≤ 2000; the general case is marked open there.

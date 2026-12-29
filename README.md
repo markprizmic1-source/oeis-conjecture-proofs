@@ -106,7 +106,7 @@ We also disproved one conjecture outside the OEIS: Wang–Zhu Conjecture 5.2 ([d
 - **[A333593](https://oeis.org/A333593):** a full proof of Bala's supercongruence a(mp^r) ≡ a(mp^{r−1}) (mod p^{3r}), together with his two-parameter family. [Paper](paper/a333593_supercongruence.pdf)
 - **[A244973](https://oeis.org/A244973):** Sun's (pn)³ supercongruence for all n. The last step uses Coleman integration. [Write-up](notes/a244973_full_proof.md)
 - **[A357508](https://oeis.org/A357508) family, and A352655, A357506, A357507:** Bala's p^{3r+3} supercongruences for every p ≥ 5 and r ≥ 2. [Write-up](notes/bala_p3r3_supercongruences.md)
-- **[A286885](https://oeis.org/A286885):** Sun's 6n+1 = x²+3y²+54z², proved under GRH and verified unconditionally to 2.1·10¹². [Paper](paper/a286885_ternary_grh.pdf)
+- **[A286885](https://oeis.org/A286885):** Sun's 6n+1 = x²+3y²+54z², proved (Dec 29 2026), using the Lean proofs of GRH for Dirichlet L-functions (Alpöge) and of RH for elliptic curves over Q (OpenAI); verified independently of these to 2.1·10¹². [Paper](paper/a286885_ternary_grh.pdf)
 - **[A228143](https://oeis.org/A228143):** positivity of Sun's Hankel determinants for the ζ(2)-Apéry numbers. [Write-up](notes/a228143_apery_hankel.md)
 - **[A232686](https://oeis.org/A232686) and [A233319](https://oeis.org/A233319):** Hanna's infinite families of congruences (2^k and 3^k), for all k. [Write-up](notes/dec2026/A232686.md)
 - **Propp's 2-adic conjectures for Aztec diamonds (Integers 2023):**

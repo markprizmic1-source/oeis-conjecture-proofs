@@ -10,9 +10,9 @@
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 
-\title{Sun's conjecture $6n+1=x^2+3y^2+54z^2$ (OEIS A286885)\\ holds under GRH}
+\title{Sun's conjecture $6n+1=x^2+3y^2+54z^2$ (OEIS A286885)}
 \author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
-\date{November 2026; revised 10 December 2026}
+\date{November 2026; revised 29 December 2026}
 
 \begin{document}
 \maketitle
@@ -20,32 +20,47 @@
 \begin{abstract}
 Z.-W.~Sun conjectured in 2017 (OEIS A286885) that every positive integer of the form $6n+1$ can be written as $x^2+3y^2+54z^2$ with $x,y,z\in\mathbb Z$. The form is not regular: its genus contains a second class, and the two classes lie in the same spinor genus. Elementary methods therefore do not apply.
 
-We prove the conjecture assuming the Generalized Riemann Hypothesis for the Dirichlet $L$-functions $L(s,\chi_{-8N})$ and for the quadratic twists $L(s,E\otimes\chi_{-8N})$ of the elliptic curve $E=\texttt{54b1}$. The proof combines four ingredients:
+We prove the conjecture. The argument needs the Riemann Hypothesis for $\zeta(s)$, for the Dirichlet $L$-functions $L(s,\chi_{-8N})$, and for the quadratic twists $L(s,E\otimes\chi_{-8N})$ of the elliptic curve $E=\texttt{54b1}$. The first two are covered by Alp\"oge's Lean proof (November 2026) and the third by OpenAI's Lean proof of the Riemann Hypothesis for elliptic curves over $\mathbb Q$ (December 2026). Both have passed independent machine checks; neither has been refereed. The proof combines four ingredients:
 \begin{itemize}
 \item an exact identity $r_1(N)=\tfrac23\bigl(h(-8N)+c(N)\bigr)$ for squarefree $N\equiv1\pmod 6$;
 \item Waldspurger's theorem, giving $c(N)^2=\kappa\sqrt N\,L(1,E\otimes\chi_{-8N})$;
-\item Chandee's explicit GRH bound for $L$-functions on the critical line, coupled through the common character $\chi_{-8N}$ with the explicit GRH lower bound for $L(1,\chi)$ of Lamzouri, Li and Soundararajan, which makes the conditional argument effective from $N\approx4\cdot10^5$;
+\item Chandee's explicit GRH bound for $L$-functions on the critical line, coupled through the common character $\chi_{-8N}$ with the explicit GRH lower bound for $L(1,\chi)$ of Lamzouri, Li and Soundararajan, which makes the argument effective from $N\approx4\cdot10^5$;
 \item a computer verification of all $N\equiv1\pmod 6$ up to $2.1\cdot10^{12}$.
 \end{itemize}
-Apart from GRH, the argument uses one numerically determined input: the Waldspurger constant $\kappa$ of Section~4, computed to $38$ digits.
+The Waldspurger constant $\kappa$ of Section~4 is enclosed rigorously by ball arithmetic.
 
-Unconditionally, the conjecture holds for all $6n+1\le2.1\cdot10^{12}$ and for all sufficiently large $n$, by Duke--Schulze-Pillot.
+Independently of these Lean proofs, the conjecture holds for all $6n+1\le2.1\cdot10^{12}$ and for all sufficiently large $n$, by Duke--Schulze-Pillot.
 \end{abstract}
 
 \section{Statement}
 Let $f_1=x^2+3y^2+54z^2$, and let $r_1(N)$ denote the number of representations of $N$ by $f_1$.
 
 \begin{theorem}\label{main}
-Assume GRH for $L(s,\chi_{-8N})$ and for $L(s,E\otimes\chi_{-8N})$, where $E$ is the elliptic curve \texttt{54b1}: $y^2+xy+y=x^3-x^2+x-1$ and $N$ runs over squarefree $N\equiv1\pmod6$. Then $r_1(6n+1)>0$ for every $n\ge0$.
+Assume RH, and GRH for $L(s,\chi_{-8N})$ and for $L(s,E\otimes\chi_{-8N})$, where $E$ is the elliptic curve \texttt{54b1}: $y^2+xy+y=x^3-x^2+x-1$ and $N$ runs over squarefree $N\equiv1\pmod6$. Then $r_1(6n+1)>0$ for every $n\ge0$.
 \end{theorem}
 
-\begin{theorem}[unconditional]\label{uncond}
+\begin{corollary}\label{sun}
+Sun's conjecture is true: every positive integer $6n+1$ is of the form $x^2+3y^2+54z^2$ with $x,y,z\in\mathbb Z$.
+\end{corollary}
+\begin{proof}
+The hypotheses of Theorem~\ref{main} are now theorems.
+\begin{itemize}
+\item GRH for Dirichlet $L$-functions, including RH, was proved in Lean by Alp\"oge \cite{alp}.
+\item The quadratic twist of $E$ by $-8N$ is again an elliptic curve over $\mathbb Q$, and its $L$-function is $L(s,E\otimes\chi_{-8N})$. The Riemann Hypothesis for every elliptic curve over $\mathbb Q$ is the Lean theorem \texttt{OAI.NumberTheory.EllipticCurve.LSeries.riemann\_hypothesis} \cite{oai}: every zero of the completed $L$-function has real part $1$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{sun} is exactly as reliable as \cite{alp} and \cite{oai}. Sutherland reports that the elliptic-curve statement extracted from OpenAI's proof passed all of his checks \cite{suth}. We have not rebuilt either library ourselves. Theorem~\ref{main} and Theorem~\ref{uncond} do not depend on them.
+\end{remark}
+
+\begin{theorem}[independent of GRH]\label{uncond}
 $r_1(6n+1)>0$ for all $6n+1\le 2.1\cdot10^{12}$. Moreover $r_1(6n+1)>0$ for all sufficiently large $n$, with an ineffective bound.
 \end{theorem}
 
 The strategy is that of Ono and Soundararajan for Ramanujan's form $x^2+y^2+10z^2$ \cite{os}: an exact genus formula, Waldspurger's theorem, explicit GRH bounds, and a finite computation.
 
-As far as we could find, no proof of Sun's conjecture has been published. The papers of Wu--Sun \cite{wusun} and Hejda--Kala \cite{hk} linked from A286885 do not prove this case. The collaborative project open-math-agents has partial Lean formalizations of reductions of the conjecture (problem \texttt{oeis-a286885} and its sub-steps at \url{https://lefttosolve.com}), but, as of 10 December 2026, no complete proof.
+As far as we could find, no proof of Sun's conjecture has been published. The papers of Wu--Sun \cite{wusun} and Hejda--Kala \cite{hk} linked from A286885 do not prove this case. The collaborative project open-math-agents has partial Lean formalizations of reductions of the conjecture (problem \texttt{oeis-a286885} and its sub-steps at \url{https://lefttosolve.com}), but we know of no complete proof there.
 
 Throughout, $L=\langle1,3,6\rangle=x^2+3y^2+6z^2$. Lattice computations use PARI/GP \cite{pari}. Scripts are in \texttt{scripts/a286885/} of the repository.
 
@@ -107,15 +122,22 @@ $\theta_{f_1}-\theta_{f_2}=\sum c(N)q^N$ is a cusp form in $S_{3/2}(\Gamma_0(216
 
 By exact linear algebra in this space, it is an eigenform of $T(p^2)$ with eigenvalue $a_p(E)$ for $p=5,7,11,13$, where $E=\texttt{54b1}$. Among weight-$2$ newforms of level dividing $108$, namely \texttt{27a}, \texttt{36a}, \texttt{54a}, \texttt{54b} and \texttt{108a}, only \texttt{54b} has $a_5=-3$. Unary theta series have $T(p^2)$-eigenvalues $\pm(1+p)$. Hence $\sum c(N)q^N$ lies in the $E$-isotypic subspace; indeed all its Shimura lifts are multiples of $f_E(z)+2f_E(2z)$.
 
-By Waldspurger's theorem \cite{wald}, $c(N)^2/(\sqrt N\,L(1,E\otimes\chi_{-8N}))$ is constant on each class of squarefree $N$ modulo squares in $\mathbb Q_2^\times$ and $\mathbb Q_3^\times$. Our $N$ fill four classes, $N\bmod 8\in\{1,3,5,7\}$, since $N\equiv1\pmod3$ is a $3$-adic square. In each class we computed the ratio to $38$ digits. The same value occurs in every class:
+By Waldspurger's theorem \cite{wald}, $c(N)^2/(\sqrt N\,L(1,E\otimes\chi_{-8N}))$ is constant on each class of squarefree $N$ modulo squares in $\mathbb Q_2^\times$ and $\mathbb Q_3^\times$. Our $N$ fill four classes, $N\bmod 8\in\{1,3,5,7\}$, since $N\equiv1\pmod3$ is a $3$-adic square. The same constant occurs in every class:
 \[
 c(N)^2=\kappa\sqrt N\,L(1,E\otimes\chi_{-8N}),\qquad \kappa=1.5517405536905559092101871869561312147\ldots
 \]
 (It was checked at $N=7,31,37,43,55,61,67,73,79,1009,2011,3001$ and at $40$ random squarefree $N<6\cdot10^4$.) The twist has conductor $q_E=1728N^2$.
 
-\begin{remark}
-The constant $\kappa$ and the identification of the twisting character are determined numerically, to $38$ digits. Waldspurger's theorem guarantees that such a constant exists on each class. We use only $\kappa\le1.5517405537$.
-\end{remark}
+\begin{lemma}\label{kap}
+In each of the four classes, $\kappa=1.551740553690555909210187186\ldots$; in particular $\kappa\le1.5517405537$.
+\end{lemma}
+\begin{proof}
+On each class $\kappa$ is fixed by a single $N$ with $c(N)\ne0$. For such $N$ we have $L(1,E\otimes\chi_{-8N})\neq0$, so the root number is $+1$ and
+\[
+L(1,E\otimes\chi_{-8N})=2\sum_{n\ge1}\frac{a_n(E)\chi_{-8N}(n)}{n}\,e^{-2\pi n/\sqrt{q_E}} .
+\]
+Since $|a_n|\le d(n)\sqrt n\le2n$, the terms with $n>M$ contribute at most $4\rho^{M+1}/(1-\rho)$, where $\rho=e^{-2\pi/\sqrt{q_E}}$. With $M=60000$, ball arithmetic encloses $\kappa$ to within $4\cdot10^{-30}$ at two values of $N$ in each class: $N=73,97$ (class $1$), $43,67$ (class $3$), $37,61$ (class $5$) and $7,31$ (class $7$). The script is \texttt{kappa\_certify.py}.
+\end{proof}
 
 \section{Analytic bounds (GRH)}
 If $L(1,E\otimes\chi_{-8N})=0$, then $c(N)=0$ and $r_1(N)=\tfrac23h(-8N)>0$; this happens, for example, at $N=8137$. Otherwise, combining Corollary~\ref{formula}, the class number formula $h(-8N)=\sqrt{8N}\,L(1,\chi_{-8N})/\pi$ (here $-8N$ is a fundamental discriminant) and Waldspurger's formula: if $r_1(N)=0$, then
@@ -155,19 +177,19 @@ The program agrees with brute force below $2\cdot10^5$. With $54$ replaced by $1
 
 Together with \S5 this proves Theorem~\ref{main}. The unconditional tail statement of Theorem~\ref{uncond} is Duke--Schulze-Pillot \cite{dsp}: the genus has one spinor genus and $\gcd(N,6)=1$.
 
-\begin{remark}
-On 20 November 2026 L.~Alpöge released a Lean proof of GRH for Dirichlet $L$-functions, which the Lean FRO and the Mathlib Initiative certified on 21 November 2026. That covers the hypothesis on $L(s,\chi_{-8N})$. GRH for the twists $L(s,E\otimes\chi_{-8N})$ remains open, and it is needed for Chandee's bound, so Theorem~\ref{main} remains conditional.
-\end{remark}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{alp} L.~Alp\"oge, with Claude, Lean proof of the Riemann Hypothesis and of GRH for Dirichlet $L$-functions, 20 November 2026, \url{https://alpo.ge/remark.pdf}; repository \url{https://github.com/leanprover-community/riemann-hypothesis}.
 \bibitem{chandee} V.~Chandee, Explicit upper bounds for $L$-functions on the critical line, \emph{Proc.\ AMS} 137 (2009), 4049--4063; arXiv:0906.4177.
 \bibitem{dsp} W.~Duke and R.~Schulze-Pillot, Representation of integers by positive ternary quadratic forms and equidistribution of lattice points on ellipsoids, \emph{Invent.\ Math.} 99 (1990), 49--57.
 \bibitem{lls} Y.~Lamzouri, X.~Li and K.~Soundararajan, Conditional bounds for the least quadratic non-residue and related problems, \emph{Math.\ Comp.} 84 (2015), 2391--2412.
+\bibitem{oai} OpenAI, Lean proof of the Riemann Hypothesis for elliptic curves over $\mathbb Q$, 19 December 2026, \url{https://github.com/openai/math}, \texttt{lean/ComparatorChallenges/EllipticCurveRiemannHypothesis.lean}.
 \bibitem{os} K.~Ono and K.~Soundararajan, Ramanujan's ternary quadratic form, \emph{Invent.\ Math.} 130 (1997), 415--454.
 \bibitem{pari} The PARI Group, PARI/GP, version 2.19.1 (via cypari2).
 \bibitem{sun} Z.-W.~Sun, OEIS A286885 (2017).
 \bibitem{hk} T.~Hejda and V.~Kala, Ternary quadratic forms representing arithmetic progressions, arXiv:1906.02538 (2019).
 \bibitem{wusun} H.-L.~Wu and Z.-W.~Sun, Arithmetic progressions represented by diagonal ternary quadratic forms, arXiv:1811.05855 (2018).
+\bibitem{suth} A.~V.~Sutherland, Verification files for Lean proofs of the weak Birch and Swinnerton-Dyer conjecture and related results, updated 24 December 2026, \url{https://math.mit.edu/~drew/openai-bsd/}.
 \bibitem{wald} J.-L.~Waldspurger, Sur les coefficients de Fourier des formes modulaires de poids demi-entier, \emph{J.\ Math.\ Pures Appl.} 60 (1981), 375--484.
 \end{thebibliography}
 \end{document}
