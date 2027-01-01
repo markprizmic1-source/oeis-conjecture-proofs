@@ -1,0 +1,269 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\-}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Hh}{\dot H^{1/2}}
+\DeclareMathOperator{\Tmax}{T_{max}}
+
+\title[Minimal blowup data for Navier--Stokes]{Minimal critical blowup data for the\\ three-dimensional Navier--Stokes equations exist,\\ granting OpenAI's unforced blowup theorem}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{31 December 2026}
+
+
+\begin{document}
+\begin{abstract}
+Rusin and \v{S}ver\'ak proved that if some initial velocity in $\Hh(\R^3)$
+leads to a finite-time singularity of the Navier--Stokes equations, then
+there are singularity-generating data of least $\Hh$ norm, and that the set
+of such data is compact modulo scaling and translation. Jia and \v{S}ver\'ak
+proved the same in $L^3(\R^3)$. On 31 December 2026 OpenAI released a
+preprint, not yet refereed, proving that smooth, compactly supported,
+divergence-free initial velocities can blow up in finite time without
+forcing. We check that its statement meets the hypotheses of both theorems.
+Granting it, minimal blowup data exist in $\Hh$ and in $L^3$, the two sets
+of minimal data are nonempty and compact modulo the symmetries, and
+$\rho_{\max}(L^3)<\|a_*\|_{L^3}$ for OpenAI's blowup datum $a_*$. The
+argument is short. Its only content is the matching of solution concepts.
+\end{abstract}
+\maketitle
+
+\section{The two conditional theorems}
+
+We consider the unforced Navier--Stokes equations on $\R^3$ at unit viscosity,
+\begin{equation}\label{ns}
+\partial_t u-\Delta u+(u\cdot\nabla)u+\nabla p=0,\qquad \operatorname{div}u=0,
+\qquad u(\cdot,0)=u_0 .
+\end{equation}
+For divergence-free $u_0$ in a critical space $X\in\{\Hh,L^3\}$ let
+$\Tmax(u_0)\in(0,\infty]$ be the maximal time of existence of the mild
+solution: the Fujita--Kato solution in $L^4_t\dot H^1_x$ for $X=\Hh$
+\cite[\S3]{RS}, and Kato's solution for $X=L^3$ \cite{Kato,JS}. Put
+\[
+\rho_{\max}(X)=\sup\{\rho>0:\ \Tmax(u_0)=\infty \text{ for every divergence-free }
+u_0\in X \text{ with } \|u_0\|_X<\rho\},
+\]
+\[
+\mathcal M(X)=\{u_0\in X \text{ divergence-free}:\ \Tmax(u_0)<\infty,\ \|u_0\|_X=\rho_{\max}(X)\}.
+\]
+Small data give global solutions, so $\rho_{\max}(X)>0$. Whether
+$\rho_{\max}(X)$ is finite was the open point in the following two theorems.
+
+\begin{theorem}[Rusin--\v{S}ver\'ak {\cite[Corollary~4.3 and \S1]{RS}}]\label{thm:RS}
+If $\rho_{\max}(\Hh)<\infty$, then $\mathcal M(\Hh)$ is nonempty. For every
+sequence $u_0^k\in\mathcal M(\Hh)$ there are $\lambda_k>0$ and $x_k\in\R^3$
+such that $\lambda_k u_0^k(\lambda_k x-x_k)$ has a subsequence converging in $\Hh$.
+\end{theorem}
+
+\begin{theorem}[Jia--\v{S}ver\'ak {\cite[Theorem~4.1]{JS}}]\label{thm:JS}
+If $\rho_{\max}(L^3)<\infty$, then $\mathcal M(L^3)$ is nonempty and compact in
+$L^3$ modulo translations and scalings.
+\end{theorem}
+
+Kenig and Koch \cite{KK} had earlier obtained a critical element in $\Hh$, and
+Gallagher, Koch and Planchon \cite{GKP} the existence part of
+Theorem~\ref{thm:JS}, both by profile decomposition.
+
+\section{The input}
+
+We use OpenAI's Theorem~1.1 and its Corollary on $L^3$ data from \cite{OAI-IV},
+at viscosity one. We record only what we need. OpenAI states the Corollary under the
+hypothesis of its localization theorem for the seed $a_*$, and discharges
+that hypothesis in the proof of Theorem~1.1 \cite[\S\S1 and 23]{OAI-IV}, so
+part~(2) below carries no extra assumption.
+
+\begin{thmA}[OpenAI {\cite[Theorem~1.1 and Corollary~\textup{(}Openness in $L^3$\textup{)}]{OAI-IV}}]
+There is a divergence-free $a_*\in C_c^\infty(\R^3;\R^3)$ with the following properties.
+\begin{enumerate}
+\item The strong $H^3$ solution $u$ of \eqref{ns} with $u_0=a_*$ has finite
+maximal lifespan $T$, and there is a point $z$ such that $u$ is unbounded in
+every backward neighbourhood $B(z,r)\times(T-r^2,T)$.
+\item There is $r>0$ such that, for every divergence-free $f\in L^3$ with
+$\|f-a_*\|_{L^3}<r$, Kato's mild solution from $f$ has finite maximal lifespan.
+\end{enumerate}
+\end{thmA}
+
+OpenAI reports a Lean formalization of both parts: the third clause of the
+theorem \path{stable_first_singularities} is part~(2). The file is
+\begin{center}\path{lean/ComparatorChallenges/NavierStokesStableBlowup.lean}\end{center}
+in \cite{OAI-repo}, and the proof module that its catalogue names is
+\path{lean/OAI/MathematicalPhysics/NavierStokes/WholeSpace/StableFirstSingularities.lean}. We have not built that proof, and the preprint has not been
+refereed. Everything below is conditional on Theorem~A.
+
+\section{The result}
+
+\begin{theorem}\label{thm:main}
+Assume Theorem~A. Then
+\[
+\rho_{\max}(\Hh)\le\|a_*\|_{\Hh}<\infty
+\qquad\text{and}\qquad
+\rho_{\max}(L^3)\le\|a_*\|_{L^3}-r<\|a_*\|_{L^3}.
+\]
+Hence $\mathcal M(\Hh)$ and $\mathcal M(L^3)$ are nonempty, and each is compact
+in its own norm modulo translations and scalings.
+\end{theorem}
+
+\begin{proof}
+\emph{$\Hh$.} Since $a_*$ is smooth and compactly supported, $a_*\in L^2\cap\dot H^1\subset\Hh$.
+Let $u$ be the solution of part~(1) and let $v$ be the Fujita--Kato mild solution
+from $a_*$ on $[0,\Tmax(a_*))$.
+
+First, $v=u$ on $[0,\min(T,\Tmax(a_*)))$. For $T'<T$, $u\in C([0,T'];H^3)$, so
+$u\in L^4(0,T';\dot H^1)$. As a strong solution it satisfies the Duhamel formula
+$u=U+B(u,u)$ of \cite[(3.4)]{RS}, where $U$ is the heat extension of $a_*$ and $B$
+is the bilinear term built with the Leray projection. (The pressure of the $H^3$ solution is
+$p=(-\Delta)^{-1}\partial_i\partial_j(u_iu_j)$, which gives the Leray-projected form;
+OpenAI also states that its bounded mild lifespan agrees with the $H^3$
+lifespan \cite[Lemma \emph{Lifespan and regularization}]{OAI-IV}.) Mild solutions
+in $L^4_t\dot H^1_x$ are unique. Given two, $u$ and $v$, on $[0,T']$, split
+$[0,T']$ into finitely many intervals $[t_i,t_{i+1}]$ on which
+$c(\|u\|+\|v\|)<1$ in $L^4_t\dot H^1_x$, with $c$ the constant in
+\cite[(3.5)]{RS}. If $u(t_i)=v(t_i)$, the restarted Duhamel identity for
+$w=u-v$ on $[t_i,t_{i+1}]$ reads $w=B(u,w)+B(w,v)$, so
+$\|w\|\le c(\|u\|+\|v\|)\|w\|$ and $w=0$ there. Induct on $i$.
+
+Second, $\Tmax(a_*)\le T$. Suppose $\Tmax(a_*)>T$. Mild solutions are smooth in
+$\R^3\times(0,\Tmax)$ \cite[\S3]{RS}, so $v$ is bounded on a neighbourhood of
+$(z,T)$. But $v=u$ on $(0,T)$, and $u$ is unbounded in every backward
+neighbourhood of $(z,T)$ by part~(1). This is a contradiction.
+
+Thus $\Tmax(a_*)<\infty$. For every $\rho>\|a_*\|_{\Hh}$ the ball
+$\{\|u_0\|_{\Hh}<\rho\}$ contains $a_*$, so $\rho_{\max}(\Hh)\le\|a_*\|_{\Hh}$.
+
+\emph{$L^3$.} Let $0<\theta<r/\|a_*\|_{L^3}$. The field $f=(1-\theta)a_*$ is
+divergence-free, and $\|f-a_*\|_{L^3}=\theta\|a_*\|_{L^3}<r$, so Kato's solution
+from $f$ has finite lifespan by part~(2), and so does the mild solution of
+\cite{JS} by Lemma~\ref{lem:l3}. Hence
+$\rho_{\max}(L^3)\le(1-\theta)\|a_*\|_{L^3}$. Letting $\theta\uparrow r/\|a_*\|_{L^3}$
+gives $\rho_{\max}(L^3)\le\|a_*\|_{L^3}-r$. If $r>\|a_*\|_{L^3}$ the ball contains $0$,
+whose solution is global; if $r=\|a_*\|_{L^3}$ it contains $\epsilon a_*$ for small
+$\epsilon>0$, whose solutions are global by small-data theory. So $r<\|a_*\|_{L^3}$.
+
+The last assertions are Theorems~\ref{thm:RS} and~\ref{thm:JS}.
+\end{proof}
+
+\begin{lemma}\label{lem:l3}
+For divergence-free $f\in L^3$, if Kato's solution from $f$ has finite maximal
+lifespan, then so does the mild solution of \cite{JS} in $C([0,T);L^3)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $w\in C([0,\infty);L^3)$ is a global mild solution from $f$. Mild
+solutions in $C_tL^3_x$ are unconditionally unique \cite{FLRT}. For each $b$,
+the set $\{w(t):t\le b\}$ is compact in $L^3$, so Kato's theory gives a restart
+time $\tau>0$ that is uniform over it. Restarting Kato's solution from
+$w(t)$ at the times $t=0,\tau/2,\tau,\dots$ and using uniqueness shows that
+$w$ lies in Kato's class on $[0,b]$. So Kato's solution from $f$ extends to
+$[0,b]$ for every $b$, contradicting the finite lifespan.
+\end{proof}
+
+\begin{remark}
+The definitions of $\Tmax$ agree between the sources. In \cite{JS}, $\Tmax(u_0)$
+is the maximal time of the mild solution from $u_0\in L^3$, which is Kato's
+solution \cite{Kato}. Part~(2) of Theorem~A is also stated for Kato's solution:
+velocities continuous into $L^6$ at positive times, with
+$t^{1/4}\|u(t)\|_{L^6}\to0$ as $t\to0$, the class in which Kato's theory for
+$L^3$ data gives existence and uniqueness. Both sources
+work at unit viscosity. Theorem~A holds at every positive viscosity.
+\end{remark}
+
+\begin{remark}
+Theorem~\ref{thm:main} gives existence only. It does not identify a minimal
+datum, the value of $\rho_{\max}$, or whether OpenAI's datum is close to minimal.
+Rusin and \v{S}ver\'ak \cite[Corollary~4.4]{RS}, and Jia and \v{S}ver\'ak
+\cite[Corollary~4.1]{JS}, show that global regularity of all critical data would
+give bounds $t^{(l+1)/2}\sup_x|\nabla^l u(x,t)|\le F_l(\|u_0\|)$ for all $t>0$.
+Part~(1) of Theorem~A rules out such a bound directly: $t^{1/2}\sup_x|u(x,t)|\le
+F_0(\|a_*\|)$ for $t<T$ would bound $u$ near $(z,T)$.
+\end{remark}
+
+\begin{remark}
+Minimal-element results exist in other critical spaces too, all conditional
+on the existence of a singularity: Kenig and Koch \cite{KK} in $\Hh$ by
+profile decomposition, Poulon \cite{Poulon} in $\dot H^s$, $1/2<s<3/2$, under an
+extra rate condition, Li, Miao and Zheng \cite{LMZ} in Fourier--Herz spaces,
+and Gallagher, Koch and Planchon \cite{GKP2} in Besov spaces. Since
+$a_*\in C_c^\infty$ lies in each of these spaces, Theorem~A should supply their
+hypotheses as well, but we have not checked each one's solution concept.
+\end{remark}
+
+\section*{Disclosure}
+This note was prepared with AI assistance (Claude, Anthropic). It relies on
+OpenAI's claimed and not yet refereed theorem. The author has not checked
+OpenAI's proof or built its Lean formalization. The mathematics of minimal data
+is due to Rusin, \v{S}ver\'ak, Jia, Kenig, Gallagher, Koch and Planchon. The only
+contribution here is the verification that the hypotheses are met.
+
+\begin{thebibliography}{99}
+
+\bibitem{GKP}
+I.~Gallagher, G.~S. Koch and F.~Planchon,
+\emph{A profile decomposition approach to the $L^\infty_t(L^3_x)$ Navier--Stokes regularity criterion},
+Math. Ann. \textbf{355} (2013), 1527--1559. arXiv:1012.0145.
+
+\bibitem{FLRT}
+G.~Furioli, P.~G. Lemari\'e-Rieusset and E.~Terraneo,
+\emph{Unicit\'e dans $L^3(\mathbb{R}^3)$ et d'autres espaces fonctionnels limites pour Navier--Stokes},
+Rev. Mat. Iberoam. \textbf{16} (2000), 605--667.
+
+\bibitem{GKP2}
+I.~Gallagher, G.~S. Koch and F.~Planchon,
+\emph{Blow-up of critical Besov norms at a potential Navier--Stokes singularity},
+Comm. Math. Phys. \textbf{343} (2016), 39--82.
+
+\bibitem{JS}
+H.~Jia and V.~\v{S}ver\'ak,
+\emph{Minimal $L^3$-initial data for potential Navier--Stokes singularities},
+SIAM J. Math. Anal. \textbf{45} (2013), 1448--1459. arXiv:1201.1592.
+
+\bibitem{Kato}
+T.~Kato,
+\emph{Strong $L^p$-solutions of the Navier--Stokes equation in $\mathbb{R}^m$, with applications to weak solutions},
+Math. Z. \textbf{187} (1984), 471--480.
+
+\bibitem{KK}
+C.~E. Kenig and G.~S. Koch,
+\emph{An alternative approach to regularity for the Navier--Stokes equations in critical spaces},
+Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{28} (2011), 159--187. arXiv:0908.3349.
+
+\bibitem{LMZ}
+P.~Li, C.~Miao and X.~Zheng,
+\emph{Minimal blow-up initial data in critical Fourier--Herz spaces for potential Navier--Stokes singularities},
+arXiv:1804.09842.
+
+\bibitem{OAI-IV}
+OpenAI,
+\emph{Robust blowup in unforced 3D Navier--Stokes IV: Stability of a self-sustaining cascade},
+OpenAI Math Release preprint, 28 December 2026 (released 31 December 2026), not refereed.
+\newline\url{https://github.com/openai/math/tree/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026}
+
+\bibitem{OAI-repo}
+OpenAI, \emph{openai/math}, commit \texttt{a2bbc6fd} (31 December 2026).
+\url{https://github.com/openai/math}
+
+\bibitem{Poulon}
+E.~Poulon,
+\emph{About the possibility of minimal blow up for Navier--Stokes solutions with data in $\dot H^s(\mathbb{R}^3)$},
+arXiv:1505.06197.
+
+\bibitem{RS}
+W.~Rusin and V.~\v{S}ver\'ak,
+\emph{Minimal initial data for potential Navier--Stokes singularities},
+J. Funct. Anal. \textbf{260} (2011), 879--891. arXiv:0911.0500.
+
+\end{thebibliography}
+\end{document}

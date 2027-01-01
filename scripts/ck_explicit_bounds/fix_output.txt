@@ -1,0 +1,5 @@
+43 cases: corrected sign (1+(n1-1)t^2) matches the direct computation in all; 32 differ from the printed sign
+corrected Lemma 3.2 FAILS for (g,n,n1)= (0, 3, 3) first at t^4 ratio at t^78: 4.0
+corrected Lemma 3.2 FAILS for (g,n,n1)= (0, 4, 4) first at t^4 ratio at t^78: 3.0
+corrected Lemma 3.2 FAILS for (g,n,n1)= (0, 5, 5) first at t^4 ratio at t^78: 2.67
+repaired Lemma 3.2 (K=2, or K=4 when g=0 and n1=n) holds through t^79 in all 43 cases; failures: 0

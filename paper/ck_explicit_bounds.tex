@@ -1,0 +1,440 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\-}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{oaisha}{Input (Sha)}
+\newtheorem*{oaibk}{Input (BK)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Sha}{\mathrm{III}}
+\newcommand{\sbar}{\bar s}
+
+\title[Explicit Chabauty--Kim bounds over $\Q$]{Explicit bounds for rational and $S$-integral points\\ on curves over $\Q$, granting OpenAI's\\ claimed December 2026 theorems, with a correction to\\ Betts--Corwin--Leonhardt}
+\author{Mark Vladimir Prizmic}
+\email{markvprizmic@alumni.ucla.edu}
+\date{31 December 2026}
+
+\begin{document}
+\begin{abstract}
+Betts, Corwin and Leonhardt (BCL) gave an explicit upper bound for the
+Chabauty--Kim locus, and hence for the number of rational points, of every
+smooth projective curve of genus at least two over $\Q$. Their bound depends
+only on $p$, the genus, the Mordell--Weil rank of the Jacobian and the
+reduction types. It assumes finiteness of Tate--Shafarevich groups and a
+vanishing case of the Bloch--Kato conjecture. They proved a companion bound
+for $S$-integral points on affine hyperbolic curves. In December 2026
+OpenAI released preprints, not yet refereed, proving both inputs. We record
+that, granting these preprints, the BCL bounds hold unconditionally. On the
+way we find a sign error in BCL's Lemma~2.12, which propagates to their
+Lemma~2.14, Corollary~2.15 and Lemma~3.2. We correct it, together with a
+mismatch in the definition of $\bar s$ between their Lemma~3.3 and
+Theorem~1.7. The projective bound, the affine bound in genus at least one,
+and the genus-zero bound when some boundary point is not real survive
+unchanged. For
+genus zero with every boundary point real, for example the thrice-punctured
+line, their proof of Lemma~3.2 fails. We repair it at the cost of doubling
+the exponent $M$ in the bound. Exact integer computations, including an
+independent count of the weight-graded pieces, support each step.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+
+We use the notation of \cite{BCL}. Let $X/\Q$ be a smooth projective
+geometrically connected curve of genus $g$, let $D\subset X$ be a reduced
+divisor of degree $n$ with $2g+n>2$, and let $Y=X\setminus D$. Write $J$ for
+the Jacobian of $X$, $r$ for the rank of $J(\Q)$, and $\rho$ for the rank of
+$\mathrm{NS}(J)(\Q)$. Let $n_1=\#D(\mathbb R)$, so that $n-n_1=2n_2$ is even.
+Let $|D|$ be the set of closed points of $D$. Let $S$ be a finite set of
+primes, $s=\#S$, and
+\[
+\sbar=\max\{s+1-\rho-\#|D|,\,0\}.
+\]
+Let $\mathcal X$ be the minimal regular model, with closure $\mathcal D$ of
+$D$ and complement $\mathcal Y$. Assume $\mathcal Y(\Z_S)\ne\varnothing$.
+Let $p\notin S$ be a prime with $\mathcal X_{\F_p}$ smooth and
+$\mathcal D_{\F_p}$ \'etale. Write $n_\ell$ for the number of irreducible
+components of $\mathcal X_{\F_\ell}$, and
+$\kappa_p=1+\frac{p-1}{(p-2)\log p}$ for $p$ odd, $\kappa_2=2+\frac{2}{\log 2}$.
+The Chabauty--Kim loci $X(\Q_p)_\infty$ and $\mathcal Y(\Z_p)_{S,\infty}$ are
+those of \cite[\S1]{BCL}.
+
+We use two inputs, both claimed in OpenAI's December 2026 preprints
+\cite{OAI-Sha,OAI-XIII}. Neither preprint has been refereed.
+
+\begin{oaisha}[{\cite[Theorem~1.1]{OAI-Sha}}]
+For every abelian variety $A$ over a number field $k$, the group
+$\Sha(A/k)$ is finite. In particular, for every prime $p$, the
+$p^\infty$-Selmer corank of $J$ equals $r$.
+\end{oaisha}
+
+\begin{oaibk}[{\cite[Theorems \emph{Vanishing in weight zero} and \emph{Vanishing in positive weight}]{OAI-XIII}}]
+Let $F$ be a number field and $V$ a geometric $p$-adic representation of
+$G_F$: continuous, finite-dimensional, unramified outside a finite set and de
+Rham above $p$. If $V$ is semisimple of weight $0$, or simple of strictly
+positive geometric weight, then $H^1_g(F,V)=0$.
+\end{oaibk}
+
+OpenAI reports a Lean formalization of Input (Sha) \cite[\texttt{lean/docs/386.md}]{OAI-repo},
+including the equality of Selmer corank and rank. Input (BK) is stated in the
+paper \cite{OAI-XIII} only. The Lean statement for that series \cite{OAI-repo}
+covers the central order formula in weight $-1$, not this vanishing. We have
+built neither proof.
+
+\begin{theorem}\label{thm:proj}
+Assume Inputs \textup{(Sha)} and \textup{(BK)}. Let $X/\Q$ be a smooth projective
+geometrically connected curve of genus $g\ge2$ with $X(\Q)\ne\varnothing$, and
+$p$ a prime of good reduction. Then $X(\Q_p)_\infty$ is finite, and
+\[
+\#X(\Q)\le\#X(\Q_p)_\infty\le\kappa_p\,(p+1+2g\sqrt p)\prod_\ell n_\ell\cdot
+(4g-2)^{2^{2r+4}}\,(2g)^{2^{4r+7}}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:aff}
+Assume Inputs \textup{(Sha)} and \textup{(BK)}, and keep the notation above. Put
+\[
+M=\begin{cases}2^{2r+2\sbar+4}&\text{unless } g=0 \text{ and } n_1=n,\\
+2^{2\sbar+5}&\text{if } g=0 \text{ and } n_1=n.\end{cases}
+\]
+Then $\mathcal Y(\Z_p)_{S,\infty}$ is finite, and
+\[
+\#\mathcal Y(\Z_S)\le\#\mathcal Y(\Z_p)_{S,\infty}\le\kappa_p\,\#\mathcal Y(\F_p)
+\prod_{\ell\notin S}n_\ell\prod_{\ell\in S}(n_\ell+n)\cdot(4g+2n-2)^M\,(2g+n)^{(M^2-M)/2}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:proj} is \cite[Theorem~1.1 and Corollary~1.2]{BCL} with
+their hypotheses supplied. The Chabauty--Kim locus needs a rational base point;
+if $X(\Q)=\varnothing$ the bound on $\#X(\Q)$ is trivial. Theorem~\ref{thm:aff} is \cite[Theorem~1.7]{BCL}
+with the same hypotheses supplied and with $M$ corrected in one case
+(\S\ref{sec:corr}). For $g=0$ and $n_1=n$, BCL state $M=2^{2\sbar+4}$. We do
+not show that value is false, only that their proof of it breaks. In the
+cases we computed, the true exponent is well inside their value
+(Table~\ref{tab:m}).
+
+\begin{corollary}\label{cor:fin}
+Assume Inputs \textup{(Sha)} and \textup{(BK)}. For every hyperbolic curve
+$\mathcal Y/\Z_S$ as above and every prime $p\notin S$ of good reduction for
+$(\mathcal X,\mathcal D)$, including $p=2$, the Chabauty--Kim locus
+$\mathcal Y(\Z_p)_{S,\infty}$ is finite.
+\end{corollary}
+
+\begin{remark}
+Without conjectures, Zehavi \cite{Zehavi} has recently proved Kim's dimension
+inequality in large depth for projective curves of genus at least two and for
+once-punctured elliptic curves over $\Q$, at odd $p$. That gives finiteness of
+the loci, but no explicit bound. Corollary~\ref{cor:fin} covers all affine
+hyperbolic curves over $\Q$ and $p=2$, but only granting OpenAI's preprints.
+The bounds are explicit but very large. Dimitrov, Gao and Habegger
+\cite{DGH} give uniform bounds of the shape $c(g,d)^{r+1}$ over number fields,
+unconditionally but with a constant not made explicit.
+\end{remark}
+
+\section{Supplying the hypotheses}
+
+BCL use two assumptions. First, the Tate--Shafarevich conjecture, only to
+know that $\dim H^1_f(G_\Q;V_1)$, the $p^\infty$-Selmer corank of $J$, equals
+$r$ \cite[Lemma~2.10 and footnote~1]{BCL}. Input (Sha) gives this. Second,
+their Conjecture~2.8: $H^1_g(G_\Q;V)=0$ for semisimple $V$ that is de Rham at
+$p$ and unramified and pure of weight $w\ge0$ at almost all primes
+\cite[Conjecture~2.8]{BCL}. They use it only for $V=V_k^\vee(1)$, $k\ge2$,
+where $V_k=\mathrm{gr}^W_{-k}U$ is the $k$th weight-graded piece of the
+$\Q_p$-pro-unipotent \'etale fundamental group of $Y_{\bar\Q}$
+\cite[proof of Lemma~2.10]{BCL}.
+
+\begin{lemma}\label{lem:bk}
+For $k\ge2$, $V=V_k^\vee(1)$ is geometric and semisimple, and pure of weight
+$k-2\ge0$. Hence Input \textup{(BK)} gives $H^1_g(G_\Q;V)=0$ in the sense of
+\cite{OAI-XIII}, and in particular $H^1_f(G_\Q;V)=0$.
+\end{lemma}
+
+In \cite{OAI-XIII}, $H^1_g$ is the union over finite $S$ of the geometric
+classes that are finite outside $S$. It contains $H^1_f$, which is all that
+BCL use \cite[proof of Lemma~2.10]{BCL}. We do not claim their Conjecture~2.8 as
+stated.
+
+\begin{proof}
+The Galois action on $U$, and so on $V_k$, comes from the rational (or
+$S$-integral) base point fixed in \cite[\S1]{BCL}. $V_k$ is a $G_\Q$-equivariant subquotient of the tensor algebra on the
+weight-graded pieces of $H_1^{\mathrm{et}}(Y_{\bar\Q};\Q_p)$. These are
+$V_pJ$ and $\Q_p^{D(\bar\Q)}(1)/\Q_p(1)$
+\cite[Proposition~2.1 and Remark~2.3]{BCL}. So $V$ lies in the tensor category
+generated by $W=V_pJ$, by $\Q_p(1)$ and by the finite permutation
+representation of $D(\bar\Q)$. Each is geometric, so $V$ is geometric.
+
+By Faltings, $W$ is semisimple. Let $G$ be the Zariski closure of the image
+of $G_\Q$ in $\mathrm{GL}(W\oplus\Q_p(1)\oplus\Q_p^{D(\bar\Q)})$. This sum is
+semisimple and faithful for $G$. The unipotent radical of $G^\circ$ acts
+trivially on each simple summand, hence trivially, hence is trivial. So
+$G^\circ$ is reductive, and every
+representation of $G$ is semisimple, since $G/G^\circ$ is finite and the
+characteristic is $0$. A $G_\Q$-stable subspace of a representation of $G$ is
+$G$-stable, because $G_\Q$ is Zariski dense in $G$. Hence tensor
+constructions and their subquotients are semisimple as $G_\Q$-representations.
+
+$V_k$ is pure of weight $-k$ at good primes \cite[Lemma~2.10]{BCL}, so
+$V_k^\vee(1)$ is pure of weight $k-2$. The conventions agree: the Tate line
+has weight $-2$ in both \cite{BCL} and \cite{OAI-XIII}. A semisimple pure $V$
+of weight $w\ge0$ is a sum of simple ones of weight $w$. For $w=0$ the
+weight-zero theorem applies to $V$ directly. For $w>0$ the positive-weight
+theorem applies to each simple summand.
+\end{proof}
+
+With these two facts, BCL's computation of $\HS_{\mathrm{glob}}$ goes through
+\cite[Lemmas~2.10 and 2.11]{BCL}. Theorems~\ref{thm:proj} and~\ref{thm:aff}
+then follow from the corrected \S\S2--3 of \cite{BCL} below and
+\cite[Theorems~B and 6.2.1]{Betts}, exactly as in \cite[\S3]{BCL}. The bound
+of \cite{Betts} increases with $m$, so any $m\le M$ at which the inequality
+$(\dagger)$ of \cite{BCL} holds gives the stated bound. For $X$ projective,
+$\#X(\F_p)\le p+1+2g\sqrt p$, and $(M^2-M)/2<2^{4r+7}$ when $M=2^{2r+4}$.
+This gives Theorem~\ref{thm:proj} from Theorem~\ref{thm:aff} with $D=\varnothing$,
+$S=\varnothing$, $\rho\ge1$ and $\sbar=0$.
+
+\section{The correction}\label{sec:corr}
+
+Let $Q(t)=1-2gt-(n-1)t^2$ and $Q_2(t)=Q(t^2)=1-2gt^2-(n-1)t^4$. Write
+$A\le B$ for coefficientwise inequality of power series, and $A\ge0$ when all
+coefficients are nonnegative. Let
+$\HS_{\mathbb R}(t)=\prod_{k\ge1}(1-t^k)^{-\dim V_k^{\sigma}}$, where $\sigma$
+is complex conjugation.
+
+\subsection{The sign in Lemma 2.12}
+BCL's proof of their Lemma~2.12 applies two ring maps, $\dim$ and $\mathrm{sgn}$,
+to the image of $\HS^{\mathrm{mot}}_U$ in $K_0(\mathrm{Rep}(G_\infty))[[t]]$.
+The $\mathrm{sgn}$ identity they display is
+\[
+\frac1{1+(n_1-1)t^2}=\prod_k(1-t^k)^{-\dim V_k^\sigma}(1+t^k)^{-\dim V_k^{-\sigma}}.
+\]
+Their next line multiplies it with the $\dim$ identity but writes the factor
+as $1-(n_1-1)t^2$. Carried through, the correct statement is the following.
+
+\begin{proposition}[corrected {\cite[Lemma~2.12]{BCL}}]\label{prop:fe}
+\[
+\HS_{\mathbb R}(t)^2=\frac{Q_2(t)}{\bigl(1+(n_1-1)t^2\bigr)Q(t)}\,\HS_{\mathbb R}(t^2).
+\]
+\end{proposition}
+
+For example, take $g=2$ and $n=0$. Then $V_1$ has $\sigma$-fixed dimension
+$2$, and $V_2=\wedge^2V_1-\Q_p(1)$ has $\sigma$-fixed dimension $2$. So
+$\HS_{\mathbb R}=(1-t)^{-2}(1-t^2)^{-2}\cdots=1+2t+5t^2+\cdots$. The
+corrected equation gives $1+2t+5t^2+16t^3+\cdots$. The printed one gives
+$1+2t+4t^2+14t^3+\cdots$. Two checks support this. First, \texttt{scripts/ck\_explicit\_bounds/fix.py}
+recovers $\dim V_k^\sigma$ from the $\dim$ and $\mathrm{sgn}$ images of
+\cite[Proposition~2.1]{BCL} and tests the multiplication step. For all 43
+hyperbolic triples $(g,n,n_1)$ with $g\le3$, $n\le5$, through $t^{11}$, the
+corrected equation matched and the printed one failed in 32. This check uses
+the $\mathrm{sgn}$ identity itself. The second check does not. For $n\ge1$ the
+weight-graded Lie algebra is free on $\mathrm{gr}^WH_1$, with $\sigma$-parities
+$(g,g)$ in degree $1$ and $(n_2,\,n_1+n_2-1)$ in degree $2$. Counting
+$\sigma$-even Lyndon words through degree $8$ for 12 triples matched the corrected
+equation in all, and the printed one failed exactly when $n_1\ne1$
+(\texttt{scripts/ck\_explicit\_bounds/lyndon\_check.py}). For $g=2$, $n=0$, computing the one-relator
+quotient $T(a_1,a_2,b_1,b_2)/([a_1,b_1]+[a_2,b_2])$ through degree $6$ gives
+$\dim V_k^{+}=2,2,8,21,72,216$ and $\HS_{\mathbb R}=1,2,5,16,51,174,595$, the
+corrected series (\texttt{scripts/ck\_explicit\_bounds/genus2\_check.py}).
+
+The sign does not matter when $n_1=1$. So BCL's Lemma~3.6 and Appendix~A,
+on once-punctured elliptic curves, are unaffected.
+
+\subsection{Lemma 2.14 survives}
+Put $G(t)=Q_2(t)/\bigl((1+(n_1-1)t^2)Q(t)\bigr)$. As in \cite[Lemma~2.14]{BCL},
+$\HS_{\mathbb R}(t)=\prod_{j\ge0}G(t^{2^j})^{1/2^{j+1}}$, and it suffices that
+$\log G\ge0$. Let $\alpha,\beta$ be the roots of $T^2-2gT-(n-1)$ and
+$c_i=(\alpha^i+\beta^i)/2$, integers with $c_i\ge1$ for $g\ge1$. The
+coefficient of $t^i$ in $\log G$ is $2c_i/i\ge0$ for odd $i$. For $i=2k$ it is
+\[
+\frac{1}{2k}\Bigl(\alpha^{2k}+\beta^{2k}-2(\alpha^k+\beta^k)+2(1-n_1)^k\Bigr).
+\]
+For $k$ even this is the expression BCL prove nonnegative. For $k$ odd,
+$\alpha^{2k}+\beta^{2k}=4c_k^2+2(n-1)^k$, so the bracket is
+$4c_k(c_k-1)+2\bigl((n-1)^k-(n_1-1)^k\bigr)\ge0$. Here $c_k(c_k-1)\ge0$ holds
+since $c_k\ge1$, or $c_k=0$ when $g=0$ and $k$ is odd, and $n\ge n_1$.
+
+\subsection{The exponent of $1-t^2$}
+BCL's Lemma~2.11 gives
+$\HS_{\mathrm{glob}}=(1-t)^{-r}(1-t^2)^{e}\,\HS_{\mathrm{loc}}\,\HS_{\mathbb R}^{-1}$
+with $e=\rho+\#|D|-1-s$. Their Lemma~3.3 is stated with
+$\max\{s+1-\rho,0\}$, while Theorem~1.7 uses $\sbar$ with $\#|D|$, and the
+proof of Lemma~3.3 drops positive powers of $1-t^2$ without comment. This is a
+second, smaller gap. The value with $\#|D|$ is the right one, as follows. Since $\HS_{\mathrm{glob}}\ge0$, we have
+$\HS_{\mathrm{glob}}\le\HS':=\HS_{\mathrm{glob}}(1-t^2)^{-\max(e,0)}$. So it
+suffices to find $m$ at which $(\dagger)$ holds for $\HS'$, whose exponent
+is $-\sbar$. BCL's argument for Corollary~2.15 then gives
+$\HS'\le(1-t)^{-r}(1-t^2)^{-\sbar}\,\HS_{\mathrm{loc}}\,G^{-1/2}$. It uses
+$\HS'\ge0$ and that each factor $G(t^{2^j})^{1/2^{j+1}}$ with $j\ge1$ is
+$\ge0$ with constant term $1$. Both sides are nonnegative, so we may square:
+\begin{equation}\label{eq:sq}
+\HS'^2\le(1-t)^{-2r}(1-t^2)^{-2\sbar}\,L,\qquad
+L:=\frac{(1-gt)^2\bigl(1+(n_1-1)t^2\bigr)}{Q(t)\,Q_2(t)}.
+\end{equation}
+BCL have $1-(n_1-1)t^2$ in place of $1+(n_1-1)t^2$.
+
+\subsection{Lemma 3.2}
+Let $H=(1-gt)/Q(t)$, which is $\ge0$ with constant term $1$ \cite[\S3]{BCL}.
+Set $K=4$ if $g=0$ and $n_1=n$, and $K=2$ otherwise.
+
+\begin{proposition}[corrected {\cite[Lemma~3.2]{BCL}}]\label{prop:32}
+$L\le K\,H$. For $g=0$ and $n_1=n$ the constant $K=2$ fails. For
+$(g,n,n_1)=(0,3,3)$ the coefficient of $t^4$ is $10$ in $L$ and $8$ in $2H$.
+\end{proposition}
+
+\begin{proof}
+The identity BCL use in their proof holds for $n_1$ as a free symbol (we
+checked it with \texttt{sympy}, \texttt{scripts/ck\_explicit\_bounds/sym.py}). Replacing $n_1$ by
+$2-n_1$ turns $1-(n_1-1)t^2$ into $1+(n_1-1)t^2$. So
+\[
+2H-L=\frac{(1-gt)(1+3gt+2t^2)}{Q_2}+H\cdot\frac{c_2t^2+c_3t^3}{Q_2},
+\]
+where $c_2=6g^2-4g+n-n_1-2$ and $c_3=g(3n+n_1)$.
+Write $1/Q_2=\sum_k w_kt^{2k}$, with $w_{-1}=0$. Then $w_k\ge0$. For $g\ge1$
+also $w_k\ge w_{k-1}$. For $n\ge1$ this follows from
+$w_k=2gw_{k-1}+(n-1)w_{k-2}$. For $n=0$ (so $g\ge2$) it follows by induction
+from $w_k-w_{k-1}=(2g-1)w_{k-1}-w_{k-2}\ge w_{k-1}-w_{k-2}$.
+
+\emph{Case $g\ge1$.} Then $c_2\ge0$ and $c_3\ge0$. Since $H-1\ge0$, we get
+$2H-L\ge N/Q_2$ with
+$N=1+2gt+(3g^2-4g+n-n_1)t^2+g(3n+n_1-2)t^3$. The coefficient of $N/Q_2$ at
+$t^{2k}$ is $w_k+(3g^2-4g+n-n_1)w_{k-1}\ge w_k-w_{k-1}\ge0$, because
+$3g^2-4g+n-n_1\ge-1$. At $t^{2k+1}$ it is
+$2gw_k+g(3n+n_1-2)w_{k-1}\ge2g(w_k-w_{k-1})\ge0$.
+
+\emph{Case $g=0$, $n>n_1$.} Then $c_3=0$ and $c_2=n-n_1-2\ge0$, and
+$2H-L\ge(1+(n-n_1)t^2)/Q_2\ge0$.
+
+\emph{Case $g=0$, $n_1=n$.} Put $a=n-1\ge2$ and $u=t^2$. Then
+\[
+4H-L=\frac{3-au-4au^2}{(1-au)(1-au^2)}.
+\]
+Let $1/((1-au)(1-au^2))=\sum v_ku^k$. Then $v_k\ge av_{k-1}$, so
+$av_{k-2}\le v_{k-1}$. The coefficient at $u^k$, $k\ge2$, is
+$3v_k-av_{k-1}-4av_{k-2}\ge3av_{k-1}-av_{k-1}-4v_{k-1}=(2a-4)v_{k-1}\ge0$.
+The coefficients at $u^0$ and $u^1$ are $3$ and $2a$.
+
+The values in the last sentence of the statement are
+\texttt{scripts/ck\_explicit\_bounds/fix.py}. That script also checks $L\le KH$ through $t^{79}$ for
+all 43 triples above.
+\end{proof}
+
+\subsection{Lemmas 3.3 and 3.4}
+Multiply $L\le KH$ by the nonnegative series $(1-t)^{-2r}(1-t^2)^{-2\sbar}$.
+Let $\delta=1$ for $g\ge1$ and $\delta=2$ for $g=0$, where $r=0$. Then
+$(1-t)^{-2r}(1-t^2)^{-2\sbar}\le(1-t^\delta)^{-2r-2\sbar}$, and $H\ge0$. Applying
+\cite[Lemma~3.1]{BCL} $2r+2\sbar+2$ times gives
+\[
+(1-t^\delta)^{-2}\,\HS'^2\le2^{2r+2\sbar+2}K\,H,
+\]
+which is \cite[Lemma~3.3]{BCL} with $2^{2r+2\sbar+3}$ replaced by
+$2^{2r+2\sbar+2}K$. In the proof of \cite[Lemma~3.4]{BCL}, the $M$th coefficient
+on the left is at least $\frac{M+2}2c_M$, with $M$ even and $c_M>0$. The
+contradiction needs $\frac{M+2}{2}>2^{2r+2\sbar+2}K$. This holds for
+$M=2^{2r+2\sbar+4}$ when $K=2$ and for $M=2^{2r+2\sbar+5}$ when $K=4$.
+For $g=0$ we have $r=0$, since there is no Jacobian. This gives the value
+of $M$ in Theorem~\ref{thm:aff}.
+
+\subsection{Exact computations}
+Table~\ref{tab:m} lists the least $m$ at which $(\dagger)$ holds, computed in
+exact integer arithmetic from the corrected and from the printed series, with
+$\HS_{\mathrm{glob}}$ as in \cite[Lemma~2.11]{BCL} (\texttt{scripts/ck\_explicit\_bounds/table.py}).
+The sign changes the true exponent whenever $n_1\ne1$, in either direction. In
+every computed case the corrected least $m$ is at most BCL's printed $M$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc ccccc}
+\toprule
+$(g,n,n_1,\#|D|)$ & $\rho$ & $r$ & $s$ & $m$ corrected & $m$ printed & BCL's $M$ & our $M$\\
+\midrule
+$(0,3,3,3)$ & 0 & 0 & 3 & 18 & 2 & 64 & 128\\
+$(0,3,3,3)$ & 0 & 0 & 4 & 48 & 4 & 256 & 512\\
+$(0,3,3,3)$ & 0 & 0 & 5 & 162 & 10 & 1024 & 2048\\
+$(0,4,4,4)$ & 0 & 0 & 5 & 16 & 2 & 256 & 512\\
+$(0,3,1,2)$ & 0 & 0 & 5 & 250 & 250 & 4096 & 4096\\
+$(1,1,1,1)$ & 1 & 2 & 5 & 80 & 80 & 65536 & 65536\\
+$(1,3,3,3)$ & 1 & 2 & 5 & 10 & 6 & 4096 & 4096\\
+$(2,0,0,0)$ & 1 & 3 & 0 & 3 & 4 & 1024 & 1024\\
+\bottomrule
+\end{tabular}
+\caption{Least $m$ with $(\dagger)$, and the printed $M$ of \cite[Theorem~1.7]{BCL}.
+Full output in \texttt{scripts/ck\_explicit\_bounds/table\_output.txt}. Our $M$ is that of Theorem~\ref{thm:aff}. For projective curves of genus
+$2$ to $4$ and rank up to $3$, the least $m$ is at most $3$.}\label{tab:m}
+\end{table}
+
+\begin{remark}
+For $g=0$, $Y$ is $\mathbb P^1$ minus $n$ points, and the representations
+$V_k^\vee(1)$ are mixed Tate. We expect the vanishing needed there to follow
+from Soulé's work without OpenAI's preprints, as in the literature on the
+thrice-punctured line, but we have not checked this. If so, the correction
+in the case $g=0$, $n_1=n$ concerns an unconditional statement.
+\end{remark}
+
+\begin{remark}
+We read arXiv version 2 of \cite{BCL}. The journal version (IMRN 2024) is
+behind a paywall, and we have not seen it. It may already correct the sign.
+\end{remark}
+
+\section*{Disclosure}
+This paper was prepared with AI assistance (Claude, Anthropic). Theorems~\ref{thm:proj}
+and~\ref{thm:aff} rest on OpenAI's claimed and unrefereed preprints
+\cite{OAI-Sha,OAI-XIII}. The author has not checked those proofs. The method
+and the bounds are due to Betts, Corwin and Leonhardt, and to Betts. The
+contributions here are the supply of hypotheses (Lemma~\ref{lem:bk}) and the
+correction in \S\ref{sec:corr}, with the scripts in \texttt{scripts/ck\_explicit\_bounds/}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BCL}
+L.~A. Betts, D.~Corwin and M.~Leonhardt,
+\emph{Bounds on the Chabauty--Kim locus of hyperbolic curves},
+Int. Math. Res. Not. IMRN \textbf{2024} (2024), no.~12, 9705--9727. doi:10.1093/imrn/rnae067.
+arXiv:2206.11085v2.
+
+\bibitem{Betts}
+L.~A. Betts,
+\emph{Weight filtrations on Selmer schemes and the effective Chabauty--Kim method},
+Compos. Math. \textbf{159} (2023), 1531--1605. doi:10.1112/S0010437X2300725X.
+
+\bibitem{DGH}
+V.~Dimitrov, Z.~Gao and P.~Habegger,
+\emph{Uniformity in Mordell--Lang for curves},
+Ann. of Math. (2) \textbf{194} (2021), 237--298.
+
+\bibitem{OAI-Sha}
+OpenAI,
+\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields},
+OpenAI Math Release preprint, 19 December 2026 (correction 25 December 2026), not refereed.
+\url{https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}
+
+\bibitem{OAI-XIII}
+OpenAI,
+\emph{The arithmetic tensor curve XIII. Mixed reciprocity and the Bloch--Kato conjecture},
+OpenAI Math Release preprint, 30 December 2026 (released 31 December 2026), not refereed.
+\url{https://github.com/openai/math/tree/main/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII}
+
+\bibitem{OAI-repo}
+OpenAI, \emph{openai/math}, commit \texttt{a2bbc6fd} (31 December 2026).
+\url{https://github.com/openai/math}
+
+\bibitem{Zehavi}
+S.~Zehavi,
+\emph{The Chabauty--Kim dimension inequality via noncommutative Iwasawa theory},
+arXiv:2611.18218 (2026).
+
+\end{thebibliography}
+\end{document}
