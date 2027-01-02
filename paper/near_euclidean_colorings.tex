@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\chim}{\chi_{\mathrm m}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Measurable colorings near the Euclidean plane:\\ norms, spheres and the hyperbolic plane}
+\author{Mark Vladimir Prizmic\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+OpenAI has announced a proof, with a Lean formalization, that the chromatic number of the Euclidean plane is seven. Granting this, we show that the measurable lower bound survives small changes of the geometry. Every norm on $\R^2$ sufficiently close to the Euclidean norm has measurable chromatic number exactly seven. By a theorem of Alon, Buci\'c and Sauermann, a typical norm on $\R^2$ has chromatic number four. Hence arbitrarily close to the Euclidean norm there are norms with chromatic number four and measurable chromatic number seven, the largest gap possible near the Euclidean norm. We also show that two-dimensional spheres of large radius have measurable chromatic number at least seven, and that the hyperbolic plane has measurable chromatic number at least seven at every sufficiently small distance. By a theorem of Voronov the last bound holds for arbitrary colorings. With de Grey's theorem in place of OpenAI's, the same proofs give these lower bounds with five in place of seven.
+\end{abstract}
+
+\section{Results}
+For a norm $N$ on $\R^d$ let $\chi(N)$ be the chromatic number of the graph on $\R^d$ in which $x,y$ are adjacent when $N(x-y)=1$, and let $\chim(N)$ be the least number of colors when the color classes must be Lebesgue measurable. Write $\abs{\cdot}$ for the Euclidean norm and $\chi(\R^d)=\chi(\abs{\cdot})$. Theorem~1.1 of \cite{OAI7} states that $\chi(\R^2)=7$; the lower bound five is due to de Grey \cite{deGrey}, and six to \cite{OAI5}. The papers \cite{OAI7,OAI5,OAIF} are unrefereed. Lean proofs of the two lower bounds are public; we have not rebuilt them.
+
+We say that $N$ is \emph{$\eps$-close to Euclidean} if $(1-\eps)\abs x\le N(x)\le(1+\eps)\abs x$ for all $x$.
+
+\begin{theorem}\label{thm:norms}
+For every $d\ge2$ there is $\eps_d>0$ such that every norm $N$ on $\R^d$ that is $\eps_d$-close to Euclidean satisfies $\chim(N)\ge\chi(\R^d)$. If $\chi(\R^2)=7$, then for $d=2$ we have $\chim(N)=7$ for all such $N$.
+\end{theorem}
+
+The proof gives more: there are $\rho,L_0>0$, depending only on $d$, such that in every measurable coloring with $\chi(\R^d)-1$ colors and every cube of side at least $L_0$, the monochromatic $N$-unit pairs have proportion at least $\rho$, in the sense of \eqref{eq:P}.
+
+\begin{corollary}\label{cor:gap}
+If $\chi(\R^2)=7$, then every neighborhood of the Euclidean norm contains a norm $N$ on $\R^2$ with
+\[ \chi(N)=4,\qquad \chim(N)=7 .\]
+In fact the norms with this property are comeagre in some neighborhood of the Euclidean norm.
+\end{corollary}
+\begin{proof}
+Identify norms with their unit balls and use the Hausdorff metric. Norms then form an open subset of the locally compact space of origin-symmetric compact convex sets, hence a Baire space, and the norms that are $\eps$-close to Euclidean contain an open neighborhood $U$ of the Euclidean norm. By \cite[Theorem~1.4]{ABS}, $\chi(N)=4$ for all $N$ outside a meagre set, which is also meagre in $U$. Take $U$ inside the neighborhood in Theorem~\ref{thm:norms}.
+\end{proof}
+
+Every planar norm satisfies $4\le\chi(N)\le7$ \cite{Chilakamarri}, and $\chim(N)\le7$ near the Euclidean norm by Theorem~\ref{thm:norms}, so no larger gap is possible there. For the Euclidean norm the two chromatic numbers agree \cite[Theorem~1.1]{OAIF}. Corollary~\ref{cor:gap} shows that no such transfer holds for most norms nearby. Graphs on $\R^2$ with a similar gap were known: Payne's graph, whose edges are the unit vectors with rational coordinates, has chromatic number two \cite{Payne} and measurable chromatic number seven \cite{OAI7}. It uses only countably many unit vectors, whereas here the graphs are full unit-distance graphs of norms. Voronov \cite{VoronovI} proved that for \emph{every} planar norm seven colors are needed when all distances in an interval $[1-\eps,1+\eps]$ are forbidden; here only the distance one is forbidden.
+
+In higher dimensions the gap is exponential. Alon, Buci\'c and Davies \cite{ABD} show $\chi(N)\le2d$ for a typical norm on $\R^d$, while Davies \cite{Davies} shows $\chi(\R^d)\ge(2+o(1))^d$. So in every dimension $d$ there are norms arbitrarily close to Euclidean with $\chi(N)\le2d$ and $\chim(N)\ge\chi(\R^d)$, and the latter grows at least like $(2+o(1))^d$ as $d\to\infty$.
+
+\begin{theorem}\label{thm:sphere}
+Let $S_r\subset\R^3$ be the sphere of radius $r$, with $x,y\in S_r$ adjacent when $\abs{x-y}=1$. For all sufficiently large $r$ the measurable chromatic number of $S_r$ is at least $\chi(\R^2)$.
+\end{theorem}
+
+Malen \cite{Malen} proved the lower bound five for all $r>1/\sqrt3$ outside a countable set. Sirgedas \cite{Sirgedas} describes a seven-coloring of $S_r$ for $r$ greater than about $12.44$, by a tiling whose validity is in part checked numerically. Granting that construction, with tile boundaries assigned measurably, the value is seven for large $r$ if $\chi(\R^2)=7$.
+
+\begin{theorem}\label{thm:hyp}
+Let $\chi(\HH,\ell)$ and $\chim(\HH,\ell)$ be the chromatic and measurable chromatic numbers of the hyperbolic plane of curvature $-1$ with forbidden distance $\ell$. For all sufficiently small $\ell>0$,
+\[ \chi(\HH,\ell)=\chim(\HH,\ell)\ge\chi(\R^2). \]
+\end{theorem}
+
+The equality is due to Voronov \cite[Theorem~1]{VoronovH} and holds for every $\ell$; our contribution is the lower bound for $\chim$. Previously the best lower bound we know for small $\ell$ was four, by the Moser spindle \cite{PP}. Parlier and Petit \cite{PP} prove $\chi(\HH,\ell)\le9$ for small $\ell$. So if $\chi(\R^2)=7$, the value lies in $\{7,8,9\}$ for small $\ell$.
+
+None of our thresholds is explicit, because no explicit finite seven-chromatic unit-distance graph is known. We do not know whether $\chi(S_r)\ge7$ for arbitrary colorings of large spheres.
+
+\paragraph{Method.} A finite unit-distance graph that is not $k$-colorable, placed at random, forces a fixed proportion of monochromatic unit pairs in any measurable $k$-coloring \cite{Bourgeat,OAI7}. This proportion is a sum of quadratic forms $\ip{f_i}{Af_i}$, where $A$ averages over unit circles. It therefore changes little when $A$ is replaced by an operator close to it in norm. For changes of the forbidden \emph{distance} in $\R^d$ this is carried out in \cite{OAIF}, by comparing projections of spheres to a line in $L^1$. We adapt that comparison to norms, and to the Mehler--Dirichlet kernels on the sphere and the hyperbolic plane. Operator comparison for nearby curves is also used in \cite{VoronovH}, for large hyperbolic distances.
+
+\section{Random placement in Euclidean space}
+Fix $d\ge2$ and put $k=\chi(\R^d)-1$. By the de Bruijn--Erd\H os theorem \cite{dBE} there is a finite set $V\subset\R^d$ whose unit-distance graph is not $k$-colorable. Let $m$ be its number of edges, and translate $V$ into the ball of radius $R\ge1$ about the origin. Every $k$-coloring of $V$ has a monochromatic edge.
+
+Let $Q$ be a cube of side $L>2R$ and let $c$ be a measurable $k$-coloring. Put $f_i=\mathbf 1_{Q\cap c^{-1}(i)}$, and for a probability measure $\mu$ on $\R^d$ define
+\begin{equation}\label{eq:P}
+ P_Q(\mu)=\frac1{\abs Q}\sum_{i=1}^k\int_{\R^d}\int_{\R^d} f_i(x)f_i(x+y)\,d\mu(y)\,dx .
+\end{equation}
+Let $\sigma$ be the uniform probability measure on $S^{d-1}$.
+
+The next lemma is the averaging argument of \cite[\S5]{OAI7}, stated in dimension $d$. The quantity $P_Q(\mu)$ does not change if the $f_i$ are altered on null sets, since each translate of a null set is null.
+
+\begin{lemma}\label{lem:place}
+$P_Q(\sigma)\ge\frac1m\left(1-\frac{2R}L\right)^d$.
+\end{lemma}
+\begin{proof}
+Let $Q'$ be the concentric cube of side $L-2R$. Choose a uniform rotation $A\in SO(d)$ and an independent uniform $z\in Q'$. Then $z+AV\subset Q$ has at least one monochromatic edge. For an edge $\{v,w\}$ the vector $A(w-v)$ has law $\sigma$. Substituting $x=z+Av$, the probability that the edge is monochromatic is at most
+\[
+ \frac1{\abs{Q'}}\,\mathbb E_A\sum_i\int_{\R^d}f_i(x)f_i(x+A(w-v))\,dx=\frac{\abs Q}{\abs{Q'}}P_Q(\sigma).
+\]
+Sum over the $m$ edges.
+\end{proof}
+
+\begin{lemma}\label{lem:planch}
+$\abs{P_Q(\mu)-P_Q(\nu)}\le\sup_\xi\abs{\widehat\mu(\xi)-\widehat\nu(\xi)}$ for probability measures $\mu,\nu$ on $\R^d$.
+\end{lemma}
+\begin{proof}
+By Plancherel, $P_Q(\mu)=\abs Q^{-1}\sum_i\int\abs{\widehat{f_i}(\xi)}^2\,\widehat\mu(\pm\xi)\,d\xi$, with a sign depending on conventions, and $\sum_i\norm{f_i}_2^2=\abs Q$.
+\end{proof}
+
+\section{Norms close to Euclidean}
+\begin{lemma}\label{lem:mult}
+There is $C_d$ with the following property. Let $0<\delta\le1$ and let $\Phi:S^{d-1}\to\R^d$ be Lipschitz, with $\abs{\Phi(u)-u}\le\delta$ for all $u$ and $\abs{D\Phi(u)\tau-\tau}\le\delta$ for almost every $u$ and every unit tangent vector $\tau$ at $u$. Then $\nu=\Phi_*\sigma$ satisfies $\sup_\xi\abs{\widehat\nu(\xi)-\widehat\sigma(\xi)}\le C_d\,\delta^{1/4}$.
+\end{lemma}
+\begin{proof}
+Below $C$ depends only on $d$ and may change. We may assume $\delta\le\delta_0$ for a small absolute $\delta_0$, since the left side is at most two. Let $\xi\ne0$ and $e=\xi/\abs\xi$. It suffices to bound by $C\delta^{1/4}$ the total variation distance between the laws of $e\cdot\Phi(u)$ and $e\cdot u$ for $u$ distributed by $\sigma$.
+
+Write $u=\cos\theta\,e+\sin\theta\,w$ with $\theta\in[0,\pi]$ and $w$ in the unit sphere of $e^\perp$. Under $\sigma$ the variables $\theta,w$ are independent, $w$ is uniform and $\theta$ has density $g(\theta)=c_d\sin^{d-2}\theta$, which is bounded and Lipschitz on $[0,\pi]$. By Fubini, for almost every $w$ the function $x(\theta)=e\cdot\Phi(\cos\theta\,e+\sin\theta\,w)$ is Lipschitz and satisfies
+\[
+ \abs{x(\theta)-\cos\theta}\le\delta\ \text{ for all }\theta,\qquad \abs{x'(\theta)+\sin\theta}\le\delta\ \text{ for a.e. }\theta .
+\]
+Fix such $w$; we compare the laws of $x(\theta)$ and $\cos\theta$. Put $\eta=\delta^{1/4}$ and $I=[\eta,\pi-\eta]$. The part $\theta\notin I$ has mass at most $C\eta$ in both laws. On $I$ we have $\sin\theta\ge2\eta/\pi$, so $-x'\ge2\eta/\pi-\delta\ge\eta/\pi$ almost everywhere if $\delta_0$ is small. Thus $x$ maps $I$ decreasingly and bi-Lipschitzly onto an interval $J$, and the image of $g\,d\theta|_I$ has density $p(s)=g(\theta_1)/\abs{x'(\theta_1)}$ with $x(\theta_1)=s$. Likewise $\cos$ maps $I$ onto $J_0=[-\cos\eta,\cos\eta]$ with image density $p_0(s)=g(\theta_0)/\sin\theta_0$, $\cos\theta_0=s$. Both densities are at most $C/\eta$.
+
+The endpoints of $J$ and $J_0$ differ by at most $\delta$, so $p$ and $p_0$ have total mass at most $C\delta/\eta$ on the symmetric difference $J\triangle J_0$. For almost every $s\in J\cap J_0$, both $\theta_0,\theta_1$ lie in $I$ and $\abs{\cos\theta_1-\cos\theta_0}=\abs{\cos\theta_1-x(\theta_1)}\le\delta$, so $\abs{\theta_1-\theta_0}\le C\delta/\eta$. Hence
+\[
+ \abs{p(s)-p_0(s)}\le\frac{\abs{g(\theta_1)-g(\theta_0)}}{\abs{x'(\theta_1)}}+g(\theta_0)\frac{\abs{\abs{x'(\theta_1)}-\sin\theta_0}}{\abs{x'(\theta_1)}\sin\theta_0}\le C\frac{\delta}{\eta^2}+C\frac{\delta+\delta/\eta}{\eta^2}\le C\frac\delta{\eta^3}=C\delta^{1/4}.
+\]
+Since $J\cap J_0$ has length at most two, the claim follows after averaging over $w$.
+\end{proof}
+
+\begin{lemma}\label{lem:grad}
+Let $0<\eps\le1/8$ and let $N$ be $\eps$-close to Euclidean. Then $\Phi(u)=u/N(u)$ satisfies the hypotheses of Lemma~\ref{lem:mult} with $\delta=C\sqrt\eps$, for an absolute constant $C$, whenever $C\sqrt\eps\le1$.
+\end{lemma}
+\begin{proof}
+Clearly $\Phi$ is Lipschitz and $\abs{\Phi(u)-u}=\abs{1/N(u)-1}\le2\eps$. The convex function $N$ is differentiable almost everywhere by Rademacher's theorem, and by homogeneity its points of nondifferentiability form a cone. So $N$ is differentiable at $\sigma$-almost every $u$. At such $u$ let $p=\nabla N(u)$. By convexity, for $0<\abs h\le1$,
+\[
+ p\cdot h\le N(u+h)-N(u)\le(1+\eps)\abs{u+h}-(1-\eps)\le u\cdot h+\tfrac12\abs h^2+3\eps,
+\]
+where we used $\abs{u+h}\le1+u\cdot h+\frac12\abs h^2$ and $\abs{u+h}\le2$. If $p\ne u$, take $h=\sqrt\eps\,(p-u)/\abs{p-u}$ to get $\abs{p-u}\le\frac72\sqrt\eps$. For a unit vector $\tau\perp u$,
+\[
+ D\Phi(u)\tau=\frac{\tau}{N(u)}-\frac{(p\cdot\tau)\,u}{N(u)^2},\qquad \abs{p\cdot\tau}=\abs{(p-u)\cdot\tau}\le\tfrac72\sqrt\eps,
+\]
+so $\abs{D\Phi(u)\tau-\tau}\le C\sqrt\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:norms}]
+Choose $L_0$ with $(1-2R/L_0)^d\ge3/4$, and then $\eps_d\le1/8$ so small that Lemmas~\ref{lem:mult} and~\ref{lem:grad} give $\sup_\xi\abs{\widehat{\nu_N}(\xi)-\widehat\sigma(\xi)}\le1/(4m)$ for $\nu_N=\Phi_*\sigma$ and every $\eps_d$-close norm $N$. By Lemmas~\ref{lem:place} and~\ref{lem:planch}, every measurable $k$-coloring and every cube $Q$ of side $L\ge L_0$ satisfy
+\[ P_Q(\nu_N)\ge\frac3{4m}-\frac1{4m}=\frac1{2m}>0 .\]
+Since $N(\Phi(u))=1$, the measure $\nu_N$ lives on the unit sphere of $N$, and a proper coloring would give $P_Q(\nu_N)=0$. Hence $\chim(N)>k$.
+
+For the upper bound when $d=2$, a vector with $N(x)=1$ has $\abs x\in[(1+\eps)^{-1},(1-\eps)^{-1}]$. For $\eps\le1/8$ the ratio of the endpoints is at most $9/7<\sqrt7/2$. For every $a>0$, Isbell's hexagonal tiling gives a Borel seven-coloring of $\R^2$ with no two points of the same color at distance in $[a,a\sqrt7/2]$; see \cite{Exoo,VoronovI} and \cite{OAI7}. Take $a=(1+\eps)^{-1}$.
+\end{proof}
+
+\section{Large spheres}
+For the rest of the paper $d=2$, $k=\chi(\R^2)-1$, and $V,m,R$ are as in Section~2.
+
+\begin{lemma}\label{lem:leg}
+For $0<a\le b\le1$ and every integer $n\ge0$, $\abs{P_n(\cos a)-P_n(\cos b)}\le3\sqrt{1-a/b}$.
+\end{lemma}
+\begin{proof}
+For $0<a\le1$ let $h_a(t)=\frac{\sqrt2}{2\pi}(\cos t-\cos a)^{-1/2}$ for $\abs t<a$ and $h_a(t)=0$ otherwise. The Mehler--Dirichlet formula \cite[14.12.1]{DLMF}, with $\mu=0$, reads $P_n(\cos a)=\int_{\R} h_a(t)\cos((n+\tfrac12)t)\,dt$. So the left side is at most $\norm{h_a-h_b}_1$. Let $M(a)=\int h_a=\frac2\pi K(\sin\frac a2)$, where $K$ is the complete elliptic integral of the first kind as a function of the modulus; it is increasing in $a$. Since $h_a\ge h_b$ on $(-a,a)$,
+\[
+ \norm{h_a-h_b}_1=M(a)-M(b)+2\int_{a\le\abs t<b}h_b\le2\int_{a\le\abs t<b}h_b .
+\]
+For $0\le t<b$ we have $\cos t-\cos b=2\sin\frac{b+t}2\sin\frac{b-t}2\ge\frac{b^2-t^2}2\left(\frac{\sin b}b\right)^2$, since $\sin y/y$ is decreasing and $\frac{b\pm t}2\le b$. Hence
+\[
+ 2\int_{a\le\abs t<b}h_b\le\frac4\pi\,\frac b{\sin b}\arccos\frac ab\le\frac{2b}{\sin b}\sqrt{1-\frac ab}\le3\sqrt{1-\frac ab},
+\]
+using $\arccos y\le\frac\pi2\sqrt{1-y}$ on $[0,1]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sphere}]
+Let $r\ge2R$ and let $c$ be a measurable $k$-coloring of $S_r$. Use normalized area on $S_r$ and let $f_i$ be the indicator of color $i$, so $\sum_i\norm{f_i}_2^2=1$. For $0<s<2r$ let $A_s$ be the average over the circle of points at chordal distance $s$, and put $p(s)=\sum_i\ip{f_i}{A_sf_i}$. This is the probability that a uniform random pair at chordal distance $s$ is monochromatic. The operator $A_s$ acts on spherical harmonics of degree $n$ as multiplication by $P_n(\cos a_s)$, where $a_s=2\arcsin(s/2r)$.
+
+Lift $v\in V$ to $\phi(v)=(v,\sqrt{r^2-\abs v^2})\in S_r$. The last coordinates of two lifts differ by at most $R^2/(\sqrt3\,r)$. So an edge of $V$ becomes a pair at chordal distance $s$ with $1\le s\le1+R^4/(6r^2)$. Apply a uniform rotation in $SO(3)$ to $\phi(V)$. Some edge is always monochromatic, so $\sum_ep(s_e)\ge1$, the sum running over the $m$ edges.
+
+For $r$ large, $a_s\le1$ and $a_s\ge s/r\ge1/r$, while $a_s-a_1\le2(s-1)/r$. So $1-a_1/a_s\le2(s-1)\le R^4/(3r^2)$. By Lemma~\ref{lem:leg}, $\abs{p(s_e)-p(1)}\le\sqrt3\,R^2/r$ for each edge, and therefore $p(1)\ge\frac1m-\sqrt3\,R^2/r$. For $r$ large this is positive, and then $c$ is not proper.
+\end{proof}
+
+\section{Small distances in the hyperbolic plane}
+\begin{lemma}\label{lem:con}
+For $s>0$ and $\lambda\in\R$ let $\varphi_\lambda(s)=P_{-1/2+i\lambda}(\cosh s)$. For $0<a\le b\le1$,
+\[ \abs{\varphi_\lambda(a)-\varphi_\lambda(b)}\le2\sqrt{1-a/b}+b^2/6 .\]
+\end{lemma}
+\begin{proof}
+Let $h_a(t)=\frac{\sqrt2}{2\pi}(\cosh a-\cosh t)^{-1/2}$ for $\abs t<a$ and $h_a(t)=0$ otherwise. Then $\varphi_\lambda(a)=\int_\R h_a(t)\cos(\lambda t)\,dt$; this integral for the spherical functions of $\HH$ is used in \cite{DG}, see also \cite{Helgason}. Also $h_a\ge h_b$ on $(-a,a)$. With $M(a)=\int h_a$,
+\[ \norm{h_a-h_b}_1=M(a)-M(b)+2\int_{a\le\abs t<b}h_b .\]
+For $0\le t<b$,
+\[ \frac{b^2-t^2}2\le\cosh b-\cosh t=2\sinh\frac{b+t}2\sinh\frac{b-t}2\le\frac{b^2-t^2}2\left(\frac{\sinh b}b\right)^2 .\]
+The left inequality gives $M(a)\le1$ and $2\int_{a\le\abs t<b}h_b\le\frac4\pi\arccos\frac ab\le2\sqrt{1-a/b}$. The right one gives $M(b)\ge b/\sinh b\ge1-b^2/6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hyp}]
+Fix $L=8R$. Let $o\in\HH$, and let $D$ and $D'$ be the disks about $o$ of radii $\ell L$ and $\ell(L-R)$. Let $c$ be a measurable $k$-coloring of $\HH$ and $f_i=\mathbf 1_{D\cap c^{-1}(i)}$, so $\sum_i\norm{f_i}_2^2=\abs D$. Let $A_s$ be the average over the circle of radius $s$, and put $q(s)=\abs D^{-1}\sum_i\ip{f_i}{A_sf_i}$. On $L^2(\HH)$ the operator $A_s$ is a function of the Laplacian, with multiplier $\varphi_\lambda(s)$, $\lambda\in\R$ \cite{Helgason}.
+
+Place $V$ in $\HH$ by $v\mapsto x_v=\exp_o(\ell v)$, after identifying $T_o\HH$ with $\R^2$. Since $V$ is finite, an edge of $V$ becomes a pair at distance $s_e=\ell(1+O(\ell^2))$, with constant depending only on $V$; $s_e<\ell$ is allowed. Let $G$ be the orientation-preserving isometry group, with Haar measure normalized so that its image under $g\mapsto go$ is area. Choose $g$ at random from $\{g\in G:go\in D'\}$, which has measure $\abs{D'}$. Since $x_v$ is within $\ell R$ of $o$, all $gx_v$ lie in $D$, and some edge is monochromatic. For an edge $\{v,w\}$ write $x_v=\gamma o$ and $x_w=\gamma y$. By right invariance of Haar measure ($G$ is unimodular), the probability that it is monochromatic is at most
+\[
+ \frac1{\abs{D'}}\int_G\sum_if_i(g\gamma o)f_i(g\gamma y)\,dg=\frac1{\abs{D'}}\int_G\sum_if_i(go)f_i(gy)\,dg=\frac1{\abs{D'}}\sum_i\ip{f_i}{A_{s_e}f_i}.
+\]
+Summing over edges, $1\le\frac{\abs D}{\abs{D'}}\sum_eq(s_e)$. As $\ell\to0$ the ratio of areas tends to $(8/7)^2<3/2$. By Lemma~\ref{lem:con}, applied with $a,b$ the smaller and larger of $s_e,\ell$, $\abs{q(s_e)-q(\ell)}\to0$ as $\ell\to0$, uniformly in $c$. So for small $\ell$,
+\[ q(\ell)\ge\frac2{3m}-o(1)>0, \]
+and $c$ is not proper. This proves $\chim(\HH,\ell)\ge\chi(\R^2)$, and \cite[Theorem~1]{VoronovH} gives $\chi(\HH,\ell)=\chim(\HH,\ell)$.
+\end{proof}
+
+\begin{remark}
+By a linear change of variables, Theorem~\ref{thm:norms} holds near every norm whose unit ball is an ellipsoid.
+\end{remark}
+
+\begin{remark}
+The proofs use $\chi(\R^2)$ only through the finite set $V$. With the refereed bound $\chi(\R^2)\ge5$ \cite{deGrey} they show, without \cite{OAI7}, that $\chim\ge5$ in all three settings. For spheres this adds to \cite{Malen} only the exceptional large radii. In particular, norms with $\chi(N)=4<\chim(N)$ exist arbitrarily close to Euclidean independently of the OpenAI papers.
+\end{remark}
+
+\section*{Use of AI}
+The results, proofs and text were produced with Claude (Anthropic) under the author's direction. The manuscript has not been refereed. The determination of $\chi(\R^2)$ is the work of OpenAI \cite{OAI7}, not of this paper.
+
+\begin{thebibliography}{99}\small
+\bibitem{ABD} N. Alon, M. Buci\'c and J. Davies, \emph{Hadwiger--Nelson problem for typical norms}, arXiv:2609.36220 (2026).
+\bibitem{ABS} N. Alon, M. Buci\'c and L. Sauermann, \emph{Unit and distinct distances in typical norms}, Geom. Funct. Anal. (2025); arXiv:2302.09058.
+\bibitem{Bourgeat} T. Bourgeat, M. Heinrich, P. Melotti and J.-M. Robert, \emph{A probabilistic Hadwiger--Nelson problem}, arXiv:1501.02441 (2015).
+\bibitem{dBE} N. G. de Bruijn and P. Erd\H os, \emph{A colour problem for infinite graphs and a problem in the theory of relations}, Indag. Math. 13 (1951), 371--373.
+\bibitem{Chilakamarri} K. B. Chilakamarri, \emph{Unit-distance graphs in Minkowski metric spaces}, Geom. Dedicata 37 (1991), 345--356.
+\bibitem{Davies} J. Davies, \emph{Measurable obstructions for unmeasurable colourings}, arXiv:2610.12301 (2026).
+\bibitem{DG} E. DeCorte and K. Golubev, \emph{Lower bounds for the measurable chromatic number of the hyperbolic plane}, Discrete Comput. Geom. 62 (2019), 481--496; arXiv:1708.01081.
+\bibitem{deGrey} A. D. N. J. de Grey, \emph{The chromatic number of the plane is at least 5}, Geombinatorics 28 (2018), 18--31; arXiv:1804.02385.
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, Chapter 14, \url{https://dlmf.nist.gov/14}.
+\bibitem{Exoo} G. Exoo, \emph{$\varepsilon$-unit distance graphs}, Discrete Comput. Geom. 33 (2005), 117--123.
+\bibitem{Helgason} S. Helgason, \emph{Groups and Geometric Analysis}, Academic Press, 1984.
+\bibitem{Malen} G. Malen, \emph{Measurable chromatic number of spheres}, arXiv:1412.2091 (2014).
+\bibitem{OAI5} OpenAI, \emph{The Euclidean plane is not five-colorable}, OpenAI Math Release preprint, September 23, 2026, \url{https://github.com/openai/math}.
+\bibitem{OAI7} OpenAI, \emph{The chromatic number of the Euclidean plane is seven}, OpenAI Math Release preprint, December 9, 2026, \url{https://github.com/openai/math}; Lean proof added December 31, 2026 (commit a2bbc6f).
+\bibitem{OAIF} OpenAI, \emph{Finite tests for Euclidean distance colorings}, OpenAI Math Release preprint, December 9, 2026, \url{https://github.com/openai/math}.
+\bibitem{PP} H. Parlier and C. Petit, \emph{Chromatic numbers for the hyperbolic plane and discrete analogs}, arXiv:1701.08648 (2017).
+\bibitem{Payne} M. S. Payne, \emph{Unit distance graphs with ambiguous chromatic number}, Electron. J. Combin. 16 (2009), N31.
+\bibitem{Sirgedas} T. Sirgedas, \emph{The surface of a sufficiently large sphere has chromatic number at most 7}, Geombinatorics 30 (2021), 138--151; arXiv:2107.11900.
+\bibitem{VoronovH} V. Voronov, \emph{On the chromatic number of the hyperbolic plane}, arXiv:2612.23347 (2026).
+\bibitem{VoronovI} V. Voronov, \emph{The chromatic number of the plane with an interval of forbidden distances is at least 7}, arXiv:2304.10163 (2023).
+\end{thebibliography}
+\end{document}
