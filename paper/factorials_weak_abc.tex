@@ -11,13 +11,13 @@
 \newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\rad}{rad}
 \newcommand{\code}[1]{\texttt{#1}}
-\title{Factorials that are products of factorials:\\ a weak form of the $abc$ conjecture suffices}
+\title{A Lean proof of Erd\H{o}s Problem 373\\ on products of factorials}
 \author{Mark Vladimir Prizmic\\ \small Independent Researcher\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
 \date{January 2, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-Erd\H{o}s Problem 373 asks for a proof that $n!=a_1!\,a_2!\cdots a_k!$ with $n-1>a_1\ge a_2\ge\cdots\ge a_k\ge2$ has only finitely many solutions. Luca deduced this from the $abc$ conjecture in 2007. A later argument of Luca, Saradha and Shorey needs only the inequality $c<\rad(abc)^{7/4}$. We show that any fixed exponent is enough: finiteness follows from an inequality $c\le K\rad(abc)^{\sigma}$ for coprime $a+b=c$, with one $\sigma$, however large, and one constant $K$. The proof is short, and its only analytic input is the prime number theorem. The theorem is formalized in Lean~4. Combined with OpenAI's Lean proof of the $abc$ conjecture, it gives a machine-checked proof of finiteness with no hypothesis. The complete list of solutions has since been determined by other methods, by Xiao and independently by Banthia.
+Erd\H{o}s Problem 373 asks for a proof that $n!=a_1!\,a_2!\cdots a_k!$ with $n-1>a_1\ge a_2\ge\cdots\ge a_k\ge2$ has only finitely many solutions. We give a proof in Lean~4 with no unproved hypothesis. It combines our formal proof that the $abc$ conjecture implies finiteness, a theorem of Luca from 2007, with OpenAI's Lean proof of the $abc$ conjecture, whose manuscript has not yet been refereed. We also show that much less than $abc$ is needed. An argument of Luca, Saradha and Shorey uses only the inequality $c<\rad(abc)^{7/4}$; we prove, again in Lean, that finiteness follows from $c\le K\rad(abc)^{\sigma}$ for coprime $a+b=c$, with any one exponent $\sigma$, however large, and any one constant $K$. The complete list of solutions has since been determined by other methods, by Xiao and independently by Banthia.
 \end{abstract}
 
 \section{Introduction}
@@ -45,7 +45,7 @@ So the exponent $7/4$ can be replaced by any other, and a constant is allowed. W
 
 Theorem~\ref{thm:main} is formalized in Lean~4 (Section~\ref{sec:lean}). In December 2026 OpenAI released a Lean proof of the $abc$ conjecture \cite{OAI}. Its manuscript has not been refereed. With that proof the hypothesis can be removed.
 
-\begin{corollary}\label{cor:uncond}
+\begin{corollary}[Erd\H{o}s Problem 373]\label{cor:uncond}
 The equation \eqref{eq:main} has only finitely many solutions.
 \end{corollary}
 
