@@ -30,7 +30,7 @@ If $n=a_2!\cdots a_k!$, then $n!=(n-1)!\,a_2!\cdots a_k!$, so some factorials ar
 \end{equation}
 \emph{nontrivial}. Four are known:
 \[ 9!=7!\,3!\,3!\,2!,\qquad 10!=7!\,6!=7!\,5!\,3!,\qquad 16!=14!\,5!\,2!. \]
-Hickerson conjectured that there are no others; see Erd\H{o}s \cite{Erdos76}. Erd\H{o}s Problem 373 \cite{EP373} asks for a proof that \eqref{eq:main} has only finitely many solutions.
+Hickerson conjectured that there are no others; see Erd\H{o}s \cite{Erdos76}. Erd\H{o}s Problem 373 \cite{EP373} asks for a proof that \eqref{eq:main} has only finitely many solutions. The numbers $a_1!\cdots a_k!$ are the Jordan--P\'olya numbers, whose counting function Sanna has recently studied \cite{Sanna}.
 
 Erd\H{o}s \cite{Erdos76} showed that finiteness would follow from $P(n(n-1))>4\log n$ for large $n$, where $P(m)$ is the largest prime factor of $m$. The $abc$ conjecture does not give a bound this strong, since it yields only $P(n(n-1))\ge(1+o(1))\log n$. Luca \cite{Luca} nevertheless proved finiteness under $abc$. Luca, Saradha and Shorey \cite{LSS} gave explicit results under Baker's explicit $abc$ conjecture, under which the full list is known \cite{CNS}. Their argument, as presented by Novakovi\'c \cite{Novakovic}, who adapts it to a more general equation, avoids linear forms in logarithms and uses $abc$ only through the inequality $c<\rad(abc)^{7/4}$, which Laishram and Shorey deduced from Baker's conjecture.
 
@@ -148,6 +148,7 @@ The author thanks the maintainers of Formal Conjectures, the Palomar registry an
 \bibitem{Polya} G. P\'olya, \emph{Zur arithmetischen Untersuchung der Polynome}, Math. Z. \textbf{1} (1918), 143--148.
 \bibitem{PrizmicLean} M. V. Prizmic, \emph{Erd\H{o}s Problem 373, unconditionally (Lean 4)}, December 2026, \url{https://github.com/markprizmic1-source/erdos373-lean}; archived at \href{https://doi.org/10.5281/zenodo.25135074}{doi:10.5281/zenodo.25135074}.
 \bibitem{EPAD} P. White, \emph{Erd\H{o}s Problem a Day, Problem 373}, \url{https://erdosproblemaday.com/problem/373}, accessed 1 January 2027.
+\bibitem{Sanna} C. Sanna, \emph{Counting Jordan--P\'olya numbers}, arXiv:2612.24701 (2026).
 \bibitem{Xiao} C. Xiao, \emph{A proof and generalization of Hickerson's conjecture on products of factorials}, preprint and Lean development, December 2026, \url{https://github.com/xiaocf0610/hickerson-lean}, \href{https://doi.org/10.5281/zenodo.25453933}{doi:10.5281/zenodo.25453933}; PALOMAR-2026-12-24-000190.
 \end{thebibliography}
 \end{document}
