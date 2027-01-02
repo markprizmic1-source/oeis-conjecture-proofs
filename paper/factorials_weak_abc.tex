@@ -20,6 +20,9 @@
 Erd\H{o}s Problem 373 asks for a proof that $n!=a_1!\,a_2!\cdots a_k!$ with $n-1>a_1\ge a_2\ge\cdots\ge a_k\ge2$ has only finitely many solutions. We give a proof in Lean~4 with no unproved hypothesis. It combines our formal proof that the $abc$ conjecture implies finiteness, a theorem of Luca from 2007, with OpenAI's Lean proof of the $abc$ conjecture, whose manuscript has not yet been refereed. We also show that much less than $abc$ is needed. An argument of Luca, Saradha and Shorey uses only the inequality $c<\rad(abc)^{7/4}$; we prove, again in Lean, that finiteness follows from $c\le K\rad(abc)^{\sigma}$ for coprime $a+b=c$, with any one exponent $\sigma$, however large, and any one constant $K$. The complete list of solutions has since been determined by other methods, by Xiao and independently by Banthia.
 \end{abstract}
 
+\noindent\textbf{MSC 2020:} 11D61 (primary); 11B65, 11N05, 68V20 (secondary).\\
+\textbf{Keywords:} Erd\H{o}s problems, products of factorials, Hickerson's conjecture, $abc$ conjecture, Lean, formal verification.
+
 \section{Introduction}
 If $n=a_2!\cdots a_k!$, then $n!=(n-1)!\,a_2!\cdots a_k!$, so some factorials are products of smaller factorials for a trivial reason. Call a solution of
 \begin{equation}\label{eq:main}
@@ -41,7 +44,7 @@ The $abc$ conjecture says that for every $\sigma>1$ there is a $K$ for which thi
 Suppose that \eqref{eq:abc} holds for one pair $(\sigma,K)$ with $\sigma\ge1$ and $K>0$. Then \eqref{eq:main} has only finitely many solutions.
 \end{theorem}
 
-So the exponent $7/4$ can be replaced by any other, and a constant is allowed. We have not found this statement in the literature. The main idea, averaging radicals over the block $a_1+1,\dots,n$ and applying $abc$ to two of its members, is that of \cite{LSS}; what is added is the treatment of an arbitrary exponent, by separating short and long blocks.
+So the exponent $7/4$ can be replaced by any other, and a constant is allowed. To our knowledge this has not been stated before. The main idea, averaging radicals over the block $a_1+1,\dots,n$ and applying $abc$ to two of its members, is that of \cite{LSS}; what is added is the treatment of an arbitrary exponent, by separating short and long blocks.
 
 Theorem~\ref{thm:main} is formalized in Lean~4 (Section~\ref{sec:lean}). In December 2026 OpenAI released a Lean proof of the $abc$ conjecture \cite{OAI}. Its manuscript has not been refereed. With that proof the hypothesis can be removed.
 
@@ -50,7 +53,7 @@ The equation \eqref{eq:main} has only finitely many solutions.
 \end{corollary}
 
 \subsection*{Related work on the problem}
-Corollary~\ref{cor:uncond} is no longer the strongest known result. Later in December 2026 Xiao \cite{Xiao} proved Hickerson's conjecture, with a Lean formalization, so the four solutions above are the only ones. Banthia \cite{Banthia} gave an independent Lean proof. The two-factor case, Sur\'anyi's conjecture, had been settled shortly before by Mahajan \cite{Mahajan}. These results do not pass through Theorem~\ref{thm:main}, whose interest is that it isolates how little of the $abc$ conjecture is needed for finiteness.
+Corollary~\ref{cor:uncond} is no longer the strongest known result. Later in December 2026 Xiao \cite{Xiao} proved Hickerson's conjecture, with a Lean formalization, so the four solutions above are the only ones. Banthia \cite{Banthia} gave an independent Lean proof. The two-factor case, Sur\'anyi's conjecture, had been settled shortly before by Mahajan \cite{Mahajan}. Both papers cite the Lean proof of finiteness described here \cite{PrizmicLean}. Neither passes through the $abc$ conjecture: both use instead a height inequality from OpenAI's Lean development for Beal's conjecture, which, like OpenAI's $abc$ proof, has not yet been refereed. Theorem~\ref{thm:main} answers a different question: how little of the $abc$ conjecture suffices for finiteness.
 
 The author's Lean proof of Corollary~\ref{cor:uncond} was made public on 12 December 2026 \cite{PrizmicLean}. It was rebuilt from source and checked against the Formal Conjectures statement by the site Erd\H{o}s Problem a Day \cite{EPAD}, and it is linked from the Erd\H{o}s Problems page \cite{EP373}. Other Lean derivations from OpenAI's theorem appeared within hours: one by Guillabert \cite{Guillabert}, and one in the Our Goldbach project, whose report describes the two as concurrent \cite{OurGoldbach}.
 
@@ -106,7 +109,7 @@ so $a<e^{2d^2}m$, and $(a,n]$ is an interval of length $m>e^{-2d^2}a$ without pr
 Only the case of short blocks uses \eqref{eq:abc} in an essential way. In \eqref{eq:Abig} it is used only to see that $A\to\infty$, which is known unconditionally: $P(n(n-1))\to\infty$ by a theorem of P\'olya \cite{Polya}. Long blocks are handled by the prime number theorem alone.
 \end{remark}
 \begin{remark}
-The argument explains why Erd\H{o}s's criterion can be bypassed. The bound for $P(n(n-1))$ coming from \eqref{eq:abc} gets worse as $\sigma$ grows and never reaches $4\log n$. What replaces it is the second use of \eqref{eq:abc}, on two members of the block whose radicals are both as small as $n^{o(1)}m^{2}$.
+The argument explains why Erd\H{o}s's criterion can be bypassed. The bound for $P(n(n-1))$ coming from \eqref{eq:abc} gets worse as $\sigma$ grows and never reaches $4\log n$. What replaces it is the second use of \eqref{eq:abc}, on two members of the block the product of whose radicals is at most $m^{4}n^{o(1)}$.
 \end{remark}
 
 \section{The Lean formalization}\label{sec:lean}
@@ -122,15 +125,15 @@ Corollary~\ref{cor:uncond} & \code{Erdos373.erdos\_373}\\
 \hline
 \end{tabular}
 \end{center}
-Each depends only on the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The last two are registered with Palomar as \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000029}{PALOMAR-2026-12-10-000029} and \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000022}{PALOMAR-2026-12-15-000022}, and are linked from Formal Conjectures. They use $\sigma=3/2$. The first is new here and is not yet registered. Its source is the file \code{AnyExponent.lean} in \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos373_any_exponent}.
+Each depends only on the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The last two are registered with Palomar, as \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000029}{PALOMAR-2026-12-10-000029} (as the Formal Conjectures statement \code{erdos\_373.variants.of\_abc}) and \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000022}{PALOMAR-2026-12-15-000022}, and Formal Conjectures links both. They use $\sigma=3/2$. The first is new here and is not yet registered. Its source is the file \code{AnyExponent.lean} in the folder \code{lean/erdos373\_any\_exponent} of \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs}, at commit \code{917959d}.
 
 For Corollary~\ref{cor:uncond}, \code{finite\_of\_abc} is applied to OpenAI's theorem\\ \code{OAI.NumberTheory.ABC.abc}. OpenAI's library was written for an earlier Mathlib; 36 of the 585 files needed for that theorem were changed to compile with v4.36.0, without changing its statement. The changes are recorded in the repository \cite{PrizmicLean}.
 
-\section*{Use of AI}
-The Lean code and the proofs were produced with Claude (Anthropic), working under the author's direction, and a draft of this text was written with it. The formal statements are checked by the Lean kernel. The author takes responsibility for the content.
+\section*{Acknowledgements and use of AI tools}
+The author thanks the maintainers of Formal Conjectures, the Palomar registry and Erd\H{o}s Problem a Day, the last of whom independently rebuilt the Lean proof. The author selected the problem, directed the approach, checked the arguments against the Lean formalization, and revised the manuscript. AI tools (Claude, Anthropic) assisted with drafting the text and the Lean code. All formal statements are verified by the Lean kernel, and the author is responsible for the content.
 
 \begin{thebibliography}{99}\small
-\bibitem{Banthia} R. Banthia, \emph{Hickerson's conjecture and powers of factorials}, preprint and Lean development, December 2026, \url{https://github.com/anotb/power-factorials}; PALOMAR-2026-12-21-000040.
+\bibitem{Banthia} R. Banthia, \emph{Equal products of factorials}, preprint and Lean development, December 2026, \url{https://github.com/anotb/power-factorials}; PALOMAR-2026-12-21-000040.
 \bibitem{EP373} T. F. Bloom, \emph{Erd\H{o}s Problem 373}, \url{https://www.erdosproblems.com/373}.
 \bibitem{CNS} K. C. Chim, S. G. Nair and T. N. Shorey, \emph{Explicit abc-conjecture and its applications}, Hardy--Ramanujan J. \textbf{41} (2018), 143--156.
 \bibitem{Erdos76} P. Erd\H{o}s, \emph{Problems and results on number theoretic properties of consecutive integers and related questions}, Proc. Fifth Manitoba Conf. on Numerical Math. (1975), Congr. Numer. XVI (1976), 25--44.
