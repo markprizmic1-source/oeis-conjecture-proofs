@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{Factorials that are products of factorials:\\ a weak form of the $abc$ conjecture suffices}
+\author{Mark Vladimir Prizmic\\ \small Independent Researcher\\ \small\texttt{markvprizmic@alumni.ucla.edu}}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s Problem 373 asks for a proof that $n!=a_1!\,a_2!\cdots a_k!$ with $n-1>a_1\ge a_2\ge\cdots\ge a_k\ge2$ has only finitely many solutions. Luca deduced this from the $abc$ conjecture in 2007. A later argument of Luca, Saradha and Shorey needs only the inequality $c<\rad(abc)^{7/4}$. We show that any fixed exponent is enough: finiteness follows from an inequality $c\le K\rad(abc)^{\sigma}$ for coprime $a+b=c$, with one $\sigma$, however large, and one constant $K$. The proof is short, and its only analytic input is the prime number theorem. The theorem is formalized in Lean~4. Combined with OpenAI's Lean proof of the $abc$ conjecture, it gives a machine-checked proof of finiteness with no hypothesis. The complete list of solutions has since been determined by other methods, by Xiao and independently by Banthia.
+\end{abstract}
+
+\section{Introduction}
+If $n=a_2!\cdots a_k!$, then $n!=(n-1)!\,a_2!\cdots a_k!$, so some factorials are products of smaller factorials for a trivial reason. Call a solution of
+\begin{equation}\label{eq:main}
+ n!=a_1!\,a_2!\cdots a_k!,\qquad n-1>a_1\ge a_2\ge\cdots\ge a_k\ge2,
+\end{equation}
+\emph{nontrivial}. Four are known:
+\[ 9!=7!\,3!\,3!\,2!,\qquad 10!=7!\,6!=7!\,5!\,3!,\qquad 16!=14!\,5!\,2!. \]
+Hickerson conjectured that there are no others; see Erd\H{o}s \cite{Erdos76}. Erd\H{o}s Problem 373 \cite{EP373} asks for a proof that \eqref{eq:main} has only finitely many solutions.
+
+Erd\H{o}s \cite{Erdos76} showed that finiteness would follow from $P(n(n-1))>4\log n$ for large $n$, where $P(m)$ is the largest prime factor of $m$. The $abc$ conjecture does not give a bound this strong, since it yields only $P(n(n-1))\ge(1+o(1))\log n$. Luca \cite{Luca} nevertheless proved finiteness under $abc$. Luca, Saradha and Shorey \cite{LSS} gave explicit results under Baker's explicit $abc$ conjecture, under which the full list is known \cite{CNS}. Their argument, as presented by Novakovi\'c \cite{Novakovic}, who adapts it to a more general equation, avoids linear forms in logarithms and uses $abc$ only through the inequality $c<\rad(abc)^{7/4}$, which Laishram and Shorey deduced from Baker's conjecture.
+
+Write $\rad(m)$ for the product of the primes dividing $m$. For $\sigma\ge1$ and $K>0$ consider the statement
+\begin{equation}\label{eq:abc}\tag{$\mathrm{abc}_{\sigma,K}$}
+ c\le K\,\rad(abc)^{\sigma}\quad\text{for all coprime positive integers $a,b$, with $c=a+b$.}
+\end{equation}
+The $abc$ conjecture says that for every $\sigma>1$ there is a $K$ for which this holds.
+
+\begin{theorem}\label{thm:main}
+Suppose that \eqref{eq:abc} holds for one pair $(\sigma,K)$ with $\sigma\ge1$ and $K>0$. Then \eqref{eq:main} has only finitely many solutions.
+\end{theorem}
+
+So the exponent $7/4$ can be replaced by any other, and a constant is allowed. We have not found this statement in the literature. The main idea, averaging radicals over the block $a_1+1,\dots,n$ and applying $abc$ to two of its members, is that of \cite{LSS}; what is added is the treatment of an arbitrary exponent, by separating short and long blocks.
+
+Theorem~\ref{thm:main} is formalized in Lean~4 (Section~\ref{sec:lean}). In December 2026 OpenAI released a Lean proof of the $abc$ conjecture \cite{OAI}. Its manuscript has not been refereed. With that proof the hypothesis can be removed.
+
+\begin{corollary}\label{cor:uncond}
+The equation \eqref{eq:main} has only finitely many solutions.
+\end{corollary}
+
+\subsection*{Related work on the problem}
+Corollary~\ref{cor:uncond} is no longer the strongest known result. Later in December 2026 Xiao \cite{Xiao} proved Hickerson's conjecture, with a Lean formalization, so the four solutions above are the only ones. Banthia \cite{Banthia} gave an independent Lean proof. The two-factor case, Sur\'anyi's conjecture, had been settled shortly before by Mahajan \cite{Mahajan}. These results do not pass through Theorem~\ref{thm:main}, whose interest is that it isolates how little of the $abc$ conjecture is needed for finiteness.
+
+The author's Lean proof of Corollary~\ref{cor:uncond} was made public on 12 December 2026 \cite{PrizmicLean}. It was rebuilt from source and checked against the Formal Conjectures statement by the site Erd\H{o}s Problem a Day \cite{EPAD}, and it is linked from the Erd\H{o}s Problems page \cite{EP373}. Other Lean derivations from OpenAI's theorem appeared within hours: one by Guillabert \cite{Guillabert}, and one in the Our Goldbach project, whose report describes the two as concurrent \cite{OurGoldbach}.
+
+\section{What a solution forces}
+Fix a solution of \eqref{eq:main}. Put $a=a_1$, $A=a_2$, $m=n-a\ge2$ and
+\[ \Delta=(a+1)(a+2)\cdots n=\frac{n!}{a!}=a_2!\cdots a_k!. \]
+Here $k\ge2$, because $\Delta>1$. Every prime factor of $\Delta$ is at most $A$, and $A!$ divides $\Delta$. No integer in $(a,n]$ is prime, since such a prime would divide $\Delta$ and exceed $a\ge A$. By Bertrand's postulate $n<2a$. Let $\pi(x)$ be the number of primes up to $x$. Logarithms are natural.
+
+\begin{lemma}\label{lem:facts}
+\begin{enumerate}
+\item[(i)] $A(\log A-1)\le m\log n$.
+\item[(ii)] $m\log(a+1)\le m\log m+\pi(A)\log n$.
+\item[(iii)] There are integers $a<x<y\le n$ with $(m-1)\log\bigl(\rad(x)\rad(y)\bigr)\le 2(m\log m+A\log4)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) We have $A!\le\Delta\le n^m$ and $A!\ge(A/e)^A$.
+
+(ii) Write $\Delta=m!\binom nm$. Each prime power $p^{v_p(\binom nm)}$ is at most $n$, and only primes $p\le A$ occur. Hence $(a+1)^m\le\Delta\le m^m\,n^{\pi(A)}$.
+
+(iii) A prime $q$ divides at most $\lfloor m/q\rfloor+1$ of the $m$ integers in $(a,n]$, and it divides none of them if $q>A$. Therefore
+\[ \prod_{a<x\le n}\rad(x)\le\prod_{q\le A}q^{\lfloor m/q\rfloor}\cdot\prod_{q\le A}q\le m!\cdot4^A=:Q. \]
+For the last step, $\prod_{q\le A}q^{\lfloor m/q\rfloor}$ divides $m!$, and the product of the primes up to $A$ is at most $4^A$. If at most one $x$ in the block had $\rad(x)^{m-1}\le Q$, then the other radicals, at least $m-1$ of them, would each exceed $Q^{1/(m-1)}$, and their product would exceed $Q$. So two elements $x<y$ satisfy $\rad(x)^{m-1}\le Q$ and $\rad(y)^{m-1}\le Q$. Multiply these and use $m!\le m^m$.
+\end{proof}
+
+\begin{lemma}\label{lem:gcd}
+Assume \eqref{eq:abc}. Let $u,v$ be positive integers and $w=u+v$. If every prime factor of $uw$ divides the positive integer $M$, then $w\le K(Mv)^\sigma$.
+\end{lemma}
+\begin{proof}
+Let $g=\gcd(u,w)$, which also divides $v$. Apply \eqref{eq:abc} to $u/g+v/g=w/g$. The radical of the product is at most $M\,v/g$, so $w\le gK(Mv/g)^\sigma\le K(Mv)^\sigma$, because $\sigma\ge1$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}
+Enlarging $K$, assume $K\ge1$. It is enough to bound $n$, since each $n$ admits finitely many solutions. Suppose there are solutions with $n$ arbitrarily large, and let $n\to\infty$ through them. Write $L=\log n$ and $\ell=\log m$. Implied constants and the rates in $o(\cdot)$ depend only on $\sigma$ and $K$.
+
+\medskip\noindent\emph{$A$ tends to infinity.} Both $n-1$ and $n$ lie in $(a,n]$, so their prime factors are at most $A$. Lemma~\ref{lem:gcd} for $(n-1)+1=n$, with $M$ the product of the primes up to $A$, gives
+\begin{equation}\label{eq:Abig}
+ L\le\log K+\sigma A\log4 .
+\end{equation}
+By Lemma~\ref{lem:facts}(i), $A/m\le L/(\log A-1)=o(L)$.
+
+\medskip\noindent\emph{Short blocks: $10\sigma\ell\le L$.} Take $x<y$ from Lemma~\ref{lem:facts}(iii). Since $m/(m-1)\le2$,
+\[ \log\bigl(\rad(x)\rad(y)\bigr)\le4\ell+4\log4\cdot\frac Am=4\ell+o(L). \]
+Apply Lemma~\ref{lem:gcd} to $x+(y-x)=y$ with $M=\rad(x)\rad(y)$. As $y-x<m$ and $y\ge a+1>n/2$,
+\[ L-\log2\le\log K+\sigma\bigl(5\ell+o(L)\bigr)\le\tfrac12L+o(L), \]
+which is false for large $n$.
+
+\medskip\noindent\emph{Long blocks: $10\sigma\ell>L$.} Now $m\to\infty$. Put $d=10\sigma\ge10$. If $A>dm$, then $\log A-1>\ell+\log d-1>\ell$, and Lemma~\ref{lem:facts}(i) would give $dm\,\ell<A(\log A-1)\le mL<dm\,\ell$. So $A\le dm$. By the prime number theorem $\pi(A)\le\pi(dm)\le2dm/\ell$ for large $m$. Lemma~\ref{lem:facts}(ii) then gives
+\[ \log(a+1)\le\ell+\frac{2d}{\ell}L<\ell+2d^2, \]
+so $a<e^{2d^2}m$, and $(a,n]$ is an interval of length $m>e^{-2d^2}a$ without primes. By the prime number theorem this is impossible for large $n$.\hfill$\qed$
+
+\begin{remark}
+Only the case of short blocks uses \eqref{eq:abc} in an essential way. In \eqref{eq:Abig} it is used only to see that $A\to\infty$, which is known unconditionally: $P(n(n-1))\to\infty$ by a theorem of P\'olya \cite{Polya}. Long blocks are handled by the prime number theorem alone.
+\end{remark}
+\begin{remark}
+The argument explains why Erd\H{o}s's criterion can be bypassed. The bound for $P(n(n-1))$ coming from \eqref{eq:abc} gets worse as $\sigma$ grows and never reaches $4\log n$. What replaces it is the second use of \eqref{eq:abc}, on two members of the block whose radicals are both as small as $n^{o(1)}m^{2}$.
+\end{remark}
+
+\section{The Lean formalization}\label{sec:lean}
+The development uses Lean and Mathlib v4.36.0. The solution set is the definition \code{Erdos373.S} of the Formal Conjectures repository \cite{FC}, copied verbatim, and \code{NaturalInequalityAt}~$\varepsilon$~$K$ is \eqref{eq:abc} with $\sigma=1+\varepsilon$:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Statement & Lean theorem\\
+\hline
+Theorem~\ref{thm:main} & \code{Erdos373Abc.finite\_of\_exponent}\\
+Finiteness from the $abc$ conjecture & \code{Erdos373Abc.finite\_of\_abc}\\
+Corollary~\ref{cor:uncond} & \code{Erdos373.erdos\_373}\\
+\hline
+\end{tabular}
+\end{center}
+Each depends only on the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The last two are registered with Palomar as \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000029}{PALOMAR-2026-12-10-000029} and \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000022}{PALOMAR-2026-12-15-000022}, and are linked from Formal Conjectures. They use $\sigma=3/2$. The first is new here and is not yet registered. Its source is the file \code{AnyExponent.lean} in \url{https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos373_any_exponent}.
+
+For Corollary~\ref{cor:uncond}, \code{finite\_of\_abc} is applied to OpenAI's theorem\\ \code{OAI.NumberTheory.ABC.abc}. OpenAI's library was written for an earlier Mathlib; 36 of the 585 files needed for that theorem were changed to compile with v4.36.0, without changing its statement. The changes are recorded in the repository \cite{PrizmicLean}.
+
+\section*{Use of AI}
+The Lean code and the proofs were produced with Claude (Anthropic), working under the author's direction, and a draft of this text was written with it. The formal statements are checked by the Lean kernel. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{Banthia} R. Banthia, \emph{Hickerson's conjecture and powers of factorials}, preprint and Lean development, December 2026, \url{https://github.com/anotb/power-factorials}; PALOMAR-2026-12-21-000040.
+\bibitem{EP373} T. F. Bloom, \emph{Erd\H{o}s Problem 373}, \url{https://www.erdosproblems.com/373}.
+\bibitem{CNS} K. C. Chim, S. G. Nair and T. N. Shorey, \emph{Explicit abc-conjecture and its applications}, Hardy--Ramanujan J. \textbf{41} (2018), 143--156.
+\bibitem{Erdos76} P. Erd\H{o}s, \emph{Problems and results on number theoretic properties of consecutive integers and related questions}, Proc. Fifth Manitoba Conf. on Numerical Math. (1975), Congr. Numer. XVI (1976), 25--44.
+\bibitem{FC} Google DeepMind, \emph{Formal Conjectures}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{Guillabert} M. Guillabert, \emph{Erd\H{o}s Problem 373: Lean 4 proof}, December 2026, \url{https://github.com/max-otc/crx-erdos-373}; PALOMAR-2026-12-15-000036.
+\bibitem{Luca} F. Luca, \emph{On factorials which are products of factorials}, Math. Proc. Cambridge Philos. Soc. \textbf{143} (2007), 533--542.
+\bibitem{LSS} F. Luca, N. Saradha and T. N. Shorey, \emph{Squares and factorials in products of factorials}, Monatsh. Math. \textbf{175} (2014), 385--400.
+\bibitem{Mahajan} S. Mahajan, \emph{Sur\'anyi's conjecture in Lean 4}, December 2026, \url{https://github.com/Siddhartha-Mahajan/suranyi-lean}; PALOMAR-2026-12-19-000145.
+\bibitem{Novakovic} S. Novakovi\'c, \emph{Products of factorials which are products of factorials}, arXiv:2602.23838 (2026).
+\bibitem{OAI} OpenAI, \emph{The abc conjecture}, preprint and Lean development, December 2026, \url{https://github.com/openai/math}, commit 0a7d702.
+\bibitem{OurGoldbach} Our Goldbach, \emph{Massively collaborative mathematics in the AI era: open communities as a path to the frontier}, arXiv:2612.38135 (2026).
+\bibitem{Polya} G. P\'olya, \emph{Zur arithmetischen Untersuchung der Polynome}, Math. Z. \textbf{1} (1918), 143--148.
+\bibitem{PrizmicLean} M. V. Prizmic, \emph{Erd\H{o}s Problem 373, unconditionally (Lean 4)}, December 2026, \url{https://github.com/markprizmic1-source/erdos373-lean}; archived at \href{https://doi.org/10.5281/zenodo.25135074}{doi:10.5281/zenodo.25135074}.
+\bibitem{EPAD} P. White, \emph{Erd\H{o}s Problem a Day, Problem 373}, \url{https://erdosproblemaday.com/problem/373}, accessed 1 January 2027.
+\bibitem{Xiao} C. Xiao, \emph{A proof and generalization of Hickerson's conjecture on products of factorials}, preprint and Lean development, December 2026, \url{https://github.com/xiaocf0610/hickerson-lean}, \href{https://doi.org/10.5281/zenodo.25453933}{doi:10.5281/zenodo.25453933}; PALOMAR-2026-12-24-000190.
+\end{thebibliography}
+\end{document}
